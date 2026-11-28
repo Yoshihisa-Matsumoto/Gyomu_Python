@@ -23,30 +23,6 @@
           }
         }
       ]
-    },
-    {
-      "symbol_name": "PydanticAiMessages",
-      "parameters": [
-        {
-          "name": "instructions",
-          "value": {
-            "kind": "none"
-          }
-        },
-        {
-          "name": "user_prompt",
-          "value": {
-            "kind": "list",
-            "elements": []
-          }
-        },
-        {
-          "name": "message_history",
-          "value": {
-            "kind": "none"
-          }
-        }
-      ]
     }
   ]
 }

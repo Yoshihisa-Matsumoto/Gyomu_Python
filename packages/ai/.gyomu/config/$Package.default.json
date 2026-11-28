@@ -7,7 +7,7 @@
           "parameter": {
             "kind": "call",
             "callable_identity": {
-              "symbol_id": "packages.ai.test_support.helpers::create_pydantic_ai_model_definition",
+              "symbol_id": "packages.ai.test_support.helpers::build_pydantic_ai_model_definition",
               "declaration_id": "."
             },
             "args": [],
@@ -19,7 +19,7 @@
           "parameter": {
             "kind": "call",
             "callable_identity": {
-              "symbol_id": "packages.ai.test_support.helpers::create_pydantic_ai_embedder_definition",
+              "symbol_id": "packages.ai.test_support.helpers::build_pydantic_ai_embedder_definition",
               "declaration_id": "."
             },
             "args": [],

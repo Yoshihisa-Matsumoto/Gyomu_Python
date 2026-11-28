@@ -29,36 +29,6 @@
           }
         }
       ]
-    },
-    {
-      "symbol_name": "RoutingError",
-      "parameters": [
-        {
-          "name": "message",
-          "value": {
-            "kind": "literal",
-            "value": "test"
-          }
-        },
-        {
-          "name": "route_id",
-          "value": {
-            "kind": "none"
-          }
-        },
-        {
-          "name": "route_table_id",
-          "value": {
-            "kind": "none"
-          }
-        },
-        {
-          "name": "details",
-          "value": {
-            "kind": "none"
-          }
-        }
-      ]
     }
   ]
 }

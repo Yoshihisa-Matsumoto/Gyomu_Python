@@ -42,49 +42,6 @@
           }
         }
       ]
-    },
-    {
-      "symbol_name": "PublicError",
-      "parameters": [
-        {
-          "name": "code",
-          "value": {
-            "kind": "literal",
-            "value": "test"
-          }
-        },
-        {
-          "name": "message",
-          "value": {
-            "kind": "literal",
-            "value": "test"
-          }
-        },
-        {
-          "name": "retryable",
-          "value": {
-            "kind": "literal",
-            "value": false
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "ToolFailureResult",
-      "parameters": [
-        {
-          "name": "error",
-          "value": {
-            "kind": "call",
-            "callable_identity": {
-              "symbol_id": "packages.ai.test_support.helpers::create_public_error",
-              "declaration_id": "."
-            },
-            "args": [],
-            "kwargs": []
-          }
-        }
-      ]
     }
   ]
 }

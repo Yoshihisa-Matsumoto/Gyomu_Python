@@ -39,9 +39,17 @@ def update_model_default(
         )
     default_config = default_config_result.unwrap()
     models: list[ModelDefault] = []
+    is_found: bool = False
     if default_config is not None:
-        models.extend(default_config.models)
-    models.append(model_default)
+        for default in default_config.models:
+            if default.symbol_name == model_default.symbol_name:
+                if not is_found:
+                    is_found = True
+                    models.append(model_default)
+            else:
+                models.append(default)
+    else:
+        models.append(model_default)
 
     model_defaults: ModelDefaults = ModelDefaults(models=tuple(models))
     return save_config(request=config_request, value=model_defaults).alt(
