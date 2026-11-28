@@ -199,19 +199,16 @@ def generate_import_code_lines(
     identity = item.target_identity
     module_path = identity.get_module_name()
     if module_path != self_path:
-        lines.append(
-            f"from {identity.get_module_name()} import {identity.get_symbol_name()}"
-        )
+        lines.append(f"from {module_path} import {identity.get_symbol_name()}")
     for ref_type in ref_types:
         if isinstance(ref_type, SymbolType):
             identity = ref_type.symbol.identity
 
         else:
             identity = DeclarationIdentity.create_from_symbol_id(ref_type.symbol_id)
-
-        lines.append(
-            f"from {identity.get_module_name()} import {identity.get_symbol_name()}"
-        )
+        module_path = identity.get_module_name()
+        if module_path != self_path:
+            lines.append(f"from {module_path} import {identity.get_symbol_name()}")
 
     lines.append("\n")
     return "\n".join(lines).splitlines(keepends=True)

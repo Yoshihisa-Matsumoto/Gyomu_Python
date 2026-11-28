@@ -42,7 +42,7 @@ def register_test_google_routing(
     )
 
 
-def create_pydantic_ai_model_definition(
+def build_pydantic_ai_model_definition(
     create_model: Callable[[AiModelContext | None], Model] = lambda _: MagicMock(
         spec=Model
     ),
@@ -54,7 +54,7 @@ def create_pydantic_ai_model_definition(
     )
 
 
-def create_pydantic_ai_embedder_definition(
+def build_pydantic_ai_embedder_definition(
     create_embedder: Callable[[AiModelContext | None], Embedder] = lambda _: MagicMock(
         spec=Embedder
     ),
@@ -67,11 +67,11 @@ def create_pydantic_ai_embedder_definition(
 
 
 def create_pydantic_ai_model_registry(
-    fast: PydanticAiModelDefinition = create_pydantic_ai_model_definition(),
-    smart: PydanticAiModelDefinition = create_pydantic_ai_model_definition(),
-    reasoning: PydanticAiModelDefinition = create_pydantic_ai_model_definition(),
-    vision: PydanticAiModelDefinition = create_pydantic_ai_model_definition(),
-    embedding: PydanticAiEmbedderDefinition = create_pydantic_ai_embedder_definition(),
+    fast: PydanticAiModelDefinition = build_pydantic_ai_model_definition(),
+    smart: PydanticAiModelDefinition = build_pydantic_ai_model_definition(),
+    reasoning: PydanticAiModelDefinition = build_pydantic_ai_model_definition(),
+    vision: PydanticAiModelDefinition = build_pydantic_ai_model_definition(),
+    embedding: PydanticAiEmbedderDefinition = build_pydantic_ai_embedder_definition(),
 ) -> PydanticAiModelRegistry:
     return PydanticAiModelRegistry(
         fast=fast,

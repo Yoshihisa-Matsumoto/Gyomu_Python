@@ -51,8 +51,8 @@ from pydantic_ai.models.test import TestModel
 from returns.result import Failure, Success
 
 from packages.ai.test_support.helpers import (
-    create_pydantic_ai_embedder_definition,
-    create_pydantic_ai_model_definition,
+    build_pydantic_ai_embedder_definition,
+    build_pydantic_ai_model_definition,
     create_pydantic_ai_model_registry,
 )
 
@@ -98,7 +98,7 @@ class TestPydanticAiModelExecution_SelectModel:
         definition_name: str,
     ) -> None:
         create_model = MagicMock(spec=Callable, return_value=MagicMock(spec=Model))
-        definition = create_pydantic_ai_model_definition(create_model)
+        definition = build_pydantic_ai_model_definition(create_model)
 
         match definition_name:
             case "fast":
@@ -150,7 +150,7 @@ class TestPydanticAiModelExecution_GenerateText:
             return model
 
         model_registry = create_pydantic_ai_model_registry(
-            fast=create_pydantic_ai_model_definition(fast_factory)
+            fast=build_pydantic_ai_model_definition(fast_factory)
         )
 
         prompt = MagicMock(
@@ -240,7 +240,7 @@ class TestPydanticAiModelExecution_GenerateText:
             return model
 
         model_registry = create_pydantic_ai_model_registry(
-            fast=create_pydantic_ai_model_definition(fast_factory)
+            fast=build_pydantic_ai_model_definition(fast_factory)
         )
 
         error = ModelHTTPError(
@@ -331,7 +331,7 @@ class TestPydanticAiModelExecution_GenerateText:
         )
 
         model_registry = create_pydantic_ai_model_registry(
-            fast=create_pydantic_ai_model_definition(lambda _: model)
+            fast=build_pydantic_ai_model_definition(lambda _: model)
         )
 
         execution = PydanticAiModelExecution(model_registry, _retry_option)
@@ -406,7 +406,7 @@ class TestPydanticAiModelExecution_GenerateText:
         )
 
         model_registry = create_pydantic_ai_model_registry(
-            fast=create_pydantic_ai_model_definition(lambda _: model)
+            fast=build_pydantic_ai_model_definition(lambda _: model)
         )
 
         execution = PydanticAiModelExecution(model_registry, _retry_option)
@@ -438,7 +438,7 @@ class TestPydanticAiModelExecution_GenerateText:
         model = MagicMock(name="model")
 
         model_registry = create_pydantic_ai_model_registry(
-            fast=create_pydantic_ai_model_definition(lambda _: model)
+            fast=build_pydantic_ai_model_definition(lambda _: model)
         )
 
         response = MagicMock(name="response")
@@ -531,7 +531,7 @@ class TestPydanticAiModelExecution_GenerateObject:
             return model
 
         model_registry = create_pydantic_ai_model_registry(
-            smart=create_pydantic_ai_model_definition(smart_factory)
+            smart=build_pydantic_ai_model_definition(smart_factory)
         )
 
         prompt = MagicMock(
@@ -612,7 +612,7 @@ class TestPydanticAiModelExecution_GenerateObject:
             return model
 
         model_registry = create_pydantic_ai_model_registry(
-            smart=create_pydantic_ai_model_definition(smart_factory)
+            smart=build_pydantic_ai_model_definition(smart_factory)
         )
         prompt = MagicMock(
             instructions="system",
@@ -685,7 +685,7 @@ class TestPydanticAiModelExecution_GenerateObject:
         )
 
         model_registry = create_pydantic_ai_model_registry(
-            smart=create_pydantic_ai_model_definition(lambda _: model)
+            smart=build_pydantic_ai_model_definition(lambda _: model)
         )
 
         execute = AsyncMock(
@@ -768,7 +768,7 @@ class TestPydanticAiModelExecution_StreamText:
             return model
 
         model_registry = create_pydantic_ai_model_registry(
-            reasoning=create_pydantic_ai_model_definition(reasoning_factory)
+            reasoning=build_pydantic_ai_model_definition(reasoning_factory)
         )
 
         prompt = MagicMock(
@@ -841,7 +841,7 @@ class TestPydanticAiModelExecution_StreamText:
             return model
 
         model_registry = create_pydantic_ai_model_registry(
-            reasoning=create_pydantic_ai_model_definition(reasoning_factory)
+            reasoning=build_pydantic_ai_model_definition(reasoning_factory)
         )
 
         prompt = MagicMock(
@@ -935,7 +935,7 @@ class TestPydanticAiModelExecution_StreamText:
             return model
 
         model_registry = create_pydantic_ai_model_registry(
-            reasoning=create_pydantic_ai_model_definition(reasoning_factory)
+            reasoning=build_pydantic_ai_model_definition(reasoning_factory)
         )
 
         prompt = MagicMock(
@@ -1046,7 +1046,7 @@ class TestPydanticAiModelExecution_Embed:
             return_value=embedding_agent,
         )
         model_registry = create_pydantic_ai_model_registry(
-            embedding=create_pydantic_ai_embedder_definition(embedding_factory)
+            embedding=build_pydantic_ai_embedder_definition(embedding_factory)
         )
 
         mapped_result = MagicMock(spec=AiEmbeddingResult)
@@ -1105,7 +1105,7 @@ class TestPydanticAiModelExecution_Embed:
         )
 
         model_registry = create_pydantic_ai_model_registry(
-            embedding=create_pydantic_ai_embedder_definition(embedding_factory)
+            embedding=build_pydantic_ai_embedder_definition(embedding_factory)
         )
 
         execution = PydanticAiModelExecution(model_registry, _retry_option)
