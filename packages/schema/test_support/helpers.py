@@ -2,6 +2,8 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Literal
 
+from gyomu_schema.conversation.conversation import ConversationSchema
+from gyomu_schema.conversation.message import MessageSchema
 from gyomu_schema.error.config import ConfigError, ConfigPhase, ConfigSource
 from gyomu_schema.error.gyomu import GyomuError, GyomuErrorReason
 from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
@@ -925,6 +927,14 @@ def create_package_model_defaults(
         models_per_module_path=models_per_module_path,
         primitives_per_type=primitives_per_type,
     )
+
+
+def create_conversation_schema(
+    system: MessageSchema | None = None,
+    messages: tuple[MessageSchema, ...] = (),
+    request: MessageSchema | None = None,
+) -> ConversationSchema:
+    return ConversationSchema(system=system, messages=messages, request=request)
 
 
 STRUCTURE_FACTORIES: dict[type, StructureAnalysis] = {

@@ -17,7 +17,7 @@ from gyomu_schema.schemas.config.test.model_defaults import (
     TupleParameter,
 )
 from gyomu_schema.schemas.python.location import SourceLocation
-from gyomu_schema.schemas.python.types import DeclarationIdentity
+from gyomu_schema.schemas.python.types import DeclarationIdentity, PythonPath
 from gyomu_schema.schemas.testing.helper import HelperFileInventory, HelperInventoryItem
 
 from gyomu_test.helper.inventory.naming import _build_class_name_from_helper_name
@@ -191,13 +191,17 @@ def generate_function_code_lines(item: HelperInventoryItem) -> list[str]:
 
 
 def generate_import_code_lines(
-    item: HelperInventoryItem, ref_types: tuple[ReferencedType, ...]
+    item: HelperInventoryItem,
+    ref_types: tuple[ReferencedType, ...],
+    self_path: PythonPath,
 ) -> list[str]:
     lines: list[str] = []
     identity = item.target_identity
-    lines.append(
-        f"from {identity.get_module_name()} import {identity.get_symbol_name()}"
-    )
+    module_path = identity.get_module_name()
+    if module_path != self_path:
+        lines.append(
+            f"from {identity.get_module_name()} import {identity.get_symbol_name()}"
+        )
     for ref_type in ref_types:
         if isinstance(ref_type, SymbolType):
             identity = ref_type.symbol.identity

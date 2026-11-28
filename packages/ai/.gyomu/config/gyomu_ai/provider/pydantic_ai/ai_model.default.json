@@ -1,0 +1,69 @@
+{
+  "models": [
+    {
+      "symbol_name": "PydanticAiModelRegistry",
+      "parameters": [
+        {
+          "name": "fast",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai.test_support.helpers::create_pydantic_ai_model_definition",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "smart",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai.test_support.helpers::create_pydantic_ai_model_definition",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "reasoning",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai.test_support.helpers::create_pydantic_ai_model_definition",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "vision",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai.test_support.helpers::create_pydantic_ai_model_definition",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "embedding",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai.test_support.helpers::create_pydantic_ai_embedder_definition",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  ]
+}

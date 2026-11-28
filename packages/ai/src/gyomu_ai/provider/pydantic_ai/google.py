@@ -19,7 +19,7 @@ from gyomu_ai.provider.pydantic_ai.ai_model import (
 )
 
 
-class GoogleAPIConfig(BaseModel):
+class GoogleApiConfig(BaseModel):
     """Configuration for Google API access containing the API key."""
 
     api_key: str
@@ -28,7 +28,7 @@ class GoogleAPIConfig(BaseModel):
 
 def create_google_model(
     model_name: GoogleModelName,
-    setting: GoogleAPIConfig,
+    setting: GoogleApiConfig,
     postfix: str = "gemini-project",
 ) -> PydanticAiModelDefinition:
     """Creates a Google model factory function using the specified configuration.
@@ -56,7 +56,7 @@ def create_google_model(
 
 def create_google_embedding(
     model_name: GoogleEmbeddingModelName,
-    setting: GoogleAPIConfig,
+    setting: GoogleApiConfig,
     postfix: str = "gemini-project",
 ) -> PydanticAiEmbedderDefinition:
     """Creates a Google embedding model factory function using the specified
@@ -87,7 +87,7 @@ def create_google_embedding(
 
 
 def create_pydantic_ai_model_registry(
-    setting: GoogleAPIConfig,
+    setting: GoogleApiConfig,
 ) -> PydanticAiModelRegistry:
     """Creates a Pydantic AI model registry configured with Google models and
     embeddings.
@@ -136,7 +136,7 @@ def create_default_pydantic_ai_model_registry(
         PydanticAiModelRegistry: The default configured Pydantic AI model registry.
     """
     setting_result = ConfigLoader.load(
-        GoogleAPIConfig,
+        GoogleApiConfig,
         EnvironmentLoaderOption(
             use_dot_env=True,
             dot_env_path=dot_env_path,

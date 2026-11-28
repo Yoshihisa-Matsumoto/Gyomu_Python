@@ -1,9 +1,13 @@
 from gyomu_infra.filesystem.file_io import write_text
 from gyomu_python_analysis.analysis.load_file_context import load_file_analysis_context
+from gyomu_python_analysis.path.conversion import source_relative_path_to_python_path
 from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_python_analysis.project.workspace import WorkspaceContext
 from gyomu_python_analysis.resolve.models import ReferencedType
-from gyomu_python_analysis.source_code import get_import_insertion_line
+from gyomu_python_analysis.source_code import (
+    get_import_insertion_line,
+    get_referenced_source_line,
+)
 from gyomu_schema.schemas.config.test.model_defaults import (
     ModelDefault,
 )
@@ -11,6 +15,7 @@ from gyomu_schema.schemas.python.location import SourceLocation
 from gyomu_schema.schemas.python.types import (
     DeclarationIdentity,
     ProjectRelativePath,
+    SourceRelativePath,
     SymbolId,
     WorkspaceRelativePath,
 )
@@ -47,10 +52,14 @@ def update_helper_file(
             workspace_context.root_project_context.project_root
         )
     )
+    helper_file_python_path = source_relative_path_to_python_path(
+        path=SourceRelativePath(helper_file_path)
+    )
 
     update_file_lines: list[str] = []
     last_line = 0
     existing_function_location: SourceLocation | None = None
+    referenced_location: int | None = None
     if (
         workspace_context.root_project_context.project_root / helper_file_path
     ).exists():
@@ -64,7 +73,11 @@ def update_helper_file(
                 )
             )
         helper_file_analysis = file_result.unwrap()
-
+        function_identity = DeclarationIdentity.create_from_symbol_id(
+            symbol_id=SymbolId(
+                f"{helper_file_analysis.analysis.module_name}::{expected_item.function_name}"
+            )
+        )
         existing_function_symbol = (
             helper_file_analysis.metadata.symbols.get(
                 DeclarationIdentity.create_from_symbol_id(
@@ -85,6 +98,11 @@ def update_helper_file(
         if existing_item is not None and existing_function_location is None:
             return Failure(GyomuTestError(message="existing helper function not found"))
 
+        if existing_function_location is None:
+            referenced_location = get_referenced_source_line(
+                file_analysis=helper_file_analysis, identity=function_identity
+            )
+
         update_file_lines.extend(helper_file_analysis.source_lines)
         last_line = get_import_insertion_line(helper_file_analysis)
 
@@ -96,8 +114,13 @@ def update_helper_file(
     )
     function_lines = generate_function_code_lines(reflected_item)
     if existing_item is None:
-        update_file_lines.append("")
-        update_file_lines.extend(function_lines)
+        if referenced_location is None:
+            update_file_lines.append("")
+            update_file_lines.extend(function_lines)
+        else:
+            update_file_lines[referenced_location - 1 : referenced_location] = (
+                function_lines
+            )
     else:
         assert existing_function_location is not None
         update_file_lines[
@@ -108,7 +131,9 @@ def update_helper_file(
     # insert import statement
 
     # print(format_object(unique_ref_types))
-    import_lines = generate_import_code_lines(expected_item, referenced_types)
+    import_lines = generate_import_code_lines(
+        expected_item, referenced_types, helper_file_python_path
+    )
     update_file_lines[last_line : last_line + 1] = import_lines
 
     # save helper file

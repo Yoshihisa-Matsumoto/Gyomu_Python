@@ -11,6 +11,18 @@
           }
         }
       ]
+    },
+    {
+      "symbol_name": "GoogleAPIConfig",
+      "parameters": [
+        {
+          "name": "api_key",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
     }
   ]
 }

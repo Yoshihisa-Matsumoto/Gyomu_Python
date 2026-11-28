@@ -4,7 +4,7 @@ import pytest
 from gyomu_ai.execution.context import AiModelContext
 from gyomu_ai.provider.pydantic_ai.ai_model import PydanticAiModelRegistry
 from gyomu_ai.provider.pydantic_ai.google import (
-    GoogleAPIConfig,
+    GoogleApiConfig,
     create_default_pydantic_ai_model_registry,
     create_google_embedding,
     create_google_model,
@@ -20,7 +20,7 @@ class TestCreateGoogleAgent:
     def test_creates_model(self) -> None:
         factory = create_google_model(
             "gemini-3.5-flash-lite",
-            GoogleAPIConfig(api_key="test-api-key"),
+            GoogleApiConfig(api_key="test-api-key"),
         )
 
         model = factory.create_model(AiModelContext())
@@ -32,7 +32,7 @@ class TestCreateGoogleEmbedding:
     def test_creates_embedder(self) -> None:
         factory = create_google_embedding(
             "gemini-embedding-001",
-            GoogleAPIConfig(api_key="test-api-key"),
+            GoogleApiConfig(api_key="test-api-key"),
         )
 
         embedder = factory.create_embedder(AiModelContext())
@@ -45,7 +45,7 @@ class TestCreatePydanticAiModelRegistry:
     def test_creates_registry(
         self,
     ) -> None:
-        setting = GoogleAPIConfig(
+        setting = GoogleApiConfig(
             api_key="test-api-key",
         )
 
