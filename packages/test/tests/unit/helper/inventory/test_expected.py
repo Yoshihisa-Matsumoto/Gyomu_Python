@@ -98,6 +98,10 @@ class TestCollectModelHelperInventory:
         )
 
         inventory_not_exist(
+            inventories=inventories, symbol_id="project_b.models::GenericsModel"
+        )
+
+        inventory_not_exist(
             inventories=inventories,
             symbol_id="project_b.non_models::ProductBaseModel",
         )

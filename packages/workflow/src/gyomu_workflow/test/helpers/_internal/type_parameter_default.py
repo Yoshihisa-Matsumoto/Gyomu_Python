@@ -15,7 +15,7 @@ from gyomu_test.helper.defaults.load import (
     load_workspace_primitive_parameter_default_config,
     load_workspace_symbol_parameter_default_config,
 )
-from gyomu_test.helper.defaults.resolution import (
+from gyomu_test.helper.defaults.models import (
     PrimitiveDefaultConfigContext,
     SymbolDefaultConfigContext,
 )

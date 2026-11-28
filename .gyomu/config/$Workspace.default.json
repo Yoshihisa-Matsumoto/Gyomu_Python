@@ -56,6 +56,129 @@
           }
         }
       ]
+    },
+    "gyomu_ai.provider.pydantic_ai.routing": {
+      "symbols": [
+        {
+          "symbol_name": "ModelRoutes",
+          "parameter": {
+            "kind": "dict",
+            "entries": []
+          }
+        }
+      ]
+    },
+    "gyomu_ai.execution.parameter": {
+      "symbols": [
+        {
+          "symbol_name": "ToolConfig",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai.test_support.helpers::create_tool_loop_policy_max_steps",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "symbol_name": "GenerateTextParams",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "AiModelKey",
+              "symbol_id": "gyomu_ai.model.ai_model::AiModelKey"
+            },
+            "attribute": "FAST"
+          }
+        },
+        {
+          "symbol_name": "StreamTextParams",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "AiModelKey",
+              "symbol_id": "gyomu_ai.model.ai_model::AiModelKey"
+            },
+            "attribute": "FAST"
+          }
+        }
+      ]
+    },
+    "gyomu_ai.provider.pydantic_ai.build_prompt": {
+      "symbols": [
+        {
+          "symbol_name": "PydanticAiMessages",
+          "parameter": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    "gyomu_ai.execution.result": {
+      "symbols": [
+        {
+          "symbol_name": "AiToolCallResultPart",
+          "parameter": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "symbol_name": "AiAssistantTextMessage",
+          "parameter": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "symbol_name": "AiGenerationMetadata",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "datetime::datetime",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": 2026
+              },
+              {
+                "kind": "literal",
+                "value": 11
+              },
+              {
+                "kind": "literal",
+                "value": 28
+              },
+              {
+                "kind": "literal",
+                "value": 19
+              },
+              {
+                "kind": "literal",
+                "value": 30
+              },
+              {
+                "kind": "literal",
+                "value": 0
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "symbol_name": "AiEmbeddingResult",
+          "parameter": {
+            "kind": "list",
+            "elements": []
+          }
+        }
+      ]
     }
   },
   "primitives_per_type": {
@@ -64,6 +187,27 @@
       "parameter": {
         "kind": "literal",
         "value": "test"
+      }
+    },
+    "int": {
+      "type_name": "int",
+      "parameter": {
+        "kind": "literal",
+        "value": 1
+      }
+    },
+    "bool": {
+      "type_name": "bool",
+      "parameter": {
+        "kind": "literal",
+        "value": false
+      }
+    },
+    "float": {
+      "type_name": "float",
+      "parameter": {
+        "kind": "literal",
+        "value": 1.0
       }
     }
   }

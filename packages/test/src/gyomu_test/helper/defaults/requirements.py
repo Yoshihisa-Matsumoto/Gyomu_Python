@@ -43,6 +43,7 @@ from gyomu_schema.schemas.python.type.type_analysis import (
     DictionaryStructureAnalysis,
     GenericsStructureAnalysis,
     LiteralStructureAnalysis,
+    SetStructureAnalysis,
     TupleStructureAnalysis,
     TypeExpression,
     UnionStructureAnalysis,
@@ -65,13 +66,14 @@ from gyomu_test.helper.defaults.load import (
     load_primitive_parameter_default_config,
     load_symbol_parameter_default_config,
 )
-from gyomu_test.helper.defaults.referenced_types import deduplicate_referenced_types
-from gyomu_test.helper.defaults.resolution import (
+from gyomu_test.helper.defaults.models import (
+    ParameterConfigurationContext,
     PrimitiveDefaultConfigContext,
     SymbolDefaultConfigContext,
 )
+from gyomu_test.helper.defaults.referenced_types import deduplicate_referenced_types
 from gyomu_test.helper.inventory.config import get_helper_file_path
-from gyomu_test.helper.inventory.expected import _get_model_kind
+from gyomu_test.helper.inventory.expected import get_model_kind
 from gyomu_test.helper.inventory.naming import _build_helper_name_from_class_name
 
 
@@ -163,31 +165,6 @@ def is_supported_primitive_parameter_type(parameter_type_name: str) -> bool:
     return parameter_type_name in SUPPORTED_DIRECT_PARAMETER_TYPES
 
 
-class ParameterConfigurationContext:
-    parameter: ParameterInfo
-    module_analysis: ModuleAnalysis
-    workspace_context: WorkspaceContext
-    project_context: ProjectContext
-    config_manager: ConfigManager
-    class_name: str
-
-    def __init__(
-        self,
-        parameter: ParameterInfo,
-        module_analysis: ModuleAnalysis,
-        workspace_context: WorkspaceContext,
-        project_context: ProjectContext,
-        config_manager: ConfigManager,
-        class_name: str,
-    ) -> None:
-        self.parameter = parameter
-        self.module_analysis = module_analysis
-        self.workspace_context = workspace_context
-        self.project_context = project_context
-        self.config_manager = config_manager
-        self.class_name = class_name
-
-
 def _find_helper_function_declaration_identity(
     workspace_context: WorkspaceContext,
     resolved_symbol: SymbolType,
@@ -264,9 +241,10 @@ def _create_parameter(
     elif isinstance(resolved_type, PackageType):
         return Success(None)
     else:
-        model_kind_result = _get_model_kind(
+        model_kind_result = get_model_kind(
             symbol=resolved_type.symbol,
             module=resolved_type.context.analysis,
+            project_context=project_context,
             workspace=workspace_context,
         )
         if isinstance(model_kind_result, Failure):
@@ -569,6 +547,33 @@ def _resolve_tuple_structure(
         )
 
 
+def _resolve_set_structure(
+    expression: SetStructureAnalysis,
+    context: ParameterConfigurationContext,
+    referenced_types: list[ReferencedType],
+) -> Result[
+    ResolvedParameter | MissingParameterDefault,
+    GyomuTestError,
+]:
+    element_result = _resolve_type_expression(
+        expression=expression.element_type,
+        context=context,
+        referenced_types=referenced_types,
+    )
+    if isinstance(element_result, Failure):
+        return element_result
+    element = element_result.unwrap()
+    if isinstance(element, MissingParameterDefault):
+        return Success(element)
+
+    return Success(
+        ResolvedParameter(
+            ListParameter(elements=(element.parameter,)),
+            referenced_types=referenced_types,
+        )
+    )
+
+
 def _resolve_array_structure(
     expression: ArrayStructureAnalysis,
     context: ParameterConfigurationContext,
@@ -756,6 +761,10 @@ def _resolve_type_expression(
         return _resolve_array_structure(
             expression=expression, context=context, referenced_types=referenced_types
         )
+    elif isinstance(expression, SetStructureAnalysis):
+        return _resolve_set_structure(
+            expression=expression, context=context, referenced_types=referenced_types
+        )
     elif isinstance(expression, DictionaryStructureAnalysis):
         return _resolve_dictionary_structure(
             expression=expression, context=context, referenced_types=referenced_types
@@ -764,6 +773,7 @@ def _resolve_type_expression(
         return _resolve_generics_structure(
             expression=expression, context=context, referenced_types=referenced_types
         )
+
     return Failure(
         GyomuTestError(
             "Unsupported ", details={"type-of-expression": type(expression).__name__}

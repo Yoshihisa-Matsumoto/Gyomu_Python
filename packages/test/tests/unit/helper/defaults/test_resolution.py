@@ -341,8 +341,8 @@ class TestDefaultResolvers:
         ):
             monkeypatch.setattr(
                 resolver_module,
-                "_get_model_kind",
-                lambda *_: Success("target_helper"),
+                "get_model_kind",
+                lambda **_: Success("target_helper"),
             )
 
             workspace_path = Path("/workspace")
@@ -369,8 +369,8 @@ class TestDefaultResolvers:
         ):
             monkeypatch.setattr(
                 resolver_module,
-                "_get_model_kind",
-                lambda *_: Success(None),
+                "get_model_kind",
+                lambda **_: Success(None),
             )
             monkeypatch.setattr(
                 resolver_module,
@@ -419,8 +419,8 @@ class TestDefaultResolvers:
         ):
             monkeypatch.setattr(
                 resolver_module,
-                "_get_model_kind",
-                lambda *_: Success(None),
+                "get_model_kind",
+                lambda **_: Success(None),
             )
             monkeypatch.setattr(
                 resolver_module,
@@ -479,8 +479,8 @@ class TestDefaultResolvers:
             )
             monkeypatch.setattr(
                 resolver_module,
-                "_get_model_kind",
-                lambda *_: Failure(config_error),
+                "get_model_kind",
+                lambda **_: Failure(config_error),
             )
 
             workspace_path = Path("/workspace")

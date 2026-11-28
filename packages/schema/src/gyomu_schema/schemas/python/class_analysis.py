@@ -95,3 +95,5 @@ class ClassAnalysis(SymbolAnalysisBase, ClassBase):
 
     kind: Literal[DeclarationKind.CLASS] = DeclarationKind.CLASS
     """The declaration kind."""
+    has_type_parameters: bool
+    """Whether the class declares type parameters."""

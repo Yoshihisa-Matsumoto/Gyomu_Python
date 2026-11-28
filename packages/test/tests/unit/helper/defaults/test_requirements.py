@@ -464,7 +464,7 @@ class TestResolveFunctionParameterDefaults:
         expected_error = create_resolve_error(message="test error")
 
         mocker.patch(
-            "gyomu_test.helper.defaults.requirements._get_model_kind",
+            "gyomu_test.helper.defaults.requirements.get_model_kind",
             return_value=Failure(expected_error),
         )
 

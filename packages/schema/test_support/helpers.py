@@ -6,6 +6,7 @@ from gyomu_schema.error.config import ConfigError, ConfigPhase, ConfigSource
 from gyomu_schema.error.gyomu import GyomuError, GyomuErrorReason
 from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
 from gyomu_schema.error.validation import ValidationError
+from gyomu_schema.option.retry import RetryOption
 from gyomu_schema.schemas.config.test.model_defaults import (
     Argument,
     Arguments,
@@ -338,6 +339,7 @@ def create_class_analysis(
     type_aliases: tuple[ClassTypeAliasAnalysis, ...] = tuple(),
     inner_classes: tuple[InnerClassAnalysis, ...] = tuple(),
     bases: tuple[TypeAnalysis, ...] = tuple(),
+    has_type_parameters: bool = False,
 ) -> ClassAnalysis:
     if identity is None:
         identity = simple_create_declaration_identity(name)
@@ -356,6 +358,7 @@ def create_class_analysis(
         variables=variables,
         type_aliases=type_aliases,
         inner_classes=inner_classes,
+        has_type_parameters=has_type_parameters,
     )
 
 
@@ -742,6 +745,10 @@ def create_validation_error(
         context=context,
         details=details,
     )
+
+
+def create_retry_option(max_attempts: int | None = None) -> RetryOption:
+    return RetryOption(max_attempts=max_attempts)
 
 
 def create_import_analysis(

@@ -12,12 +12,14 @@ from gyomu_schema.schemas.config.test.model_defaults import (
 from returns.result import Result
 
 from gyomu_test.error.test import GyomuTestError
-from gyomu_test.helper.defaults.resolution import (
+from gyomu_test.helper.defaults.models import (
     PrimitiveDefaultConfigContext,
+    SymbolDefaultConfigContext,
+)
+from gyomu_test.helper.defaults.resolution import (
     PrimitiveDefaultResolver,
     ProjectPrimitiveDefaultResolver,
     ProjectSymbolDefaultResolver,
-    SymbolDefaultConfigContext,
     SymbolDefaultResolver,
     WorkspacePrimitiveDefaultResolver,
     WorkspaceSymbolDefaultResolver,

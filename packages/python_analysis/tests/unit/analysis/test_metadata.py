@@ -199,6 +199,7 @@ def create_class(
         variables=variables,
         type_aliases=type_aliases,
         inner_classes=inner_classes,
+        has_type_parameters=False,
     )
 
 

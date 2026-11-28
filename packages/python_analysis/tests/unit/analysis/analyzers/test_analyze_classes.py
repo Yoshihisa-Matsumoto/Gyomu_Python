@@ -379,6 +379,23 @@ class TestAnalyzeClass(AnalysisTestBase):
         result = self._analyze_class("SelfRef")
         assert_class_type(result)
 
+    def test_analyzes_class_without_type_parameters(self) -> None:
+        result = self._analyze_class("Simple")
+
+        assert result.has_type_parameters is False
+
+    def test_analyzes_class_with_type_parameters(self) -> None:
+        result = self._analyze_class("GenericClass")
+
+        assert result.has_type_parameters is True
+
+    def test_analyzes_class_without_own_type_parameters_when_inheriting_generic_class(
+        self,
+    ) -> None:
+        result = self._analyze_class("ConcreteClass")
+
+        assert result.has_type_parameters is False
+
 
 class TypeAlias:
     type UserId = int

@@ -4,9 +4,7 @@ from gyomu_python_analysis.project.workspace import (
     WorkspaceRootKind,
 )
 from gyomu_python_analysis.resolve.models import (
-    LiteralValueType,
     PrimitiveType,
-    ReferencedType,
     SymbolType,
 )
 from gyomu_python_analysis.resolve.project_membership import (
@@ -27,7 +25,11 @@ from returns.result import Failure, Result, Success
 from gyomu_test.error.parameter import (
     MissingFunctionParameterDefault,
 )
-from gyomu_test.helper.inventory.expected import _get_model_kind
+from gyomu_test.helper.defaults.models import (
+    PrimitiveDefaultConfigContext,
+    SymbolDefaultConfigContext,
+)
+from gyomu_test.helper.inventory.expected import get_model_kind
 
 
 def find_missing_function_parameter_defaults(
@@ -71,38 +73,6 @@ def _get_project_config_path_from_workspace(
     )
 
 
-class PrimitiveDefaultConfigContext:
-    type_default: PrimitiveType | LiteralValueType
-    workspace_context: WorkspaceContext
-    project_context: ProjectContext
-
-    def __init__(
-        self,
-        type_default: PrimitiveType | LiteralValueType,
-        workspace_context: WorkspaceContext,
-        project_context: ProjectContext,
-    ):
-        self.type_default = type_default
-        self.workspace_context = workspace_context
-        self.project_context = project_context
-
-
-class SymbolDefaultConfigContext:
-    type_default: ReferencedType
-    workspace_context: WorkspaceContext
-    project_context: ProjectContext
-
-    def __init__(
-        self,
-        type_default: ReferencedType,
-        workspace_context: WorkspaceContext,
-        project_context: ProjectContext,
-    ):
-        self.type_default = type_default
-        self.workspace_context = workspace_context
-        self.project_context = project_context
-
-
 class SymbolDefaultResolver:
     def get_paths(
         self,
@@ -115,8 +85,11 @@ class SymbolDefaultResolver:
         paths.append(_get_project_config_path(context.project_context))
 
         if isinstance(type_default, SymbolType):
-            model_kind_result = _get_model_kind(
-                type_default.symbol, type_default.context.analysis, workspace_context
+            model_kind_result = get_model_kind(
+                symbol=type_default.symbol,
+                module=type_default.context.analysis,
+                project_context=project_context,
+                workspace=workspace_context,
             )
             if isinstance(model_kind_result, Failure):
                 return model_kind_result.alt(

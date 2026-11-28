@@ -23,6 +23,7 @@ from gyomu_schema.schemas.python.type.expression import (
     CompareOperator,
     ComprehensionAnalysis,
     ContinueStatementAnalysis,
+    DeleteStatementAnalysis,
     DictionaryCompareExpressionAnalysis,
     DictionaryEntryAnalysis,
     DictionaryExpressionAnalysis,
@@ -143,6 +144,8 @@ def analyze_statement(
 
     if isinstance(statement, ast.Nonlocal):
         return _analyze_nonlocal(statement)
+    if isinstance(statement, ast.Delete):
+        return _analyze_delete(statement, context, option, need_registration_dependency)
 
     logger.debug(f"unsupported statement: {repr(statement)}")
     return UnknownStatementAnalysis()
@@ -1121,6 +1124,20 @@ def _analyze_nonlocal(
     statement: ast.Nonlocal,
 ) -> NonLocalStatementAnalysis:
     return NonLocalStatementAnalysis(names=tuple(statement.names))
+
+
+def _analyze_delete(
+    statement: ast.Delete,
+    context: SymbolContext,
+    option: AnalysisOption | None,
+    need_registration_dependency: bool,
+) -> DeleteStatementAnalysis:
+    targets: list[ExpressionAnalysis] = []
+    for target in statement.targets:
+        targets.append(
+            analyze_expression(target, context, option, need_registration_dependency)
+        )
+    return DeleteStatementAnalysis(targets=tuple(targets))
 
 
 def _analyze_assert(

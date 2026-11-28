@@ -527,4 +527,5 @@ def analyze_class(
         **class_common,
         dependencies=tuple(),
         identity=context.declaration,
+        has_type_parameters=bool(cls.type_parameters),
     )

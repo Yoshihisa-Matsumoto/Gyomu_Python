@@ -14,7 +14,7 @@ from gyomu_schema.utility.fromatting import format_object
 from returns.result import Failure, Success
 
 from gyomu_test.helper.inventory.existing import collect_existing_helper_inventory
-from gyomu_test.helper.inventory.expected import _get_model_kind
+from gyomu_test.helper.inventory.expected import get_model_kind
 from gyomu_test.helper.inventory.path import get_default_config_path
 
 
@@ -36,8 +36,11 @@ def assemble_model_defaults(
             logger.error_object(class_result.failure())
         assert isinstance(class_result, Success)
         file_analysis, symbol = class_result.unwrap()
-        model_kind_result = _get_model_kind(
-            symbol=symbol, module=file_analysis.analysis, workspace=workspace
+        model_kind_result = get_model_kind(
+            symbol=symbol,
+            module=file_analysis.analysis,
+            project_context=project_context,
+            workspace=workspace,
         )
         assert isinstance(model_kind_result, Success)
         model_kind = model_kind_result.unwrap()

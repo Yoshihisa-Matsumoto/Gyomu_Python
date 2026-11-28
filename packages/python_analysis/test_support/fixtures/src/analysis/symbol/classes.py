@@ -81,3 +81,9 @@ class TypeAlias:
 
 class SelfRef:
     members: tuple[Self,...]
+
+class GenericClass[T]:
+    pass
+
+class ConcreteClass(GenericClass[int]):
+    pass

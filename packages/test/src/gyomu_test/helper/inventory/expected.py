@@ -9,7 +9,9 @@ from gyomu_python_analysis.resolve.cls import (
     inherits_from_pydantic_basemodel,
     is_dataclass_class,
 )
-from gyomu_python_analysis.resolve.models import ClassResolutionCollection
+from gyomu_python_analysis.resolve.models import (
+    ClassResolutionCollection,
+)
 from gyomu_schema.schemas.config.test.model_defaults import (
     ModelDefault,
     ModelDefaults,
@@ -22,7 +24,10 @@ from gyomu_schema.schemas.python.class_analysis import (
 from gyomu_schema.schemas.python.module import ModuleAnalysis
 from gyomu_schema.schemas.python.parameter import ParameterAnalysis
 from gyomu_schema.schemas.python.symbol import SymbolAnalysis
-from gyomu_schema.schemas.python.types import DeclarationIdentity
+from gyomu_schema.schemas.python.type.type_analysis import CallableStructureAnalysis
+from gyomu_schema.schemas.python.types import (
+    DeclarationIdentity,
+)
 from gyomu_schema.schemas.python.visibility import Visibility
 from gyomu_schema.schemas.testing.helper import (
     HelperInventoryItem,
@@ -37,7 +42,9 @@ from gyomu_test.error.inventory import (
     ProjectInventoryError,
 )
 from gyomu_test.error.test import GyomuTestError
-from gyomu_test.helper.inventory.config import build_config_request
+from gyomu_test.helper.inventory.config import (
+    build_config_request,
+)
 from gyomu_test.helper.inventory.naming import (
     _build_helper_name_from_class_name,
 )
@@ -46,16 +53,41 @@ from gyomu_test.helper.inventory.naming import (
 def _is_scope_of_helper(
     cls: ClassAnalysis,
     module: ModuleAnalysis,
+    project_context: ProjectContext,
     workspace: WorkspaceContext,
 ) -> Result[bool, ResolveError]:
     # for variable in cls.variables:
     #     variable.type
+    if cls.has_type_parameters:
+        return Success(False)
+
+    for variable in cls.variables:
+        if variable.type is not None and variable.type.structure is not None:
+            # resolve_result = _resolve_parameter_default(
+            #     context=ParameterConfigurationContext(
+            #         parameter=ParameterInfo(
+            #             name=variable.name, parameter_type=variable.type, default=None
+            #         ),
+            #         module_analysis=module,
+            #         workspace_context=workspace,
+            #         project_context=project_context,
+            #         config_manager=config_manager,
+            #         class_name=cls.name,
+            #     )
+            # )
+            # if isinstance(resolve_result, Failure):
+            #     return Success(False)
+            if isinstance(variable.type.structure, CallableStructureAnalysis):
+                return Success(False)
+            else:
+                pass
     return Success(True)
 
 
-def _get_model_kind(
+def get_model_kind(
     symbol: SymbolAnalysis,
     module: ModuleAnalysis,
+    project_context: ProjectContext,
     workspace: WorkspaceContext,
 ) -> Result[TargetClassKind | None, ResolveError]:
     if not isinstance(symbol, ClassAnalysis):
@@ -65,7 +97,7 @@ def _get_model_kind(
         return Success(None)
 
     if is_dataclass_class(cls, module):
-        scope_result = _is_scope_of_helper(cls, module, workspace)
+        scope_result = _is_scope_of_helper(cls, module, project_context, workspace)
         if isinstance(scope_result, Failure):
             return scope_result
         if scope_result.unwrap():
@@ -248,8 +280,11 @@ def collect_model_helper_inventory(
         default_config = default_config_result.unwrap()
 
         for symbol in file_analysis.analysis.symbols:
-            model_kind_result = _get_model_kind(
-                symbol, file_analysis.analysis, workspace
+            model_kind_result = get_model_kind(
+                symbol=symbol,
+                module=file_analysis.analysis,
+                project_context=project,
+                workspace=workspace,
             )
             if isinstance(model_kind_result, Failure):
                 return model_kind_result.alt(

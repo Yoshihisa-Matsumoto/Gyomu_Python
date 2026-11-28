@@ -1315,6 +1315,7 @@ class StatementKind(StrEnum):
     """
     NONLOCAL = "nonlocal"
     """The NONLOCAL member."""
+    DELETE = "delete"
 
 
 class GlobalStatementAnalysis(BaseModel):
@@ -1438,6 +1439,11 @@ class AugAssignStatementAnalysis(BaseModel):
 
     The value field.
     """
+
+
+class DeleteStatementAnalysis(BaseModel):
+    kind: StatementKind = StatementKind.DELETE
+    targets: tuple[ExpressionAnalysis, ...]
 
 
 class AssignStatementAnalysis(BaseModel):
@@ -1595,6 +1601,7 @@ type StatementAnalysis = (
     | FunctionDefStatementAnalysis
     | GlobalStatementAnalysis
     | NonLocalStatementAnalysis
+    | DeleteStatementAnalysis
 )
 """Union type representing any supported statement analysis model.
 

@@ -25,3 +25,7 @@ class ProductSummary:
 
     product_id: int
     display_name: str
+
+@dataclass(frozen=True)
+class GenericsModel[TypeA]:
+    member: TypeA

@@ -48,6 +48,7 @@ def context() -> SymbolContext:
         ("def foo():\n    pass", "_analyze_function"),
         ("async def foo():\n    pass", "_analyze_function"),
         ("global x", None),
+        ("del items[1]", "_analyze_delete"),
     ],
 )
 def test_analyze_statement_dispatches_to_correct_analyzer(
