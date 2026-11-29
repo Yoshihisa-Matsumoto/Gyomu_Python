@@ -2,6 +2,7 @@ from pathlib import Path
 from unittest.mock import Mock, call
 
 import gyomu_workflow.test.helpers.update as helpers_module
+from gyomu_python_analysis.tools.mypy.models import MypyTarget
 from gyomu_schema.protocols.interaction import InteractionExecutor
 from gyomu_schema.schemas.config.test.model_defaults import (
     LiteralParameter,
@@ -29,7 +30,7 @@ from gyomu_workflow.test.helpers.update import (
     _should_save_existing_parameter_as_type_default,
     _update_helper_inventory,
     _update_helper_inventory_item,
-    _validate_helper_file,
+    _validate_helper_files,
 )
 from pytest import MonkeyPatch
 from pytest_mock import MockerFixture
@@ -1384,16 +1385,27 @@ class TestValidateHelperFile:
         monkeypatch: MonkeyPatch,
     ) -> None:
         # Arrange
-        helper_file_path = WorkspaceRelativePath(Path("src/helpers.py"))
+        helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
+        helper_file_path2 = ProjectRelativePath(Path("src/helpers2.py"))
+
         workspace_context = Mock()
+        workspace_context.workspace_root.path = "/tmp"
         project_context = Mock()
+        project_context.project_root = "/tmp"
 
         check_mypy = Mock(return_value=Success(Mock(success=True, diagnostics=())))
         check_ruff_lint = Mock(return_value=Success(Mock(success=True, diagnostics=())))
+        get_helper_file_paths = Mock(
+            return_value=Success((helper_file_path, helper_file_path2))
+        )
 
         monkeypatch.setattr(
-            "gyomu_workflow.test.helpers.update.check_file",
+            "gyomu_workflow.test.helpers.update.check_project_target",
             check_mypy,
+        )
+        monkeypatch.setattr(
+            "gyomu_workflow.test.helpers.update.get_helper_file_paths",
+            get_helper_file_paths,
         )
         monkeypatch.setattr(
             "gyomu_workflow.test.helpers.update.check_file_lint",
@@ -1401,8 +1413,7 @@ class TestValidateHelperFile:
         )
 
         # Act
-        result = _validate_helper_file(
-            helper_file_path=helper_file_path,
+        result = _validate_helper_files(
             workspace_context=workspace_context,
             project_context=project_context,
         )
@@ -1411,31 +1422,58 @@ class TestValidateHelperFile:
         assert result == Success(None)
 
         check_mypy.assert_called_once_with(
-            workspace_relative_file_path=helper_file_path,
+            target=MypyTarget.TEST_SUPPORT,
             target_project_context=project_context,
             workspace_context=workspace_context,
         )
-        check_ruff_lint.assert_called_once_with(
-            workspace_relative_file_path=helper_file_path,
-            workspace_context=workspace_context,
+        get_helper_file_paths.assert_called_with(
+            project_context=project_context, existing_only=True
         )
+        check_ruff_lint.assert_has_calls(
+            [
+                call(
+                    workspace_relative_file_path=WorkspaceRelativePath(
+                        Path("src/helpers.py")
+                    ),
+                    workspace_context=workspace_context,
+                ),
+                call(
+                    workspace_relative_file_path=WorkspaceRelativePath(
+                        Path("src/helpers2.py")
+                    ),
+                    workspace_context=workspace_context,
+                ),
+            ]
+        )
+        assert check_ruff_lint.call_count == 2
 
     def test_returns_failure_when_mypy_check_fails(
         self,
         monkeypatch: MonkeyPatch,
     ) -> None:
         # Arrange
-        helper_file_path = WorkspaceRelativePath(Path("src/helpers.py"))
+        helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
+
         workspace_context = Mock()
+        workspace_context.workspace_root.path = "/tmp"
         project_context = Mock()
+        project_context.project_root = "/tmp"
+
+        check_mypy = Mock(return_value=Success(Mock(success=True, diagnostics=())))
+        check_ruff_lint = Mock(return_value=Success(Mock(success=True, diagnostics=())))
+        get_helper_file_paths = Mock(return_value=Success((helper_file_path,)))
 
         error = create_gyomu_error()
         check_mypy = Mock(return_value=Failure(error))
         check_ruff_lint = Mock()
 
         monkeypatch.setattr(
-            "gyomu_workflow.test.helpers.update.check_file",
+            "gyomu_workflow.test.helpers.update.check_project_target",
             check_mypy,
+        )
+        monkeypatch.setattr(
+            "gyomu_workflow.test.helpers.update.get_helper_file_paths",
+            get_helper_file_paths,
         )
         monkeypatch.setattr(
             "gyomu_workflow.test.helpers.update.check_file_lint",
@@ -1443,8 +1481,7 @@ class TestValidateHelperFile:
         )
 
         # Act
-        result = _validate_helper_file(
-            helper_file_path=helper_file_path,
+        result = _validate_helper_files(
             workspace_context=workspace_context,
             project_context=project_context,
         )
@@ -1452,10 +1489,11 @@ class TestValidateHelperFile:
         # Assert
         assert isinstance(result, Failure)
         check_mypy.assert_called_once_with(
-            workspace_relative_file_path=helper_file_path,
+            target=MypyTarget.TEST_SUPPORT,
             target_project_context=project_context,
             workspace_context=workspace_context,
         )
+        get_helper_file_paths.assert_not_called()
         check_ruff_lint.assert_not_called()
 
     def test_returns_failure_when_mypy_validation_fails(
@@ -1463,9 +1501,16 @@ class TestValidateHelperFile:
         monkeypatch: MonkeyPatch,
     ) -> None:
         # Arrange
-        helper_file_path = WorkspaceRelativePath(Path("src/helpers.py"))
+        helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
+
         workspace_context = Mock()
+        workspace_context.workspace_root.path = "/tmp"
         project_context = Mock()
+        project_context.project_root = "/tmp"
+
+        check_mypy = Mock(return_value=Success(Mock(success=True, diagnostics=())))
+        check_ruff_lint = Mock(return_value=Success(Mock(success=True, diagnostics=())))
+        get_helper_file_paths = Mock(return_value=Success((helper_file_path,)))
 
         diagnostics = ("mypy validation error",)
         check_mypy = Mock(
@@ -1474,8 +1519,12 @@ class TestValidateHelperFile:
         check_ruff_lint = Mock()
 
         monkeypatch.setattr(
-            "gyomu_workflow.test.helpers.update.check_file",
+            "gyomu_workflow.test.helpers.update.check_project_target",
             check_mypy,
+        )
+        monkeypatch.setattr(
+            "gyomu_workflow.test.helpers.update.get_helper_file_paths",
+            get_helper_file_paths,
         )
         monkeypatch.setattr(
             "gyomu_workflow.test.helpers.update.check_file_lint",
@@ -1483,8 +1532,7 @@ class TestValidateHelperFile:
         )
 
         # Act
-        result = _validate_helper_file(
-            helper_file_path=helper_file_path,
+        result = _validate_helper_files(
             workspace_context=workspace_context,
             project_context=project_context,
         )
@@ -1492,6 +1540,7 @@ class TestValidateHelperFile:
         # Assert
         assert isinstance(result, Failure)
         check_mypy.assert_called_once()
+        get_helper_file_paths.assert_not_called()
         check_ruff_lint.assert_not_called()
 
     def test_returns_failure_when_ruff_lint_check_fails(
@@ -1499,17 +1548,26 @@ class TestValidateHelperFile:
         monkeypatch: MonkeyPatch,
     ) -> None:
         # Arrange
-        helper_file_path = WorkspaceRelativePath(Path("src/helpers.py"))
+        helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
+
         workspace_context = Mock()
+        workspace_context.workspace_root.path = "/tmp"
         project_context = Mock()
+        project_context.project_root = "/tmp"
 
         check_mypy = Mock(return_value=Success(Mock(success=True, diagnostics=())))
+        get_helper_file_paths = Mock(return_value=Success((helper_file_path,)))
+
         error = create_gyomu_error()
         check_ruff_lint = Mock(return_value=Failure(error))
 
         monkeypatch.setattr(
-            "gyomu_workflow.test.helpers.update.check_file",
+            "gyomu_workflow.test.helpers.update.check_project_target",
             check_mypy,
+        )
+        monkeypatch.setattr(
+            "gyomu_workflow.test.helpers.update.get_helper_file_paths",
+            get_helper_file_paths,
         )
         monkeypatch.setattr(
             "gyomu_workflow.test.helpers.update.check_file_lint",
@@ -1517,8 +1575,7 @@ class TestValidateHelperFile:
         )
 
         # Act
-        result = _validate_helper_file(
-            helper_file_path=helper_file_path,
+        result = _validate_helper_files(
             workspace_context=workspace_context,
             project_context=project_context,
         )
@@ -1526,6 +1583,9 @@ class TestValidateHelperFile:
         # Assert
         assert isinstance(result, Failure)
         check_mypy.assert_called_once()
+        get_helper_file_paths.assert_called_with(
+            project_context=project_context, existing_only=True
+        )
         check_ruff_lint.assert_called_once_with(
             workspace_relative_file_path=helper_file_path,
             workspace_context=workspace_context,
@@ -1536,19 +1596,28 @@ class TestValidateHelperFile:
         monkeypatch: MonkeyPatch,
     ) -> None:
         # Arrange
-        helper_file_path = WorkspaceRelativePath(Path("src/helpers.py"))
+        helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
+
         workspace_context = Mock()
+        workspace_context.workspace_root.path = "/tmp"
         project_context = Mock()
+        project_context.project_root = "/tmp"
 
         check_mypy = Mock(return_value=Success(Mock(success=True, diagnostics=())))
         diagnostics = ("ruff lint validation error",)
+        get_helper_file_paths = Mock(return_value=Success((helper_file_path,)))
+
         check_ruff_lint = Mock(
             return_value=Success(Mock(success=False, diagnostics=diagnostics))
         )
 
         monkeypatch.setattr(
-            "gyomu_workflow.test.helpers.update.check_file",
+            "gyomu_workflow.test.helpers.update.check_project_target",
             check_mypy,
+        )
+        monkeypatch.setattr(
+            "gyomu_workflow.test.helpers.update.get_helper_file_paths",
+            get_helper_file_paths,
         )
         monkeypatch.setattr(
             "gyomu_workflow.test.helpers.update.check_file_lint",
@@ -1556,8 +1625,7 @@ class TestValidateHelperFile:
         )
 
         # Act
-        result = _validate_helper_file(
-            helper_file_path=helper_file_path,
+        result = _validate_helper_files(
             workspace_context=workspace_context,
             project_context=project_context,
         )
@@ -1565,10 +1633,59 @@ class TestValidateHelperFile:
         # Assert
         assert isinstance(result, Failure)
         check_mypy.assert_called_once()
+        get_helper_file_paths.assert_called_once()
         check_ruff_lint.assert_called_once_with(
             workspace_relative_file_path=helper_file_path,
             workspace_context=workspace_context,
         )
+
+    def test_returns_failure_when_get_helper_file_paths_fails(
+        self,
+        monkeypatch: MonkeyPatch,
+    ) -> None:
+        # Arrange
+        helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
+
+        workspace_context = Mock()
+        workspace_context.workspace_root.path = "/tmp"
+        project_context = Mock()
+        project_context.project_root = "/tmp"
+
+        check_mypy = Mock(return_value=Success(Mock(success=True, diagnostics=())))
+        check_ruff_lint = Mock(return_value=Success(Mock(success=True, diagnostics=())))
+        error = create_gyomu_error()
+        get_helper_file_paths = Mock(return_value=Failure(error))
+
+        monkeypatch.setattr(
+            "gyomu_workflow.test.helpers.update.check_project_target",
+            check_mypy,
+        )
+        monkeypatch.setattr(
+            "gyomu_workflow.test.helpers.update.get_helper_file_paths",
+            get_helper_file_paths,
+        )
+        monkeypatch.setattr(
+            "gyomu_workflow.test.helpers.update.check_file_lint",
+            check_ruff_lint,
+        )
+
+        # Act
+        result = _validate_helper_files(
+            workspace_context=workspace_context,
+            project_context=project_context,
+        )
+
+        # Assert
+        assert isinstance(result, Failure)
+        check_mypy.assert_called_once_with(
+            target=MypyTarget.TEST_SUPPORT,
+            target_project_context=project_context,
+            workspace_context=workspace_context,
+        )
+        get_helper_file_paths.assert_called_with(
+            project_context=project_context, existing_only=True
+        )
+        check_ruff_lint.assert_not_called()
 
 
 class TestCreateHelperInventoryItem:
