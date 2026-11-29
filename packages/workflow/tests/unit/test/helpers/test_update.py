@@ -1644,7 +1644,6 @@ class TestValidateHelperFile:
         monkeypatch: MonkeyPatch,
     ) -> None:
         # Arrange
-        helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
 
         workspace_context = Mock()
         workspace_context.workspace_root.path = "/tmp"
@@ -1784,7 +1783,7 @@ class TestCreateHelperInventoryItem:
             format_file_mock,
         )
         monkeypatch.setattr(
-            "gyomu_workflow.test.helpers.update._validate_helper_file",
+            "gyomu_workflow.test.helpers.update._validate_helper_files",
             validate_file,
         )
 
@@ -1837,7 +1836,7 @@ class TestCreateHelperInventoryItem:
             format_file_mock,
         )
         monkeypatch.setattr(
-            "gyomu_workflow.test.helpers.update._validate_helper_file",
+            "gyomu_workflow.test.helpers.update._validate_helper_files",
             validate_file,
         )
 
@@ -1905,7 +1904,7 @@ class TestCreateHelperInventoryItem:
             wrap_error,
         )
         monkeypatch.setattr(
-            "gyomu_workflow.test.helpers.update._validate_helper_file",
+            "gyomu_workflow.test.helpers.update._validate_helper_files",
             validate_file,
         )
 
@@ -2075,7 +2074,7 @@ class TestUpdateHelperInventories:
             "gyomu_workflow.test.helpers.update.get_helper_file_paths",
         )
         validate_mock = mocker.patch(
-            "gyomu_workflow.test.helpers.update._validate_helper_file",
+            "gyomu_workflow.test.helpers.update._validate_helper_files",
         )
 
         interaction = Mock(spec=InteractionExecutor)
@@ -2121,7 +2120,7 @@ class TestUpdateHelperInventories:
             return_value=Success(()),
         )
         mocker.patch(
-            "gyomu_workflow.test.helpers.update._validate_helper_file",
+            "gyomu_workflow.test.helpers.update._validate_helper_files",
             return_value=Success(None),
         )
 
@@ -2299,7 +2298,7 @@ class TestUpdateHelperInventories:
             return_value=Success(()),
         )
         mocker.patch(
-            "gyomu_workflow.test.helpers.update._validate_helper_file",
+            "gyomu_workflow.test.helpers.update._validate_helper_files",
             return_value=Success(None),
         )
 
@@ -2388,16 +2387,8 @@ class TestUpdateHelperInventories:
             return_value=Success(None),
         )
 
-        helper_file_paths = (
-            ProjectRelativePath(Path("test_support/helpers.py")),
-            ProjectRelativePath(Path("test_support/other_helpers.py")),
-        )
-        get_paths_mock = mocker.patch(
-            "gyomu_workflow.test.helpers.update.get_helper_file_paths",
-            return_value=Success(helper_file_paths),
-        )
         validate_mock = mocker.patch(
-            "gyomu_workflow.test.helpers.update._validate_helper_file",
+            "gyomu_workflow.test.helpers.update._validate_helper_files",
             return_value=Success(None),
         )
 
@@ -2412,63 +2403,7 @@ class TestUpdateHelperInventories:
 
         # Assert
         assert result == Success(None)
-        get_paths_mock.assert_called_once_with(
-            project_context=project_context, existing_only=True
-        )
-        assert validate_mock.call_count == len(helper_file_paths)
-
-    def test_returns_failure_when_enumerating_helper_file_paths_fails(
-        self,
-        mocker: MockerFixture,
-    ) -> None:
-        # Arrange
-        workspace_context = create_workspace_context(
-            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
-        )
-        workspace_project_context = create_workspace_project()
-        project_context = create_project_context()
-        reconcile_result = create_helper_reconcile_result(
-            create=(create_helper_inventory_item(),),
-        )
-        mocker.patch(
-            "gyomu_workflow.test.helpers.update.reconcile_package",
-            return_value=Success((reconcile_result, project_context)),
-        )
-        mocker.patch.object(
-            helpers_module,
-            "ConfigManager",
-        )
-        mocker.patch.object(
-            helpers_module,
-            "_create_helper_inventory",
-            return_value=Success(None),
-        )
-
-        error = create_gyomu_error("enumeration failed")
-        get_paths_mock = mocker.patch(
-            "gyomu_workflow.test.helpers.update.get_helper_file_paths",
-            return_value=Failure(error),
-        )
-        validate_mock = mocker.patch(
-            "gyomu_workflow.test.helpers.update._validate_helper_file",
-        )
-
-        interaction = Mock(spec=InteractionExecutor)
-
-        # Act
-        result = helpers_module.update_helper_inventories(
-            workspace_context=workspace_context,
-            workspace_project_context=workspace_project_context,
-            interaction=interaction,
-        )
-
-        # Assert
-        assert isinstance(result, Failure)
-        assert result.failure().message == "fail to enumerate helper file path list"
-        get_paths_mock.assert_called_once_with(
-            project_context=project_context, existing_only=True
-        )
-        validate_mock.assert_not_called()
+        assert validate_mock.call_count == 1
 
     def test_returns_failure_when_validating_helper_file_fails(
         self,
@@ -2502,7 +2437,7 @@ class TestUpdateHelperInventories:
 
         error = create_gyomu_error("validation failed")
         validate_mock = mocker.patch(
-            "gyomu_workflow.test.helpers.update._validate_helper_file",
+            "gyomu_workflow.test.helpers.update._validate_helper_files",
             return_value=Failure(error),
         )
 
@@ -2519,7 +2454,6 @@ class TestUpdateHelperInventories:
         assert isinstance(result, Failure)
         assert result.failure() == error
         validate_mock.assert_called_once_with(
-            helper_file_path=WorkspaceRelativePath(Path("test_support/helpers.py")),
             workspace_context=workspace_context,
             project_context=project_context,
         )
@@ -2644,7 +2578,7 @@ class TestUpdateHelperInventoryItem:
         )
         format_mock = mocker.patch("gyomu_workflow.test.helpers.update.format_file")
         validate_mock = mocker.patch(
-            "gyomu_workflow.test.helpers.update._validate_helper_file"
+            "gyomu_workflow.test.helpers.update._validate_helper_files"
         )
 
         # Act
@@ -2688,7 +2622,7 @@ class TestUpdateHelperInventoryItem:
         )
         format_mock = mocker.patch("gyomu_workflow.test.helpers.update.format_file")
         validate_mock = mocker.patch(
-            "gyomu_workflow.test.helpers.update._validate_helper_file"
+            "gyomu_workflow.test.helpers.update._validate_helper_files"
         )
 
         # Act
@@ -2734,7 +2668,7 @@ class TestUpdateHelperInventoryItem:
             return_value=Failure(error),
         )
         validate_mock = mocker.patch(
-            "gyomu_workflow.test.helpers.update._validate_helper_file"
+            "gyomu_workflow.test.helpers.update._validate_helper_files"
         )
 
         # Act

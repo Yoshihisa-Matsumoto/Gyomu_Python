@@ -190,7 +190,7 @@ class TestUpdateModelDefault:
         save_mock.assert_called_once_with(
             request=config_request,
             value=ModelDefaults(
-                models=(existing_model_default, new_model_default),
+                models=(new_model_default,),
             ),
         )
 

@@ -22,7 +22,7 @@ from packages.schema.test_support.testing_helpers import (
 )
 from packages.test.tests.unit.helper.helpers import create_gyomu_test_error
 
- 
+
 class TestUpdateHelperFile:
     def test_returns_helper_file_path_when_update_succeeds(
         self,
