@@ -20,7 +20,6 @@ from packages.schema.test_support.helpers import (
 from packages.schema.test_support.testing_helpers import (
     create_helper_inventory_item,
 )
-from packages.test.tests.unit.helper.helpers import create_gyomu_test_error
 
 
 class TestUpdateHelperFile:
@@ -44,14 +43,12 @@ class TestUpdateHelperFile:
         workspace_context.root_project_context = Mock()
         workspace_context.root_project_context.project_root = project_root
 
-        project_context = Mock()
-
         helper_file_analysis = Mock(source_lines=["from typing import Any\n", "\n"])
 
         helper_file_analysis.analysis.module_name = "test_helpers"
         helper_file_analysis.metadata.symbols = {}
 
-        get_helper_path = Mock(return_value=Success(helper_file_absolute_path))
+        # get_helper_path = Mock(return_value=Success(helper_file_absolute_path))
         load_file = Mock(return_value=Success(helper_file_analysis))
         reflect_inventory = Mock(return_value=item)
         generate_function = Mock(
@@ -62,10 +59,6 @@ class TestUpdateHelperFile:
         write_file = Mock(return_value=Success(None))
         get_source_line = Mock(return_value=None)
 
-        monkeypatch.setattr(
-            "gyomu_test.helper.inventory.update.get_helper_file_path",
-            get_helper_path,
-        )
         monkeypatch.setattr(
             "gyomu_test.helper.inventory.update.load_file_analysis_context",
             load_file,
@@ -97,21 +90,17 @@ class TestUpdateHelperFile:
 
         # Act
         result = update_helper_file(
+            helper_file_path=helper_file_path,
             expected_item=item,
             workspace_context=workspace_context,
-            project_context=project_context,
             model_default=model_default,
             referenced_types=referenced_types,
             existing_item=None,
         )
 
         # Assert
-        assert result == Success(helper_file_path)
+        assert result == Success(None)
 
-        get_helper_path.assert_called_once_with(
-            model_identity=item.target_identity,
-            project_context=project_context,
-        )
         load_file.assert_called_once_with(
             workspace_context.root_project_context,
             helper_file_path,
@@ -133,55 +122,6 @@ class TestUpdateHelperFile:
             "    ...\n",
         )
 
-    def test_returns_failure_when_helper_file_path_retrieval_fails(
-        self,
-        monkeypatch: MonkeyPatch,
-    ) -> None:
-        # Arrange
-        item = create_helper_inventory_item()
-        workspace_context = Mock()
-        workspace_context.root_project_context = Mock()
-        project_context = Mock()
-        model_default = create_model_default()
-        error = create_gyomu_test_error()
-        get_helper_path = Mock(return_value=Failure(error))
-
-        load_file = Mock()
-        write_file = Mock()
-
-        monkeypatch.setattr(
-            "gyomu_test.helper.inventory.update.get_helper_file_path",
-            get_helper_path,
-        )
-        monkeypatch.setattr(
-            "gyomu_test.helper.inventory.update.load_file_analysis_context",
-            load_file,
-        )
-        monkeypatch.setattr(
-            "gyomu_test.helper.inventory.update.write_text",
-            write_file,
-        )
-
-        # Act
-        result = update_helper_file(
-            expected_item=item,
-            workspace_context=workspace_context,
-            project_context=project_context,
-            model_default=model_default,
-            referenced_types=(),
-            existing_item=None,
-        )
-
-        # Assert
-        assert isinstance(result, Failure)
-        get_helper_path.assert_called_once_with(
-            model_identity=item.target_identity,
-            project_context=project_context,
-        )
-        load_file.assert_not_called()
-        write_file.assert_not_called()
-        assert result.failure() is error
-
     def test_returns_failure_when_loading_helper_file_fails(
         self, monkeypatch: MonkeyPatch, tmp_path: Path
     ) -> None:
@@ -195,17 +135,11 @@ class TestUpdateHelperFile:
         workspace_context = Mock()
         workspace_context.root_project_context = Mock()
         workspace_context.root_project_context.project_root = project_root
-        project_context = Mock()
-        get_helper_path = Mock(return_value=Success(helper_file_absolute_path))
         error = create_analysis_error()
         load_file = Mock(return_value=Failure(error))
 
         write_file = Mock()
 
-        monkeypatch.setattr(
-            "gyomu_test.helper.inventory.update.get_helper_file_path",
-            get_helper_path,
-        )
         monkeypatch.setattr(
             "gyomu_test.helper.inventory.update.load_file_analysis_context",
             load_file,
@@ -217,9 +151,9 @@ class TestUpdateHelperFile:
 
         # Act
         result = update_helper_file(
+            helper_file_path=helper_file_path,
             expected_item=item,
             workspace_context=workspace_context,
-            project_context=project_context,
             model_default=create_model_default(),
             referenced_types=(),
             existing_item=None,
@@ -227,10 +161,6 @@ class TestUpdateHelperFile:
 
         # Assert
         assert isinstance(result, Failure)
-        get_helper_path.assert_called_once_with(
-            model_identity=item.target_identity,
-            project_context=project_context,
-        )
         load_file.assert_called_once_with(
             workspace_context.root_project_context,
             helper_file_path,
@@ -246,17 +176,15 @@ class TestUpdateHelperFile:
         item = create_helper_inventory_item()
         project_root = Path("/workspace")
         helper_file_absolute_path = project_root / "src/helpers.py"
-        # helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
+        helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
         workspace_context = Mock()
         workspace_context.root_project_context = Mock()
         workspace_context.root_project_context.project_root = project_root
-        project_context = Mock()
         helper_file_analysis = Mock(source_lines=["from typing import Any\n", "\n"])
 
         helper_file_analysis.analysis.module_name = "test_helpers"
         helper_file_analysis.metadata.symbols = {}
 
-        get_helper_path = Mock(return_value=Success(helper_file_absolute_path))
         load_file = Mock(return_value=Success(helper_file_analysis))
         reflect_inventory = Mock(return_value=item)
         generate_function = Mock(
@@ -267,10 +195,6 @@ class TestUpdateHelperFile:
         error = create_gyomu_io_error()
         write_file = Mock(return_value=Failure(error))
 
-        monkeypatch.setattr(
-            "gyomu_test.helper.inventory.update.get_helper_file_path",
-            get_helper_path,
-        )
         monkeypatch.setattr(
             "gyomu_test.helper.inventory.update.load_file_analysis_context",
             load_file,
@@ -298,9 +222,9 @@ class TestUpdateHelperFile:
 
         # Act
         result = update_helper_file(
+            helper_file_path=helper_file_path,
             expected_item=item,
             workspace_context=workspace_context,
-            project_context=project_context,
             model_default=create_model_default(),
             referenced_types=(),
             existing_item=None,
@@ -328,7 +252,6 @@ class TestUpdateHelperFile:
         workspace_context = Mock()
         workspace_context.root_project_context = Mock()
         workspace_context.root_project_context.project_root = project_root
-        project_context = Mock()
 
         module_name = "test_helpers"
         existing_function_identity = DeclarationIdentity.create_from_symbol_id(
@@ -354,7 +277,6 @@ class TestUpdateHelperFile:
             existing_function_identity: existing_function_symbol,
         }
 
-        get_helper_path = Mock(return_value=Success(helper_file_absolute_path))
         load_file = Mock(return_value=Success(helper_file_analysis))
         reflect_inventory = Mock(return_value=item)
         function_lines = [
@@ -367,10 +289,6 @@ class TestUpdateHelperFile:
         generate_import = Mock(return_value=import_lines)
         write_file = Mock(return_value=Success(None))
 
-        monkeypatch.setattr(
-            "gyomu_test.helper.inventory.update.get_helper_file_path",
-            get_helper_path,
-        )
         monkeypatch.setattr(
             "gyomu_test.helper.inventory.update.load_file_analysis_context",
             load_file,
@@ -398,16 +316,16 @@ class TestUpdateHelperFile:
 
         # Act
         result = update_helper_file(
+            helper_file_path=helper_file_path,
             expected_item=item,
             workspace_context=workspace_context,
-            project_context=project_context,
             model_default=model_default,
             referenced_types=referenced_types,
             existing_item=existing_item,
         )
 
         # Assert
-        assert result == Success(helper_file_path)
+        assert result == Success(None)
 
         reflect_inventory.assert_called_once_with(
             inventory=item,
@@ -444,7 +362,6 @@ class TestUpdateHelperFile:
         workspace_context = Mock()
         workspace_context.root_project_context = Mock()
         workspace_context.root_project_context.project_root = project_root
-        project_context = Mock()
 
         helper_file_analysis = Mock(
             source_lines=[
@@ -457,17 +374,12 @@ class TestUpdateHelperFile:
         helper_file_analysis.analysis.module_name = "test_helpers"
         helper_file_analysis.metadata.symbols = {}
 
-        get_helper_path = Mock(return_value=Success(helper_file_absolute_path))
         load_file = Mock(return_value=Success(helper_file_analysis))
         reflect_inventory = Mock()
         generate_function = Mock()
         generate_import = Mock()
         write_file = Mock()
 
-        monkeypatch.setattr(
-            "gyomu_test.helper.inventory.update.get_helper_file_path",
-            get_helper_path,
-        )
         monkeypatch.setattr(
             "gyomu_test.helper.inventory.update.load_file_analysis_context",
             load_file,
@@ -491,9 +403,9 @@ class TestUpdateHelperFile:
 
         # Act
         result = update_helper_file(
+            helper_file_path=helper_file_path,
             expected_item=item,
             workspace_context=workspace_context,
-            project_context=project_context,
             model_default=create_model_default(),
             referenced_types=(),
             existing_item=existing_item,
@@ -522,7 +434,7 @@ class TestUpdateHelperFile:
         referenced_types: tuple[ReferencedType, ...] = ()
 
         project_root = tmp_path
-        helper_file_absolute_path = project_root / "src/helpers.py"
+        # helper_file_absolute_path = project_root / "src/helpers.py"
         helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
 
         workspace_context = Mock()
@@ -531,9 +443,6 @@ class TestUpdateHelperFile:
         workspace_context.root_project_context.config = Mock()
         workspace_context.root_project_context.config.path = project_root
 
-        project_context = Mock()
-
-        get_helper_path = Mock(return_value=Success(helper_file_absolute_path))
         load_file = Mock()
         reflect_inventory = Mock(return_value=item)
         function_lines = [
@@ -545,10 +454,6 @@ class TestUpdateHelperFile:
         write_file = Mock(return_value=Success(None))
         get_source_line = Mock(return_value=None)
 
-        monkeypatch.setattr(
-            "gyomu_test.helper.inventory.update.get_helper_file_path",
-            get_helper_path,
-        )
         monkeypatch.setattr(
             "gyomu_test.helper.inventory.update.load_file_analysis_context",
             load_file,
@@ -576,16 +481,16 @@ class TestUpdateHelperFile:
 
         # Act
         result = update_helper_file(
+            helper_file_path=helper_file_path,
             expected_item=item,
             workspace_context=workspace_context,
-            project_context=project_context,
             model_default=model_default,
             referenced_types=referenced_types,
             existing_item=None,
         )
 
         # Assert
-        assert result == Success(helper_file_path)
+        assert result == Success(None)
 
         load_file.assert_not_called()
         reflect_inventory.assert_called_once_with(
@@ -617,8 +522,8 @@ class TestUpdateHelperFile:
         existing_item = create_helper_inventory_item()
 
         project_root = tmp_path
-        helper_file_absolute_path = project_root / "src/helpers.py"
-        # helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
+        # helper_file_absolute_path = project_root / "src/helpers.py"
+        helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
 
         workspace_context = Mock()
         workspace_context.root_project_context = Mock()
@@ -626,18 +531,12 @@ class TestUpdateHelperFile:
         workspace_context.root_project_context.config = Mock()
         workspace_context.root_project_context.config.path = project_root
 
-        project_context = Mock()
-        get_helper_path = Mock(return_value=Success(helper_file_absolute_path))
         load_file = Mock()
         reflect_inventory = Mock()
         generate_function = Mock()
         generate_import = Mock()
         write_file = Mock()
 
-        monkeypatch.setattr(
-            "gyomu_test.helper.inventory.update.get_helper_file_path",
-            get_helper_path,
-        )
         monkeypatch.setattr(
             "gyomu_test.helper.inventory.update.load_file_analysis_context",
             load_file,
@@ -661,9 +560,9 @@ class TestUpdateHelperFile:
 
         # Act
         result = update_helper_file(
+            helper_file_path=helper_file_path,
             expected_item=item,
             workspace_context=workspace_context,
-            project_context=project_context,
             model_default=create_model_default(),
             referenced_types=(),
             existing_item=existing_item,
@@ -699,14 +598,11 @@ class TestUpdateHelperFile:
         workspace_context.root_project_context = Mock()
         workspace_context.root_project_context.project_root = project_root
 
-        project_context = Mock()
-
         helper_file_analysis = Mock(source_lines=["from typing import Any\n", "\n"])
 
         helper_file_analysis.analysis.module_name = "test_helpers"
         helper_file_analysis.metadata.symbols = {}
 
-        get_helper_path = Mock(return_value=Success(helper_file_absolute_path))
         load_file = Mock(return_value=Success(helper_file_analysis))
         reflect_inventory = Mock(return_value=item)
         generate_function = Mock(
@@ -717,10 +613,6 @@ class TestUpdateHelperFile:
         write_file = Mock(return_value=Success(None))
         get_source_line = Mock(return_value=5)
 
-        monkeypatch.setattr(
-            "gyomu_test.helper.inventory.update.get_helper_file_path",
-            get_helper_path,
-        )
         monkeypatch.setattr(
             "gyomu_test.helper.inventory.update.load_file_analysis_context",
             load_file,
@@ -752,21 +644,17 @@ class TestUpdateHelperFile:
 
         # Act
         result = update_helper_file(
+            helper_file_path=helper_file_path,
             expected_item=item,
             workspace_context=workspace_context,
-            project_context=project_context,
             model_default=model_default,
             referenced_types=referenced_types,
             existing_item=None,
         )
 
         # Assert
-        assert result == Success(helper_file_path)
+        assert result == Success(None)
 
-        get_helper_path.assert_called_once_with(
-            model_identity=item.target_identity,
-            project_context=project_context,
-        )
         load_file.assert_called_once_with(
             workspace_context.root_project_context,
             helper_file_path,

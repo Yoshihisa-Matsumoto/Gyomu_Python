@@ -1,7 +1,6 @@
 from gyomu_infra.filesystem.file_io import write_text
 from gyomu_python_analysis.analysis.load_file_context import load_file_analysis_context
 from gyomu_python_analysis.path.conversion import source_relative_path_to_python_path
-from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_python_analysis.project.workspace import WorkspaceContext
 from gyomu_python_analysis.resolve.models import ReferencedType
 from gyomu_python_analysis.source_code import (
@@ -17,7 +16,6 @@ from gyomu_schema.schemas.python.types import (
     ProjectRelativePath,
     SourceRelativePath,
     SymbolId,
-    WorkspaceRelativePath,
 )
 from gyomu_schema.schemas.testing.helper import (
     HelperInventoryItem,
@@ -25,7 +23,6 @@ from gyomu_schema.schemas.testing.helper import (
 from returns.result import Failure, Result, Success
 
 from gyomu_test.error.test import GyomuTestError
-from gyomu_test.helper.inventory.config import get_helper_file_path
 from gyomu_test.helper.inventory.expected import reflect_updated_inventory
 from gyomu_test.helper.inventory.function import (
     generate_function_code_lines,
@@ -34,24 +31,15 @@ from gyomu_test.helper.inventory.function import (
 
 
 def update_helper_file(
+    helper_file_path: ProjectRelativePath,
     expected_item: HelperInventoryItem,
     workspace_context: WorkspaceContext,
-    project_context: ProjectContext,
     model_default: ModelDefault,
     referenced_types: tuple[ReferencedType, ...],
     existing_item: HelperInventoryItem | None,
-) -> Result[WorkspaceRelativePath, GyomuTestError]:
+) -> Result[None, GyomuTestError]:
     # decide which helpers file to be updated/created
-    helper_file_result = get_helper_file_path(
-        model_identity=expected_item.target_identity, project_context=project_context
-    )
-    if isinstance(helper_file_result, Failure):
-        return helper_file_result
-    helper_file_path = ProjectRelativePath(
-        helper_file_result.unwrap().relative_to(
-            workspace_context.root_project_context.project_root
-        )
-    )
+
     helper_file_python_path = source_relative_path_to_python_path(
         path=SourceRelativePath(helper_file_path)
     )
@@ -147,4 +135,4 @@ def update_helper_file(
         return write_result.alt(
             lambda error: GyomuTestError(message="fail to write file").chain(error)
         )
-    return Success(WorkspaceRelativePath(helper_file_path))
+    return Success(None)

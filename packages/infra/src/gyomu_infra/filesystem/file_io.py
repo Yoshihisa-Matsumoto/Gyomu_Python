@@ -1,4 +1,5 @@
 import json
+import shutil
 import tempfile
 from collections.abc import Callable
 from os import remove, stat_result
@@ -266,5 +267,36 @@ def create_temp_file(
                 operation=IOOperation.WRITE,
                 target="temporary file",
                 reason=str(error),
+            ).chain(error)
+        )
+
+
+def copy_file(source_file: Path, destination_file: Path) -> Result[None, GyomuIOError]:
+    try:
+        shutil.copy(src=source_file, dst=destination_file)
+        return Success(None)
+    except OSError as error:
+        return Failure(
+            GyomuIOError(
+                "Failed to copy file",
+                layer=IOLayer.FILESYSTEM,
+                operation=IOOperation.WRITE,
+                target="copy file",
+            ).chain(error)
+        )
+
+
+def move_file(source_file: Path, destination_file: Path) -> Result[None, GyomuIOError]:
+    try:
+        source_file.replace(destination_file)
+        return Success(None)
+    except OSError as error:
+        return Failure(
+            GyomuIOError(
+                "Failed to move file",
+                layer=IOLayer.FILESYSTEM,
+                operation=IOOperation.WRITE,
+                target="copy file",
+                details={"source_file": source_file},
             ).chain(error)
         )

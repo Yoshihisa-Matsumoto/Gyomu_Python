@@ -1,0 +1,45 @@
+{
+  "models": [
+    {
+      "symbol_name": "UserData",
+      "parameters": [
+        {
+          "name": "policies",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ]
+          }
+        },
+        {
+          "name": "constraints",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ]
+          }
+        },
+        {
+          "name": "rationale",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
