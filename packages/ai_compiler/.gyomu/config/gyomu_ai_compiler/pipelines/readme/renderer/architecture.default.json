@@ -1,0 +1,67 @@
+{
+  "models": [
+    {
+      "symbol_name": "ReadmeArchitectureDirectorySummary",
+      "parameters": [
+        {
+          "name": "path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "summary",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "responsibilities",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ]
+          }
+        },
+        {
+          "name": "relationships",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

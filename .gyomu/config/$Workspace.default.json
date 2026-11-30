@@ -208,6 +208,126 @@
             ],
             "kwargs": []
           }
+        },
+        {
+          "symbol_name": "ReadmeDependenciesDirectorySummary",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    "gyomu_ai_compiler.pipelines.readme.renderer.architecture": {
+      "symbols": [
+        {
+          "symbol_name": "ReadmeArchitectureDirectorySummary",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    "gyomu_ai_compiler.pipelines.llm_context.renderer.architecture": {
+      "symbols": [
+        {
+          "symbol_name": "LlmContextArchitectureDirectorySummary",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    "gyomu_ai_compiler.pipelines.package_concept.context.input": {
+      "symbols": [
+        {
+          "symbol_name": "TopDirectory",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
         }
       ]
     }

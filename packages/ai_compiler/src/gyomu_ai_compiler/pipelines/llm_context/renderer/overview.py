@@ -9,7 +9,7 @@ from returns.result import Failure, Result, Success
 from gyomu_ai_compiler.prompts.load import load_prompt
 
 
-class UserData(BaseModel):
+class LlmContextOverviewUserData(BaseModel):
     """Represents user data containing a mission and concept summary for overview
     generation.
 
@@ -43,13 +43,15 @@ def build_overview_messages(
     prompt_result = load_prompt(name="llm_context/overview-generate.md")
     if isinstance(prompt_result, Failure):
         return prompt_result
-    user_data = UserData(
+    user_data = LlmContextOverviewUserData(
         mission=context.knowledge.package.mission,
         concept_summary=context.concept.summary,
     )
     conversation = ConversationSchema(
         system=MessageSchema.system_text(prompt_result.unwrap())
     ).with_request(
-        MessageSchema.user_text(dump_json(user_data, indent=2, model_type=UserData))
+        MessageSchema.user_text(
+            dump_json(user_data, indent=2, model_type=LlmContextOverviewUserData)
+        )
     )
     return Success(conversation)

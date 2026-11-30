@@ -21,6 +21,7 @@ from gyomu_schema.option.retry import RetryObserver
 from gyomu_schema.schemas.types import FullPath
 from gyomu_workflow.project.validate import (
     validate_and_fix_python_package_structure,
+    validate_symbols,
 )
 from gyomu_workflow.snapshot.models import (
     DocstringExecutionOption,
@@ -196,6 +197,13 @@ def test(
             logger.error(f"{package} Project Validation Fail")
             logger.error_object(validation_result.failure(), depth=8)
             return
+
+        validation_symbol_result = validate_symbols(project_context=project_context)
+        if isinstance(validation_symbol_result, Failure):
+            logger.error(f"{package} Project Symbol Validation Fail")
+            logger.error_object(validation_symbol_result.failure(), depth=8)
+            return
+
         result = update_helper_inventories(
             workspace_context=workspace_context,
             workspace_project_context=workspace_project_context,

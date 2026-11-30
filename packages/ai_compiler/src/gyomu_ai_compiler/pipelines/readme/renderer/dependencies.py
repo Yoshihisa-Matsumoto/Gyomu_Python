@@ -11,7 +11,7 @@ from returns.result import Failure, Result, Success
 from gyomu_ai_compiler.prompts.load import load_prompt
 
 
-class DirectorySummary(BaseModel):
+class ReadmeDependenciesDirectorySummary(BaseModel):
     """Defines a directory summary containing its path, description,
     responsibilities, and relationships.
     """
@@ -29,7 +29,7 @@ class DirectorySummary(BaseModel):
     """List of relationships associated with the directory."""
 
 
-class UserData(BaseModel):
+class ReadmeDependenciesUserData(BaseModel):
     """Defines user data containing technical dependencies and compatibility
     information.
     """
@@ -58,13 +58,15 @@ def build_dependencies_messages(
     prompt_result = load_prompt(name="readme/dependencies-assemble.md")
     if isinstance(prompt_result, Failure):
         return prompt_result
-    user_data = UserData(
+    user_data = ReadmeDependenciesUserData(
         dependencies=context.knowledge.technical.dependencies,
         compatibility=context.knowledge.technical.compatibility,
     )
     conversation = ConversationSchema(
         system=MessageSchema.system_text(prompt_result.unwrap())
     ).with_request(
-        MessageSchema.user_text(dump_json(user_data, indent=2, model_type=UserData))
+        MessageSchema.user_text(
+            dump_json(user_data, indent=2, model_type=ReadmeDependenciesUserData)
+        )
     )
     return Success(conversation)

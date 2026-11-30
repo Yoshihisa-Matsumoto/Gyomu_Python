@@ -10,7 +10,7 @@ from returns.result import Failure, Result, Success
 from gyomu_ai_compiler.prompts.load import load_prompt
 
 
-class UserData(BaseModel):
+class LlmContextEditingRuleUserData(BaseModel):
     """Represents user data containing coding rules and forbidden patterns."""
 
     rules: tuple[CodingRule, ...]
@@ -36,13 +36,15 @@ def build_editing_rule_messages(
     prompt_result = load_prompt(name="llm_context/editing-rule.md")
     if isinstance(prompt_result, Failure):
         return prompt_result
-    user_data = UserData(
+    user_data = LlmContextEditingRuleUserData(
         rules=context.knowledge.coding_guideline.rules,
         forbidden=context.knowledge.coding_guideline.forbidden,
     )
     conversation = ConversationSchema(
         system=MessageSchema.system_text(prompt_result.unwrap())
     ).with_request(
-        MessageSchema.user_text(dump_json(user_data, indent=2, model_type=UserData))
+        MessageSchema.user_text(
+            dump_json(user_data, indent=2, model_type=LlmContextEditingRuleUserData)
+        )
     )
     return Success(conversation)

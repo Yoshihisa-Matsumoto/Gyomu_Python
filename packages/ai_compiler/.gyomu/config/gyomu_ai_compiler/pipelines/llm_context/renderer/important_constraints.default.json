@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "symbol_name": "Package",
+      "parameters": [
+        {
+          "name": "responsibilities",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ]
+          }
+        },
+        {
+          "name": "capabilities",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_capability_concept",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

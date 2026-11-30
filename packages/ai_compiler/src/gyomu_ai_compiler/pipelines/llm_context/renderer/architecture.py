@@ -11,7 +11,7 @@ from returns.result import Failure, Result, Success
 from gyomu_ai_compiler.prompts.load import load_prompt
 
 
-class DirectorySummary(BaseModel):
+class LlmContextArchitectureDirectorySummary(BaseModel):
     """Defines a summary of directory structure containing path, summary,
     responsibilities, and relationships.
     """
@@ -29,10 +29,10 @@ class DirectorySummary(BaseModel):
     """List of relationships associated with the directory."""
 
 
-class UserData(BaseModel):
+class LlmContextArchitectureUserData(BaseModel):
     """Defines user data containing a list of directory summaries."""
 
-    directories: list[DirectorySummary]
+    directories: list[LlmContextArchitectureDirectorySummary]
     """List of directory summaries."""
 
 
@@ -57,9 +57,9 @@ def build_architecture_messages(
         TopScoreDirectorySelection(limit=5)
     )
 
-    user_data = UserData(
+    user_data = LlmContextArchitectureUserData(
         directories=[
-            DirectorySummary(
+            LlmContextArchitectureDirectorySummary(
                 path=directory.path,
                 summary=directory.concept.summary,
                 responsibilities=directory.concept.responsibilities,
@@ -71,6 +71,8 @@ def build_architecture_messages(
     conversation = ConversationSchema(
         system=MessageSchema.system_text(prompt_result.unwrap())
     ).with_request(
-        MessageSchema.user_text(dump_json(user_data, indent=2, model_type=UserData))
+        MessageSchema.user_text(
+            dump_json(user_data, indent=2, model_type=LlmContextArchitectureUserData)
+        )
     )
     return Success(conversation)

@@ -1,8 +1,10 @@
 from pathlib import Path
 
+from gyomu_python_analysis.analysis.load_file_context import load_file_analysis_context
 from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_schema.error.gyomu import GyomuError
-from gyomu_schema.schemas.python.types import ProjectRelativePath
+from gyomu_schema.schemas.python.symbol_base import DeclarationKind
+from gyomu_schema.schemas.python.types import ProjectRelativePath, PythonPath
 from returns.result import Failure, Result, Success
 
 from gyomu_workflow.project.error import (
@@ -122,3 +124,63 @@ def validate_and_fix_python_package_structure(
             reason="external_failure",
         ).chain(error)
     )
+
+
+def validate_symbols(project_context: ProjectContext) -> Result[None, GyomuError]:
+
+    source_root_full_path = project_context.project_root / project_context.source_root
+    error_files: list[Path] = []
+    classes: dict[str, list[PythonPath]] = {}
+    error_classes: dict[str, list[PythonPath]] = {}
+
+    def validate_directory(path: Path) -> None:
+        entries = tuple(path.iterdir())
+
+        for entry in entries:
+            if entry.is_dir():
+                validate_directory(entry)
+            elif entry.is_file() and entry.suffix == ".py":
+                load_result = load_file_analysis_context(
+                    context=project_context,
+                    file_path=ProjectRelativePath(
+                        entry.relative_to(project_context.project_root)
+                    ),
+                )
+                if isinstance(load_result, Failure):
+                    error_files.append(entry)
+                for symbol in load_result.unwrap().analysis.symbols:
+                    if symbol.kind == DeclarationKind.CLASS:
+                        symbol_name = symbol.identity.get_symbol_name()
+                        module_path = symbol.identity.get_module_name()
+                        if symbol_name not in classes:
+                            classes[symbol_name] = [module_path]
+                        else:
+                            classes[symbol_name].append(module_path)
+                            error_classes[symbol_name] = classes[symbol_name]
+
+    for entry in source_root_full_path.iterdir():
+        if entry.is_dir():
+            validate_directory(entry)
+
+    if len(error_files) > 0:
+        return Failure(
+            GyomuError(
+                "File Load Error",
+                domain="snapshot",
+                operation="validate_symbols",
+                reason="invalid_input",
+                details={"file_path": error_files},
+            )
+        )
+    if len(error_classes) > 0:
+        return Failure(
+            GyomuError(
+                "Duplicate Class names",
+                domain="snapshot",
+                operation="validate_symbols",
+                reason="invalid_input",
+                details=error_classes,
+            )
+        )
+
+    return Success(None)

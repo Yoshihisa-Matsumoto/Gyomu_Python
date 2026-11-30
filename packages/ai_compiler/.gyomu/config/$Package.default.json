@@ -1,0 +1,148 @@
+{
+  "models_per_module_path": {
+    "packages.ai_compiler.test_support.helpers": {
+      "symbols": [
+        {
+          "symbol_name": "create_docstring_parameter",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "symbol_name": "create_docstring_return",
+          "parameter": {
+            "kind": "none"
+          }
+        },
+        {
+          "symbol_name": "create_docstring_raise",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "symbol_name": "create_existing_docstring",
+          "parameter": {
+            "kind": "none"
+          }
+        },
+        {
+          "symbol_name": "create_documentable_context",
+          "parameter": {
+            "kind": "name",
+            "name": "_default_documentable",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_default_documentable"
+          }
+        },
+        {
+          "symbol_name": "create_context_entry",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    "packages.schema.test_support.helpers": {
+      "symbols": [
+        {
+          "symbol_name": "create_declaration_identity",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::simple_create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "symbol_name": "create_dependency_summary",
+          "parameter": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    "gyomu_ai_compiler.pipelines.docstring_update.schema.ai_plan": {
+      "symbols": [
+        {
+          "symbol_name": "ReturnUpdateAction",
+          "parameter": {
+            "kind": "name",
+            "name": "_preserve_action",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_preserve_action"
+          }
+        },
+        {
+          "symbol_name": "RaiseUpdateAction",
+          "parameter": {
+            "kind": "name",
+            "name": "_preserve_action",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_preserve_action"
+          }
+        },
+        {
+          "symbol_name": "ParamUpdateAction",
+          "parameter": {
+            "kind": "name",
+            "name": "_preserve_action",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_preserve_action"
+          }
+        },
+        {
+          "symbol_name": "UpdateAction",
+          "parameter": {
+            "kind": "name",
+            "name": "_preserve_action",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_preserve_action"
+          }
+        }
+      ]
+    },
+    "gyomu_schema.schemas.confidence": {
+      "symbols": [
+        {
+          "symbol_name": "Confidence",
+          "parameter": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    }
+  },
+  "primitives_per_type": {
+    "str": {
+      "type_name": "str",
+      "parameter": {
+        "kind": "literal",
+        "value": "return_mapping"
+      }
+    },
+    "str | None": {
+      "type_name": "str | None",
+      "parameter": {
+        "kind": "none"
+      }
+    }
+  }
+}

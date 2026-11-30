@@ -2,7 +2,6 @@ import ast
 from dataclasses import dataclass
 
 from griffe import Alias, Attribute, Class, Function, Module, TypeAlias
-from gyomu_infra.logger import logger
 from gyomu_schema.option.analysis import AnalysisOption
 from gyomu_schema.schemas.python.import_analysis import ImportAnalysis
 from gyomu_schema.schemas.python.symbol import SymbolAnalysis
@@ -139,7 +138,7 @@ def _extract_symbols_internal(
         | None
     ) = None
 
-    logger.info(f"module_name:{module_name}")
+    # logger.info(f"module_name:{module_name}")
     for symbol_name, symbol in source_file.module.members.items():
         if isinstance(symbol, Alias):
             continue

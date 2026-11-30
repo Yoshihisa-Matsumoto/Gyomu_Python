@@ -9,7 +9,7 @@ from returns.result import Failure, Result, Success
 from gyomu_ai_compiler.prompts.load import load_prompt
 
 
-class UserData(BaseModel):
+class LlmContextDesignPrinciplesUserData(BaseModel):
     """Represents user data containing policies, constraints, and rationale."""
 
     policies: tuple[str, ...]
@@ -38,7 +38,7 @@ def build_design_principles_messages(
     prompt_result = load_prompt(name="llm_context/design-principles.md")
     if isinstance(prompt_result, Failure):
         return prompt_result
-    user_data = UserData(
+    user_data = LlmContextDesignPrinciplesUserData(
         policies=context.knowledge.package.policies,
         constraints=context.knowledge.package.constraints,
         rationale=context.knowledge.package.rationale,
@@ -46,6 +46,10 @@ def build_design_principles_messages(
     conversation = ConversationSchema(
         system=MessageSchema.system_text(prompt_result.unwrap())
     ).with_request(
-        MessageSchema.user_text(dump_json(user_data, indent=2, model_type=UserData))
+        MessageSchema.user_text(
+            dump_json(
+                user_data, indent=2, model_type=LlmContextDesignPrinciplesUserData
+            )
+        )
     )
     return Success(conversation)

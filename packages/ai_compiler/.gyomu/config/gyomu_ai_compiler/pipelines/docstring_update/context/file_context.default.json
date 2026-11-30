@@ -1,0 +1,33 @@
+{
+  "models": [
+    {
+      "symbol_name": "DocstringRetryOption",
+      "parameters": [
+        {
+          "name": "attempt",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "missing_identity",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_declaration_identity",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
