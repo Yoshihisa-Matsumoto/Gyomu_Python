@@ -96,6 +96,12 @@ def get_model_kind(
     if symbol.visibility != Visibility.PUBLIC:
         return Success(None)
 
+    for variable in cls.variables:
+        if variable.type and (
+            variable.type.text == "Self" or variable.type.text == cls.name
+        ):
+            return Success(None)
+
     if is_dataclass_class(cls, module):
         scope_result = _is_scope_of_helper(cls, module, project_context, workspace)
         if isinstance(scope_result, Failure):

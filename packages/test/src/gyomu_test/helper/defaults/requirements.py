@@ -32,7 +32,6 @@ from gyomu_schema.schemas.config.test.model_defaults import (
 )
 from gyomu_schema.schemas.python.module import ModuleAnalysis
 from gyomu_schema.schemas.python.type.structure import (
-    EllipsisStructureAnalysis,
     LiteralValue,
     NameStructureAnalysis,
     NoneStructureAnalysis,
@@ -496,9 +495,23 @@ def _resolve_literal_structure(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
-    return _resolve_type_expression(
+    inner_result = _resolve_type_expression(
         expression.value, context, referenced_types=referenced_types
     )
+    if isinstance(inner_result, Failure):
+        return inner_result
+    inner_type = inner_result.unwrap()
+    if isinstance(inner_type, MissingParameterDefault):
+        return inner_result
+    if isinstance(inner_type.parameter, TupleParameter):
+        return Success(
+            ResolvedParameter(
+                parameter=inner_type.parameter.elements[0],
+                referenced_types=inner_type.referenced_types,
+            )
+        )
+    else:
+        return inner_result
 
 
 def _resolve_tuple_structure(
@@ -513,23 +526,27 @@ def _resolve_tuple_structure(
     missing_types: list[ResolvedType] = []
     # resolved_types: list[ResolvedSymbolDefault | ResolvedPrimitiveDefault] = []
     tuple_element_parameters: list[Parameter] = []
-    for element in expression.elements:
-        if isinstance(element, EllipsisStructureAnalysis):
-            # is_elipsis_included = True
-            break
-        else:
-            element_result = _resolve_type_expression(
-                expression=element, context=context, referenced_types=referenced_types
-            )
-            if isinstance(element_result, Failure):
-                return element_result
-            element_parameter = element_result.unwrap()
-            if isinstance(element_parameter, MissingParameterDefault):
-                missing_types.extend(element_parameter.missing_types)
-                # resolved_types.extend(element_parameter.resolved_types)
-            else:
-                tuple_element_parameters.append(element_parameter.parameter)
 
+    for element in expression.elements:
+        element_result = _resolve_type_expression(
+            expression=element, context=context, referenced_types=referenced_types
+        )
+        if isinstance(element_result, Failure):
+            return element_result
+        element_parameter = element_result.unwrap()
+        if isinstance(element_parameter, MissingParameterDefault):
+            missing_types.extend(element_parameter.missing_types)
+            # resolved_types.extend(element_parameter.resolved_types)
+        else:
+            tuple_element_parameters.append(element_parameter.parameter)
+
+    if expression.variable_length:
+        return Success(
+            ResolvedParameter(
+                parameter=TupleParameter(elements=tuple()),
+                referenced_types=referenced_types,
+            )
+        )
     if len(missing_types) == 0:
         return Success(
             ResolvedParameter(

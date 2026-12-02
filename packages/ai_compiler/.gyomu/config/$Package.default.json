@@ -57,6 +57,52 @@
             "args": [],
             "kwargs": []
           }
+        },
+        {
+          "symbol_name": "create_summary_plan",
+          "parameter": {
+            "kind": "name",
+            "name": "_default_summary",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_default_summary"
+          }
+        },
+        {
+          "symbol_name": "create_description_plan",
+          "parameter": {
+            "kind": "name",
+            "name": "_default_description",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_default_description"
+          }
+        },
+        {
+          "symbol_name": "create_return_update_plan",
+          "parameter": {
+            "kind": "name",
+            "name": "_default_return",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_default_return"
+          }
+        },
+        {
+          "symbol_name": "create_reasoning",
+          "parameter": {
+            "kind": "name",
+            "name": "_default_reasoning",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_default_reasoning"
+          }
+        },
+        {
+          "symbol_name": "create_risk",
+          "parameter": {
+            "kind": "name",
+            "name": "_default_risk",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_default_risk"
+          }
+        },
+        {
+          "symbol_name": "create_docstring_retry_option",
+          "parameter": {
+            "kind": "none"
+          }
         }
       ]
     },
@@ -128,6 +174,37 @@
           }
         }
       ]
+    },
+    "gyomu_schema.schemas.python.types": {
+      "symbols": [
+        {
+          "symbol_name": "SourceRelativePath",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::SourceRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "test.py"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
     }
   },
   "primitives_per_type": {
@@ -135,13 +212,113 @@
       "type_name": "str",
       "parameter": {
         "kind": "literal",
-        "value": "return_mapping"
+        "value": "test_project"
       }
     },
     "str | None": {
       "type_name": "str | None",
       "parameter": {
         "kind": "none"
+      }
+    },
+    "tuple[DocstringParameter, ...]": {
+      "type_name": "tuple[DocstringParameter, ...]",
+      "parameter": {
+        "kind": "call",
+        "callable_identity": {
+          "symbol_id": "tuple",
+          "declaration_id": "."
+        },
+        "args": [],
+        "kwargs": []
+      }
+    },
+    "tuple[DocstringRaise, ...]": {
+      "type_name": "tuple[DocstringRaise, ...]",
+      "parameter": {
+        "kind": "call",
+        "callable_identity": {
+          "symbol_id": "tuple",
+          "declaration_id": "."
+        },
+        "args": [],
+        "kwargs": []
+      }
+    },
+    "tuple[DependencySummary, ...] | None": {
+      "type_name": "tuple[DependencySummary, ...] | None",
+      "parameter": {
+        "kind": "none"
+      }
+    },
+    "tuple[ContextEntry, ...]": {
+      "type_name": "tuple[ContextEntry, ...]",
+      "parameter": {
+        "kind": "call",
+        "callable_identity": {
+          "symbol_id": "tuple",
+          "declaration_id": "."
+        },
+        "args": [],
+        "kwargs": []
+      }
+    },
+    "tuple[ParamUpdatePlan, ...]": {
+      "type_name": "tuple[ParamUpdatePlan, ...]",
+      "parameter": {
+        "kind": "call",
+        "callable_identity": {
+          "symbol_id": "tuple",
+          "declaration_id": "."
+        },
+        "args": [],
+        "kwargs": []
+      }
+    },
+    "tuple[RaiseUpdatePlan, ...]": {
+      "type_name": "tuple[RaiseUpdatePlan, ...]",
+      "parameter": {
+        "kind": "call",
+        "callable_identity": {
+          "symbol_id": "tuple",
+          "declaration_id": "."
+        },
+        "args": [],
+        "kwargs": []
+      }
+    },
+    "tuple[DocstringUpdateEntry, ...]": {
+      "type_name": "tuple[DocstringUpdateEntry, ...]",
+      "parameter": {
+        "kind": "tuple",
+        "elements": [
+          {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai_compiler.test_support.helpers::create_docstring_update_entry",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        ]
+      }
+    },
+    "tuple[DocstringDeclarationContext, ...]": {
+      "type_name": "tuple[DocstringDeclarationContext, ...]",
+      "parameter": {
+        "kind": "tuple",
+        "elements": [
+          {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai_compiler.test_support.helpers::create_docstring_declaration_context",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        ]
       }
     }
   }

@@ -22,9 +22,9 @@ def create_testing_error(
     return TestingError(message=message, details=details)
 
 
-def create_product_model2(id: str, name: str) -> list[ProductModel]:
-    return [ProductModel(id=id, name=name)]
+def create_product_model2(id: int, name: str) -> list[ProductModel]:
+    return [ProductModel(product_id=id, name=name, price=1)]
 
 
 def build_user_summary() -> UserSummary:
-    return UserSummary(user_id="a", display_name="ab")
+    return UserSummary(user_id=1, display_name="ab")

@@ -80,9 +80,10 @@ def _define_helper_inventory_parameter(
                 error=error, message="fail to resolve function parameters"
             )
         )
+
     parameter, resolved_types = parameter_result.unwrap()
     # print(type(parameter).__name__)
-    # print(format_object(parameter, depth=8))
+    # print(format_object(parameter, depth=4))
     # print(f"resolve_function_parameter_default resolved_types: {len(resolved_types)}")
 
     existing_parameter_default = (

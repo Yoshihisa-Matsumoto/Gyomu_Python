@@ -2,9 +2,11 @@
 
 # 毎回？設定をProjectレベル設定に保存するか聞かれる（デフォルト値があるだろうに）
 
-# まだ自分をImportしようとするヘルパー関数がある
+# まだ自分をImportしようとするヘルパー関数がある - Done
+これは、一時ファイルと実際のヘルパーファイル名が混在しているから
+どちらも除外するようにしないといけない
 
-# reasonの初期化がうまく行かない
+# reasonの初期化がうまく行かない - Done
 class NonDocumentableContext(BaseModel):
     """Indicates that a declaration context is non-documentable with a given reason."""
 
@@ -17,7 +19,7 @@ class NonDocumentableContext(BaseModel):
 
 
 
-# 自己参照クラスにおいて、ヘルパー関数を使わないようにする。
+# 自己参照クラスにおいて、ヘルパー関数を使わないようにする。 -Done
 
 class ContextEntry(BaseModel):
     """Context for generating a docstring for a Python declaration."""

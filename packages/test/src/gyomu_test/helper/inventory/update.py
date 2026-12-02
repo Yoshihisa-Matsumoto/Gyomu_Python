@@ -1,6 +1,5 @@
 from gyomu_infra.filesystem.file_io import write_text
 from gyomu_python_analysis.analysis.load_file_context import load_file_analysis_context
-from gyomu_python_analysis.path.conversion import source_relative_path_to_python_path
 from gyomu_python_analysis.project.workspace import WorkspaceContext
 from gyomu_python_analysis.resolve.models import ReferencedType
 from gyomu_python_analysis.source_code import (
@@ -14,7 +13,7 @@ from gyomu_schema.schemas.python.location import SourceLocation
 from gyomu_schema.schemas.python.types import (
     DeclarationIdentity,
     ProjectRelativePath,
-    SourceRelativePath,
+    PythonPath,
     SymbolId,
 )
 from gyomu_schema.schemas.testing.helper import (
@@ -37,12 +36,13 @@ def update_helper_file(
     model_default: ModelDefault,
     referenced_types: tuple[ReferencedType, ...],
     existing_item: HelperInventoryItem | None,
+    exclude_python_paths: tuple[PythonPath, ...],
 ) -> Result[None, GyomuTestError]:
     # decide which helpers file to be updated/created
 
-    helper_file_python_path = source_relative_path_to_python_path(
-        path=SourceRelativePath(helper_file_path)
-    )
+    # helper_file_python_path = source_relative_path_to_python_path(
+    #     path=SourceRelativePath(helper_file_path)
+    # )
 
     update_file_lines: list[str] = []
     last_line = 0
@@ -120,7 +120,7 @@ def update_helper_file(
 
     # print(format_object(unique_ref_types))
     import_lines = generate_import_code_lines(
-        expected_item, referenced_types, helper_file_python_path
+        expected_item, referenced_types, self_paths=exclude_python_paths
     )
     update_file_lines[last_line : last_line + 1] = import_lines
 

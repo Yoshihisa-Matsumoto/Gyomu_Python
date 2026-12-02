@@ -5,6 +5,7 @@ from gyomu_infra.filesystem.file_io import (
     move_file,
 )
 from gyomu_infra.logger import logger
+from gyomu_python_analysis.path.conversion import source_relative_path_to_python_path
 from gyomu_python_analysis.project.context import ProjectContext, WorkspaceProject
 from gyomu_python_analysis.project.workspace import WorkspaceContext
 from gyomu_python_analysis.tools.ruff.check import (
@@ -12,7 +13,7 @@ from gyomu_python_analysis.tools.ruff.check import (
 )
 from gyomu_schema.error.gyomu import GyomuError
 from gyomu_schema.protocols.interaction import InteractionExecutor
-from gyomu_schema.schemas.python.types import WorkspaceRelativePath
+from gyomu_schema.schemas.python.types import SourceRelativePath, WorkspaceRelativePath
 from gyomu_schema.schemas.testing.helper import (
     HelperInventoryItem,
     HelperUpdate,
@@ -128,6 +129,16 @@ def _resolve_and_update_helper_inventory_item(
         return prepare_result
 
     temp_file_project_relative_path = prepare_result.unwrap()
+    helper_file_python_path = source_relative_path_to_python_path(
+        path=SourceRelativePath(
+            helper_file_full_path.relative_to(
+                workspace_context.root_project_context.project_root
+            )
+        )
+    )
+    temp_file_python_path = source_relative_path_to_python_path(
+        path=SourceRelativePath(temp_file_project_relative_path)
+    )
 
     update_file_result = update_helper_file(
         helper_file_path=temp_file_project_relative_path,
@@ -136,6 +147,7 @@ def _resolve_and_update_helper_inventory_item(
         model_default=model_default,
         referenced_types=referenced_types,
         existing_item=existing_item,
+        exclude_python_paths=(temp_file_python_path, helper_file_python_path),
     )
     if isinstance(update_file_result, Failure):
         return update_file_result.alt(
