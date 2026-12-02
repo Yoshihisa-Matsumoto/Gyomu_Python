@@ -152,9 +152,12 @@ def execute_document_interaction[ContextT, ValueT](
                 request.context,
             )
             if isinstance(parsed, Failure):
-                questionary_print(
-                    f"Invalid input: {format_object(parsed.failure(), depth=8)}"
-                )
+                try:
+                    questionary_print(
+                        f"Invalid input: {format_object(parsed.failure(), depth=8)}"
+                    )
+                except (EOFError, KeyboardInterrupt):
+                    return Success(InteractionCancelled())
                 continue
 
             return Success(InteractionAccepted(parsed.unwrap()))

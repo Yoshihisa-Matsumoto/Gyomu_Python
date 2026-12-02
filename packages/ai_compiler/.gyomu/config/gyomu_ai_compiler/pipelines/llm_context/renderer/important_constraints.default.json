@@ -33,6 +33,148 @@
           }
         }
       ]
+    },
+    {
+      "symbol_name": "DependencyFacts",
+      "parameters": [
+        {
+          "name": "runtime_dependencies",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test_project"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PublicApiFacts",
+      "parameters": [
+        {
+          "name": "exported_symbol_count",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ArchitectureFacts",
+      "parameters": [
+        {
+          "name": "directory",
+          "value": {
+            "kind": "literal",
+            "value": "test_project"
+          }
+        },
+        {
+          "name": "responsibilities",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test_project"
+              }
+            ]
+          }
+        },
+        {
+          "name": "relationships",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test_project"
+              }
+            ]
+          }
+        },
+        {
+          "name": "design_decisions",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test_project"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ConstraintsInput",
+      "parameters": [
+        {
+          "name": "human_constraints",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "package_facts",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai_compiler.test_support.helpers::create_package",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "dependency_facts",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai_compiler.test_support.helpers::create_dependency_facts",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "public_api_facts",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai_compiler.test_support.helpers::create_public_api_facts",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "architecture_facts",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.ai_compiler.test_support.helpers::create_architecture_facts",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

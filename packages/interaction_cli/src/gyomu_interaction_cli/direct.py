@@ -17,9 +17,12 @@ def execute_direct_interaction[ContextT, ValueT](
     request: InteractionDirectRequest[str, ContextT, ValueT],
 ) -> Result[InteractionResult[ValueT], GyomuError]:
     while True:
-        raw_input = text(
-            f"{request.instruction}\n>",
-        ).ask()
+        try:
+            raw_input = text(
+                f"{request.instruction}\n>",
+            ).ask()
+        except (EOFError, KeyboardInterrupt):
+            return Success(InteractionCancelled())
 
         if raw_input is None:
             return Success(InteractionCancelled())

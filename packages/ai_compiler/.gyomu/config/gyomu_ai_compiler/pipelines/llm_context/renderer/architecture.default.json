@@ -62,6 +62,28 @@
           }
         }
       ]
+    },
+    {
+      "symbol_name": "LlmContextArchitectureUserData",
+      "parameters": [
+        {
+          "name": "directories",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.ai_compiler.test_support.helpers::create_llm_context_architecture_directory_summary",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

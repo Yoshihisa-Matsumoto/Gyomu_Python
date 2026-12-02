@@ -48,10 +48,13 @@ def update_model_default(
                     models.append(model_default)
             else:
                 models.append(default)
+        if not is_found:
+            models.append(model_default)
     else:
         models.append(model_default)
 
     model_defaults: ModelDefaults = ModelDefaults(models=tuple(models))
+
     return save_config(request=config_request, value=model_defaults).alt(
         lambda error: GyomuTestError("fail to save config").chain(error)
     )

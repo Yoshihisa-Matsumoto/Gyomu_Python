@@ -62,6 +62,64 @@
           }
         }
       ]
+    },
+    {
+      "symbol_name": "ReadmeArchitectureUserData",
+      "parameters": [
+        {
+          "name": "concept_summary",
+          "value": {
+            "kind": "literal",
+            "value": "test_project"
+          }
+        },
+        {
+          "name": "responsibilities",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test_project"
+              }
+            ]
+          }
+        },
+        {
+          "name": "capabilities",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_capability_concept",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "directories",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.ai_compiler.test_support.helpers::create_readme_architecture_directory_summary",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

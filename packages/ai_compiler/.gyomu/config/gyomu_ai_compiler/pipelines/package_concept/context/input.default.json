@@ -18,6 +18,140 @@
           }
         }
       ]
+    },
+    {
+      "symbol_name": "PublicSymbolsModule",
+      "parameters": [
+        {
+          "name": "module",
+          "value": {
+            "kind": "literal",
+            "value": "test_project"
+          }
+        },
+        {
+          "name": "symbols",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TopDirectory",
+      "parameters": [
+        {
+          "name": "path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "importance",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DirectoryImportance",
+              "symbol_id": "gyomu_schema.schemas.concept.directory.concept::DirectoryImportance"
+            },
+            "attribute": "CORE"
+          }
+        },
+        {
+          "name": "summary",
+          "value": {
+            "kind": "literal",
+            "value": "test_project"
+          }
+        },
+        {
+          "name": "responsibilities",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PackageDependencyInput",
+      "parameters": [
+        {
+          "name": "package_name",
+          "value": {
+            "kind": "literal",
+            "value": "test_project"
+          }
+        },
+        {
+          "name": "version",
+          "value": {
+            "kind": "literal",
+            "value": "test_project"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PackageConceptInput",
+      "parameters": [
+        {
+          "name": "package",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.concept_helpers::create_py_project_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "top_directories",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "public_symbols",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "dependencies",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
     }
   ]
 }

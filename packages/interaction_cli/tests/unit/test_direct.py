@@ -142,10 +142,12 @@ class TestExecuteDirectInteraction:
             "gyomu_interaction_cli.direct.confirm_or_cancel",
         )
 
-        # Act / Assert
-        with pytest.raises(type(exception)):
-            execute_direct_interaction(
-                request=create_direct_request(),
-            )
+        # Act
+        result = execute_direct_interaction(
+            request=create_direct_request(),
+        )
 
+        # Assert
+        assert isinstance(result, Success)
+        assert isinstance(result.unwrap(), InteractionCancelled)
         confirm.assert_not_called()
