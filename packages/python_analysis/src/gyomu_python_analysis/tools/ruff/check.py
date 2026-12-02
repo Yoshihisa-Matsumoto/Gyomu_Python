@@ -90,7 +90,7 @@ def _format(
         "ruff",
         "check",
         "--select",
-        "I",
+        "I,F401",
         "--fix",
         str(config.target),
     ]
