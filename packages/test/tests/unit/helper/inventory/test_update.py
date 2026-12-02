@@ -96,6 +96,7 @@ class TestUpdateHelperFile:
             model_default=model_default,
             referenced_types=referenced_types,
             existing_item=None,
+            exclude_python_paths=(),
         )
 
         # Assert
@@ -157,6 +158,7 @@ class TestUpdateHelperFile:
             model_default=create_model_default(),
             referenced_types=(),
             existing_item=None,
+            exclude_python_paths=(),
         )
 
         # Assert
@@ -175,7 +177,7 @@ class TestUpdateHelperFile:
         # Arrange
         item = create_helper_inventory_item()
         project_root = Path("/workspace")
-        helper_file_absolute_path = project_root / "src/helpers.py"
+        # helper_file_absolute_path = project_root / "src/helpers.py"
         helper_file_path = ProjectRelativePath(Path("src/helpers.py"))
         workspace_context = Mock()
         workspace_context.root_project_context = Mock()
@@ -228,6 +230,7 @@ class TestUpdateHelperFile:
             model_default=create_model_default(),
             referenced_types=(),
             existing_item=None,
+            exclude_python_paths=(),
         )
 
         # Assert
@@ -322,6 +325,7 @@ class TestUpdateHelperFile:
             model_default=model_default,
             referenced_types=referenced_types,
             existing_item=existing_item,
+            exclude_python_paths=(),
         )
 
         # Assert
@@ -409,6 +413,7 @@ class TestUpdateHelperFile:
             model_default=create_model_default(),
             referenced_types=(),
             existing_item=existing_item,
+            exclude_python_paths=(),
         )
 
         # Assert
@@ -487,6 +492,7 @@ class TestUpdateHelperFile:
             model_default=model_default,
             referenced_types=referenced_types,
             existing_item=None,
+            exclude_python_paths=(),
         )
 
         # Assert
@@ -498,9 +504,7 @@ class TestUpdateHelperFile:
             model_default=model_default,
         )
         generate_function.assert_called_once_with(item)
-        generate_import.assert_called_once_with(
-            item, referenced_types, PythonPath("src.helpers")
-        )
+        generate_import.assert_called_once_with(item, referenced_types, self_paths=())
         write_file.assert_called_once_with(
             project_root / helper_file_path,
             "".join(
@@ -566,6 +570,7 @@ class TestUpdateHelperFile:
             model_default=create_model_default(),
             referenced_types=(),
             existing_item=existing_item,
+            exclude_python_paths=(),
         )
 
         # Assert
@@ -650,6 +655,7 @@ class TestUpdateHelperFile:
             model_default=model_default,
             referenced_types=referenced_types,
             existing_item=None,
+            exclude_python_paths=(),
         )
 
         # Assert
@@ -665,9 +671,7 @@ class TestUpdateHelperFile:
         )
         generate_function.assert_called_once_with(item)
         get_last_import.assert_called_once_with(helper_file_analysis)
-        generate_import.assert_called_once_with(
-            item, referenced_types, PythonPath("src.helpers")
-        )
+        generate_import.assert_called_once_with(item, referenced_types, self_paths=())
         write_file.assert_called_once_with(
             project_root / helper_file_path,
             "from typing import Any\n"

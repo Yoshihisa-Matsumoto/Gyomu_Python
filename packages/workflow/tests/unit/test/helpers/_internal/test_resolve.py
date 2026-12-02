@@ -725,7 +725,7 @@ class TestDefineHelperInventoryParameter:
     ) -> None:
         # Arrange
         parameter = create_parameter_info()
-        configured = create_configured_parameter_default(parameter=parameter)
+        resolved = create_resolved_parameter_default(parameter=parameter)
         existing_default = create_literal_parameter(value="existing value")
         existing_parameter_info = create_parameter_info(
             default=existing_default,
@@ -742,7 +742,7 @@ class TestDefineHelperInventoryParameter:
 
         monkeypatch.setattr(
             "gyomu_workflow.test.helpers._internal.resolve.resolve_function_parameter_default",
-            Mock(return_value=Success((configured, ()))),
+            Mock(return_value=Success((resolved, ()))),
         )
         configure = Mock(return_value=Failure(error))
         monkeypatch.setattr(
@@ -1440,7 +1440,7 @@ class TestShouldSaveExistingParameterAsTypeDefault:
         # Assert
         assert result is True
 
-    def test_returns_true_when_default_is_missing_but_existing_default_exists(
+    def test_returns_false_when_default_is_missing_but_existing_default_exists(
         self,
     ) -> None:
         # Arrange
@@ -1454,4 +1454,4 @@ class TestShouldSaveExistingParameterAsTypeDefault:
         )
 
         # Assert
-        assert result is True
+        assert result is False

@@ -33,12 +33,10 @@ from gyomu_ai_compiler.pipelines.docstring_update.schema.ai_plan import (
     UpdatePreserveAction,
     UpdateReplaceAction,
 )
-from gyomu_ai_compiler.pipelines.readme.renderer.dependencies import DirectorySummary
 from gyomu_schema.schemas.confidence import Confidence
 from gyomu_schema.schemas.python.dependency import DependencySummary
 from gyomu_schema.schemas.python.types import (
     DeclarationIdentity,
-    ProjectRelativePath,
     SourceRelativePath,
 )
 
@@ -251,18 +249,4 @@ def create_docstring_file_context(
         source_relative_path=source_relative_path,
         symbols=symbols,
         retry=retry,
-    )
-
-
-def create_directory_summary(
-    path: ProjectRelativePath = ProjectRelativePath(Path("tmp")),
-    summary: str = "test",
-    responsibilities: list[str] = ["test"],
-    relationships: list[str] = ["test"],
-) -> DirectorySummary:
-    return DirectorySummary(
-        path=path,
-        summary=summary,
-        responsibilities=responsibilities,
-        relationships=relationships,
     )

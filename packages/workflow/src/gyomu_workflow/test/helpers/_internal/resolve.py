@@ -49,11 +49,11 @@ def _should_save_existing_parameter_as_type_default(
     if existing_parameter_default is None:
         return False
     if isinstance(parameter, ConfiguredParameterDefault):
-        return existing_parameter_default != parameter.parameter.default
+        return False
     elif isinstance(parameter, ResolvedParameterDefault):
         return existing_parameter_default != parameter.default
     else:
-        return True
+        return False
 
 
 def _define_helper_inventory_parameter(
