@@ -42,6 +42,7 @@ from gyomu_schema.schemas.python.class_analysis import (
 from gyomu_schema.schemas.python.decorator import DecoratorAnalysis
 from gyomu_schema.schemas.python.dependency import (
     DependencyAnalysis,
+    DependencySummary,
     ImportedSymbolDependency,
     LocalFileDependency,
 )
@@ -670,11 +671,25 @@ def create_import_dependency_analysis(id: str) -> DependencyAnalysis:
     )
 
 
+def create_local_file_dependency(
+    scope: Literal["local-file"] = "local-file",
+    symbol_id: SymbolId = SymbolId("test::Test"),
+) -> LocalFileDependency:
+    return LocalFileDependency(scope=scope, symbol_id=symbol_id)
+
+
 def create_local_dependency_analysis(id: str) -> DependencyAnalysis:
     return DependencyAnalysis(
         source=simple_create_declaration_identity(id),
         target=LocalFileDependency(symbol_id=SymbolId(id)),
     )
+
+
+def create_dependency_summary(
+    target: LocalFileDependency
+    | ImportedSymbolDependency = create_local_file_dependency(),
+) -> DependencySummary:
+    return DependencySummary(target=target)
 
 
 def create_gyomu_io_error(

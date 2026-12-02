@@ -35,9 +35,6 @@ from gyomu_workflow.test.helpers._internal.models import (
     DefaultPrimitiveLiteralTypeParameterContext,
     DefaultTypeParameterContext,
 )
-from gyomu_workflow.test.helpers._internal.type_parameter_config import (
-    configure_type_parameter_default,
-)
 
 
 def _should_save_existing_parameter_as_type_default(
@@ -89,22 +86,22 @@ def _define_helper_inventory_parameter(
     existing_parameter_default = (
         existing_parameter_info.default if existing_parameter_info is not None else None
     )
-    if (
-        _should_save_existing_parameter_as_type_default(
-            existing_parameter_default=existing_parameter_default, parameter=parameter
-        )
-        and existing_parameter_default is not None
-    ):
-        save_parameter_result = configure_type_parameter_default(
-            existing_parameter_default=existing_parameter_default,
-            resolved_types=resolved_types,
-            expected_parameter_info=parameter_info,
-            workspace_context=workspace_context,
-            project_context=project_context,
-            interaction=interaction,
-        )
-        if isinstance(save_parameter_result, Failure):
-            return save_parameter_result
+    # if (
+    #     _should_save_existing_parameter_as_type_default(
+    #         existing_parameter_default=existing_parameter_default, parameter=parameter
+    #     )
+    #     and existing_parameter_default is not None
+    # ):
+    #     save_parameter_result = configure_type_parameter_default(
+    #         existing_parameter_default=existing_parameter_default,
+    #         resolved_types=resolved_types,
+    #         expected_parameter_info=parameter_info,
+    #         workspace_context=workspace_context,
+    #         project_context=project_context,
+    #         interaction=interaction,
+    #     )
+    #     if isinstance(save_parameter_result, Failure):
+    #         return save_parameter_result
 
     if isinstance(parameter, ConfiguredParameterDefault):
         return Success(

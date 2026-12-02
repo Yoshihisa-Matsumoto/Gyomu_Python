@@ -5,6 +5,7 @@ import gyomu_workflow.test.helpers.update as helpers_module
 from gyomu_schema.protocols.interaction import InteractionExecutor
 from gyomu_schema.schemas.python.types import (
     ProjectRelativePath,
+    PythonPath,
 )
 from gyomu_schema.schemas.types import FullPath
 from gyomu_workflow.test.helpers.update import (
@@ -44,7 +45,7 @@ class TestCreateHelperInventoryItem:
         # Arrange
         item = create_helper_inventory_item()
         workspace_context = Mock()
-        workspace_context.root_project_context.project_root = Path("/tmp")
+        workspace_context.root_project_context.project_root = Path("src")
         project_context = Mock()
         config_manager = Mock()
         interaction = Mock()
@@ -121,6 +122,7 @@ class TestCreateHelperInventoryItem:
             model_default=model_default,
             referenced_types=referenced_types,
             existing_item=None,
+            exclude_python_paths=(PythonPath("src.dummy"), PythonPath("helpers")),
         )
         format_file_mock.assert_called_once_with(
             workspace_relative_file_path=temp_file_path,
@@ -184,6 +186,7 @@ class TestCreateHelperInventoryItem:
         # Arrange
         item = create_helper_inventory_item()
         workspace_context = Mock()
+        workspace_context.root_project_context.project_root = Path("src")
         project_context = Mock()
         config_manager = Mock()
         interaction = Mock()
@@ -253,6 +256,7 @@ class TestCreateHelperInventoryItem:
             model_default=model_default,
             referenced_types=referenced_types,
             existing_item=None,
+            exclude_python_paths=("src.dummy", "helpers"),
         )
         format_file_mock.assert_not_called()
         validate_file.assert_not_called()
@@ -264,6 +268,7 @@ class TestCreateHelperInventoryItem:
         # Arrange
         item = create_helper_inventory_item()
         workspace_context = Mock()
+        workspace_context.root_project_context.project_root = Path("src")
         project_context = Mock()
         config_manager = Mock()
         interaction = Mock()
