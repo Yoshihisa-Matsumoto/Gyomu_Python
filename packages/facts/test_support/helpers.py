@@ -12,7 +12,7 @@ from packages.schema.test_support.concept_helpers import create_package_analysis
 
 
 def create_top_score_directory_selection(
-    limit: int | None = None,
+    limit: int | None = 1,
     strategy: Literal["top-score"] = "top-score",
 ) -> TopScoreDirectorySelection:
     return TopScoreDirectorySelection(
@@ -24,8 +24,8 @@ def create_top_score_directory_selection(
 def create_importance_directory_selection(
     limits: dict[DirectoryImportance, int] = {
         DirectoryImportance.CORE: 2,
-        DirectoryImportance.UTILITY: 1,
         DirectoryImportance.SUPPORTING: 1,
+        DirectoryImportance.UTILITY: 1,
     },
     strategy: Literal["importance"] = "importance",
 ) -> ImportanceDirectorySelection:

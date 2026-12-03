@@ -15,6 +15,7 @@ from gyomu_schema.schemas.interaction.request import (
 from gyomu_schema.schemas.interaction.result import (
     InteractionCancelled,
 )
+from gyomu_schema.schemas.python.type.structure import NameStructureAnalysis
 from gyomu_schema.schemas.python.types import DeclarationIdentity
 from gyomu_test.helper.defaults.referenced_types import aggregate_referenced_types
 from gyomu_test.helper.defaults.requirements import (
@@ -163,24 +164,25 @@ def define_document_parameter(
         )
 
     aggregate_types = aggregate_result.unwrap()
-    if len(aggregate_types) == 1:
-        target_type = aggregate_types[0]
-        if isinstance(target_type, SymbolType):
-            save_result = save_symbol_type_parameter_default_in_model_project(
-                parameter_context=parameter_context,
-                parameter=result.value,
-                resolved_type=target_type,
-            )
-        else:
-            save_result = save_package_type_parameter_default_in_workspace(
-                parameter_context=parameter_context,
-                parameter=result.value,
-                resolved_type=target_type,
-            )
+    if parameter_context.parameter.parameter.parameter_type.structure is not None:
+        structure = parameter_context.parameter.parameter.parameter_type.structure
+        if isinstance(structure, NameStructureAnalysis) and len(aggregate_types) == 1:
+            target_type = aggregate_types[0]
+
+            if isinstance(target_type, SymbolType):
+                save_result = save_symbol_type_parameter_default_in_model_project(
+                    parameter_context=parameter_context,
+                    parameter=result.value,
+                    resolved_type=target_type,
+                )
+            else:
+                save_result = save_package_type_parameter_default_in_workspace(
+                    parameter_context=parameter_context,
+                    parameter=result.value,
+                    resolved_type=target_type,
+                )
             if isinstance(save_result, Failure):
                 return save_result
-        if isinstance(save_result, Failure):
-            return save_result
     return Success(
         ResolvedParameterDefault(
             parameter=parameter_context.parameter.parameter,

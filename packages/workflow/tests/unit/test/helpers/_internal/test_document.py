@@ -28,8 +28,10 @@ from packages.python_analysis.test_support.helpers import (
     create_symbol_type,
 )
 from packages.schema.test_support.helpers import (
+    create_attribute_structure_analysis,
     create_class_analysis,
     create_gyomu_error,
+    create_name_structure_analysis,
     create_type_analysis,
     create_validation_error,
     simple_create_declaration_identity,
@@ -343,7 +345,15 @@ class TestDefineDocumentParameter:
         self,
         mocker,
     ) -> None:
-        context = create_default_type_parameter_context()
+        context = create_default_type_parameter_context(
+            parameter=create_missing_parameter_default(
+                parameter=create_parameter_info(
+                    parameter_type=create_type_analysis(
+                        text="SymbolTest", structure=create_name_structure_analysis()
+                    )
+                )
+            )
+        )
         symbol_type = create_symbol_type()
         parameter = sentinel.value
         error = create_gyomu_error(
@@ -384,7 +394,15 @@ class TestDefineDocumentParameter:
         self,
         mocker,
     ) -> None:
-        context = create_default_type_parameter_context()
+        context = create_default_type_parameter_context(
+            parameter=create_missing_parameter_default(
+                parameter=create_parameter_info(
+                    parameter_type=create_type_analysis(
+                        text="SymbolTest", structure=create_name_structure_analysis()
+                    )
+                )
+            )
+        )
         symbol_type = create_symbol_type()
         parameter = sentinel.value
 
@@ -425,7 +443,15 @@ class TestDefineDocumentParameter:
         self,
         mocker,
     ) -> None:
-        context = create_default_type_parameter_context()
+        context = create_default_type_parameter_context(
+            parameter=create_missing_parameter_default(
+                parameter=create_parameter_info(
+                    parameter_type=create_type_analysis(
+                        text="SymbolTest", structure=create_name_structure_analysis()
+                    )
+                )
+            )
+        )
         package_type = create_package_type()
         parameter = sentinel.value
 
@@ -586,7 +612,15 @@ class TestDefineDocumentParameter:
         self,
         mocker,
     ) -> None:
-        context = create_default_type_parameter_context()
+        context = create_default_type_parameter_context(
+            parameter=create_missing_parameter_default(
+                parameter=create_parameter_info(
+                    parameter_type=create_type_analysis(
+                        text="SymbolTest", structure=create_name_structure_analysis()
+                    )
+                )
+            )
+        )
         package_type = create_package_type()
         parameter = sentinel.value
         error = create_gyomu_error(
@@ -624,3 +658,48 @@ class TestDefineDocumentParameter:
             parameter=parameter,
             resolved_type=package_type,
         )
+
+    def test_does_not_save_default_when_structure_is_attribute(
+        self,
+        mocker,
+    ) -> None:
+        context = create_default_type_parameter_context(
+            parameter=create_missing_parameter_default(
+                parameter=create_parameter_info(
+                    parameter_type=create_type_analysis(
+                        text="SymbolTest",
+                        structure=create_attribute_structure_analysis(),
+                    )
+                )
+            )
+        )
+        symbol_type = create_symbol_type()
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document._build_document_interaction_request",
+            return_value=Success(sentinel.request),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.aggregate_referenced_types",
+            return_value=Success((symbol_type,)),
+        )
+        symbol_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_symbol_type_parameter_default_in_model_project",
+        )
+        package_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_package_type_parameter_default_in_workspace",
+        )
+
+        interaction = Mock()
+        interaction.execute.return_value = Success(
+            InteractionAccepted(value=sentinel.value)
+        )
+
+        result = define_document_parameter(
+            parameter_context=context,
+            interaction=interaction,
+        )
+
+        assert isinstance(result, Success)
+        symbol_save_mock.assert_not_called()
+        package_save_mock.assert_not_called()
