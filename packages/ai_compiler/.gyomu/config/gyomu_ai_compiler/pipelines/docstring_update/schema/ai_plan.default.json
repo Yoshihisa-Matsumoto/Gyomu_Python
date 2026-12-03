@@ -1,18 +1,6 @@
 {
   "models": [
     {
-      "symbol_name": "UpdatePreserveAction",
-      "parameters": [
-        {
-          "name": "type",
-          "value": {
-            "kind": "literal",
-            "value": "preserve"
-          }
-        }
-      ]
-    },
-    {
       "symbol_name": "UpdateReplaceAction",
       "parameters": [
         {
@@ -296,6 +284,18 @@
                 "kwargs": []
               }
             ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "UpdatePreserveAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "preserve"
           }
         }
       ]

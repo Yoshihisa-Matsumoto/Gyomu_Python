@@ -104,7 +104,7 @@ class SymbolDefaultResolver:
             model_kind = model_kind_result.unwrap()
             if model_kind is not None:
                 return Success(tuple())
-            if not is_file_in_project(
+            if is_file_in_project(
                 file_context=type_default.context, project_context=project_context
             ):
                 workspace_project_result = find_workspace_project(

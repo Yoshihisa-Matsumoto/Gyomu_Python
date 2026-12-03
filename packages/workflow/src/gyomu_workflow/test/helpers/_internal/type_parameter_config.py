@@ -2,7 +2,12 @@ from pathlib import Path
 
 from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_python_analysis.project.workspace import WorkspaceContext
-from gyomu_python_analysis.resolve.models import ReferencedType, SymbolType
+from gyomu_python_analysis.resolve.models import (
+    PackageType,
+    PrimitiveType,
+    ReferencedType,
+    SymbolType,
+)
 from gyomu_schema.error.gyomu import GyomuError
 from gyomu_schema.protocols.interaction import InteractionExecutor
 from gyomu_schema.schemas.config.test.model_defaults import (
@@ -30,6 +35,7 @@ from gyomu_workflow.test.helpers._internal.models import (
     DefaultTypeParameterContext,
 )
 from gyomu_workflow.test.helpers._internal.type_parameter_default import (
+    has_model_project_symbol_type_parameter_default_config,
     has_workspace_primitive_type_parameter_default_config,
     has_workspace_symbol_type_parameter_default_config,
     select_config_place_to_save,
@@ -105,14 +111,43 @@ def configure_primitive_literal_type_parameter_default(
     return Success(None)
 
 
-def save_symbol_type_parameter_default_in_workspace(
+def save_symbol_type_parameter_default_in_model_project(
     parameter_context: DefaultTypeParameterContext,
     parameter: Parameter,
-    resolved_type: ReferencedType,
+    resolved_type: SymbolType,
+) -> Result[None, GyomuError]:
+    predefined_exist_result = has_model_project_symbol_type_parameter_default_config(
+        parameter_context=parameter_context, resolved_type=resolved_type
+    )
+    if isinstance(predefined_exist_result, Failure):
+        return predefined_exist_result
+    exists, model_project_context = predefined_exist_result.unwrap()
+    if not exists:
+        return save_symbol_parameter_default_config(
+            workspace_context=parameter_context.workspace_context,
+            project_context=model_project_context,
+            module_path=resolved_type.symbol.identity.get_module_name(),
+            symbol_default=SymbolDefault(
+                symbol_name=resolved_type.symbol.identity.get_symbol_name(),
+                parameter=parameter,
+            ),
+        ).alt(
+            lambda error: wrap_gyomu_error(
+                error=error, message="fail to save type parameter for symbol"
+            )
+        )
+    return Success(None)
+
+
+def save_package_type_parameter_default_in_workspace(
+    parameter_context: DefaultTypeParameterContext,
+    parameter: Parameter,
+    resolved_type: PackageType,
 ) -> Result[None, GyomuError]:
     predefined_exist_result = has_workspace_symbol_type_parameter_default_config(
         parameter_context=parameter_context, resolved_type=resolved_type
     )
+    identity = DeclarationIdentity.create_from_symbol_id(resolved_type.symbol_id)
     if isinstance(predefined_exist_result, Failure):
         return predefined_exist_result
     exists = predefined_exist_result.unwrap()
@@ -120,14 +155,14 @@ def save_symbol_type_parameter_default_in_workspace(
         return save_symbol_parameter_default_config(
             workspace_context=parameter_context.workspace_context,
             project_context=None,
-            module_path=parameter_context.model_identity.get_module_name(),
+            module_path=identity.get_module_name(),
             symbol_default=SymbolDefault(
-                symbol_name=parameter_context.model_identity.get_symbol_name(),
+                symbol_name=identity.get_symbol_name(),
                 parameter=parameter,
             ),
         ).alt(
             lambda error: wrap_gyomu_error(
-                error=error, message="fail to save type parameter"
+                error=error, message="fail to save type parameter for package"
             )
         )
     return Success(None)
@@ -170,10 +205,13 @@ def configure_type_parameter_default(
             )
         )
         if resolve_result is not None or len(resolved_types) == 0:
+            if resolve_result is None:
+                return Success(None)
+            resolved_type = resolve_result[1]
             parameter_type_name = (
-                resolve_result[0]
-                if resolve_result is not None
-                else expected_parameter_info.parameter_type.text
+                resolved_type.primitive_type
+                if isinstance(resolved_type, PrimitiveType)
+                else type(resolved_type.value).__name__
             )
 
             return save_primitive_parameter_default_config(

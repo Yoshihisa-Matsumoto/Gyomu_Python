@@ -11,8 +11,8 @@ from gyomu_test.error.test import GyomuTestError
 from gyomu_test.helper.defaults.load import (
     load_primitive_parameter_default_config,
     load_project_primitive_parameter_default_config,
+    load_project_symbol_parameter_default_config,
     load_symbol_parameter_default_config,
-    load_test_project_symbol_parameter_default_config,
     load_workspace_primitive_parameter_default_config,
     load_workspace_symbol_parameter_default_config,
 )
@@ -249,7 +249,7 @@ class TestLoadWorkspaceSymbolParameterDefaultConfig:
         assert request.paths_resolver is request.extractor
 
 
-class TestLoadTestProjectSymbolParameterDefaultConfig:
+class TestLoadProjectSymbolParameterDefaultConfig:
     @pytest.fixture
     def context(self) -> SymbolDefaultConfigContext:
         return MagicMock(spec=SymbolDefaultConfigContext)
@@ -266,7 +266,7 @@ class TestLoadTestProjectSymbolParameterDefaultConfig:
         expected = MagicMock(spec=ModelDefault)
         config_manager.retrieve_extracted_config.return_value = Success(expected)
 
-        result = load_test_project_symbol_parameter_default_config(
+        result = load_project_symbol_parameter_default_config(
             context=context,
             config_manager=config_manager,
         )

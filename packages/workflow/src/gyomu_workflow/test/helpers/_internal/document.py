@@ -31,7 +31,8 @@ from gyomu_workflow.test.helpers._internal.models import (
     DefaultTypeParameterContext,
 )
 from gyomu_workflow.test.helpers._internal.type_parameter_config import (
-    save_symbol_type_parameter_default_in_workspace,
+    save_package_type_parameter_default_in_workspace,
+    save_symbol_type_parameter_default_in_model_project,
 )
 
 
@@ -161,12 +162,25 @@ def define_document_parameter(
             )
         )
 
-    save_symbol_type_parameter_default_in_workspace(
-        parameter_context=parameter_context,
-        parameter=result.value,
-        resolved_type=PackageType(parameter_context.model_identity.symbol_id),
-    )
-
+    aggregate_types = aggregate_result.unwrap()
+    if len(aggregate_types) == 1:
+        target_type = aggregate_types[0]
+        if isinstance(target_type, SymbolType):
+            save_result = save_symbol_type_parameter_default_in_model_project(
+                parameter_context=parameter_context,
+                parameter=result.value,
+                resolved_type=target_type,
+            )
+        else:
+            save_result = save_package_type_parameter_default_in_workspace(
+                parameter_context=parameter_context,
+                parameter=result.value,
+                resolved_type=target_type,
+            )
+            if isinstance(save_result, Failure):
+                return save_result
+        if isinstance(save_result, Failure):
+            return save_result
     return Success(
         ResolvedParameterDefault(
             parameter=parameter_context.parameter.parameter,

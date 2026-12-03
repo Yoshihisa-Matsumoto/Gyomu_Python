@@ -139,7 +139,7 @@ def load_workspace_symbol_parameter_default_config(
     )
 
 
-def load_test_project_symbol_parameter_default_config(
+def load_project_symbol_parameter_default_config(
     context: SymbolDefaultConfigContext,
     config_manager: ConfigManager,
 ) -> Result[SymbolDefault | None, GyomuTestError]:

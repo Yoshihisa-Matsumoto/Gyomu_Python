@@ -375,7 +375,7 @@ class TestDefaultResolvers:
             monkeypatch.setattr(
                 resolver_module,
                 "is_file_in_project",
-                lambda **_: True,
+                lambda **_: False,
             )
 
             find_workspace_project = Mock()
@@ -425,7 +425,7 @@ class TestDefaultResolvers:
             monkeypatch.setattr(
                 resolver_module,
                 "is_file_in_project",
-                lambda **_: False,
+                lambda **_: True,
             )
 
             workspace_project = Mock()

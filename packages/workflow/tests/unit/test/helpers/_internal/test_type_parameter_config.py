@@ -4,17 +4,25 @@ from gyomu_schema.schemas.config.test.model_defaults import (
     PrimitiveDefault,
     SymbolDefault,
 )
+from gyomu_schema.schemas.python.types import DeclarationIdentity
 from gyomu_test.helper.defaults.requirements import MissingParameterDefault
 from gyomu_workflow.test.helpers._internal.type_parameter_config import (
     configure_primitive_literal_type_parameter_default,
     configure_type_parameter_default,
+    save_package_type_parameter_default_in_workspace,
     save_primitive_literal_type_parameter_default_in_workspace,
-    save_symbol_type_parameter_default_in_workspace,
+    save_symbol_type_parameter_default_in_model_project,
 )
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
-from packages.python_analysis.test_support.helpers import create_symbol_type
+from packages.python_analysis.test_support.helpers import (
+    create_literal_value_type,
+    create_package_type,
+    create_primitive_type,
+    create_project_context,
+    create_symbol_type,
+)
 from packages.schema.test_support.helpers import (
     create_gyomu_error,
     create_primitive_default,
@@ -351,7 +359,7 @@ class TestConfigurePrimitiveLiteralTypeParameterDefault:
         )
 
 
-class TestSaveSymbolTypeParameterDefaultInWorkspace:
+class TestSavePackageTypeParameterDefaultInWorkspace:
     def test_returns_failure_when_config_existence_check_fails(
         self,
         mocker: MockerFixture,
@@ -359,7 +367,7 @@ class TestSaveSymbolTypeParameterDefaultInWorkspace:
         # Arrange
         parameter_context = create_default_type_parameter_context()
         parameter = create_symbol_default().parameter
-        resolved_type = create_symbol_type()
+        resolved_type = create_package_type()
         error = create_gyomu_error()
         mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_config."
@@ -372,7 +380,109 @@ class TestSaveSymbolTypeParameterDefaultInWorkspace:
         )
 
         # Act
-        result = save_symbol_type_parameter_default_in_workspace(
+        result = save_package_type_parameter_default_in_workspace(
+            parameter_context=parameter_context,
+            parameter=parameter,
+            resolved_type=resolved_type,
+        )
+
+        # Assert
+        assert isinstance(result, Failure)
+        assert result.failure() == error
+        save_mock.assert_not_called()
+
+    def test_saves_config_when_config_does_not_exist(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        # Arrange
+        parameter_context = create_default_type_parameter_context()
+        parameter = create_symbol_default().parameter
+        resolved_type = create_package_type()
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_config."
+            "has_workspace_symbol_type_parameter_default_config",
+            return_value=Success(False),
+        )
+        save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_config."
+            "save_symbol_parameter_default_config",
+            return_value=Success(None),
+        )
+
+        # Act
+        result = save_package_type_parameter_default_in_workspace(
+            parameter_context=parameter_context,
+            parameter=parameter,
+            resolved_type=resolved_type,
+        )
+
+        # Assert
+        assert result == Success(None)
+        identity = DeclarationIdentity.create_from_symbol_id(resolved_type.symbol_id)
+        save_mock.assert_called_once_with(
+            workspace_context=parameter_context.workspace_context,
+            project_context=None,
+            module_path=identity.get_module_name(),
+            symbol_default=SymbolDefault(
+                symbol_name=identity.get_symbol_name(),
+                parameter=parameter,
+            ),
+        )
+
+    def test_does_not_save_config_when_config_already_exists(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        # Arrange
+        parameter_context = create_default_type_parameter_context()
+        parameter = create_symbol_default().parameter
+        resolved_type = create_package_type()
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_config."
+            "has_workspace_symbol_type_parameter_default_config",
+            return_value=Success(True),
+        )
+        save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_config."
+            "save_symbol_parameter_default_config"
+        )
+
+        # Act
+        result = save_package_type_parameter_default_in_workspace(
+            parameter_context=parameter_context,
+            parameter=parameter,
+            resolved_type=resolved_type,
+        )
+
+        # Assert
+        assert result == Success(None)
+        save_mock.assert_not_called()
+
+
+class TestSaveSymbolTypeParameterDefaultInModelProject:
+    def test_returns_failure_when_config_existence_check_fails(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        # Arrange
+        parameter_context = create_default_type_parameter_context()
+        parameter = create_symbol_default().parameter
+        resolved_type = create_symbol_type()
+        error = create_gyomu_error()
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_config."
+            "has_model_project_symbol_type_parameter_default_config",
+            return_value=Failure(error),
+        )
+        save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_config."
+            "save_symbol_parameter_default_config"
+        )
+
+        # Act
+        result = save_symbol_type_parameter_default_in_model_project(
             parameter_context=parameter_context,
             parameter=parameter,
             resolved_type=resolved_type,
@@ -391,10 +501,12 @@ class TestSaveSymbolTypeParameterDefaultInWorkspace:
         parameter_context = create_default_type_parameter_context()
         parameter = create_symbol_default().parameter
         resolved_type = create_symbol_type()
+        model_project_context = create_project_context()
+
         mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_config."
-            "has_workspace_symbol_type_parameter_default_config",
-            return_value=Success(False),
+            "has_model_project_symbol_type_parameter_default_config",
+            return_value=Success((False, model_project_context)),
         )
         save_mock = mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_config."
@@ -403,7 +515,7 @@ class TestSaveSymbolTypeParameterDefaultInWorkspace:
         )
 
         # Act
-        result = save_symbol_type_parameter_default_in_workspace(
+        result = save_symbol_type_parameter_default_in_model_project(
             parameter_context=parameter_context,
             parameter=parameter,
             resolved_type=resolved_type,
@@ -413,10 +525,10 @@ class TestSaveSymbolTypeParameterDefaultInWorkspace:
         assert result == Success(None)
         save_mock.assert_called_once_with(
             workspace_context=parameter_context.workspace_context,
-            project_context=None,
-            module_path=parameter_context.model_identity.get_module_name(),
+            project_context=model_project_context,
+            module_path=resolved_type.symbol.identity.get_module_name(),
             symbol_default=SymbolDefault(
-                symbol_name=parameter_context.model_identity.get_symbol_name(),
+                symbol_name=resolved_type.symbol.identity.get_symbol_name(),
                 parameter=parameter,
             ),
         )
@@ -429,10 +541,12 @@ class TestSaveSymbolTypeParameterDefaultInWorkspace:
         parameter_context = create_default_type_parameter_context()
         parameter = create_symbol_default().parameter
         resolved_type = create_symbol_type()
+        model_project_context = create_project_context()
+
         mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_config."
-            "has_workspace_symbol_type_parameter_default_config",
-            return_value=Success(True),
+            "has_model_project_symbol_type_parameter_default_config",
+            return_value=Success((True, model_project_context)),
         )
         save_mock = mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_config."
@@ -440,7 +554,7 @@ class TestSaveSymbolTypeParameterDefaultInWorkspace:
         )
 
         # Act
-        result = save_symbol_type_parameter_default_in_workspace(
+        result = save_symbol_type_parameter_default_in_model_project(
             parameter_context=parameter_context,
             parameter=parameter,
             resolved_type=resolved_type,
@@ -449,6 +563,39 @@ class TestSaveSymbolTypeParameterDefaultInWorkspace:
         # Assert
         assert result == Success(None)
         save_mock.assert_not_called()
+
+    def test_returns_wrapped_failure_when_saving_config_fails(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        # Arrange
+        parameter_context = create_default_type_parameter_context()
+        parameter = create_symbol_default().parameter
+        resolved_type = create_symbol_type()
+        model_project_context = create_project_context()
+        error = create_gyomu_error()
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_config."
+            "has_model_project_symbol_type_parameter_default_config",
+            return_value=Success((False, model_project_context)),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_config."
+            "save_symbol_parameter_default_config",
+            return_value=Failure(error),
+        )
+
+        # Act
+        result = save_symbol_type_parameter_default_in_model_project(
+            parameter_context=parameter_context,
+            parameter=parameter,
+            resolved_type=resolved_type,
+        )
+
+        # Assert
+        assert isinstance(result, Failure)
+        assert result.failure().message == "fail to save type parameter for symbol"
 
 
 class TestConfigureTypeParameterDefault:
@@ -556,6 +703,7 @@ class TestConfigureTypeParameterDefault:
         parameter_context = create_default_type_parameter_context()
         existing_parameter_default = create_primitive_default().parameter
         resolved_types = (create_symbol_type(),)
+        primitive_type = create_primitive_type()
         expected_parameter_info = parameter_context.parameter.parameter
         parameter_type_name = "str"
 
@@ -567,7 +715,7 @@ class TestConfigureTypeParameterDefault:
         mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_config."
             "resolve_primitive_parameter_type",
-            return_value=(parameter_type_name, resolved_types),
+            return_value=(parameter_type_name, primitive_type),
         )
         save_mock = mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_config."
@@ -681,7 +829,7 @@ class TestConfigureTypeParameterDefault:
         mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_config."
             "resolve_primitive_parameter_type",
-            return_value=("str", resolved_types),
+            return_value=("str", create_literal_value_type()),
         )
         mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_config."

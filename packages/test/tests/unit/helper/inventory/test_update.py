@@ -5,7 +5,6 @@ from gyomu_python_analysis.resolve.models import ReferencedType
 from gyomu_schema.schemas.python.types import (
     DeclarationIdentity,
     ProjectRelativePath,
-    PythonPath,
     SymbolId,
 )
 from gyomu_test.helper.inventory.update import update_helper_file
@@ -112,9 +111,7 @@ class TestUpdateHelperFile:
         )
         generate_function.assert_called_once_with(item)
         get_last_import.assert_called_once_with(helper_file_analysis)
-        generate_import.assert_called_once_with(
-            item, referenced_types, PythonPath("src.helpers")
-        )
+        generate_import.assert_called_once_with(item, referenced_types, self_paths=())
         write_file.assert_called_once_with(
             project_root / helper_file_path,
             "from typing import Any\n"

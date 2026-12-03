@@ -295,7 +295,7 @@ class TestDefineDocumentParameter:
             return_value=Success(sentinel.request),
         )
         mocker.patch(
-            "gyomu_workflow.test.helpers._internal.document.save_symbol_type_parameter_default_in_workspace",
+            "gyomu_workflow.test.helpers._internal.document.save_package_type_parameter_default_in_workspace",
             return_value=Success(None),
         )
         interaction = Mock()
@@ -338,3 +338,289 @@ class TestDefineDocumentParameter:
         assert error.domain == "test"
         assert error.reason == "external_failure"
         interaction.execute.assert_called_once_with(request=sentinel.request)
+
+    def test_returns_failure_when_saving_symbol_type_default_fails(
+        self,
+        mocker,
+    ) -> None:
+        context = create_default_type_parameter_context()
+        symbol_type = create_symbol_type()
+        parameter = sentinel.value
+        error = create_gyomu_error(
+            "saving symbol default failed",
+            operation="test",
+            domain="test",
+            reason="external_failure",
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document._build_document_interaction_request",
+            return_value=Success(sentinel.request),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.aggregate_referenced_types",
+            return_value=Success((symbol_type,)),
+        )
+        save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_symbol_type_parameter_default_in_model_project",
+            return_value=Failure(error),
+        )
+        interaction = Mock()
+        interaction.execute.return_value = Success(InteractionAccepted(value=parameter))
+
+        result = define_document_parameter(
+            parameter_context=context,
+            interaction=interaction,
+        )
+
+        assert isinstance(result, Failure)
+        assert result.failure() is error
+        save_mock.assert_called_once_with(
+            parameter_context=context,
+            parameter=parameter,
+            resolved_type=symbol_type,
+        )
+
+    def test_saves_symbol_type_default_in_model_project(
+        self,
+        mocker,
+    ) -> None:
+        context = create_default_type_parameter_context()
+        symbol_type = create_symbol_type()
+        parameter = sentinel.value
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document._build_document_interaction_request",
+            return_value=Success(sentinel.request),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.aggregate_referenced_types",
+            return_value=Success((symbol_type,)),
+        )
+        symbol_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_symbol_type_parameter_default_in_model_project",
+            return_value=Success(None),
+        )
+        package_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_package_type_parameter_default_in_workspace",
+            return_value=Success(None),
+        )
+
+        interaction = Mock()
+        interaction.execute.return_value = Success(InteractionAccepted(value=parameter))
+
+        result = define_document_parameter(
+            parameter_context=context,
+            interaction=interaction,
+        )
+
+        assert isinstance(result, Success)
+        symbol_save_mock.assert_called_once_with(
+            parameter_context=context,
+            parameter=parameter,
+            resolved_type=symbol_type,
+        )
+        package_save_mock.assert_not_called()
+
+    def test_saves_package_type_default_in_workspace(
+        self,
+        mocker,
+    ) -> None:
+        context = create_default_type_parameter_context()
+        package_type = create_package_type()
+        parameter = sentinel.value
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document._build_document_interaction_request",
+            return_value=Success(sentinel.request),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.aggregate_referenced_types",
+            return_value=Success((package_type,)),
+        )
+        symbol_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_symbol_type_parameter_default_in_model_project",
+            return_value=Success(None),
+        )
+        package_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_package_type_parameter_default_in_workspace",
+            return_value=Success(None),
+        )
+
+        interaction = Mock()
+        interaction.execute.return_value = Success(InteractionAccepted(value=parameter))
+
+        result = define_document_parameter(
+            parameter_context=context,
+            interaction=interaction,
+        )
+
+        assert isinstance(result, Success)
+        package_save_mock.assert_called_once_with(
+            parameter_context=context,
+            parameter=parameter,
+            resolved_type=package_type,
+        )
+        symbol_save_mock.assert_not_called()
+
+    def test_returns_wrapped_failure_when_aggregating_referenced_types_fails(
+        self,
+        mocker,
+    ) -> None:
+        context = create_default_type_parameter_context()
+        error = create_gyomu_error(
+            "aggregation failed",
+            operation="test",
+            domain="test",
+            reason="external_failure",
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document._build_document_interaction_request",
+            return_value=Success(sentinel.request),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.aggregate_referenced_types",
+            return_value=Failure(error),
+        )
+        symbol_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_symbol_type_parameter_default_in_model_project",
+        )
+        package_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_package_type_parameter_default_in_workspace",
+        )
+        interaction = Mock()
+        interaction.execute.return_value = Success(
+            InteractionAccepted(value=sentinel.value)
+        )
+
+        result = define_document_parameter(
+            parameter_context=context,
+            interaction=interaction,
+        )
+
+        assert isinstance(result, Failure)
+        assert result.failure().message == "fail to aggregate referenced type"
+        symbol_save_mock.assert_not_called()
+        package_save_mock.assert_not_called()
+
+    def test_does_not_save_default_when_aggregated_types_are_empty(
+        self,
+        mocker,
+    ) -> None:
+        context = create_default_type_parameter_context()
+        parameter = sentinel.value
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document._build_document_interaction_request",
+            return_value=Success(sentinel.request),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.aggregate_referenced_types",
+            return_value=Success(()),
+        )
+        symbol_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_symbol_type_parameter_default_in_model_project",
+        )
+        package_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_package_type_parameter_default_in_workspace",
+        )
+
+        interaction = Mock()
+        interaction.execute.return_value = Success(InteractionAccepted(value=parameter))
+
+        result = define_document_parameter(
+            parameter_context=context,
+            interaction=interaction,
+        )
+
+        assert isinstance(result, Success)
+        assert result.unwrap() == ResolvedParameterDefault(
+            parameter=context.parameter.parameter,
+            default=parameter,
+            referenced_types=(),
+        )
+        symbol_save_mock.assert_not_called()
+        package_save_mock.assert_not_called()
+
+    def test_does_not_save_default_when_aggregated_types_have_multiple_items(
+        self,
+        mocker,
+    ) -> None:
+        context = create_default_type_parameter_context()
+        symbol_type = create_symbol_type()
+        package_type = create_package_type()
+        parameter = sentinel.value
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document._build_document_interaction_request",
+            return_value=Success(sentinel.request),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.aggregate_referenced_types",
+            return_value=Success((symbol_type, package_type)),
+        )
+        symbol_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_symbol_type_parameter_default_in_model_project",
+        )
+        package_save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_package_type_parameter_default_in_workspace",
+        )
+
+        interaction = Mock()
+        interaction.execute.return_value = Success(InteractionAccepted(value=parameter))
+
+        result = define_document_parameter(
+            parameter_context=context,
+            interaction=interaction,
+        )
+
+        assert isinstance(result, Success)
+        assert result.unwrap() == ResolvedParameterDefault(
+            parameter=context.parameter.parameter,
+            default=parameter,
+            referenced_types=(),
+        )
+        symbol_save_mock.assert_not_called()
+        package_save_mock.assert_not_called()
+
+    def test_returns_failure_when_saving_package_type_default_fails(
+        self,
+        mocker,
+    ) -> None:
+        context = create_default_type_parameter_context()
+        package_type = create_package_type()
+        parameter = sentinel.value
+        error = create_gyomu_error(
+            "saving package default failed",
+            operation="test",
+            domain="test",
+            reason="external_failure",
+        )
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document._build_document_interaction_request",
+            return_value=Success(sentinel.request),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.aggregate_referenced_types",
+            return_value=Success((package_type,)),
+        )
+        save_mock = mocker.patch(
+            "gyomu_workflow.test.helpers._internal.document.save_package_type_parameter_default_in_workspace",
+            return_value=Failure(error),
+        )
+
+        interaction = Mock()
+        interaction.execute.return_value = Success(InteractionAccepted(value=parameter))
+
+        result = define_document_parameter(
+            parameter_context=context,
+            interaction=interaction,
+        )
+
+        assert isinstance(result, Failure)
+        assert result.failure() is error
+        save_mock.assert_called_once_with(
+            parameter_context=context,
+            parameter=parameter,
+            resolved_type=package_type,
+        )

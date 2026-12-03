@@ -1,18 +1,6 @@
 {
   "models": [
     {
-      "symbol_name": "DocumentableContext",
-      "parameters": [
-        {
-          "name": "documentable",
-          "value": {
-            "kind": "literal",
-            "value": true
-          }
-        }
-      ]
-    },
-    {
       "symbol_name": "DeclarationInfo",
       "parameters": [
         {
@@ -253,6 +241,18 @@
             },
             "args": [],
             "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocumentableContext",
+      "parameters": [
+        {
+          "name": "documentable",
+          "value": {
+            "kind": "literal",
+            "value": true
           }
         }
       ]

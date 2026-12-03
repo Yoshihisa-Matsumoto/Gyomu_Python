@@ -8,6 +8,7 @@ from gyomu_schema.schemas.interaction.result import (
 from gyomu_workflow.test.helpers._internal.type_parameter_default import (
     ConfigPlaceSelectionProvider,
     _build_config_place_selection_request,
+    has_model_project_symbol_type_parameter_default_config,
     has_workspace_primitive_type_parameter_default_config,
     has_workspace_symbol_type_parameter_default_config,
     select_config_place_to_save,
@@ -385,3 +386,143 @@ class TestBuildConfigPlaceSelectionRequest:
         )
         assert request.context is context
         assert isinstance(request.selection_provider, ConfigPlaceSelectionProvider)
+
+
+class TestHasModelProjectSymbolTypeParameterDefaultConfig:
+    def test_returns_true_when_config_exists(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        # Arrange
+        parameter_context = create_default_type_parameter_context()
+        resolved_type = create_symbol_type()
+        model_project_context = create_project_context()
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_default."
+            "WorkspaceContext.find_file_analysis_context",
+            return_value=Success((None, model_project_context)),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_default."
+            "load_project_symbol_parameter_default_config",
+            return_value=Success(create_symbol_default()),
+        )
+
+        # Act
+        result = has_model_project_symbol_type_parameter_default_config(
+            parameter_context=parameter_context,
+            resolved_type=resolved_type,
+        )
+
+        # Assert
+        assert result == Success((True, model_project_context))
+
+    def test_returns_false_when_config_does_not_exist(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        # Arrange
+        parameter_context = create_default_type_parameter_context()
+        resolved_type = create_symbol_type()
+        model_project_context = create_project_context()
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_default."
+            "WorkspaceContext.find_file_analysis_context",
+            return_value=Success((None, model_project_context)),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_default."
+            "load_project_symbol_parameter_default_config",
+            return_value=Success(None),
+        )
+
+        # Act
+        result = has_model_project_symbol_type_parameter_default_config(
+            parameter_context=parameter_context,
+            resolved_type=resolved_type,
+        )
+
+        # Assert
+        assert result == Success((False, model_project_context))
+
+    def test_returns_wrapped_failure_when_searching_model_fails(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        # Arrange
+        parameter_context = create_default_type_parameter_context()
+        resolved_type = create_symbol_type()
+        error = create_gyomu_error()
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_default."
+            "WorkspaceContext.find_file_analysis_context",
+            return_value=Failure(error),
+        )
+
+        # Act
+        result = has_model_project_symbol_type_parameter_default_config(
+            parameter_context=parameter_context,
+            resolved_type=resolved_type,
+        )
+
+        # Assert
+        assert isinstance(result, Failure)
+        assert result.failure().message == "fail to search model"
+
+    def test_returns_failure_when_model_is_not_found(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        # Arrange
+        parameter_context = create_default_type_parameter_context()
+        resolved_type = create_symbol_type()
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_default."
+            "WorkspaceContext.find_file_analysis_context",
+            return_value=Success(None),
+        )
+
+        # Act
+        result = has_model_project_symbol_type_parameter_default_config(
+            parameter_context=parameter_context,
+            resolved_type=resolved_type,
+        )
+
+        # Assert
+        assert isinstance(result, Failure)
+        assert result.failure().message == "model not found"
+
+    def test_returns_wrapped_failure_when_loading_config_fails(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        # Arrange
+        parameter_context = create_default_type_parameter_context()
+        resolved_type = create_symbol_type()
+        model_project_context = create_project_context()
+        error = create_gyomu_error()
+
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_default."
+            "WorkspaceContext.find_file_analysis_context",
+            return_value=Success((None, model_project_context)),
+        )
+        mocker.patch(
+            "gyomu_workflow.test.helpers._internal.type_parameter_default."
+            "load_project_symbol_parameter_default_config",
+            return_value=Failure(error),
+        )
+
+        # Act
+        result = has_model_project_symbol_type_parameter_default_config(
+            parameter_context=parameter_context,
+            resolved_type=resolved_type,
+        )
+
+        # Assert
+        assert isinstance(result, Failure)
+        assert result.failure().message == "fail to load type parameter"
