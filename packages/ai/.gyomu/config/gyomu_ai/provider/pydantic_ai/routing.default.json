@@ -1,0 +1,57 @@
+{
+  "models": [
+    {
+      "symbol_name": "RouteNode",
+      "parameters": [
+        {
+          "name": "registry",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai.test_support.helpers::create_pydantic_ai_model_registry",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "retry_option",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_retry_option",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ModelRoute",
+      "parameters": [
+        {
+          "name": "nodes",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ModelRoutes",
+      "parameters": [
+        {
+          "name": "routes",
+          "value": {
+            "kind": "dict",
+            "entries": []
+          }
+        }
+      ]
+    }
+  ]
+}

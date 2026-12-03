@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "symbol_name": "GoogleApiConfig",
+      "parameters": [
+        {
+          "name": "api_key",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    }
+  ]
+}
