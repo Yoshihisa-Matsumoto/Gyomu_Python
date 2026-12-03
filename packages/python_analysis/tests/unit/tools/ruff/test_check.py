@@ -268,7 +268,7 @@ class TestFormat:
                     "ruff",
                     "check",
                     "--select",
-                    "I",
+                    "I,F401",
                     "--fix",
                     "/workspace/example.py",
                 ],
