@@ -61,6 +61,27 @@
           }
         }
       ]
+    },
+    "pathlib": {
+      "symbols": [
+        {
+          "symbol_name": "Path",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "pathlib::Path",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "src"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
     }
   },
   "primitives_per_type": {

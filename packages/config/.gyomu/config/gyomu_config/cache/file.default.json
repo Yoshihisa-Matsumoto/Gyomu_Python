@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "symbol_name": "FileState",
+      "parameters": [
+        {
+          "name": "mtime_ns",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "size",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    }
+  ]
+}

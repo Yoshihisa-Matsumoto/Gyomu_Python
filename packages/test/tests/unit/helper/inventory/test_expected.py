@@ -121,6 +121,10 @@ class TestCollectModelHelperInventory:
             symbol_id="project_b.inheritance::NonTarget",
         )
 
+        inventory_not_exist(
+            inventories=inventories, symbol_id="project_b.models::FileConfigCacheKey"
+        )
+
         equal_helper_inventory(
             inventories,
             symbol_id="project_b.inheritance::AnotherBase",

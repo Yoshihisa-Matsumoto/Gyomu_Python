@@ -24,7 +24,11 @@ from gyomu_schema.schemas.python.class_analysis import (
 from gyomu_schema.schemas.python.module import ModuleAnalysis
 from gyomu_schema.schemas.python.parameter import ParameterAnalysis
 from gyomu_schema.schemas.python.symbol import SymbolAnalysis
-from gyomu_schema.schemas.python.type.type_analysis import CallableStructureAnalysis
+from gyomu_schema.schemas.python.type.structure import NameStructureAnalysis
+from gyomu_schema.schemas.python.type.type_analysis import (
+    CallableStructureAnalysis,
+    GenericsStructureAnalysis,
+)
 from gyomu_schema.schemas.python.types import (
     DeclarationIdentity,
 )
@@ -79,6 +83,14 @@ def _is_scope_of_helper(
             #     return Success(False)
             if isinstance(variable.type.structure, CallableStructureAnalysis):
                 return Success(False)
+            elif isinstance(variable.type.structure, GenericsStructureAnalysis):
+                generics = variable.type.structure
+                if (
+                    isinstance(generics.base, NameStructureAnalysis)
+                    and generics.base.name == "type"
+                ):
+                    return Success(False)
+
             else:
                 pass
     return Success(True)

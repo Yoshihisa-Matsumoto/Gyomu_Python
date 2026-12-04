@@ -29,3 +29,8 @@ class ProductSummary:
 @dataclass(frozen=True)
 class GenericsModel[TypeA]:
     member: TypeA
+
+
+@dataclass(frozen=True)
+class FileConfigCacheKey:
+    config_type: type[BaseModel]
