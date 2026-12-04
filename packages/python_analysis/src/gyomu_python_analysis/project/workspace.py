@@ -88,6 +88,12 @@ class WorkspaceContext:
     """
 
     root_project_context: ProjectContext
+    workspace_root: WorkspaceRoot
+    config: PyProjectConfig
+    projects: tuple[WorkspaceProject, ...]
+    _project_indexes: dict[str, ProjectContext]
+    _project_contexts: dict[str, ProjectContext]
+    _file_analysis_cache: _FileAnalysisCache
 
     def __init__(
         self,

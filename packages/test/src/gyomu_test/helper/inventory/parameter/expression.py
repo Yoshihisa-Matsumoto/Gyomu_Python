@@ -36,6 +36,7 @@ from gyomu_schema.schemas.python.type.expression import (
 from gyomu_schema.schemas.python.type.structure import (
     LiteralValue,
 )
+from gyomu_schema.schemas.python.types import DeclarationIdentity
 
 
 def build_parameter_from_expression(
@@ -170,10 +171,21 @@ def _build_kwarg(keyword: KeywordAnalysis, module: ModuleAnalysis) -> KeywordArg
 def _build_call_parameter(
     call: CallExpressionAnalysis, module: ModuleAnalysis
 ) -> CallParameter:
-    assert isinstance(call.func, NameExpressionAnalysis)
-    callable_identity = resolve_declaration_identity(
-        reference_name=call.func.name, module=module
-    )
+    callable_identity: DeclarationIdentity | None = None
+    if isinstance(call.func, NameExpressionAnalysis):
+        callable_identity = resolve_declaration_identity(
+            reference_name=call.func.name, module=module
+        )
+    if isinstance(call.func, AttributeExpressionAnalysis):
+        attribute = call.func
+
+        assert isinstance(attribute.value, NameExpressionAnalysis)
+        callable_identity = resolve_declaration_identity(
+            reference_name=attribute.value.name,
+            module=module,
+            internal_attribute=call.func.attribute,
+        )
+
     assert callable_identity is not None
 
     args = tuple(

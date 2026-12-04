@@ -18,7 +18,11 @@ from gyomu_schema.schemas.config.test.model_defaults import (
 )
 from gyomu_schema.schemas.python.location import SourceLocation
 from gyomu_schema.schemas.python.type.type_analysis import TypeAnalysis
-from gyomu_schema.schemas.python.types import DeclarationIdentity, PythonPath
+from gyomu_schema.schemas.python.types import (
+    DeclarationId,
+    DeclarationIdentity,
+    PythonPath,
+)
 from gyomu_schema.schemas.testing.helper import HelperFileInventory, HelperInventoryItem
 
 from gyomu_test.helper.inventory.naming import _build_class_name_from_helper_name
@@ -31,6 +35,14 @@ def read_function_code(
     return "".join(
         file_inventory.source_lines[location.start_line - 1 : location.end_line]
     )
+
+
+def _callable_identity_to_function_code(identity: DeclarationIdentity) -> str:
+    if identity.declaration_id == DeclarationId("."):
+        return identity.get_symbol_name()
+    else:
+        remaining = identity.declaration_id.replace(".::", ".").replace("::", ".")
+        return identity.get_symbol_name() + remaining
 
 
 def _convert_to_code(parameter: Parameter, parameter_type: TypeAnalysis | None) -> str:
@@ -84,7 +96,7 @@ def _convert_to_code(parameter: Parameter, parameter_type: TypeAnalysis | None) 
             args_str = kwargs
         else:
             args_str = f"{args}, {kwargs}"
-        return f"{parameter.callable_identity.get_symbol_name()}({args_str})"
+        return f"{_callable_identity_to_function_code(parameter.callable_identity)}({args_str})"
 
     if isinstance(parameter, NameParameter):
         return parameter.name

@@ -23,7 +23,7 @@
           "parameter": {
             "kind": "call",
             "callable_identity": {
-              "symbol_id": "gyomu_schema.schemas.types::FullPath",
+              "symbol_id": "gyomu_schema.schemas.types::ProjectRelativePath",
               "declaration_id": "."
             },
             "args": [

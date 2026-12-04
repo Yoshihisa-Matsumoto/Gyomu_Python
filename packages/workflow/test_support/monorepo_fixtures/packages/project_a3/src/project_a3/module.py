@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Literal, Self
 
 from gyomu_schema.schemas.types import FullPath
@@ -32,3 +33,8 @@ class CsvIoOptions:
 
     filter_raw: Callable[[dict[str, str]], bool] | None = None
     """Optional callback to filter raw dictionary rows."""
+
+
+class FileSnapshot(BaseModel):
+    raw_hash: str
+    modified_at: datetime

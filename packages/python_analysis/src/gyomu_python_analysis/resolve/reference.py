@@ -39,7 +39,7 @@ BUILTIN_DECLARATION_IDENTITIES: dict[str, DeclarationIdentity] = {
 
 
 def resolve_declaration_identity(
-    reference_name: str, module: ModuleAnalysis
+    reference_name: str, module: ModuleAnalysis, internal_attribute: str | None = None
 ) -> DeclarationIdentity | None:
     target_reference = resolve_reference(reference_name, module)
     if target_reference is None:
@@ -49,10 +49,16 @@ def resolve_declaration_identity(
     if symbol_id is None:
         return None
 
-    return DeclarationIdentity(
-        symbol_id=symbol_id,
-        declaration_id=DeclarationId("."),
-    )
+    if internal_attribute is None:
+        return DeclarationIdentity(
+            symbol_id=symbol_id,
+            declaration_id=DeclarationId("."),
+        )
+    else:
+        return DeclarationIdentity(
+            symbol_id=symbol_id,
+            declaration_id=DeclarationId(f".::{internal_attribute}"),
+        )
 
 
 def resolve_reference(
