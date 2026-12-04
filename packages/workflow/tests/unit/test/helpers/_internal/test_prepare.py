@@ -9,8 +9,8 @@ from pytest import MonkeyPatch
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
+    build_workspace_context,
     create_project_context,
-    create_workspace_context,
     create_workspace_root,
 )
 from packages.schema.test_support.helpers import (
@@ -32,7 +32,7 @@ class TestPrepareHelperFileForUpdate:
         helper_file_path.write_text(original_content, encoding="utf-8")
 
         project_context = create_project_context(project_root)
-        workspace_context = create_workspace_context(
+        workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(tmp_path)),
         )
 
@@ -61,7 +61,7 @@ class TestPrepareHelperFileForUpdate:
         helper_file_path = project_root / "test_support" / "helpers.py"
 
         project_context = create_project_context(project_root)
-        workspace_context = create_workspace_context(
+        workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(tmp_path)),
         )
 
@@ -91,7 +91,7 @@ class TestPrepareHelperFileForUpdate:
         helper_file_path = project_root / "test_support" / "helpers.py"
 
         project_context = create_project_context(project_root)
-        workspace_context = create_workspace_context(
+        workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(tmp_path)),
         )
         error = create_gyomu_error()
@@ -128,7 +128,7 @@ class TestPrepareHelperFileForUpdate:
         helper_file_path = project_root / "test_support" / "helpers.py"
 
         project_context = create_project_context(project_root)
-        workspace_context = create_workspace_context(
+        workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(tmp_path)),
         )
         error = create_gyomu_error()
@@ -171,7 +171,7 @@ class TestPrepareHelperFileForUpdate:
         )
 
         project_context = create_project_context(project_root)
-        workspace_context = create_workspace_context(
+        workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(tmp_path)),
         )
         error = create_gyomu_error()

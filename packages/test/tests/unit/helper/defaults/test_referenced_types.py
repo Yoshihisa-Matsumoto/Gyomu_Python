@@ -8,10 +8,10 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
+    build_workspace_context,
     create_package_type,
     create_resolve_error,
     create_symbol_type,
-    create_workspace_context,
 )
 from packages.schema.test_support.helpers import (
     create_argument,
@@ -66,7 +66,7 @@ class TestAggregateReferencedTypes:
         parameter = create_name_parameter()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         result = aggregate_referenced_types(
             parameter=parameter,
@@ -84,7 +84,7 @@ class TestAggregateReferencedTypes:
         parameter = create_call_parameter()
         symbol_type = create_symbol_type()
         package_type = create_package_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -111,7 +111,7 @@ class TestAggregateReferencedTypes:
         mocker: MockerFixture,
     ) -> None:
         parameter = create_call_parameter()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -138,7 +138,7 @@ class TestAggregateReferencedTypes:
         call_parameter = create_call_parameter()
         parameter = create_attribute_parameter(value=call_parameter)
         symbol_type = create_symbol_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -165,7 +165,7 @@ class TestAggregateReferencedTypes:
         parameter = create_call_parameter(args=(arg_parameter,))
         callable_type = create_symbol_type()
         arg_type = create_package_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -194,7 +194,7 @@ class TestAggregateReferencedTypes:
         )
         callable_type = create_symbol_type()
         kwarg_type = create_package_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -224,7 +224,7 @@ class TestAggregateReferencedTypes:
         )
         key_type = create_symbol_type()
         value_type = create_package_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -252,7 +252,7 @@ class TestAggregateReferencedTypes:
         parameter = create_tuple_parameter(elements=(first_element, second_element))
         first_type = create_symbol_type()
         second_type = create_package_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -280,7 +280,7 @@ class TestAggregateReferencedTypes:
         parameter = create_list_parameter(elements=(first_element, second_element))
         first_type = create_symbol_type()
         second_type = create_package_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -306,7 +306,7 @@ class TestAggregateReferencedTypes:
         body_parameter = create_call_parameter()
         parameter = create_lambda_parameter(body=body_parameter)
         symbol_type = create_symbol_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -337,7 +337,7 @@ class TestAggregateReferencedTypes:
             ),
         )
         symbol_type = create_symbol_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -368,7 +368,7 @@ class TestAggregateReferencedTypes:
             ),
         )
         symbol_type = create_symbol_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -399,7 +399,7 @@ class TestAggregateReferencedTypes:
             ),
         )
         symbol_type = create_symbol_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -430,7 +430,7 @@ class TestAggregateReferencedTypes:
             ),
         )
         symbol_type = create_symbol_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -461,7 +461,7 @@ class TestAggregateReferencedTypes:
             ),
         )
         symbol_type = create_symbol_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -492,7 +492,7 @@ class TestAggregateReferencedTypes:
             ),
         )
         symbol_type = create_symbol_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -520,7 +520,7 @@ class TestAggregateReferencedTypes:
             ),
         )
         symbol_type = create_symbol_type()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         resolve_identity = mocker.patch(
             "gyomu_test.helper.defaults.referenced_types.resolve_identity",
@@ -548,7 +548,7 @@ class TestAggregateReferencedTypes:
             body=body,
             args=create_arguments(),
         )
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -574,7 +574,7 @@ class TestAggregateReferencedTypes:
     ) -> None:
         arg_parameter = create_call_parameter()
         parameter = create_call_parameter(args=(arg_parameter,))
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -605,7 +605,7 @@ class TestAggregateReferencedTypes:
         parameter = create_call_parameter(
             kwargs=(create_keyword_argument(value=kwarg_parameter),),
         )
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -634,7 +634,7 @@ class TestAggregateReferencedTypes:
     ) -> None:
         value = create_call_parameter()
         parameter = create_attribute_parameter(value=value)
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -663,7 +663,7 @@ class TestAggregateReferencedTypes:
         parameter = create_dict_parameter(
             entries=(create_dict_entry(key=key, value=value),),
         )
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -692,7 +692,7 @@ class TestAggregateReferencedTypes:
         parameter = create_dict_parameter(
             entries=(create_dict_entry(key=key, value=value),),
         )
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -718,7 +718,7 @@ class TestAggregateReferencedTypes:
     ) -> None:
         element = create_call_parameter()
         parameter = create_tuple_parameter(elements=(element,))
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -744,7 +744,7 @@ class TestAggregateReferencedTypes:
     ) -> None:
         element = create_call_parameter()
         parameter = create_list_parameter(elements=(element,))
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -775,7 +775,7 @@ class TestAggregateReferencedTypes:
                 posonlyargs=(create_argument(annotation=annotation),),
             ),
         )
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -806,7 +806,7 @@ class TestAggregateReferencedTypes:
                 args=(create_argument(annotation=annotation),),
             ),
         )
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -837,7 +837,7 @@ class TestAggregateReferencedTypes:
                 vararg=create_argument(annotation=annotation),
             ),
         )
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -868,7 +868,7 @@ class TestAggregateReferencedTypes:
                 kwonlyargs=(create_argument(annotation=annotation),),
             ),
         )
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -899,7 +899,7 @@ class TestAggregateReferencedTypes:
                 kwarg=create_argument(annotation=annotation),
             ),
         )
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -930,7 +930,7 @@ class TestAggregateReferencedTypes:
                 kw_defaults=(default,),
             ),
         )
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()
@@ -961,7 +961,7 @@ class TestAggregateReferencedTypes:
                 defaults=(default,),
             ),
         )
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         existing = create_symbol_type()
         referenced_types: list[ReferencedType] = [existing]
         resolve_error = create_resolve_error()

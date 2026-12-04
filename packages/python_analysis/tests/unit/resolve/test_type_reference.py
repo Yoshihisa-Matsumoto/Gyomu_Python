@@ -28,8 +28,8 @@ from returns.result import Failure, Success
 from packages.python_analysis.test_support.helpers import (
     AnalysisTestBase,
     BaseContext,
+    build_workspace_context,
     create_resolve_error,
-    create_workspace_context,
 )
 from packages.schema.test_support.helpers import (
     STRUCTURE_FACTORIES,
@@ -161,7 +161,7 @@ class TestResolveIdentity:
         mocker: MockerFixture,
     ) -> None:
         identity = simple_create_declaration_identity()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         expected_error = create_resolve_error()
 
         resolve_workspace_symbol_analysis = mocker.patch(
@@ -185,7 +185,7 @@ class TestResolveIdentity:
         mocker: MockerFixture,
     ) -> None:
         identity = simple_create_declaration_identity()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
 
         mocker.patch(
             "gyomu_python_analysis.resolve.type_reference.resolve_workspace_symbol_analysis",
@@ -204,7 +204,7 @@ class TestResolveIdentity:
         mocker: MockerFixture,
     ) -> None:
         identity = simple_create_declaration_identity()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         file_analysis_context = mocker.Mock(spec=FileAnalysisContext)
         symbol = mocker.Mock(spec=SymbolAnalysis)
 

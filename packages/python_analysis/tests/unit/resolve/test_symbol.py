@@ -18,8 +18,8 @@ from gyomu_schema.schemas.python.types import (
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
+    build_workspace_context,
     create_project_context,
-    create_workspace_context,
 )
 from packages.schema.test_support.helpers import (
     create_class_analysis,
@@ -55,7 +55,7 @@ def project_context() -> ProjectContext:
 
 @pytest.fixture
 def workspace_context() -> WorkspaceContext:
-    return create_workspace_context()
+    return build_workspace_context()
 
 
 class TestResolveWorkspaceSymbolAnalysis:

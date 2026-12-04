@@ -19,8 +19,8 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
+    build_workspace_context,
     create_project_context,
-    create_workspace_context,
     create_workspace_project,
     create_workspace_root,
 )
@@ -621,7 +621,7 @@ class TestUpdateHelperInventories:
         self,
         mocker: MockerFixture,
     ) -> None:
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
         project_context = create_project_context()
         reconcile_result = create_helper_reconcile_result()
@@ -659,7 +659,7 @@ class TestUpdateHelperInventories:
         self,
         mocker: MockerFixture,
     ) -> None:
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
         project_context = create_project_context()
         reconcile_result = create_helper_reconcile_result(
@@ -707,7 +707,7 @@ class TestUpdateHelperInventories:
         self,
         mocker: MockerFixture,
     ) -> None:
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
         project_context = create_project_context()
         reconcile_result = create_helper_reconcile_result(
@@ -746,7 +746,7 @@ class TestUpdateHelperInventories:
         self,
         mocker: MockerFixture,
     ) -> None:
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
 
         error = create_gyomu_error("reconcile failed")
@@ -787,7 +787,7 @@ class TestUpdateHelperInventories:
         mocker: MockerFixture,
     ) -> None:
         # Arrange
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
         project_context = create_project_context()
         delete_candidate = create_existing_helper_inventory_item()
@@ -832,7 +832,7 @@ class TestUpdateHelperInventories:
         mocker: MockerFixture,
     ) -> None:
         # Arrange
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
         project_context = create_project_context()
         update_item = create_helper_update()
@@ -883,7 +883,7 @@ class TestUpdateHelperInventories:
         mocker: MockerFixture,
     ) -> None:
         # Arrange
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
         project_context = create_project_context()
         reconcile_result = create_helper_reconcile_result(
@@ -924,7 +924,7 @@ class TestUpdateHelperInventories:
         mocker: MockerFixture,
     ) -> None:
         # Arrange
-        workspace_context = create_workspace_context(
+        workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
         workspace_project_context = create_workspace_project()
@@ -966,7 +966,7 @@ class TestUpdateHelperInventories:
         mocker: MockerFixture,
     ) -> None:
         # Arrange
-        workspace_context = create_workspace_context(
+        workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
         workspace_project_context = create_workspace_project()
@@ -1016,7 +1016,7 @@ class TestUpdateHelperInventoryItem:
     ) -> None:
         # Arrange
         item = create_helper_update()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         project_context = create_project_context()
         config_manager = Mock()
         interaction = Mock()
@@ -1059,7 +1059,7 @@ class TestUpdateHelperInventoryItem:
         mocker: MockerFixture,
     ) -> None:
         item = create_helper_update()
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         project_context = create_project_context()
         config_manager = Mock()
         interaction = Mock()
@@ -1105,7 +1105,7 @@ class TestUpdateHelperInventory:
         first_item = create_helper_update()
         second_item = create_helper_update()
         update = (first_item, second_item)
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         project_context = create_project_context()
         config_manager = Mock()
         interaction = Mock()
@@ -1144,7 +1144,7 @@ class TestUpdateHelperInventory:
         first_item = create_helper_update()
         second_item = create_helper_update()
         update = (first_item, second_item)
-        workspace_context = create_workspace_context()
+        workspace_context = build_workspace_context()
         project_context = create_project_context()
         config_manager = Mock()
         interaction = Mock()
@@ -1194,7 +1194,7 @@ class TestUpdateHelperInventory:
         # Act
         result = _update_helper_inventory(
             update=(),
-            workspace_context=create_workspace_context(),
+            workspace_context=build_workspace_context(),
             project_context=create_project_context(),
             config_manager=Mock(),
             interaction=Mock(),

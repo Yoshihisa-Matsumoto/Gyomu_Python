@@ -155,7 +155,7 @@ def create_workspace_root(
     return WorkspaceRoot(path=path, kind=kind)
 
 
-def create_workspace_context(
+def build_workspace_context(
     workspace_root: WorkspaceRoot = create_workspace_root(),
     config: PyProjectConfig = create_py_project_config(),
     projects: tuple[WorkspaceProject, ...] = (create_workspace_project(),),
