@@ -14,7 +14,7 @@ from gyomu_schema.schemas.python.visibility import Visibility
 from packages.concept.test_support.helpers import _create_directory_project_context
 from packages.schema.test_support.helpers import (
     build_file_analysis_context,
-    create_docstring,
+    create_docstring_analysis,
     create_import_dependency_analysis,
     create_pydantic_field_analysis,
     create_source_location,
@@ -66,7 +66,7 @@ class TestBuildFileSummary:
             indent=0,
             location=create_source_location(),
             name="public_value",
-            docstring=create_docstring(summary="Public value."),
+            docstring=create_docstring_analysis(summary="Public value."),
         )
         file_context = build_file_analysis_context(symbol=symbol)
 

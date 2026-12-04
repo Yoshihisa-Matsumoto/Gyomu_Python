@@ -1,11 +1,40 @@
 import ast
+from collections.abc import Mapping
 from dataclasses import dataclass
 from difflib import unified_diff
 from pathlib import Path
+from typing import Literal
 
 from griffe import Attribute, Class, Function, TypeAlias
-from gyomu_docstring.update.docstring.file_update_plan import FileUpdatePlanEntry
+from gyomu_ai_compiler.pipelines.docstring_update.schema.ai_plan import (
+    ParamActionValue,
+    RaiseActionValue,
+    ReturnActionValue,
+)
+from gyomu_docstring.error.update import UpdateError, UpdatePhase
+from gyomu_docstring.update.docstring.file_update_plan import (
+    FileUpdatePlan,
+    FileUpdatePlanEntry,
+)
+from gyomu_docstring.update.docstring.line import (
+    DocstringBlank,
+    DocstringSectionItem,
+    DocstringText,
+)
+from gyomu_docstring.update.docstring.merge_plan import (
+    ConflictType,
+    MergeAction,
+    MergeConflict,
+    MergeDeleteAction,
+    MergePlan,
+    MergePlans,
+    MergePreserveAction,
+    ParamMergePlan,
+    RaiseMergePlan,
+)
 from gyomu_docstring.update.docstring.rendered_symbol import RenderedSymbolDocstring
+from gyomu_docstring.update.docstring.updated_docstring import UpdatedDocstring
+from gyomu_docstring.update.internal.validate import InvalidResult, ValidResult
 from gyomu_infra.logger import logger
 from gyomu_python_analysis.analysis.analyzers.ast.symbol import (
     AstTargetSymbolType,
@@ -25,8 +54,10 @@ from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_schema.schemas.python.class_analysis import (
     ClassAnalysis,
 )
+from gyomu_schema.schemas.python.docstring import DocstringAnalysis
 from gyomu_schema.schemas.python.function_analysis import FunctionAnalysis
 from gyomu_schema.schemas.python.import_analysis import ImportAnalysis
+from gyomu_schema.schemas.python.location import SourceLocation
 from gyomu_schema.schemas.python.module import ModuleAnalysis
 from gyomu_schema.schemas.python.symbol import SymbolAnalysis
 from gyomu_schema.schemas.python.type_alias import TypeAliasAnalysis
@@ -41,7 +72,11 @@ from gyomu_schema.schemas.python.variable import VariableAnalysis
 from gyomu_schema.schemas.types import FullPath
 from returns.result import Failure
 
-from packages.schema.test_support.helpers import create_source_location
+from packages.schema.test_support.helpers import (
+    create_declaration_identity,
+    create_docstring_analysis,
+    create_source_location,
+)
 
 FIXTURES_ROOT = FullPath(Path(__file__).parent / "fixtures")
 
@@ -532,3 +567,177 @@ class AnalysisTestBase:
         source_file_context = result.unwrap()
 
         return BaseContext(project=context, source=source_file_context)
+
+
+def create_updated_docstring(
+    identity: DeclarationIdentity = create_declaration_identity(),
+    docstring: DocstringAnalysis = create_docstring_analysis(),
+) -> UpdatedDocstring:
+    return UpdatedDocstring(
+        identity=identity,
+        docstring=docstring,
+    )
+
+
+def create_file_update_plan_entry(
+    identity: DeclarationIdentity = create_declaration_identity(),
+    location: SourceLocation = create_source_location(),
+    new_text: str = "test",
+) -> FileUpdatePlanEntry:
+    return FileUpdatePlanEntry(
+        identity=identity,
+        location=location,
+        new_text=new_text,
+    )
+
+
+def create_file_update_plan(
+    items: tuple[FileUpdatePlanEntry, ...] = (),
+) -> FileUpdatePlan:
+    return FileUpdatePlan(
+        items=items,
+    )
+
+
+def create_rendered_symbol_docstring(
+    identity: DeclarationIdentity = create_declaration_identity(),
+    docstring: str | None = "test",
+    location: SourceLocation = create_source_location(),
+) -> RenderedSymbolDocstring:
+    return RenderedSymbolDocstring(
+        identity=identity,
+        docstring=docstring,
+        location=location,
+    )
+
+
+def create_update_error(
+    message: str = "test",
+    file_path: PythonPath = PythonPath("test::Test"),
+    phase: UpdatePhase = "update",
+    identity: DeclarationIdentity | None = create_declaration_identity(),
+    details: Mapping[str, object] | None = None,
+) -> UpdateError:
+    return UpdateError(
+        message=message,
+        file_path=file_path,
+        phase=phase,
+        identity=identity,
+        details=details,
+    )
+
+
+def create_valid_result() -> ValidResult:
+    return ValidResult()
+
+
+def create_invalid_result(
+    diff: tuple[DeclarationIdentity, ...] = (),
+) -> InvalidResult:
+    return InvalidResult(
+        diff=diff,
+    )
+
+
+def create_docstring_text(
+    text: str = "test",
+    type: Literal["text"] = "text",
+) -> DocstringText:
+    return DocstringText(
+        text=text,
+        type=type,
+    )
+
+
+def create_docstring_blank(
+    type: Literal["blank"] = "blank",
+) -> DocstringBlank:
+    return DocstringBlank(
+        type=type,
+    )
+
+
+def create_docstring_section_item(
+    text: str = "test",
+    type: Literal["section"] = "section",
+) -> DocstringSectionItem:
+    return DocstringSectionItem(
+        text=text,
+        type=type,
+    )
+
+
+def create_merge_delete_action(
+    type: Literal["delete"] = "delete",
+) -> MergeDeleteAction:
+    return MergeDeleteAction(
+        type=type,
+    )
+
+
+def create_merge_preserve_action(
+    type: Literal["preserve"] = "preserve",
+) -> MergePreserveAction:
+    return MergePreserveAction(
+        type=type,
+    )
+
+
+def create_raise_merge_plan(
+    exception_type: str = "test",
+    action: MergeAction[RaiseActionValue] = create_merge_preserve_action(),
+) -> RaiseMergePlan:
+    return RaiseMergePlan(
+        exception_type=exception_type,
+        action=action,
+    )
+
+
+def create_param_merge_plan(
+    name: str = "test",
+    sort_order: int = 1,
+    action: MergeAction[ParamActionValue] = create_merge_preserve_action(),
+) -> ParamMergePlan:
+    return ParamMergePlan(
+        name=name,
+        sort_order=sort_order,
+        action=action,
+    )
+
+
+def create_merge_conflict(
+    symbol: str = "test",
+    type: ConflictType = ConflictType.STRUCTURAL_MISMATCH,
+    message: str = "test",
+) -> MergeConflict:
+    return MergeConflict(
+        symbol=symbol,
+        type=type,
+        message=message,
+    )
+
+
+def create_merge_plan(
+    identity: DeclarationIdentity = create_declaration_identity(),
+    summary: MergeAction[str] = create_merge_preserve_action(),
+    description: MergeAction[str] | None = None,
+    params: tuple[ParamMergePlan, ...] = (),
+    returns: MergeAction[ReturnActionValue] | None = None,
+    raises: tuple[RaiseMergePlan, ...] = (),
+) -> MergePlan:
+    return MergePlan(
+        identity=identity,
+        summary=summary,
+        description=description,
+        params=params,
+        returns=returns,
+        raises=raises,
+    )
+
+
+def create_merge_plans(
+    plans: tuple[MergePlan, ...] = (),
+) -> MergePlans:
+    return MergePlans(
+        plans=plans,
+    )

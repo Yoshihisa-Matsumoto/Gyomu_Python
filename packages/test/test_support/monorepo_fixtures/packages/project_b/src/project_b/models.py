@@ -34,3 +34,12 @@ class GenericsModel[TypeA]:
 @dataclass(frozen=True)
 class FileConfigCacheKey:
     config_type: type[BaseModel]
+
+
+class MergeReplaceAction[T](BaseModel):
+    """Represents an action to replace a docstring element with a new value.
+
+    Defines a replacement action specifying a new value to apply.
+    """
+
+    value: T

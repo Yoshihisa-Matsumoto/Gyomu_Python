@@ -5,7 +5,7 @@ from packages.schema.test_support.helpers import (
     create_custom_list_section,
     create_custom_named_section_item,
     create_custom_section,
-    create_docstring,
+    create_docstring_analysis,
     create_example_section,
     create_gyomu_context_section,
     create_note_section,
@@ -21,7 +21,7 @@ class TestDocstringAnalysis:
     def test(self) -> None:
         _assert_json_round_trip(
             DocstringAnalysis,
-            create_docstring(
+            create_docstring_analysis(
                 sections=(
                     create_parameter_section(
                         items=(

@@ -582,7 +582,7 @@ def build_file_analysis_context(
     )
 
 
-def create_docstring(
+def create_docstring_analysis(
     summary: str | None = None,
     description: str | None = None,
     location: SourceLocation | None = None,

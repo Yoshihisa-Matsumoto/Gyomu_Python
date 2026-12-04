@@ -49,7 +49,7 @@ from packages.schema.test_support.helpers import (
     create_class_analysis,
     create_class_type_alias_analysis,
     create_class_variable_analysis,
-    create_docstring,
+    create_docstring_analysis,
     create_function_analysis,
     create_import_analysis,
     create_inner_class_analysis,
@@ -390,7 +390,7 @@ class TestBuildContextEntry:
         cls = create_class_analysis(
             indent=0, location=create_source_location(), bases=tuple()
         )
-        docstring = create_docstring(
+        docstring = create_docstring_analysis(
             summary="Do something.",
         )
         member = create_method_analysis(
@@ -503,7 +503,7 @@ class TestBuildDocstringDeclarationContext:
             indent=0,
             location=create_source_location(start_offset=0, end_offset=len(source)),
             name="foo",
-            docstring=create_docstring(
+            docstring=create_docstring_analysis(
                 summary="Do something.",
             ),
             dependencies=(

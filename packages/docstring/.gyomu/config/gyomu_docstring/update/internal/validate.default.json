@@ -1,0 +1,20 @@
+{
+  "models": [
+    {
+      "symbol_name": "ValidResult",
+      "parameters": []
+    },
+    {
+      "symbol_name": "InvalidResult",
+      "parameters": [
+        {
+          "name": "diff",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

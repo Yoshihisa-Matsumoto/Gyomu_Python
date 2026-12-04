@@ -1,0 +1,32 @@
+{
+  "models_per_module_path": {
+    "gyomu_docstring.error.update": {
+      "symbols": [
+        {
+          "symbol_name": "UpdatePhase",
+          "parameter": {
+            "kind": "literal",
+            "value": "update"
+          }
+        }
+      ]
+    },
+    "gyomu_docstring.update.docstring.merge_plan": {
+      "symbols": [
+        {
+          "symbol_name": "ConflictType",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ConflictType",
+              "symbol_id": "gyomu_docstring.update.docstring.merge_plan::ConflictType"
+            },
+            "attribute": "STRUCTURAL_MISMATCH"
+          }
+        }
+      ]
+    }
+  },
+  "primitives_per_type": {}
+}

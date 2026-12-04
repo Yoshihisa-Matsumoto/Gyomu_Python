@@ -44,6 +44,23 @@
             ],
             "kwargs": []
           }
+        },
+        {
+          "symbol_name": "PythonPath",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::PythonPath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test::Test"
+              }
+            ],
+            "kwargs": []
+          }
         }
       ]
     }

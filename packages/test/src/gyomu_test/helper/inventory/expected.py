@@ -114,13 +114,15 @@ def get_model_kind(
         ):
             return Success(None)
 
-    if is_dataclass_class(cls, module):
-        scope_result = _is_scope_of_helper(cls, module, project_context, workspace)
-        if isinstance(scope_result, Failure):
-            return scope_result
-        if scope_result.unwrap():
-            return Success(TargetClassKind.DATACLASS)
+    scope_result = _is_scope_of_helper(cls, module, project_context, workspace)
+    if isinstance(scope_result, Failure):
+        return scope_result
+    if not scope_result.unwrap():
         return Success(None)
+
+    if is_dataclass_class(cls, module):
+        return Success(TargetClassKind.DATACLASS)
+
     pydantic_result = inherits_from_pydantic_basemodel(cls, module, workspace)
     if isinstance(pydantic_result, Failure):
         return pydantic_result
