@@ -248,10 +248,7 @@ def create_temp_file(
     """
     suffix: str | None = None
     if extension is not None:
-        if "." not in extension:
-            suffix = "." + extension
-        else:
-            suffix = extension
+        suffix = "." + extension if "." not in extension else extension
     try:
         with tempfile.NamedTemporaryFile(
             delete=False, dir=temporary_directory, suffix=suffix

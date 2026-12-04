@@ -1,4 +1,5 @@
 from collections.abc import Mapping, Sequence
+from datetime import datetime
 from pathlib import Path
 from typing import Literal
 
@@ -108,12 +109,15 @@ from gyomu_schema.schemas.python.type_alias import TypeAliasAnalysis
 from gyomu_schema.schemas.python.types import (
     DeclarationId,
     DeclarationIdentity,
+    ProjectRelativePath,
     PythonPath,
     SourceRelativePath,
     SymbolId,
+    WorkspaceRelativePath,
 )
 from gyomu_schema.schemas.python.variable import VariableAnalysis
 from gyomu_schema.schemas.python.visibility import Visibility
+from gyomu_schema.schemas.snapshot.types import FileSnapshot, ProjectSnapshot
 from gyomu_schema.schemas.types import FullPath
 
 FIXTURES_ROOT = FullPath(Path(__file__).parent / "fixtures")
@@ -952,6 +956,29 @@ def create_conversation_schema(
     request: MessageSchema | None = None,
 ) -> ConversationSchema:
     return ConversationSchema(system=system, messages=messages, request=request)
+
+
+def create_file_snapshot(
+    project_relative_path: ProjectRelativePath = ProjectRelativePath(
+        Path("src/test.py")
+    ),
+    raw_hash: str = "ABCDEF",
+    modified_at: datetime = datetime.now(),
+) -> FileSnapshot:
+    return FileSnapshot(
+        project_relative_path=project_relative_path,
+        raw_hash=raw_hash,
+        modified_at=modified_at,
+    )
+
+
+def create_project_snapshot(
+    project_root: WorkspaceRelativePath = WorkspaceRelativePath(
+        Path("packages/temp_project")
+    ),
+    files: tuple[FileSnapshot, ...] = (),
+) -> ProjectSnapshot:
+    return ProjectSnapshot(project_root=project_root, files=files)
 
 
 STRUCTURE_FACTORIES: dict[type, StructureAnalysis] = {

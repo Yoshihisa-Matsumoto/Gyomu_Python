@@ -2,14 +2,13 @@ from datetime import date
 from uuid import uuid4
 
 import pytest
-from returns.result import Success
-from sqlalchemy import Engine, delete
-from sqlalchemy.orm import Session
-
 from gyomu_infra.db.model.generated.models import GyomuMarketHoliday
 from gyomu_infra.db.repository.sqlalchemy_market_holiday import (
     SqlAlchemyMarketHolidayRepository,
 )
+from returns.result import Success
+from sqlalchemy import Engine, delete
+from sqlalchemy.orm import Session
 
 pytestmark = pytest.mark.integration
 

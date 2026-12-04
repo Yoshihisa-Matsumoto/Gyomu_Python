@@ -361,7 +361,7 @@ class Zip:
 
         if (
             info.filename != entry.path
-            or info.CRC != entry.crc32
+            or entry.crc32 != info.CRC
             or info.file_size != entry.uncompressed_size
             or info.is_dir() != entry.is_directory
         ):

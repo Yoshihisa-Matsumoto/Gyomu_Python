@@ -38,6 +38,37 @@
           }
         }
       ]
+    },
+    {
+      "symbol_name": "RuffCheckResult",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": ""
+          }
+        },
+        {
+          "name": "diagnostics",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "skipped_reason",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
     }
   ]
 }

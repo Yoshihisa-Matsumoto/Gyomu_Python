@@ -91,6 +91,45 @@
           }
         }
       ]
+    },
+    {
+      "symbol_name": "PackageRoot",
+      "parameters": [
+        {
+          "name": "path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": ""
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "module_name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
     }
   ]
 }

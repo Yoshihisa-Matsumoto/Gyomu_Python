@@ -1,10 +1,9 @@
 from pathlib import Path
 
+from gyomu_infra.config.loader import ConfigLoader
 from gyomu_schema.config.config_loader_option import EnvironmentLoaderOption
 from gyomu_schema.logger.config import LoggerConfig, LogLevel
 from returns.result import Failure, Success
-
-from gyomu_infra.config.loader import ConfigLoader
 
 
 class TestConfigLoaderLoggerConfig:

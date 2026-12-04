@@ -1,13 +1,12 @@
 from types import TracebackType
 from unittest.mock import MagicMock
 
-from returns.result import Failure, Success
-from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
-
 from gyomu_infra.db.transaction.sqlalchemy_transaction_manager import (
     SqlAlchemyTransactionManager,
 )
+from returns.result import Failure, Success
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
 
 class TestSqlAlchemyTransactionManager_Init:

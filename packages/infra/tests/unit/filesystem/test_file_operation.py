@@ -2,10 +2,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+from gyomu_infra.filesystem.file_operation import FileOperation
 from gyomu_schema.error.timeout import GyomuTimeoutError
 from returns.result import Failure, Success
-
-from gyomu_infra.filesystem.file_operation import FileOperation
 
 
 class TestFileOperationCanAccess:

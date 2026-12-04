@@ -2,9 +2,8 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from gyomu_schema.error.config import ConfigError
-
 from gyomu_infra.logger.factory import LoggerFactory
+from gyomu_schema.error.config import ConfigError
 
 
 class TestLoggerFactory:

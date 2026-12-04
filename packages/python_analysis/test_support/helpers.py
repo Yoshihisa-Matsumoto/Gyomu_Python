@@ -1,7 +1,6 @@
 import ast
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import datetime
 from pathlib import Path
 from typing import Any, assert_never
 
@@ -177,18 +176,6 @@ def create_monorepo_context() -> ProjectContext:
         project_root=MONOREPO_FIXTURES_ROOT / "packages" / "project_a",
         source_root=ProjectRelativePath(Path("src")),
     ).unwrap()
-
-
-def create_file_snapshot(
-    project_relative_path: ProjectRelativePath,
-    raw_hash: str = "ABCDE",
-    modified_at: datetime = datetime.now(),  # noqa: B008
-) -> FileSnapshot:
-    return FileSnapshot(
-        project_relative_path=project_relative_path,
-        raw_hash=raw_hash,
-        modified_at=modified_at,
-    )
 
 
 def create_file_added(current: FileSnapshot) -> FileAdded:

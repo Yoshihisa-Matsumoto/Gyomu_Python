@@ -26,9 +26,9 @@ from gyomu_workflow.snapshot.checkpoint import (
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
-    create_file_snapshot,
     create_project_snapshot,
 )
+from packages.schema.test_support.helpers import create_file_snapshot
 from packages.workflow.test_support.helpers import (
     create_checkpoint,
     create_fingerprints,

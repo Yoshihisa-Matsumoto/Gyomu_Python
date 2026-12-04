@@ -10,6 +10,38 @@
           }
         }
       ]
+    },
+    "gyomu_python_analysis.project.context": {
+      "symbols": [
+        {
+          "symbol_name": "ProjectContext",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::create_project_context",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    "gyomu_python_analysis.project.workspace": {
+      "symbols": [
+        {
+          "symbol_name": "_FileAnalysisCache",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_python_analysis.project.workspace::_FileAnalysisCache",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
     }
   },
   "primitives_per_type": {}

@@ -1,7 +1,5 @@
 from io import StringIO
 
-from gyomu_schema.error.io import GyomuIoError
-
 from gyomu_infra.csv.csv_options import (
     CsvHeaderField,
     CsvHeaderMode,
@@ -10,6 +8,7 @@ from gyomu_infra.csv.csv_options import (
     CsvReadOptions,
 )
 from gyomu_infra.csv.csv_reader import CsvRawReader
+from gyomu_schema.error.io import GyomuIoError
 
 
 class TestCsvRawReader:

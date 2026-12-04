@@ -110,6 +110,95 @@
           }
         }
       ]
+    },
+    {
+      "symbol_name": "PackageType",
+      "parameters": [
+        {
+          "name": "symbol_id",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::SymbolId",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test::Test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PrimitiveType",
+      "parameters": [
+        {
+          "name": "primitive_type",
+          "value": {
+            "kind": "literal",
+            "value": "str"
+          }
+        },
+        {
+          "name": "parameter_name",
+          "value": {
+            "kind": "literal",
+            "value": "parameter"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SymbolType",
+      "parameters": [
+        {
+          "name": "symbol",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_class_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "context",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_file_analysis_context",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "LiteralValueType",
+      "parameters": [
+        {
+          "name": "value",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "parameter_name",
+          "value": {
+            "kind": "literal",
+            "value": "parameter"
+          }
+        }
+      ]
     }
   ]
 }

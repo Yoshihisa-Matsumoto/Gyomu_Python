@@ -96,7 +96,10 @@ def _convert_to_code(parameter: Parameter, parameter_type: TypeAnalysis | None) 
             args_str = kwargs
         else:
             args_str = f"{args}, {kwargs}"
-        return f"{_callable_identity_to_function_code(parameter.callable_identity)}({args_str})"
+        return (
+            f"{_callable_identity_to_function_code(parameter.callable_identity)}"
+            f"({args_str})"
+        )
 
     if isinstance(parameter, NameParameter):
         return parameter.name

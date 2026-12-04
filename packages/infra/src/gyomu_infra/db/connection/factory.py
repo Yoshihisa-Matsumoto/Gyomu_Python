@@ -47,4 +47,4 @@ class DbConnectionFactory:
                 context="DbConnectionFactory.create_engine",
                 source="env",
                 phase="validate",
-            ).chain(error)
+            ).chain(error) from error

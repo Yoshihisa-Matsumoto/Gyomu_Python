@@ -3,11 +3,10 @@ import os
 from pathlib import Path
 from subprocess import CompletedProcess, Popen
 
-from returns.result import Failure, Success
-
 from gyomu_infra.process.error import ProcessError
 from gyomu_infra.process.executor import execute, execute_background
 from gyomu_infra.process.model import ProcessHandle, ProcessResult
+from returns.result import Failure, Success
 
 
 class TestExecute:
