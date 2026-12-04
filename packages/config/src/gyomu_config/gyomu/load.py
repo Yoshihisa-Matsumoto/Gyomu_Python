@@ -1,12 +1,13 @@
 import json
 from pathlib import Path
 
-from gyomu_config.gyomu.path import resolve_gyomu_config_path
 from gyomu_infra.filesystem.file_io import read_json_data
 from gyomu_schema.error.config import ConfigError
 from gyomu_schema.utility.serialization import validate_json
 from pydantic import BaseModel
 from returns.result import Failure, Result, Success
+
+from gyomu_config.gyomu.path import resolve_gyomu_config_path
 
 
 def load_gyomu_config_section[R: BaseModel](

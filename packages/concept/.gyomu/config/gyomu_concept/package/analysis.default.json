@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "symbol_name": "AggregateFileAndDirectories",
+      "parameters": [
+        {
+          "name": "files",
+          "value": {
+            "kind": "dict",
+            "entries": []
+          }
+        },
+        {
+          "name": "dirs",
+          "value": {
+            "kind": "dict",
+            "entries": []
+          }
+        }
+      ]
+    }
+  ]
+}

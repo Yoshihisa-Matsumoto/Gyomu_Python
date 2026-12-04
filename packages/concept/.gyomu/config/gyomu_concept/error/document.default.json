@@ -1,0 +1,49 @@
+{
+  "models": [
+    {
+      "symbol_name": "DocumentBuilderError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "phase",
+          "value": {
+            "kind": "literal",
+            "value": "context-build"
+          }
+        },
+        {
+          "name": "package_name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "file_path",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "section_id",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

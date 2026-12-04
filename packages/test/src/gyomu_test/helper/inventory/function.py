@@ -17,6 +17,7 @@ from gyomu_schema.schemas.config.test.model_defaults import (
     TupleParameter,
 )
 from gyomu_schema.schemas.python.location import SourceLocation
+from gyomu_schema.schemas.python.type.type_analysis import TypeAnalysis
 from gyomu_schema.schemas.python.types import DeclarationIdentity, PythonPath
 from gyomu_schema.schemas.testing.helper import HelperFileInventory, HelperInventoryItem
 
@@ -32,40 +33,47 @@ def read_function_code(
     )
 
 
-def _convert_to_code(parameter: Parameter) -> str:
+def _convert_to_code(parameter: Parameter, parameter_type: TypeAnalysis | None) -> str:
     if isinstance(parameter, LiteralParameter):
-        return _convert_literal_to_code(parameter.value)
+        return _convert_literal_to_code(parameter.value, parameter_type)
 
     if isinstance(parameter, NoneParameter):
         return "None"
     if isinstance(parameter, AttributeParameter):
-        return f"{_convert_to_code(parameter.value)}.{parameter.attribute}"
+        return (
+            f"{_convert_to_code(parameter.value, parameter_type)}.{parameter.attribute}"
+        )
     if isinstance(parameter, TupleParameter):
         elements = ", ".join(
-            _convert_to_code(element) for element in parameter.elements
+            _convert_to_code(element, parameter_type) for element in parameter.elements
         )
         if not parameter.elements:
             return "()"
         return f"({elements},)"
     if isinstance(parameter, ListParameter):
         elements = ", ".join(
-            _convert_to_code(element) for element in parameter.elements
+            _convert_to_code(element, parameter_type) for element in parameter.elements
         )
         return f"[{elements}]"
     if isinstance(parameter, DictParameter):
         entries = ", ".join(
-            f"{_convert_to_code(entry.key)}: {_convert_to_code(entry.value)}"
+            (
+                f"{_convert_to_code(entry.key, parameter_type)}: "
+                f"{_convert_to_code(entry.value, parameter_type)}"
+            )
             for entry in parameter.entries
         )
         return f"{{{entries}}}"
     if isinstance(parameter, LambdaParameter):
         arguments = _convert_lambda_arguments(parameter.args)
-        body = _convert_to_code(parameter.body)
+        body = _convert_to_code(parameter.body, parameter_type)
         return f"lambda {arguments}: {body}"
     if isinstance(parameter, CallParameter):
-        args = ", ".join(_convert_to_code(arg) for arg in parameter.args)
+        args = ", ".join(
+            _convert_to_code(arg, parameter_type) for arg in parameter.args
+        )
         kwargs = ", ".join(
-            f"{kwarg.name} = {_convert_to_code(kwarg.value)}"
+            f"{kwarg.name} = {_convert_to_code(kwarg.value, parameter_type)}"
             for kwarg in parameter.kwargs
         )
         if args == "" and kwargs == "":
@@ -106,7 +114,7 @@ def _convert_lambda_arguments(arguments: Arguments) -> str:
         if default_index >= 0:
             parts.append(
                 f"{argument.arg} = "
-                f"{_convert_to_code(positional_defaults[default_index])}"
+                f"{_convert_to_code(positional_defaults[default_index], None)}"
             )
         else:
             parts.append(argument.arg)
@@ -126,7 +134,7 @@ def _convert_lambda_arguments(arguments: Arguments) -> str:
         if isinstance(default, NoneParameter):
             parts.append(argument.arg)
         else:
-            parts.append(f"{argument.arg} = {_convert_to_code(default)}")
+            parts.append(f"{argument.arg} = {_convert_to_code(default, None)}")
 
     # **kwargs
     if arguments.kwarg is not None:
@@ -142,18 +150,23 @@ def _convert_argument(argument: Argument) -> str:
 #     return repr(value)
 def _convert_literal_to_code(
     value: str | bytes | bool | int | float | complex | None,
+    parameter_type: TypeAnalysis | None,
 ) -> str:
+    if parameter_type and parameter_type.text == "bytes":
+        return "b" + json.dumps(value, ensure_ascii=False)
     if isinstance(value, str):
         return json.dumps(value, ensure_ascii=False)
 
     return repr(value)
 
 
-def _generate_function_parameter_default_code(default: Parameter | None) -> str:
+def _generate_function_parameter_default_code(
+    default: Parameter | None, parameter_type: TypeAnalysis
+) -> str:
     if default is None:
         return ""
     else:
-        return f" = {_convert_to_code(default)}"
+        return f" = {_convert_to_code(default, parameter_type)}"
 
 
 def generate_function_code(item: HelperInventoryItem) -> str:
@@ -168,7 +181,11 @@ def generate_function_code(item: HelperInventoryItem) -> str:
     parameters = ",\n".join(
         (
             f"    {parameter.name}: {dump_type(parameter.parameter_type, return_type)}"
-            f"{_generate_function_parameter_default_code(parameter.default)}"
+            f"{
+                _generate_function_parameter_default_code(
+                    parameter.default, parameter.parameter_type
+                )
+            }"
         )
         for parameter in item.parameters
     )

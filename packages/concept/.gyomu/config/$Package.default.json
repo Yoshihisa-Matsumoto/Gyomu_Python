@@ -1,0 +1,27 @@
+{
+  "models_per_module_path": {
+    "gyomu_concept.error.document": {
+      "symbols": [
+        {
+          "symbol_name": "DocumentBuildPhase",
+          "parameter": {
+            "kind": "literal",
+            "value": "context-build"
+          }
+        }
+      ]
+    },
+    "gyomu_concept.error.concept": {
+      "symbols": [
+        {
+          "symbol_name": "ConceptPhase",
+          "parameter": {
+            "kind": "literal",
+            "value": "concept-build"
+          }
+        }
+      ]
+    }
+  },
+  "primitives_per_type": {}
+}

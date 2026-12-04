@@ -1,0 +1,65 @@
+{
+  "models": [
+    {
+      "symbol_name": "ConceptError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "package_name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "file_path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "pathlib::Path",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "src"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "phase",
+          "value": {
+            "kind": "literal",
+            "value": "concept-build"
+          }
+        },
+        {
+          "name": "identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

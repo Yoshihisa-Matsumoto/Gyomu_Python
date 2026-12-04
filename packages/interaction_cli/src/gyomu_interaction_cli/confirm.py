@@ -1,3 +1,5 @@
+import subprocess
+
 from questionary import confirm
 
 
@@ -9,6 +11,7 @@ def confirm_or_cancel() -> bool:
     """
     try:
         result = confirm("Confirm?").ask()
+        print(subprocess.run(["stty", "-a"], capture_output=True, text=True).stdout)
     except (EOFError, KeyboardInterrupt):
         return False
 

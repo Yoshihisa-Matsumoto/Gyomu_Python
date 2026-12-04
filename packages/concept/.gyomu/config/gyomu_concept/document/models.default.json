@@ -1,0 +1,42 @@
+{
+  "models": [
+    {
+      "symbol_name": "TextRenderedDocument",
+      "parameters": [
+        {
+          "name": "content",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "text"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "BinaryRenderedDocument",
+      "parameters": [
+        {
+          "name": "content",
+          "value": {
+            "kind": "literal",
+            "value": ""
+          }
+        },
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "binary"
+          }
+        }
+      ]
+    }
+  ]
+}
