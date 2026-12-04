@@ -81,7 +81,6 @@ class WorkspaceRoot:
     """The kind of workspace root."""
 
 
-@dataclass
 class WorkspaceContext:
     """Encapsulates workspace context, containing the workspace configuration and its
     projects.
