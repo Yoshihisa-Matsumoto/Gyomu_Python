@@ -32,6 +32,8 @@ class ClassVariableAnalysis(MemberAnalysisBase):
     pydantic: PydanticFieldAnalysis | None
     """Pydantic-specific field analysis information."""
 
+    is_property: bool
+
 
 class ClassTypeAliasAnalysis(MemberAnalysisBase):
     """Represents the analysis of a class-level type alias."""

@@ -38,3 +38,10 @@ class CsvIoOptions:
 class FileSnapshot(BaseModel):
     raw_hash: str
     modified_at: datetime
+
+
+@dataclass(frozen=True)
+class PropertyModel:
+    @property
+    def success(self) -> bool:
+        return True

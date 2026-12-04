@@ -255,6 +255,7 @@ def create_class_variable(id: str, doc: bool) -> ClassVariableAnalysis:
         indent=4,
         type=None,
         value_source=None,
+        is_property=False,
     )
 
 

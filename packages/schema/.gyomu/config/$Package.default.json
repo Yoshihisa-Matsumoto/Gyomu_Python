@@ -63,6 +63,37 @@
           }
         }
       ]
+    },
+    "gyomu_schema.schemas.types": {
+      "symbols": [
+        {
+          "symbol_name": "FullPath",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.types::FullPath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
     }
   },
   "primitives_per_type": {}

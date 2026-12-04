@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "symbol_name": "SymbolExtractContext",
+      "parameters": [
+        {
+          "name": "imported",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "symbols",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

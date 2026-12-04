@@ -1,0 +1,86 @@
+{
+  "models": [
+    {
+      "symbol_name": "DependencyInformation",
+      "parameters": [
+        {
+          "name": "source",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "target_name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SymbolContext",
+      "parameters": [
+        {
+          "name": "dependencies",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.python_analysis.test_support.helpers::create_dependency_information",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "declaration",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "source_lines",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ]
+          }
+        },
+        {
+          "name": "line_start_offsets",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

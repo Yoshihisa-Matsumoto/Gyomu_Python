@@ -1,0 +1,16 @@
+{
+  "models_per_module_path": {
+    "gyomu_python_analysis.resolve.models": {
+      "symbols": [
+        {
+          "symbol_name": "UnresolvedClassReason",
+          "parameter": {
+            "kind": "literal",
+            "value": "reference-not-resolved"
+          }
+        }
+      ]
+    }
+  },
+  "primitives_per_type": {}
+}

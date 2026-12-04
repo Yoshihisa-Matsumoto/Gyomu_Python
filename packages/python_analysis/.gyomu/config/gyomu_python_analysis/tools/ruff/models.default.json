@@ -1,0 +1,43 @@
+{
+  "models": [
+    {
+      "symbol_name": "RuffCheckConfig",
+      "parameters": [
+        {
+          "name": "target",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "pathlib::Path",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "src"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "working_directory",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "pathlib::Path",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "src"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  ]
+}

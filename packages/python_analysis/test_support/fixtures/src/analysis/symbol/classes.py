@@ -87,3 +87,8 @@ class GenericClass[T]:
 
 class ConcreteClass(GenericClass[int]):
     pass
+
+class PropertyClass:
+    @property
+    def success(self)->bool:
+        return True

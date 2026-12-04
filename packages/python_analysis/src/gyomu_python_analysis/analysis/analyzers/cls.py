@@ -242,6 +242,7 @@ def _build_class_variable_analysis(
         identity=build_declaration_identity(
             context=context, member_path=new_member_path
         ),
+        is_property="property" in member.labels,
     )
 
 

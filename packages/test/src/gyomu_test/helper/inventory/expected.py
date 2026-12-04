@@ -66,6 +66,9 @@ def _is_scope_of_helper(
         return Success(False)
 
     for variable in cls.variables:
+        if variable.is_property:
+            continue
+
         if variable.type is not None and variable.type.structure is not None:
             # resolve_result = _resolve_parameter_default(
             #     context=ParameterConfigurationContext(
@@ -108,6 +111,8 @@ def get_model_kind(
         return Success(None)
 
     for variable in cls.variables:
+        if variable.is_property:
+            continue
         if variable.type and (
             variable.type.text == "Self" or variable.type.text == cls.name
         ):
@@ -193,6 +198,9 @@ def _build_model_helper_inventory_item(
                     and param.name == "model_config"
                 ):
                     continue
+                if param.is_property:
+                    continue
+
                 target_parameter_default = _find_parameter(
                     variable_name=param.name, default=default
                 )

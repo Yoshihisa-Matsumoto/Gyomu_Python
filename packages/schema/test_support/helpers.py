@@ -256,6 +256,7 @@ def create_class_variable_analysis(
     type: TypeAnalysis | None = None,
     value_source: str | None = None,
     pydantic: PydanticFieldAnalysis | None = None,
+    is_property: bool = False,
 ) -> ClassVariableAnalysis:
 
     return ClassVariableAnalysis(
@@ -270,6 +271,7 @@ def create_class_variable_analysis(
         type=type,
         value_source=value_source,
         pydantic=pydantic,
+        is_property=is_property,
     )
 
 

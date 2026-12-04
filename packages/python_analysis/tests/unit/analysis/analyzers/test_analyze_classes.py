@@ -396,6 +396,14 @@ class TestAnalyzeClass(AnalysisTestBase):
 
         assert result.has_type_parameters is False
 
+    def test_analyzes_class_with_property_method(
+        self,
+    ) -> None:
+        result = self._analyze_class("PropertyClass")
+
+        assert len(result.variables) == 1
+        assert result.variables[0].is_property is True
+
 
 class TypeAlias:
     type UserId = int
