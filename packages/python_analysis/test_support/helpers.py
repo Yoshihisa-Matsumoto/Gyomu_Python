@@ -7,14 +7,23 @@ from typing import Any, assert_never
 from griffe import Class, Function, TypeAlias
 from gyomu_infra.logger import logger
 from gyomu_python_analysis.analysis.analyzers.ast.symbol import (
+    AstClassFunctionKey,
+    AstImportKey,
     AstTargetSymbolType,
     get_ast_index,
 )
 from gyomu_python_analysis.analysis.analyzers.cls import analyze_class
-from gyomu_python_analysis.analysis.analyzers.context import initialize_symbol_context
+from gyomu_python_analysis.analysis.analyzers.context import (
+    DependencyInformation,
+    SymbolContext,
+    initialize_symbol_context,
+)
 from gyomu_python_analysis.analysis.analyzers.functions import analyze_function
 from gyomu_python_analysis.analysis.analyzers.type_alias import analyze_type_alias
-from gyomu_python_analysis.analysis.extract.symbols import _extract_imports
+from gyomu_python_analysis.analysis.extract.symbols import (
+    SymbolExtractContext,
+    _extract_imports,
+)
 from gyomu_python_analysis.analysis.file.source_file_context import SourceFileContext
 from gyomu_python_analysis.analysis.initialize import initialize_project_context
 from gyomu_python_analysis.analysis.load import load_module
@@ -23,7 +32,11 @@ from gyomu_python_analysis.analysis.load_module import load_module_analysis
 from gyomu_python_analysis.analysis.workspace import initialize_workspace_context
 from gyomu_python_analysis.error.analysis import AnalysisError, AnalysisPhase
 from gyomu_python_analysis.error.resolve import ResolveError
-from gyomu_python_analysis.error.tools import MypyCheckExecutionError
+from gyomu_python_analysis.error.tools import (
+    MypyCheckExecutionError,
+    RuffCheckExecutionError,
+    ToolConfigError,
+)
 from gyomu_python_analysis.project.context import (
     DEFAULT_TEST_PATH,
     PackageRoot,
@@ -37,23 +50,33 @@ from gyomu_python_analysis.project.workspace import (
     WorkspaceRootKind,
 )
 from gyomu_python_analysis.resolve.models import (
+    ClassResolution,
+    ClassResolutionCollection,
+    ExternalClass,
     LiteralValueType,
     PackageType,
     PrimitiveType,
+    ResolvedClass,
+    ResolvedReference,
     ResolvedType,
     SymbolType,
+    UnresolvedClass,
+    UnresolvedClassReason,
 )
 from gyomu_python_analysis.resolve.type_dump import dump_type
 from gyomu_python_analysis.resolve.type_reference import resolve_type_analysis
 from gyomu_python_analysis.snapshot.models import (
     AnalyzeProjectChangesResult,
 )
+from gyomu_python_analysis.snapshot.project import ProjectSnapshotWorkspace
 from gyomu_python_analysis.tools.mypy.models import (
     MypyCheckConfig,
+    MypyCheckReport,
     MypyCheckResult,
+    MypyCheckResults,
     MypyTarget,
 )
-from gyomu_python_analysis.tools.ruff.models import RuffCheckResult
+from gyomu_python_analysis.tools.ruff.models import RuffCheckConfig, RuffCheckResult
 from gyomu_schema.option.analysis import AnalysisOption
 from gyomu_schema.schemas.python.class_analysis import ClassAnalysis
 from gyomu_schema.schemas.python.file_analysis import FileAnalysisContext
@@ -64,6 +87,7 @@ from gyomu_schema.schemas.python.symbol import SymbolAnalysis
 from gyomu_schema.schemas.python.type.type_analysis import TypeAnalysis
 from gyomu_schema.schemas.python.type_alias import TypeAliasAnalysis
 from gyomu_schema.schemas.python.types import (
+    DeclarationIdentity,
     ProjectRelativePath,
     PythonPath,
     SymbolId,
@@ -85,7 +109,10 @@ from returns.result import Failure, Success
 from packages.schema.test_support.helpers import (
     build_declaration_identity,
     create_class_analysis,
+    create_declaration_identity,
     create_file_analysis_context,
+    create_module_analysis,
+    create_project_snapshot,
 )
 
 TEST_SUPPORT_ROOT = FullPath(Path(__file__).parent)
@@ -123,7 +150,7 @@ def create_py_project_config(
     )
 
 
-def create_project_context(
+def build_project_context(
     project_root: FullPath = FullPath(Path("/tmp")),
     source_root: ProjectRelativePath = ProjectRelativePath(Path("src")),
     config: PyProjectConfig = create_py_project_config(),
@@ -178,13 +205,13 @@ def create_monorepo_context() -> ProjectContext:
     ).unwrap()
 
 
-def create_file_added(current: FileSnapshot) -> FileAdded:
+def build_file_added(current: FileSnapshot) -> FileAdded:
     return FileAdded(
         project_relative_path=current.project_relative_path, current=current
     )
 
 
-def create_file_updated(current: FileSnapshot, previous: FileSnapshot) -> FileUpdated:
+def build_file_updated(current: FileSnapshot, previous: FileSnapshot) -> FileUpdated:
     return FileUpdated(
         project_relative_path=current.project_relative_path,
         current=current,
@@ -192,19 +219,10 @@ def create_file_updated(current: FileSnapshot, previous: FileSnapshot) -> FileUp
     )
 
 
-def create_file_deleted(previous: FileSnapshot) -> FileDeleted:
+def build_file_deleted(previous: FileSnapshot) -> FileDeleted:
     return FileDeleted(
         project_relative_path=previous.project_relative_path, previous=previous
     )
-
-
-def create_project_snapshot(
-    files: tuple[FileSnapshot, ...] = tuple(),
-    project_root: WorkspaceRelativePath = WorkspaceRelativePath(  # noqa: B008
-        Path("projects/project_a")
-    ),
-) -> ProjectSnapshot:
-    return ProjectSnapshot(project_root=project_root, files=files)
 
 
 def create_analyze_project_change(
@@ -236,10 +254,14 @@ def create_analysis_error(
 
 def create_resolve_error(
     message: str = "test error",
-    reference: str = "test",
+    reference: str | Path = "test",
     details: Mapping[str, object] | None = None,
 ) -> ResolveError:
-    return ResolveError(message=message, reference=reference, details=details)
+    return ResolveError(
+        message=message,
+        reference=reference,
+        details=details,
+    )
 
 
 def assert_class_type(class_analysis: ClassAnalysis) -> None:
@@ -688,3 +710,183 @@ class AnalysisTestBase:
             source=source_file_context,
             workspace_context=workspace_context,
         )
+
+
+def create_project_snapshot_workspace(
+    project_id: str = "test",
+    snapshot_root_path: FullPath = FullPath(Path("src")),
+    snapshot_path: FullPath = FullPath(Path("src")),
+) -> ProjectSnapshotWorkspace:
+    return ProjectSnapshotWorkspace(
+        project_id=project_id,
+        snapshot_root_path=snapshot_root_path,
+        snapshot_path=snapshot_path,
+    )
+
+
+def create_analyze_project_changes_result(
+    project_id: str = "test",
+    snapshot_path: FullPath = FullPath(Path("src")),
+    previous_snapshot: ProjectSnapshot | None = None,
+    current_snapshot: ProjectSnapshot = create_project_snapshot(),
+    diff: tuple[FileChange, ...] = (),
+) -> AnalyzeProjectChangesResult:
+    return AnalyzeProjectChangesResult(
+        project_id=project_id,
+        snapshot_path=snapshot_path,
+        previous_snapshot=previous_snapshot,
+        current_snapshot=current_snapshot,
+        diff=diff,
+    )
+
+
+def create_symbol_extract_context(
+    imported: tuple[ImportAnalysis, ...] = (),
+    symbols: tuple[SymbolAnalysis, ...] = (),
+) -> SymbolExtractContext:
+    return SymbolExtractContext(
+        imported=imported,
+        symbols=symbols,
+    )
+
+
+def create_tool_config_error(
+    message: str = "test",
+    details: Mapping[str, object] | None = None,
+) -> ToolConfigError:
+    return ToolConfigError(
+        message=message,
+        details=details,
+    )
+
+
+def create_ruff_check_execution_error(
+    message: str = "test",
+    command: list[str] = ["test"],
+    details: Mapping[str, object] | None = None,
+) -> RuffCheckExecutionError:
+    return RuffCheckExecutionError(
+        message=message,
+        command=command,
+        details=details,
+    )
+
+
+def create_resolved_reference(
+    import_analysis: ImportAnalysis | None = None,
+    module_path: PythonPath = PythonPath("test::Test"),
+    symbol_id: SymbolId | None = None,
+) -> ResolvedReference:
+    return ResolvedReference(
+        import_analysis=import_analysis,
+        module_path=module_path,
+        symbol_id=symbol_id,
+    )
+
+
+def create_resolved_class(
+    symbol: ClassAnalysis = create_class_analysis(),
+    module: ModuleAnalysis = create_module_analysis(),
+) -> ResolvedClass:
+    return ResolvedClass(
+        symbol=symbol,
+        module=module,
+    )
+
+
+def create_external_class(
+    reference: ResolvedReference = create_resolved_reference(),
+) -> ExternalClass:
+    return ExternalClass(
+        reference=reference,
+    )
+
+
+def create_unresolved_class(
+    reference_name: str = "test",
+    reason: UnresolvedClassReason = "reference-not-resolved",
+) -> UnresolvedClass:
+    return UnresolvedClass(
+        reference_name=reference_name,
+        reason=reason,
+    )
+
+
+def create_class_resolution_collection(
+    _collection: tuple[ClassResolution, ...] = (),
+) -> ClassResolutionCollection:
+    return ClassResolutionCollection(
+        _collection=_collection,
+    )
+
+
+def create_mypy_check_results(
+    src: MypyCheckResult = create_mypy_check_result(),
+    test_support: MypyCheckResult = create_mypy_check_result(),
+    tests: MypyCheckResult = create_mypy_check_result(),
+) -> MypyCheckResults:
+    return MypyCheckResults(
+        src=src,
+        test_support=test_support,
+        tests=tests,
+    )
+
+
+def create_mypy_check_report(
+    results: MypyCheckResults = create_mypy_check_results(),
+) -> MypyCheckReport:
+    return MypyCheckReport(
+        results=results,
+    )
+
+
+def create_ruff_check_config(
+    target: Path = Path("src"),
+    working_directory: Path = Path("src"),
+) -> RuffCheckConfig:
+    return RuffCheckConfig(
+        target=target,
+        working_directory=working_directory,
+    )
+
+
+def create_dependency_information(
+    source: DeclarationIdentity = create_declaration_identity(),
+    target_name: str = "test",
+) -> DependencyInformation:
+    return DependencyInformation(
+        source=source,
+        target_name=target_name,
+    )
+
+
+def create_symbol_context(
+    dependencies: list[DependencyInformation] = [create_dependency_information()],
+    declaration: DeclarationIdentity = create_declaration_identity(),
+    source_lines: list[str] = ["test"],
+    line_start_offsets: list[int] = [1],
+) -> SymbolContext:
+    return SymbolContext(
+        dependencies=dependencies,
+        declaration=declaration,
+        source_lines=source_lines,
+        line_start_offsets=line_start_offsets,
+    )
+
+
+def create_ast_class_function_key(
+    name: str = "test",
+    end_line: int = 1,
+) -> AstClassFunctionKey:
+    return AstClassFunctionKey(
+        name=name,
+        end_line=end_line,
+    )
+
+
+def create_ast_import_key(
+    line_no: int = 1,
+) -> AstImportKey:
+    return AstImportKey(
+        line_no=line_no,
+    )

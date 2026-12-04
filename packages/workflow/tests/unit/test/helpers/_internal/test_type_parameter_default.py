@@ -17,7 +17,7 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
-    create_project_context,
+    build_project_context,
     create_symbol_type,
 )
 from packages.schema.test_support.helpers import (
@@ -120,7 +120,7 @@ class TestSelectConfigPlaceToSave:
     ) -> None:
         # Arrange
         context = create_default_symbol_type_config_place_context(
-            model_project_context=create_project_context()
+            model_project_context=build_project_context()
         )
         assert context.model_project_context is not None
 
@@ -302,7 +302,7 @@ class TestConfigPlaceSelectionProvider:
     ) -> None:
         # Arrange
         context = create_default_symbol_type_config_place_context(
-            model_project_context=create_project_context()
+            model_project_context=build_project_context()
         )
         provider = ConfigPlaceSelectionProvider()
 
@@ -349,7 +349,7 @@ class TestConfigPlaceSelectionProvider:
     ) -> None:
         # Arrange
         context = create_default_package_type_config_place_context(
-            model_project_context=create_project_context()
+            model_project_context=build_project_context()
         )
         provider = ConfigPlaceSelectionProvider()
 
@@ -396,7 +396,7 @@ class TestHasModelProjectSymbolTypeParameterDefaultConfig:
         # Arrange
         parameter_context = create_default_type_parameter_context()
         resolved_type = create_symbol_type()
-        model_project_context = create_project_context()
+        model_project_context = build_project_context()
 
         mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_default."
@@ -425,7 +425,7 @@ class TestHasModelProjectSymbolTypeParameterDefaultConfig:
         # Arrange
         parameter_context = create_default_type_parameter_context()
         resolved_type = create_symbol_type()
-        model_project_context = create_project_context()
+        model_project_context = build_project_context()
 
         mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_default."
@@ -503,7 +503,7 @@ class TestHasModelProjectSymbolTypeParameterDefaultConfig:
         # Arrange
         parameter_context = create_default_type_parameter_context()
         resolved_type = create_symbol_type()
-        model_project_context = create_project_context()
+        model_project_context = build_project_context()
         error = create_gyomu_error()
 
         mocker.patch(

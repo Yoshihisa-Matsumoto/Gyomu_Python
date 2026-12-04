@@ -15,7 +15,7 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
-    create_project_context,
+    build_project_context,
 )
 from packages.schema.test_support.helpers import (
     create_config_error,
@@ -39,7 +39,7 @@ class TestLoadHelperConfigWithDefault:
             "gyomu_test.helper.inventory.config.retrieve_config",
             return_value=Success(expected_config),
         )
-        project_context = create_project_context(project_root=project_root)
+        project_context = build_project_context(project_root=project_root)
         result = _load_helper_config_with_default(project_context=project_context)
 
         assert result == Success(
@@ -61,7 +61,7 @@ class TestLoadHelperConfigWithDefault:
             "gyomu_test.helper.inventory.config.retrieve_config",
             return_value=Success(None),
         )
-        project_context = create_project_context(project_root=project_root)
+        project_context = build_project_context(project_root=project_root)
         result = _load_helper_config_with_default(project_context=project_context)
 
         assert result == Success(
@@ -86,7 +86,7 @@ class TestLoadHelperConfigWithDefault:
             "gyomu_test.helper.inventory.config.retrieve_config",
             return_value=Success(expected_config),
         )
-        project_context = create_project_context(project_root=project_root)
+        project_context = build_project_context(project_root=project_root)
         result = _load_helper_config_with_default(project_context=project_context)
 
         assert result == Success(expected_config)
@@ -103,7 +103,7 @@ class TestLoadHelperConfigWithDefault:
             "gyomu_test.helper.inventory.config.retrieve_config",
             return_value=Failure(expected_error),
         )
-        project_context = create_project_context(project_root=project_root)
+        project_context = build_project_context(project_root=project_root)
         result = _load_helper_config_with_default(project_context=project_context)
 
         assert isinstance(result, Failure)
@@ -127,7 +127,7 @@ class Test_GetHelperFilePathsFromProjectContext:
             "gyomu_test.helper.inventory.config._load_helper_config_with_default",
             return_value=Success(HelperConfig(helper_directory="test_support")),
         )
-        project_context = create_project_context(project_root=project_root)
+        project_context = build_project_context(project_root=project_root)
         result = _get_helper_file_paths_from_project_context(
             project_context=project_context, existing_only=False
         )
@@ -164,7 +164,7 @@ class Test_GetHelperFilePathsFromProjectContext:
                 )
             ),
         )
-        project_context = create_project_context(project_root=project_root)
+        project_context = build_project_context(project_root=project_root)
         result = _get_helper_file_paths_from_project_context(
             project_context=project_context, existing_only=False
         )
@@ -187,7 +187,7 @@ class Test_GetHelperFilePathsFromProjectContext:
             return_value=Failure(expected_error),
         )
 
-        project_context = create_project_context(project_root=project_root)
+        project_context = build_project_context(project_root=project_root)
         result = _get_helper_file_paths_from_project_context(
             project_context=project_context, existing_only=False
         )
@@ -230,7 +230,7 @@ class Test_GetHelperFilePathsFromProjectContext:
                 )
             ),
         )
-        project_context = create_project_context(project_root=project_root)
+        project_context = build_project_context(project_root=project_root)
 
         # Act
         result = _get_helper_file_paths_from_project_context(
@@ -267,7 +267,7 @@ class Test_GetHelperFilePathsFromProjectContext:
                 )
             ),
         )
-        project_context = create_project_context(project_root=project_root)
+        project_context = build_project_context(project_root=project_root)
 
         # Act
         result = _get_helper_file_paths_from_project_context(
@@ -299,7 +299,7 @@ class Test_GetHelperFilePathsFromProjectContext:
                 )
             ),
         )
-        project_context = create_project_context(project_root=project_root)
+        project_context = build_project_context(project_root=project_root)
 
         # Act
         result = _get_helper_file_paths_from_project_context(
@@ -349,7 +349,7 @@ class TestGetHelperFilePaths:
         self,
         mocker: MockerFixture,
     ) -> None:
-        project_context: ProjectContext = create_project_context()
+        project_context: ProjectContext = build_project_context()
         expected_paths = (ProjectRelativePath(Path("test_support/helpers.py")),)
         get_paths_mock = mocker.patch(
             "gyomu_test.helper.inventory.config._get_helper_file_paths_from_project_context",
@@ -373,7 +373,7 @@ class TestGetHelperFilePath:
         mocker: MockerFixture,
     ) -> None:
         # Arrange
-        project_context = create_project_context(project_root=FullPath(tmp_path))
+        project_context = build_project_context(project_root=FullPath(tmp_path))
         model_identity = simple_create_declaration_identity("package.other::Model")
         helper_config = HelperConfig(
             helper_directory="test_support",
@@ -404,7 +404,7 @@ class TestGetHelperFilePath:
         mocker: MockerFixture,
     ) -> None:
         # Arrange
-        project_context = create_project_context(project_root=FullPath(tmp_path))
+        project_context = build_project_context(project_root=FullPath(tmp_path))
         model_identity = simple_create_declaration_identity("package.models::Model")
         helper_config = HelperConfig(
             helper_directory="test_support",
@@ -435,7 +435,7 @@ class TestGetHelperFilePath:
         mocker: MockerFixture,
     ) -> None:
         # Arrange
-        project_context = create_project_context(project_root=FullPath(tmp_path))
+        project_context = build_project_context(project_root=FullPath(tmp_path))
         model_identity = simple_create_declaration_identity(
             "package.models.customer::Customer"
         )
@@ -468,7 +468,7 @@ class TestGetHelperFilePath:
         mocker: MockerFixture,
     ) -> None:
         # Arrange
-        project_context = create_project_context(project_root=FullPath(tmp_path))
+        project_context = build_project_context(project_root=FullPath(tmp_path))
         model_identity = simple_create_declaration_identity(
             "package.models.customer::Customer"
         )
@@ -509,7 +509,7 @@ class TestGetHelperFilePath:
         mocker: MockerFixture,
     ) -> None:
         # Arrange
-        project_context = create_project_context(project_root=FullPath(tmp_path))
+        project_context = build_project_context(project_root=FullPath(tmp_path))
         model_identity = simple_create_declaration_identity(
             "package.models_extra::Model"
         )
@@ -542,7 +542,7 @@ class TestGetHelperFilePath:
         mocker: MockerFixture,
     ) -> None:
         # Arrange
-        project_context = create_project_context(project_root=FullPath(tmp_path))
+        project_context = build_project_context(project_root=FullPath(tmp_path))
         model_identity = simple_create_declaration_identity("package.models::Model")
         error = GyomuTestError(message="Failed to load helper config")
         mocker.patch(

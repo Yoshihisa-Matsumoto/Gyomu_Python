@@ -5,8 +5,8 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
+    build_project_context,
     build_workspace_context,
-    create_project_context,
     create_workspace_project,
 )
 from packages.schema.test_support.helpers import (
@@ -23,7 +23,7 @@ class TestReconcileProject:
         # Arrange
         workspace_context = build_workspace_context()
         workspace_project = create_workspace_project()
-        project_context = create_project_context()
+        project_context = build_project_context()
 
         expected = (create_helper_inventory_item(),)
         existing = ()
@@ -100,7 +100,7 @@ class TestReconcileProject:
         # Arrange
         workspace_context = build_workspace_context()
         workspace_project = create_workspace_project()
-        project_context = create_project_context()
+        project_context = build_project_context()
         error = create_gyomu_error(message="test error")
 
         mocker.patch.object(
@@ -141,7 +141,7 @@ class TestReconcileProject:
         # Arrange
         workspace_context = build_workspace_context()
         workspace_project = create_workspace_project()
-        project_context = create_project_context()
+        project_context = build_project_context()
         error = create_gyomu_error(message="test error")
 
         mocker.patch.object(

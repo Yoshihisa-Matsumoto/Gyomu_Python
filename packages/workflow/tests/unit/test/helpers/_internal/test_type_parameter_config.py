@@ -17,10 +17,10 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
+    build_project_context,
     create_literal_value_type,
     create_package_type,
     create_primitive_type,
-    create_project_context,
     create_symbol_type,
 )
 from packages.schema.test_support.helpers import (
@@ -501,7 +501,7 @@ class TestSaveSymbolTypeParameterDefaultInModelProject:
         parameter_context = create_default_type_parameter_context()
         parameter = create_symbol_default().parameter
         resolved_type = create_symbol_type()
-        model_project_context = create_project_context()
+        model_project_context = build_project_context()
 
         mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_config."
@@ -541,7 +541,7 @@ class TestSaveSymbolTypeParameterDefaultInModelProject:
         parameter_context = create_default_type_parameter_context()
         parameter = create_symbol_default().parameter
         resolved_type = create_symbol_type()
-        model_project_context = create_project_context()
+        model_project_context = build_project_context()
 
         mocker.patch(
             "gyomu_workflow.test.helpers._internal.type_parameter_config."
@@ -572,7 +572,7 @@ class TestSaveSymbolTypeParameterDefaultInModelProject:
         parameter_context = create_default_type_parameter_context()
         parameter = create_symbol_default().parameter
         resolved_type = create_symbol_type()
-        model_project_context = create_project_context()
+        model_project_context = build_project_context()
         error = create_gyomu_error()
 
         mocker.patch(

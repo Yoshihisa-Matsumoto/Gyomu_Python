@@ -19,8 +19,8 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
+    build_project_context,
     build_workspace_context,
-    create_project_context,
     create_workspace_project,
     create_workspace_root,
 )
@@ -623,7 +623,7 @@ class TestUpdateHelperInventories:
     ) -> None:
         workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
-        project_context = create_project_context()
+        project_context = build_project_context()
         reconcile_result = create_helper_reconcile_result()
 
         mocker.patch(
@@ -661,7 +661,7 @@ class TestUpdateHelperInventories:
     ) -> None:
         workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
-        project_context = create_project_context()
+        project_context = build_project_context()
         reconcile_result = create_helper_reconcile_result(
             create=(create_helper_inventory_item(),),
         )
@@ -709,7 +709,7 @@ class TestUpdateHelperInventories:
     ) -> None:
         workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
-        project_context = create_project_context()
+        project_context = build_project_context()
         reconcile_result = create_helper_reconcile_result(
             create=(create_helper_inventory_item(),),
         )
@@ -789,7 +789,7 @@ class TestUpdateHelperInventories:
         # Arrange
         workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
-        project_context = create_project_context()
+        project_context = build_project_context()
         delete_candidate = create_existing_helper_inventory_item()
         reconcile_result = create_helper_reconcile_result(
             delete_candidates=(delete_candidate,),
@@ -834,7 +834,7 @@ class TestUpdateHelperInventories:
         # Arrange
         workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
-        project_context = create_project_context()
+        project_context = build_project_context()
         update_item = create_helper_update()
         reconcile_result = create_helper_reconcile_result(
             update=(update_item,),
@@ -885,7 +885,7 @@ class TestUpdateHelperInventories:
         # Arrange
         workspace_context = build_workspace_context()
         workspace_project_context = create_workspace_project()
-        project_context = create_project_context()
+        project_context = build_project_context()
         reconcile_result = create_helper_reconcile_result(
             update=(create_helper_update(),),
         )
@@ -928,7 +928,7 @@ class TestUpdateHelperInventories:
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
         workspace_project_context = create_workspace_project()
-        project_context = create_project_context()
+        project_context = build_project_context()
         reconcile_result = create_helper_reconcile_result(
             create=(create_helper_inventory_item(),),
         )
@@ -970,7 +970,7 @@ class TestUpdateHelperInventories:
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
         workspace_project_context = create_workspace_project()
-        project_context = create_project_context()
+        project_context = build_project_context()
         reconcile_result = create_helper_reconcile_result(
             create=(create_helper_inventory_item(),),
         )
@@ -1017,7 +1017,7 @@ class TestUpdateHelperInventoryItem:
         # Arrange
         item = create_helper_update()
         workspace_context = build_workspace_context()
-        project_context = create_project_context()
+        project_context = build_project_context()
         config_manager = Mock()
         interaction = Mock()
         error = create_gyomu_error()
@@ -1060,7 +1060,7 @@ class TestUpdateHelperInventoryItem:
     ) -> None:
         item = create_helper_update()
         workspace_context = build_workspace_context()
-        project_context = create_project_context()
+        project_context = build_project_context()
         config_manager = Mock()
         interaction = Mock()
 
@@ -1106,7 +1106,7 @@ class TestUpdateHelperInventory:
         second_item = create_helper_update()
         update = (first_item, second_item)
         workspace_context = build_workspace_context()
-        project_context = create_project_context()
+        project_context = build_project_context()
         config_manager = Mock()
         interaction = Mock()
         error = create_gyomu_error()
@@ -1145,7 +1145,7 @@ class TestUpdateHelperInventory:
         second_item = create_helper_update()
         update = (first_item, second_item)
         workspace_context = build_workspace_context()
-        project_context = create_project_context()
+        project_context = build_project_context()
         config_manager = Mock()
         interaction = Mock()
 
@@ -1195,7 +1195,7 @@ class TestUpdateHelperInventory:
         result = _update_helper_inventory(
             update=(),
             workspace_context=build_workspace_context(),
-            project_context=create_project_context(),
+            project_context=build_project_context(),
             config_manager=Mock(),
             interaction=Mock(),
         )
