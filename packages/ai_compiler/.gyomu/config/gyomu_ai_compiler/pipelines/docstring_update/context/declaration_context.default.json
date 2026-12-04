@@ -1,6 +1,37 @@
 {
   "models": [
     {
+      "symbol_name": "DocumentableContext",
+      "parameters": [
+        {
+          "name": "documentable",
+          "value": {
+            "kind": "literal",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "NonDocumentableContext",
+      "parameters": [
+        {
+          "name": "reason",
+          "value": {
+            "kind": "literal",
+            "value": "generated"
+          }
+        },
+        {
+          "name": "documentable",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
       "symbol_name": "DeclarationInfo",
       "parameters": [
         {
@@ -241,37 +272,6 @@
             },
             "args": [],
             "kwargs": []
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "DocumentableContext",
-      "parameters": [
-        {
-          "name": "documentable",
-          "value": {
-            "kind": "literal",
-            "value": true
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "NonDocumentableContext",
-      "parameters": [
-        {
-          "name": "reason",
-          "value": {
-            "kind": "literal",
-            "value": "generated"
-          }
-        },
-        {
-          "name": "documentable",
-          "value": {
-            "kind": "literal",
-            "value": false
           }
         }
       ]

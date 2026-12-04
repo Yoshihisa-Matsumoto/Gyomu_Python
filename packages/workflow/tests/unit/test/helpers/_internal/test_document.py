@@ -351,7 +351,8 @@ class TestDefineDocumentParameter:
                     parameter_type=create_type_analysis(
                         text="SymbolTest", structure=create_name_structure_analysis()
                     )
-                )
+                ),
+                missing_types=(create_symbol_type(),),
             )
         )
         symbol_type = create_symbol_type()
@@ -400,7 +401,8 @@ class TestDefineDocumentParameter:
                     parameter_type=create_type_analysis(
                         text="SymbolTest", structure=create_name_structure_analysis()
                     )
-                )
+                ),
+                missing_types=(create_symbol_type(),),
             )
         )
         symbol_type = create_symbol_type()
@@ -449,7 +451,8 @@ class TestDefineDocumentParameter:
                     parameter_type=create_type_analysis(
                         text="SymbolTest", structure=create_name_structure_analysis()
                     )
-                )
+                ),
+                missing_types=(create_package_type(),),
             )
         )
         package_type = create_package_type()
@@ -618,7 +621,8 @@ class TestDefineDocumentParameter:
                     parameter_type=create_type_analysis(
                         text="SymbolTest", structure=create_name_structure_analysis()
                     )
-                )
+                ),
+                missing_types=(create_package_type(),),
             )
         )
         package_type = create_package_type()

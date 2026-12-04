@@ -1,6 +1,25 @@
 {
   "models": [
     {
+      "symbol_name": "ReadmeDependenciesUserData",
+      "parameters": [
+        {
+          "name": "dependencies",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "compatibility",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
       "symbol_name": "ReadmeDependenciesDirectorySummary",
       "parameters": [
         {
@@ -34,7 +53,7 @@
           "name": "summary",
           "value": {
             "kind": "literal",
-            "value": "test_project"
+            "value": "test"
           }
         },
         {
@@ -44,7 +63,7 @@
             "elements": [
               {
                 "kind": "literal",
-                "value": "test_project"
+                "value": "test"
               }
             ]
           }
@@ -56,28 +75,9 @@
             "elements": [
               {
                 "kind": "literal",
-                "value": "test_project"
+                "value": "test"
               }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "ReadmeDependenciesUserData",
-      "parameters": [
-        {
-          "name": "dependencies",
-          "value": {
-            "kind": "tuple",
-            "elements": []
-          }
-        },
-        {
-          "name": "compatibility",
-          "value": {
-            "kind": "tuple",
-            "elements": []
           }
         }
       ]

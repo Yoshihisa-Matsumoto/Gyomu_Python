@@ -70,7 +70,7 @@
           "name": "concept_summary",
           "value": {
             "kind": "literal",
-            "value": "test_project"
+            "value": "test"
           }
         },
         {
@@ -80,7 +80,7 @@
             "elements": [
               {
                 "kind": "literal",
-                "value": "test_project"
+                "value": "test"
               }
             ]
           }

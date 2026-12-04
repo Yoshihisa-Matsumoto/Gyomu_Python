@@ -44,7 +44,7 @@
             "elements": [
               {
                 "kind": "literal",
-                "value": "test_project"
+                "value": "test"
               }
             ]
           }
@@ -70,7 +70,7 @@
           "name": "directory",
           "value": {
             "kind": "literal",
-            "value": "test_project"
+            "value": "test"
           }
         },
         {
@@ -80,7 +80,7 @@
             "elements": [
               {
                 "kind": "literal",
-                "value": "test_project"
+                "value": "test"
               }
             ]
           }
@@ -92,7 +92,7 @@
             "elements": [
               {
                 "kind": "literal",
-                "value": "test_project"
+                "value": "test"
               }
             ]
           }
@@ -104,7 +104,7 @@
             "elements": [
               {
                 "kind": "literal",
-                "value": "test_project"
+                "value": "test"
               }
             ]
           }

@@ -1,6 +1,159 @@
 {
   "models": [
     {
+      "symbol_name": "UpdatePreserveAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "preserve"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "UpdateDeleteAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "delete"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ParamActionValue",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ParamUpdateReplaceAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "replace"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai_compiler.test_support.helpers::create_param_action_value",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "RaiseActionValue",
+      "parameters": [
+        {
+          "name": "error_type",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "RaiseUpdateReplaceAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "replace"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai_compiler.test_support.helpers::create_raise_action_value",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ReturnActionValue",
+      "parameters": [
+        {
+          "name": "return_type",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ReturnUpdateReplaceAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "replace"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai_compiler.test_support.helpers::create_return_action_value",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
       "symbol_name": "UpdateReplaceAction",
       "parameters": [
         {
@@ -284,159 +437,6 @@
                 "kwargs": []
               }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "UpdatePreserveAction",
-      "parameters": [
-        {
-          "name": "type",
-          "value": {
-            "kind": "literal",
-            "value": "preserve"
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "UpdateDeleteAction",
-      "parameters": [
-        {
-          "name": "type",
-          "value": {
-            "kind": "literal",
-            "value": "delete"
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "ParamActionValue",
-      "parameters": [
-        {
-          "name": "type",
-          "value": {
-            "kind": "literal",
-            "value": "test_project"
-          }
-        },
-        {
-          "name": "description",
-          "value": {
-            "kind": "literal",
-            "value": "test_project"
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "ParamUpdateReplaceAction",
-      "parameters": [
-        {
-          "name": "type",
-          "value": {
-            "kind": "literal",
-            "value": "replace"
-          }
-        },
-        {
-          "name": "value",
-          "value": {
-            "kind": "call",
-            "callable_identity": {
-              "symbol_id": "packages.ai_compiler.test_support.helpers::create_param_action_value",
-              "declaration_id": "."
-            },
-            "args": [],
-            "kwargs": []
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "RaiseActionValue",
-      "parameters": [
-        {
-          "name": "error_type",
-          "value": {
-            "kind": "literal",
-            "value": "test_project"
-          }
-        },
-        {
-          "name": "description",
-          "value": {
-            "kind": "literal",
-            "value": "test_project"
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "RaiseUpdateReplaceAction",
-      "parameters": [
-        {
-          "name": "type",
-          "value": {
-            "kind": "literal",
-            "value": "replace"
-          }
-        },
-        {
-          "name": "value",
-          "value": {
-            "kind": "call",
-            "callable_identity": {
-              "symbol_id": "packages.ai_compiler.test_support.helpers::create_raise_action_value",
-              "declaration_id": "."
-            },
-            "args": [],
-            "kwargs": []
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "ReturnActionValue",
-      "parameters": [
-        {
-          "name": "return_type",
-          "value": {
-            "kind": "literal",
-            "value": "test_project"
-          }
-        },
-        {
-          "name": "description",
-          "value": {
-            "kind": "literal",
-            "value": "test_project"
-          }
-        }
-      ]
-    },
-    {
-      "symbol_name": "ReturnUpdateReplaceAction",
-      "parameters": [
-        {
-          "name": "type",
-          "value": {
-            "kind": "literal",
-            "value": "replace"
-          }
-        },
-        {
-          "name": "value",
-          "value": {
-            "kind": "call",
-            "callable_identity": {
-              "symbol_id": "packages.ai_compiler.test_support.helpers::create_return_action_value",
-              "declaration_id": "."
-            },
-            "args": [],
-            "kwargs": []
           }
         }
       ]

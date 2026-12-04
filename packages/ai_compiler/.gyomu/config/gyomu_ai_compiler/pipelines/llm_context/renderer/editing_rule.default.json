@@ -7,29 +7,14 @@
           "name": "rules",
           "value": {
             "kind": "tuple",
-            "elements": [
-              {
-                "kind": "call",
-                "callable_identity": {
-                  "symbol_id": "packages.schema.test_support.concept_helpers::create_coding_rule",
-                  "declaration_id": "."
-                },
-                "args": [],
-                "kwargs": []
-              }
-            ]
+            "elements": []
           }
         },
         {
           "name": "forbidden",
           "value": {
             "kind": "tuple",
-            "elements": [
-              {
-                "kind": "literal",
-                "value": "test"
-              }
-            ]
+            "elements": []
           }
         }
       ]

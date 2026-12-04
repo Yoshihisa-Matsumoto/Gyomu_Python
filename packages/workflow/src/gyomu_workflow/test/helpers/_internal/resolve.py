@@ -165,13 +165,14 @@ def _define_helper_inventory_parameter(
             if isinstance(define_parameter_result, Failure):
                 return define_parameter_result
             resolved = define_parameter_result.unwrap()
+
             return Success(
                 (
                     ParameterDefault(
                         name=resolved.parameter.name,
                         value=resolved.default,
                     ),
-                    resolved_types,
+                    resolved_types + resolved.referenced_types,
                 )
             )
         else:

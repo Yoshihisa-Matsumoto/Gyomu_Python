@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from gyomu_interaction_cli.executor import CliInteractionExecutor
 from gyomu_python_analysis.analysis.workspace import find_root
+from gyomu_python_analysis.project.workspace import WorkspaceContext
 from gyomu_schema.schemas.types import FullPath
 from gyomu_schema.utility.fromatting import format_object
 from gyomu_workflow.snapshot.project import find_project_by_name
@@ -41,7 +42,7 @@ def monorepo_path(
     return project_path
 
 
-def _update(monorepo_path: Path, project_name: str) -> None:
+def _update(monorepo_path: Path, project_name: str) -> WorkspaceContext:
     workspace_result = find_root(FullPath(monorepo_path))
     if isinstance(workspace_result, Failure):
         print(format_object(workspace_result.failure()))
@@ -69,22 +70,32 @@ def _update(monorepo_path: Path, project_name: str) -> None:
         print(format_object(result.failure(), depth=3))
     assert isinstance(result, Success)
 
+    return workspace_context
 
+
+@pytest.mark.interactive
 @pytest.mark.integration
 def test_project_a(monorepo_path: Path) -> None:
     _update(monorepo_path=monorepo_path, project_name="project-a")
 
 
+@pytest.mark.interactive
 @pytest.mark.integration
 def test_project_a2(monorepo_path: Path) -> None:
     _update(monorepo_path=monorepo_path, project_name="project-a2")
 
 
+@pytest.mark.interactive
 @pytest.mark.integration
 def test_project_a3(monorepo_path: Path) -> None:
-    _update(monorepo_path=monorepo_path, project_name="project-a3")
+    workspace_context = _update(monorepo_path=monorepo_path, project_name="project-a3")
+    project = workspace_context.get_project_context("gyomu-schema")
+    assert project is not None
+    package_path = project.project_root / ".gyomu" / "config" / "$Package.default.json"
+    assert package_path.exists()
 
 
+@pytest.mark.interactive
 @pytest.mark.integration
 def test_project_b(monorepo_path: Path) -> None:
     _update(monorepo_path=monorepo_path, project_name="project-b")

@@ -1,0 +1,52 @@
+{
+  "models_per_module_path": {
+    "gyomu_schema.schemas.concept.directory.concept": {
+      "symbols": [
+        {
+          "symbol_name": "DirectoryImportance",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DirectoryImportance",
+              "symbol_id": "gyomu_schema.schemas.concept.directory.concept::DirectoryImportance"
+            },
+            "attribute": "CORE"
+          }
+        }
+      ]
+    },
+    "gyomu_schema.schemas.python.types": {
+      "symbols": [
+        {
+          "symbol_name": "ProjectRelativePath",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.types::FullPath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  },
+  "primitives_per_type": {}
+}

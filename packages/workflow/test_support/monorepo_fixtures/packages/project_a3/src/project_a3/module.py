@@ -1,5 +1,6 @@
 from typing import Literal, Self
 
+from gyomu_schema.schemas.types import FullPath
 from pydantic import BaseModel
 
 VERSION = "1.0"
@@ -20,3 +21,4 @@ class ContextEntry(BaseModel):
 
     children: tuple[Self, ...]
     """Child context entries."""
+    path: FullPath

@@ -83,6 +83,7 @@ exclude = ["*.md"]
 [tool.pytest.ini_options]
 markers = [
     "integration: tests requiring external infrastructure",
+    "interactive: tests requiring interactive terminal input",
     "package: tests requiring independent venv while installing built packages"
 ]
 testpaths = [

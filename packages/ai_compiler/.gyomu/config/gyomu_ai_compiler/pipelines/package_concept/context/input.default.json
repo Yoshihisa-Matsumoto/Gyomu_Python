@@ -26,7 +26,7 @@
           "name": "module",
           "value": {
             "kind": "literal",
-            "value": "test_project"
+            "value": "test"
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "summary",
           "value": {
             "kind": "literal",
-            "value": "test_project"
+            "value": "test"
           }
         },
         {
@@ -103,14 +103,14 @@
           "name": "package_name",
           "value": {
             "kind": "literal",
-            "value": "test_project"
+            "value": "test"
           }
         },
         {
           "name": "version",
           "value": {
             "kind": "literal",
-            "value": "test_project"
+            "value": "test"
           }
         }
       ]
