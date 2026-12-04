@@ -755,9 +755,9 @@ def _resolve_callable_structure(
     missing_types: list[ResolvedType] = []
     callable_element_parameters: list[Parameter] = []
 
-    referenced_types.append(
-        PackageType(symbol_id=SymbolId("collections.abc::Callable"))
-    )
+    callable_type = PackageType(symbol_id=SymbolId("collections.abc::Callable"))
+    referenced_types.append(callable_type)
+    missing_types.append(callable_type)
 
     return_result = _resolve_type_expression(
         expression=expression.return_type,

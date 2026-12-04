@@ -1,21 +1,33 @@
 {
   "models_per_module_path": {},
   "primitives_per_type": {
-    "int": {
-      "type_name": "int",
-      "parameter": {
-            "kind": "literal",
-            "value": 1
-        }
-    },
-    
     "str": {
       "type_name": "str",
       "parameter": {
-              "kind": "literal",
-              "value": "test"
-            }
-
+        "kind": "literal",
+        "value": "test"
+      }
+    },
+    "int": {
+      "type_name": "int",
+      "parameter": {
+        "kind": "literal",
+        "value": 1
+      }
+    },
+    "bool": {
+      "type_name": "bool",
+      "parameter": {
+        "kind": "literal",
+        "value": false
+      }
+    },
+    "float": {
+      "type_name": "float",
+      "parameter": {
+        "kind": "literal",
+        "value": 1.0
+      }
     }
   }
 }
