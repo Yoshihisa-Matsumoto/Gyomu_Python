@@ -78,7 +78,7 @@ quote-style = "double"
 exclude = ["*.md"]
 
 [tool.ruff.lint.per-file-ignores]
-"packages/*/test_support/**/*.py" = ["B008","B006"]
+"packages/*/test_support/*.py" = ["B008","B006"]
 
 [tool.pytest.ini_options]
 markers = [

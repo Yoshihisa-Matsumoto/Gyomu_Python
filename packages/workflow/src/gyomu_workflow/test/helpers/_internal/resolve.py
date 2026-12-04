@@ -82,9 +82,9 @@ def _define_helper_inventory_parameter(
         )
 
     parameter, resolved_types = parameter_result.unwrap()
-    print(type(parameter).__name__)
+    # print(type(parameter).__name__)
     # print(format_object(parameter, depth=4))
-    print(f"resolve_function_parameter_default resolved_types: {len(resolved_types)}")
+    # print(f"resolve_function_parameter_default resolved_types: {len(resolved_types)}")
 
     existing_parameter_default = (
         existing_parameter_info.default if existing_parameter_info is not None else None

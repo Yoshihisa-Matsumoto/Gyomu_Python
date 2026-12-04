@@ -428,6 +428,12 @@ def _resolve_union_structure(
 ]:
     missing_types: list[ResolvedType] = []
     # union_resolved_types: list[ResolvedSymbolDefault | ResolvedPrimitiveDefault] = []
+    final_member_default: ResolvedParameter | None = None
+    for member in expression.types:
+        if isinstance(member, NoneStructureAnalysis):
+            final_member_default = ResolvedParameter(
+                parameter=NoneParameter(), referenced_types=referenced_types
+            )
 
     for member in expression.types:
         member_result = _resolve_type_expression(
@@ -439,12 +445,16 @@ def _resolve_union_structure(
 
         member_default = member_result.unwrap()
 
-        if not isinstance(member_default, MissingParameterDefault):
+        if (
+            not isinstance(member_default, MissingParameterDefault)
+            and final_member_default is None
+        ):
             return Success(member_default)
-
-        missing_types.extend(member_default.missing_types)
+        if isinstance(member_default, MissingParameterDefault):
+            missing_types.extend(member_default.missing_types)
         # union_resolved_types.extend(member_default.resolved_types)
-
+    if final_member_default is not None:
+        return Success(final_member_default)
     return Success(
         MissingParameterDefault(
             parameter=context.parameter,

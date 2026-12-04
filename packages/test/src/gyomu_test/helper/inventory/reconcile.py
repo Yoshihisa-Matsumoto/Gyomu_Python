@@ -1,7 +1,6 @@
 import io
 import tokenize
 
-from gyomu_infra.logger import logger
 from gyomu_python_analysis.resolve.type_dump import dump_type
 from gyomu_schema.schemas.testing.helper import (
     ExistingHelperInventoryItem,
@@ -94,9 +93,9 @@ def _is_equal(
     is_same = _normalize_python_tokens(expected_function) == _normalize_python_tokens(
         existing_function
     )
-    if not is_same:
-        logger.debug(expected_function)
-        logger.debug(existing_function)
+    # if not is_same:
+    #     logger.debug(expected_function)
+    #     logger.debug(existing_function)
     return is_same
 
 
