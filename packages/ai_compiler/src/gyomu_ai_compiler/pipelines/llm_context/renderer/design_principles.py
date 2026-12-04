@@ -1,6 +1,6 @@
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.llm_context.input import LlmContextBuildContext
 from gyomu_schema.utility.serialization import dump_json
 from pydantic import BaseModel
@@ -24,7 +24,7 @@ class LlmContextDesignPrinciplesUserData(BaseModel):
 
 def build_design_principles_messages(
     context: LlmContextBuildContext,
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Builds design principles conversation messages.
 
     Args:

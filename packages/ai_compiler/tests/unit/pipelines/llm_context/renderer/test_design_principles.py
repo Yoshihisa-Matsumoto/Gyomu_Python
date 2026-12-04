@@ -3,7 +3,7 @@ import json
 from gyomu_ai_compiler.pipelines.llm_context.renderer.design_principles import (
     build_design_principles_messages,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
@@ -63,7 +63,7 @@ class TestBuildDesignPrinciplesMessages:
         self,
         mocker: MockerFixture,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "failed to load prompt",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

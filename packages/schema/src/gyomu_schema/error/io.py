@@ -43,7 +43,7 @@ class IOOperation(StrEnum):
     CHECK = "check"
 
 
-class GyomuIOError(BaseError):
+class GyomuIoError(BaseError):
     """I/O operation error."""
 
     layer: IOLayer

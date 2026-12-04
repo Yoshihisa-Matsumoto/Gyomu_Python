@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from returns.result import Result
 
 from gyomu_schema.conversation.conversation import ConversationSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.error.translation import TranslationError
 from gyomu_schema.schemas.document.content import (
     DocumentContent,
@@ -293,5 +293,5 @@ class TranslationRequest(BaseModel):
 class SectionPromptProvider[TSectionId: str, TContext: BaseModel]:
     """Provider for rendering section prompts."""
 
-    render: Callable[[TSectionId, TContext], Result[ConversationSchema, GyomuIOError]]
+    render: Callable[[TSectionId, TContext], Result[ConversationSchema, GyomuIoError]]
     """Render callable for section prompts."""

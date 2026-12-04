@@ -6,7 +6,7 @@ from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
 from gyomu_schema.error.config import ConfigError, ConfigPhase, ConfigSource
 from gyomu_schema.error.gyomu import GyomuError, GyomuErrorReason
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.error.validation import ValidationError
 from gyomu_schema.option.retry import RetryOption
 from gyomu_schema.schemas.config.test.model_defaults import (
@@ -699,8 +699,8 @@ def create_gyomu_io_error(
     target: str | None = None,
     retryable: bool = False,
     reason: str | None = None,
-) -> GyomuIOError:
-    return GyomuIOError(
+) -> GyomuIoError:
+    return GyomuIoError(
         message=message,
         layer=layer,
         operation=operation,

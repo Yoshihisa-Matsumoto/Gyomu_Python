@@ -10,7 +10,7 @@ from gyomu_concept.document.models import (
 )
 from gyomu_concept.error.document import DocumentBuilderError
 from gyomu_python_analysis.project.context import ProjectContext
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.error.translation import TranslationError
 from gyomu_schema.option.concept import ConceptOption
 from gyomu_schema.schemas.concept.base import DocumentBaseContext
@@ -332,7 +332,7 @@ async def test_generate_document_wraps_write_error(
     section = mocker.Mock()
     translated_section = mocker.Mock(spec=Section)
 
-    write_error = GyomuIOError(
+    write_error = GyomuIoError(
         message="test",
         layer=IOLayer.FILESYSTEM,
         operation=IOOperation.WRITE,

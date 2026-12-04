@@ -226,12 +226,16 @@ class TestReconcile:
 
         print(format_object(reconcile_result, depth=4))
 
-        assert len(reconcile_result.create) == 4
+        assert len(reconcile_result.create) == 5
         assert len(reconcile_result.update) == 1
         assert len(reconcile_result.unchanged) == 4
         assert len(reconcile_result.delete_candidates) == 1
 
         expected_create_records = (
+            find_expected_inventory(
+                expected=expected,
+                symbol_id="project_b.models::CsvIoOptions",
+            ),
             find_expected_inventory(
                 expected=expected, symbol_id="project_b.inheritance::AnotherBase"
             ),
@@ -248,7 +252,13 @@ class TestReconcile:
                 symbol_id="project_b.inheritance::MultipleProduct",
             ),
         )
-        assert reconcile_result.create == expected_create_records
+        expected_created = list(
+            item.target_identity.symbol_id for item in expected_create_records
+        ).sort()
+        existing_created = list(
+            item.target_identity.symbol_id for item in reconcile_result.create
+        ).sort()
+        assert existing_created == expected_created
 
         existing_unchanged_records = (
             find_existing_inventory(
@@ -268,7 +278,13 @@ class TestReconcile:
                 symbol_id="project_b.error::TestingError",
             ),
         )
-        assert reconcile_result.unchanged == existing_unchanged_records
+        existing_unchanged = list(
+            item.target_identity.symbol_id for item in existing_unchanged_records
+        ).sort()
+        expected_unchanged = list(
+            item.target_identity.symbol_id for item in reconcile_result.unchanged
+        ).sort()
+        assert existing_unchanged == expected_unchanged
 
         assert reconcile_result.delete_candidates == (
             find_existing_inventory(

@@ -1,6 +1,6 @@
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.base import DocumentBaseContext, Knowledge
 from gyomu_schema.schemas.knowledge.technical import Compatibility, Dependency
 from gyomu_schema.schemas.python.types import ProjectRelativePath
@@ -43,7 +43,7 @@ class ReadmeDependenciesUserData(BaseModel):
 
 def build_dependencies_messages(
     context: DocumentBaseContext[Knowledge],
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Builds conversation messages for technical dependencies and compatibility
     documentation.
 

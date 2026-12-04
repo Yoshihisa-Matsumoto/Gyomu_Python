@@ -129,7 +129,7 @@ class TestCollectModelHelperInventory:
         )
         equal_helper_inventory(
             inventories=inventories,
-            symbol_id="project_b.models::CsvIOOptions",
+            symbol_id="project_b.models::CsvIoOptions",
             function_name="create_csv_io_options",
             parameters=(
                 ParameterSummary(

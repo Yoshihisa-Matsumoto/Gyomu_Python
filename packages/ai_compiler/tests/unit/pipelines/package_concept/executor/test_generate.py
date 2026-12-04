@@ -14,7 +14,7 @@ from gyomu_schema.error.ai import (
     AiFailResolution,
     AiOperation,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.concept.package.analysis import PackageAnalysis
 from gyomu_schema.schemas.concept.package.concept import PackageConcept
 from gyomu_schema.schemas.python.types import ProjectRelativePath
@@ -82,7 +82,7 @@ class TestGeneratePackageConcept:
         mocker: MockerFixture,
         context: PackageAnalysis,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "Failed to load prompt.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

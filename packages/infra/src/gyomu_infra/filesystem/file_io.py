@@ -6,21 +6,21 @@ from os import remove, stat_result
 from pathlib import Path
 from typing import Any
 
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.error.validation import ValidationError
 from gyomu_schema.schemas.types import FullPath
 from gyomu_schema.utility.serialization import dump_json, validate_json, validate_yaml
 from returns.result import Failure, Result, Success
 
 
-def get_file_stat(path: Path) -> Result[stat_result | None, GyomuIOError]:
+def get_file_stat(path: Path) -> Result[stat_result | None, GyomuIoError]:
     try:
         stat_result = path.stat()
     except FileNotFoundError:
         return Success(None)
     except OSError as error:
         return Failure(
-            GyomuIOError(
+            GyomuIoError(
                 message="fail to retrieve file stat",
                 operation=IOOperation.CHECK,
                 layer=IOLayer.FILESYSTEM,
@@ -31,7 +31,7 @@ def get_file_stat(path: Path) -> Result[stat_result | None, GyomuIOError]:
     return Success(stat_result)
 
 
-def ensure_directory(path: Path) -> Result[None, GyomuIOError]:
+def ensure_directory(path: Path) -> Result[None, GyomuIoError]:
     """Ensure that a directory exists at the given path, creating it and parent
     directories as needed.
     """
@@ -40,7 +40,7 @@ def ensure_directory(path: Path) -> Result[None, GyomuIOError]:
         return Success(None)
     except OSError as error:
         return Failure(
-            GyomuIOError(
+            GyomuIoError(
                 "Failed to ensure directory.",
                 layer=IOLayer.FILESYSTEM,
                 operation=IOOperation.WRITE,
@@ -52,7 +52,7 @@ def ensure_directory(path: Path) -> Result[None, GyomuIOError]:
 
 def read_text(
     path: Path,
-) -> Result[str, GyomuIOError]:
+) -> Result[str, GyomuIoError]:
     """Read text content from a file with UTF-8 encoding."""
 
     try:
@@ -61,7 +61,7 @@ def read_text(
             return Success(source)
     except OSError as error:
         return Failure(
-            GyomuIOError(
+            GyomuIoError(
                 "Failed to read file.",
                 layer=IOLayer.FILESYSTEM,
                 operation=IOOperation.READ,
@@ -73,7 +73,7 @@ def read_text(
 
 def read_source_text(
     path: FullPath,
-) -> Result[str, GyomuIOError]:
+) -> Result[str, GyomuIoError]:
     """Gyomu Context:
             Normalize line endings to LF (
     ) when reading Python source files.
@@ -104,7 +104,7 @@ def write_text(
     content: str,
     *,
     create_parent: bool = True,
-) -> Result[None, GyomuIOError]:
+) -> Result[None, GyomuIoError]:
     """Write text content to a file with UTF-8 encoding."""
 
     if create_parent:
@@ -120,7 +120,7 @@ def write_text(
         return Success(None)
     except OSError as error:
         return Failure(
-            GyomuIOError(
+            GyomuIoError(
                 "Failed to write file.",
                 layer=IOLayer.FILESYSTEM,
                 operation=IOOperation.WRITE,
@@ -133,7 +133,7 @@ def write_text(
 def read_json[T](
     path: Path,
     model_type: type[T],
-) -> Result[T, GyomuIOError | ValidationError]:
+) -> Result[T, GyomuIoError | ValidationError]:
     """Read and validate a JSON file into a specified model type."""
 
     text_result = read_text(path)
@@ -146,7 +146,7 @@ def read_json[T](
 
 def read_json_data(
     path: Path,
-) -> Result[dict[str, Any], GyomuIOError | ValidationError]:
+) -> Result[dict[str, Any], GyomuIoError | ValidationError]:
     text_result = read_text(path)
 
     if isinstance(text_result, Failure):
@@ -180,7 +180,7 @@ def read_json_data(
 def read_yaml[T](
     path: Path,
     model_type: type[T],
-) -> Result[T, GyomuIOError | ValidationError]:
+) -> Result[T, GyomuIoError | ValidationError]:
     """Read and validate a YAML file into a specified model type."""
 
     text_result = read_text(path)
@@ -193,7 +193,7 @@ def read_yaml[T](
 
 def write_json[T](
     path: Path, value: T, value_type: type[T], indent: int | None = 2
-) -> Result[None, GyomuIOError]:
+) -> Result[None, GyomuIoError]:
     """Serialize a value to JSON and write it to a file."""
 
     content = dump_json(value, value_type, indent=indent)
@@ -219,7 +219,7 @@ def enumerate_files(
     return frozenset(files)
 
 
-def delete_file(path: Path) -> Result[None, GyomuIOError]:
+def delete_file(path: Path) -> Result[None, GyomuIoError]:
     """Delete a file at the specified path."""
 
     try:
@@ -227,7 +227,7 @@ def delete_file(path: Path) -> Result[None, GyomuIOError]:
         return Success(None)
     except OSError as error:
         return Failure(
-            GyomuIOError(
+            GyomuIoError(
                 "Failed to delete file.",
                 layer=IOLayer.FILESYSTEM,
                 operation=IOOperation.DELETE,
@@ -239,7 +239,7 @@ def delete_file(path: Path) -> Result[None, GyomuIOError]:
 
 def create_temp_file(
     temporary_directory: Path | None = None, extension: str | None = None
-) -> Result[Path, GyomuIOError]:
+) -> Result[Path, GyomuIoError]:
     """Create an empty temporary file and return its path.
 
     Gyomu Context:
@@ -261,7 +261,7 @@ def create_temp_file(
         return Success(path)
     except OSError as error:
         return Failure(
-            GyomuIOError(
+            GyomuIoError(
                 "Failed to create temporary file.",
                 layer=IOLayer.FILESYSTEM,
                 operation=IOOperation.WRITE,
@@ -271,13 +271,13 @@ def create_temp_file(
         )
 
 
-def copy_file(source_file: Path, destination_file: Path) -> Result[None, GyomuIOError]:
+def copy_file(source_file: Path, destination_file: Path) -> Result[None, GyomuIoError]:
     try:
         shutil.copy(src=source_file, dst=destination_file)
         return Success(None)
     except OSError as error:
         return Failure(
-            GyomuIOError(
+            GyomuIoError(
                 "Failed to copy file",
                 layer=IOLayer.FILESYSTEM,
                 operation=IOOperation.WRITE,
@@ -286,13 +286,13 @@ def copy_file(source_file: Path, destination_file: Path) -> Result[None, GyomuIO
         )
 
 
-def move_file(source_file: Path, destination_file: Path) -> Result[None, GyomuIOError]:
+def move_file(source_file: Path, destination_file: Path) -> Result[None, GyomuIoError]:
     try:
         source_file.replace(destination_file)
         return Success(None)
     except OSError as error:
         return Failure(
-            GyomuIOError(
+            GyomuIoError(
                 "Failed to move file",
                 layer=IOLayer.FILESYSTEM,
                 operation=IOOperation.WRITE,

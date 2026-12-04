@@ -9,7 +9,7 @@ from gyomu_infra.hash.hash import hash_file, hash_object
 from gyomu_python_analysis.analysis.workspace import enumerate_workspace_target_files
 from gyomu_python_analysis.snapshot.project import to_project_id
 from gyomu_schema.error.gyomu import GyomuError
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.python.types import ProjectRelativePath, WorkspaceRelativePath
 from gyomu_schema.schemas.snapshot.types import ProjectSnapshot
 from gyomu_schema.schemas.types import FullPath
@@ -100,7 +100,7 @@ def _get_checkpoint_path(request: SnapshotRequest) -> FullPath:
     return FullPath(Path(".gyomu") / "checkpoint" / project_id / "Checkpoint.json")
 
 
-def _to_hash_error(err: GyomuIOError, path: WorkspaceRelativePath) -> GyomuError:
+def _to_hash_error(err: GyomuIoError, path: WorkspaceRelativePath) -> GyomuError:
     """Converts a file IO error into a GyomuError for hashing operations."""
 
     return GyomuError(

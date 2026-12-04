@@ -1,5 +1,5 @@
 from gyomu_schema.conversation.conversation import ConversationSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.llm_context.input import LlmContextBuildContext
 from gyomu_schema.schemas.concept.llm_context.types import LlmContextSectionId
 from gyomu_schema.schemas.document.section import SectionPromptProvider
@@ -12,7 +12,7 @@ from gyomu_ai_compiler.pipelines.llm_context.renderer.section import (
 
 def _render(
     section_id: LlmContextSectionId, context: LlmContextBuildContext
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Renders an LLM context section prompt.
 
     Renders a prompt for the specified LLM context section using the provided build

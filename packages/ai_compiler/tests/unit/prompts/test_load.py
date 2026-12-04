@@ -2,7 +2,7 @@ from gyomu_ai_compiler.prompts.load import (
     load_docstring_update_base_prompt,
     load_prompt,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from returns.pipeline import is_successful
 from returns.result import Failure, Success
 
@@ -22,7 +22,7 @@ def test_load_prompt_when_not_found() -> None:
     assert isinstance(result, Failure)
 
     error = result.failure()
-    assert isinstance(error, GyomuIOError)
+    assert isinstance(error, GyomuIoError)
     assert error.layer is IOLayer.FILESYSTEM
     assert error.operation is IOOperation.READ
     assert error.target == "not-found.md"

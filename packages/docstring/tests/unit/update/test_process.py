@@ -15,7 +15,7 @@ from gyomu_python_analysis.path.conversion import (
     source_relative_path_to_project_relative_path,
 )
 from gyomu_python_analysis.project.context import ProjectContext, PyProjectConfig
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.option.update import (
     UpdateActionOption,
     UpdateDebugInfoOption,
@@ -694,7 +694,7 @@ class TestProcessDocstringUpdate:
             return_value=updated_source,
         )
 
-        rollback_error = GyomuIOError(
+        rollback_error = GyomuIoError(
             "rollback failed", layer=IOLayer.FILESYSTEM, operation=IOOperation.WRITE
         )
 

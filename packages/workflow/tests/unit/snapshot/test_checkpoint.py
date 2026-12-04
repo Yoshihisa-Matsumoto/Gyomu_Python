@@ -3,7 +3,7 @@ from unittest.mock import ANY
 
 from gyomu_infra.hash.hash import hash_object
 from gyomu_schema.error.gyomu import GyomuError
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.python.types import (
     ProjectRelativePath,
     WorkspaceRelativePath,
@@ -451,7 +451,7 @@ class TestLoadCheckpoint:
 
 class TestToHashError:
     def test_converts_io_error_to_gyomu_error(self) -> None:
-        io_error = GyomuIOError(
+        io_error = GyomuIoError(
             message="file access failed",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
@@ -517,7 +517,7 @@ class TestCalculateWorkspaceHash:
     def test_returns_failure_when_hash_file_fails(self, mocker) -> None:
         workspace_path = FullPath(Path("/workspace"))
         path = WorkspaceRelativePath(Path(".gyomu/knowledge/Package.yaml"))
-        io_error = GyomuIOError(
+        io_error = GyomuIoError(
             message="file access failed",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
@@ -717,7 +717,7 @@ class TestUpdateCheckpoint:
         checkpoint = create_checkpoint()
         fingerprints = create_fingerprints()
 
-        io_error = GyomuIOError(
+        io_error = GyomuIoError(
             message="file access failed",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

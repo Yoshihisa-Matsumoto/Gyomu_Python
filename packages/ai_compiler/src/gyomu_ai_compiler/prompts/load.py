@@ -1,10 +1,10 @@
 from importlib.resources import files
 
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from returns.result import Failure, Result, Success
 
 
-def load_prompt(name: str) -> Result[str, GyomuIOError]:
+def load_prompt(name: str) -> Result[str, GyomuIoError]:
     """Load a prompt template by name.
 
     Loads a prompt template by name from the prompts package.
@@ -24,7 +24,7 @@ def load_prompt(name: str) -> Result[str, GyomuIOError]:
         )
     except OSError as e:
         return Failure(
-            GyomuIOError(
+            GyomuIoError(
                 "fail to load prompt",
                 layer=IOLayer.FILESYSTEM,
                 operation=IOOperation.READ,
@@ -33,7 +33,7 @@ def load_prompt(name: str) -> Result[str, GyomuIOError]:
         )
 
 
-def load_docstring_update_base_prompt() -> Result[str, GyomuIOError]:
+def load_docstring_update_base_prompt() -> Result[str, GyomuIoError]:
     """Load the base prompt for docstring updates.
 
     Loads the base prompt used for docstring updates.

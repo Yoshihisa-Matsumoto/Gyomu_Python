@@ -3,7 +3,7 @@ from pathlib import Path
 from gyomu_config.file.save import save_config
 from gyomu_config.request import ConfigRequest
 from gyomu_schema.error.config import ConfigError
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from pydantic import BaseModel
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
@@ -77,7 +77,7 @@ class TestSaveConfig:
         config = SampleConfig(name="test")
 
         # write_json が返す実際のエラー型に置き換える
-        io_error = GyomuIOError(
+        io_error = GyomuIoError(
             message="fake", layer=IOLayer.FILESYSTEM, operation=IOOperation.WRITE
         )
 

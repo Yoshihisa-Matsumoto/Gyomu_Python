@@ -83,7 +83,7 @@ def create_csv_parse_options(
     escapechar: str | None = "test",
     skipinitialspace: bool = False,
     strict: bool = False,
-    columns: CsvColumnMode = create_csv_no_header_mode(),
+    columns: CsvColumnMode = create_csv_no_header_mode(),  # noqa: B008
 ) -> CsvParseOptions:
     return CsvParseOptions(
         delimiter=delimiter,

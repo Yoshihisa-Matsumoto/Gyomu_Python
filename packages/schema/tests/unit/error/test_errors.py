@@ -1,18 +1,18 @@
 import pytest
 from gyomu_schema.error.base import BaseError
 from gyomu_schema.error.database import DatabaseError
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.error.validation import ValidationError
 
 
 def test_error_can_preserve_cause() -> None:
     cause = ValueError("invalid configuration")
 
-    with pytest.raises(GyomuIOError) as exc_info:
+    with pytest.raises(GyomuIoError) as exc_info:
         try:
             raise cause
         except ValueError as error:
-            raise GyomuIOError(
+            raise GyomuIoError(
                 message="Invalid configuration",
                 layer=IOLayer.FILESYSTEM,
                 operation=IOOperation.READ,
@@ -23,7 +23,7 @@ def test_error_can_preserve_cause() -> None:
 
 
 def test_config_error_is_base_error() -> None:
-    error = GyomuIOError(
+    error = GyomuIoError(
         message="Invalid configuration",
         layer=IOLayer.FILESYSTEM,
         operation=IOOperation.READ,
@@ -47,7 +47,7 @@ def test_validation_error_is_base_error() -> None:
 
 
 def test_gyomu_io_error_is_base_error() -> None:
-    error = GyomuIOError(
+    error = GyomuIoError(
         "I/O error",
         layer=IOLayer.FILESYSTEM,
         operation=IOOperation.READ,

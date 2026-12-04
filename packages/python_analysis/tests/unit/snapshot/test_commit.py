@@ -3,7 +3,7 @@ from pathlib import Path
 
 from gyomu_python_analysis.error.analysis import AnalysisError
 from gyomu_python_analysis.snapshot.commit import commit_project_changes
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.python.types import ProjectRelativePath, WorkspaceRelativePath
 from gyomu_schema.schemas.snapshot.types import (
     FileAdded,
@@ -298,7 +298,7 @@ def test_commit_project_changes_returns_write_failure(
     workspace = mocker.Mock()
     workspace.snapshot_path = snapshot_path
 
-    write_error = GyomuIOError(
+    write_error = GyomuIoError(
         message="Test", layer=IOLayer.FILESYSTEM, operation=IOOperation.WRITE
     )
 

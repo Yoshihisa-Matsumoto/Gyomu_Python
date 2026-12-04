@@ -5,14 +5,14 @@ from io import TextIOBase
 from typing import BinaryIO, TextIO, cast
 
 from gyomu_schema.convert import convert
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.error.validation import ValidationError
 from pydantic import BaseModel
 from returns.result import Failure, Result, Success
 
 from gyomu_infra.csv.csv_options import (
     CsvHeaderMode,
-    CsvIOOptions,
+    CsvIoOptions,
     CsvNoHeaderMode,
     CsvParseOptions,
     CsvReadOptions,
@@ -34,7 +34,7 @@ class CsvReader[T: BaseModel]:
         self.schema = schema
         self.options = options
 
-    def records(self) -> RecordStream[T, GyomuIOError | ValidationError]:
+    def records(self) -> RecordStream[T, GyomuIoError | ValidationError]:
         """Returns a stream of parsed and validated records."""
 
         raw = RecordStream(
@@ -66,7 +66,7 @@ class CsvRawReader:
 
     def records(
         self,
-    ) -> RecordStream[dict[str, str], GyomuIOError]:
+    ) -> RecordStream[dict[str, str], GyomuIoError]:
         """Returns a stream of raw string dictionaries parsed from the CSV."""
 
         return RecordStream(_parse_raw_records(self.stream, self.options))
@@ -74,11 +74,11 @@ class CsvRawReader:
 
 def _parse_raw_records(
     stream: BinaryIO | TextIO,
-    options: CsvIOOptions | None,
-) -> Iterator[Result[dict[str, str], GyomuIOError]]:
+    options: CsvIoOptions | None,
+) -> Iterator[Result[dict[str, str], GyomuIoError]]:
     """Parses raw records from a CSV stream."""
 
-    options = options or CsvIOOptions()
+    options = options or CsvIoOptions()
 
     try:
         for row in _parse_csv(
@@ -96,7 +96,7 @@ def _parse_raw_records(
 
     except csv.Error as exc:
         yield Failure(
-            GyomuIOError(
+            GyomuIoError(
                 message="Failed to parse CSV",
                 layer=IOLayer.STREAM,
                 operation=IOOperation.READ,

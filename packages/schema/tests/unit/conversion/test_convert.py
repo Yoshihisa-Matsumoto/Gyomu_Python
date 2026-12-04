@@ -1,5 +1,5 @@
 from gyomu_schema.convert import convert, convert_json
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.error.validation import ValidationError
 from pydantic import BaseModel
 
@@ -106,7 +106,7 @@ class TestConvertJson:
 
         error = result.failure()
 
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
 
     def test_invalid_json_preserves_original_exception_as_cause(self) -> None:
         result = convert_json(
@@ -116,6 +116,6 @@ class TestConvertJson:
 
         error = result.failure()
 
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
         assert error.__cause__ is not None
         assert isinstance(error.__cause__, ValueError)

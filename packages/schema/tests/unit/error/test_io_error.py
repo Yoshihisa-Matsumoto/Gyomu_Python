@@ -1,9 +1,9 @@
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 
 
 class TestGyomuIOError:
     def test_initializes_with_required_fields(self) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "Failed to read file.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
@@ -17,7 +17,7 @@ class TestGyomuIOError:
         assert error.reason is None
 
     def test_initializes_with_optional_fields(self) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "Failed to read file.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
@@ -41,7 +41,7 @@ class TestGyomuIOError:
 
     def test_supports_all_io_layers(self) -> None:
         for layer in IOLayer:
-            error = GyomuIOError(
+            error = GyomuIoError(
                 "I/O error.",
                 layer=layer,
                 operation=IOOperation.READ,
@@ -51,7 +51,7 @@ class TestGyomuIOError:
 
     def test_supports_all_io_operations(self) -> None:
         for operation in IOOperation:
-            error = GyomuIOError(
+            error = GyomuIoError(
                 "I/O error.",
                 layer=IOLayer.FILESYSTEM,
                 operation=operation,
@@ -60,7 +60,7 @@ class TestGyomuIOError:
             assert error.operation == operation
 
     def test_retryable_defaults_to_false(self) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "I/O error.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
@@ -69,7 +69,7 @@ class TestGyomuIOError:
         assert error.retryable is False
 
     def test_retryable_can_be_true(self) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "Temporary I/O error.",
             layer=IOLayer.STREAM,
             operation=IOOperation.READ,

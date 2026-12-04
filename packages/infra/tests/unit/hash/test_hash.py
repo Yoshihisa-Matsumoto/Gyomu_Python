@@ -2,7 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 
 from gyomu_infra.hash.hash import hash_file, hash_object, sha256
 
@@ -69,7 +69,7 @@ class TestHashFile:
         result = hash_file(path)
 
         assert result.failure() is not None
-        assert isinstance(result.failure(), GyomuIOError)
+        assert isinstance(result.failure(), GyomuIoError)
 
 
 class TestHashObject:

@@ -11,7 +11,7 @@ from gyomu_schema.error.ai import (
     AiFailResolution,
     AiOperation,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.document.section import SectionPromptProvider
 from pydantic import BaseModel
 from pytest_mock import MockerFixture
@@ -34,7 +34,7 @@ class TestBuildSectionObject:
         mocker: MockerFixture,
         context: UserTest,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "Failed to render prompt.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

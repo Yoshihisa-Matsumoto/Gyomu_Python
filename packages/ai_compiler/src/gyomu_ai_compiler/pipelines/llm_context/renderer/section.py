@@ -1,7 +1,7 @@
 from collections.abc import Callable, Mapping
 
 from gyomu_schema.conversation.conversation import ConversationSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.llm_context.input import LlmContextBuildContext
 from gyomu_schema.schemas.concept.llm_context.types import LlmContextSectionId
 from returns.result import Result
@@ -24,7 +24,7 @@ from gyomu_ai_compiler.pipelines.llm_context.renderer.overview import (
 
 LLM_CONTEXT_SECTION_PROMPT_MAP: Mapping[
     LlmContextSectionId,
-    Callable[[LlmContextBuildContext], Result[ConversationSchema, GyomuIOError]],
+    Callable[[LlmContextBuildContext], Result[ConversationSchema, GyomuIoError]],
 ] = {
     "overview": build_overview_messages,
     "architecture": build_architecture_messages,

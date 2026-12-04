@@ -2,7 +2,7 @@ from gyomu_ai.execution.parameter import GenerateTextParams
 from gyomu_ai.model.ai_model import AiModelKey
 from gyomu_ai.provider.pydantic_ai.route_service import PydanticAiRoutingExecution
 from gyomu_schema.error.ai import AiError
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.document.section import SectionPromptProvider
 from pydantic import BaseModel
 from returns.result import Failure, Result
@@ -14,7 +14,7 @@ async def build_section_item[TSectionId: str, TContext: BaseModel](
     section_id: TSectionId,
     context: TContext,
     provider: SectionPromptProvider[TSectionId, TContext],
-) -> Result[str, GyomuIOError | AiError]:
+) -> Result[str, GyomuIoError | AiError]:
     """Builds a section item by rendering and executing a section prompt.
 
     Builds a section item by rendering a prompt and executing it via the AI routing

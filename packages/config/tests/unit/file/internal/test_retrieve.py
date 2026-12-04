@@ -6,7 +6,7 @@ from gyomu_config.file.internal.retrieve import (
 )
 from gyomu_config.request import _ResolvedPathRequest
 from gyomu_schema.error.config import ConfigError
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from pydantic import BaseModel
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
@@ -61,7 +61,7 @@ class TestRetrieveSingleConfig:
 
     def test_read_json_failure(self, mocker: MockerFixture) -> None:
         path = Path("config.json")
-        io_error = GyomuIOError(
+        io_error = GyomuIoError(
             message="fake", layer=IOLayer.FILESYSTEM, operation=IOOperation.READ
         )
 

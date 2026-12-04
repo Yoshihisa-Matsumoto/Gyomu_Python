@@ -3,7 +3,7 @@ from pathlib import Path
 from gyomu_python_analysis.analysis.load_module import load_module_analysis
 from gyomu_python_analysis.error.analysis import AnalysisError
 from gyomu_python_analysis.project.context import ProjectContext, PyProjectConfig
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.python.docstring import DocstringAnalysis, DocstringStyle
 from gyomu_schema.schemas.python.module import ModuleAnalysis
 from gyomu_schema.schemas.python.types import (
@@ -154,7 +154,7 @@ class TestLoadModuleAnalysis:
         read_mock = mocker.patch(
             "gyomu_python_analysis.analysis.load_module.read_source_text",
             return_value=Failure(
-                GyomuIOError(
+                GyomuIoError(
                     "message", layer=IOLayer.FILESYSTEM, operation=IOOperation.READ
                 )
             ),

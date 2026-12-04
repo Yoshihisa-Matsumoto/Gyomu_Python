@@ -1,6 +1,6 @@
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.base import DocumentBaseContext, Knowledge
 from gyomu_schema.utility.serialization import dump_json
 from pydantic import BaseModel
@@ -26,7 +26,7 @@ class ReadmeOverviewUserData(BaseModel):
 
 def build_overview_messages(
     context: DocumentBaseContext[Knowledge],
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Builds conversation messages for overview generation.
 
     Constructs the conversation messages for generating the overview section of the

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.error.validation import ValidationError
 from pydantic import BaseModel
 from returns.result import Failure, Success
@@ -59,7 +59,7 @@ class TestEnsureDirectory:
         assert isinstance(result, Failure)
         error = result.failure()
 
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
         assert error.layer == IOLayer.FILESYSTEM
         assert error.operation == IOOperation.WRITE
         assert error.target == str(path)
@@ -85,7 +85,7 @@ class TestReadText:
         assert isinstance(result, Failure)
 
         error = result.failure()
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
         assert error.layer == IOLayer.FILESYSTEM
         assert error.operation == IOOperation.READ
         assert error.target == str(path)
@@ -123,7 +123,7 @@ class TestWriteText:
         assert isinstance(result, Failure)
 
         error = result.failure()
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
         assert error.operation == IOOperation.WRITE
         assert not path.exists()
 
@@ -214,7 +214,7 @@ class TestReadJson:
         result = read_json(path, ExampleModel)
 
         assert isinstance(result, Failure)
-        assert isinstance(result.failure(), GyomuIOError)
+        assert isinstance(result.failure(), GyomuIoError)
 
     def test_round_trip(self, tmp_path: Path) -> None:
         path = tmp_path / "example.json"
@@ -330,7 +330,7 @@ class TestReadYaml:
         result = read_yaml(path, ExampleModel)
 
         assert isinstance(result, Failure)
-        assert isinstance(result.failure(), GyomuIOError)
+        assert isinstance(result.failure(), GyomuIoError)
 
 
 class TestReadJsonData:
@@ -385,7 +385,7 @@ class TestReadJsonData:
 
         assert isinstance(result, Failure)
         error = result.failure()
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
         assert error.layer == IOLayer.FILESYSTEM
         assert error.operation == IOOperation.READ
         assert error.target == str(path)
@@ -448,7 +448,7 @@ class TestCreateTempFile:
         assert isinstance(result, Failure)
 
         error = result.failure()
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
         assert error.layer == IOLayer.FILESYSTEM
         assert error.operation == IOOperation.WRITE
 
@@ -466,6 +466,6 @@ class TestCreateTempFile:
         assert isinstance(result, Failure)
 
         error = result.failure()
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
         assert error.layer == IOLayer.FILESYSTEM
         assert error.operation == IOOperation.WRITE

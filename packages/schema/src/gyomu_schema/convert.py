@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from pydantic import ValidationError as PydanticValidationError
 from returns.result import Failure, Result, Success
 
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.error.validation import ValidationError
 
 
@@ -41,7 +41,7 @@ def convert[T: BaseModel](
 def convert_json[T: BaseModel](
     schema: type[T],
     content: str,
-) -> Result[T, GyomuIOError | ValidationError]:
+) -> Result[T, GyomuIoError | ValidationError]:
     """Converts and validates a JSON string against a Pydantic model.
 
     Parses a JSON string and validates the resulting data against a Pydantic BaseModel
@@ -60,7 +60,7 @@ def convert_json[T: BaseModel](
         value = json.loads(content)
     except json.JSONDecodeError as exc:
         return Failure(
-            GyomuIOError(
+            GyomuIoError(
                 message="Fail to load JSON",
                 layer=IOLayer.STREAM,
                 operation=IOOperation.TRANSFORM,

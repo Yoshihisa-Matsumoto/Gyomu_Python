@@ -1,7 +1,7 @@
 from pathlib import Path
 from unittest.mock import MagicMock
 
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from gyomu_schema.schemas.types import FullPath
 from gyomu_workflow.project.error import (
@@ -53,7 +53,7 @@ class TestCreateFileIfNotExist:
         mocker: MockerFixture,
     ) -> None:
         path = FullPath(tmp_path / "module.py")
-        io_error = MagicMock(spec=GyomuIOError)
+        io_error = MagicMock(spec=GyomuIoError)
 
         mocker.patch(
             "gyomu_workflow.project.repair.write_text",
@@ -149,7 +149,7 @@ class TestRepairPythonPackageStructure:
             kind=PyProjectStructureErrorKind.MISSING_INIT_FILE,
             path=ProjectRelativePath(Path("src/foo")),
         )
-        io_error = MagicMock(spec=GyomuIOError)
+        io_error = MagicMock(spec=GyomuIoError)
 
         mocker.patch(
             "gyomu_workflow.project.repair.write_text",

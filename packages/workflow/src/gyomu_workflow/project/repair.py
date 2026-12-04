@@ -1,6 +1,6 @@
 from gyomu_infra.filesystem.file_io import write_text
 from gyomu_python_analysis.project.context import ProjectContext
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.types import FullPath
 from returns.result import Failure, Result, Success
 
@@ -10,7 +10,7 @@ from gyomu_workflow.project.error import (
 )
 
 
-def create_file_if_not_exist(path: FullPath) -> Result[None, GyomuIOError]:
+def create_file_if_not_exist(path: FullPath) -> Result[None, GyomuIoError]:
     """Create a file with empty content if it does not already exist.
 
     Args:
@@ -28,7 +28,7 @@ def create_file_if_not_exist(path: FullPath) -> Result[None, GyomuIOError]:
 def repair_python_package_structure(
     project_context: ProjectContext,
     errors: tuple[PyProjectStructureValidationError, ...],
-) -> Result[None, GyomuIOError]:
+) -> Result[None, GyomuIoError]:
     """Repair Python package structure validation errors by creating missing init or
     py.typed files.
 

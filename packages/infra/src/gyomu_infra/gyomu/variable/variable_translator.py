@@ -5,7 +5,7 @@ from typing import Literal, TypeGuard, assert_never
 
 from dateutil.relativedelta import relativedelta
 from gyomu_schema.error.database import DatabaseError
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.error.validation import ValidationError
 from gyomu_schema.gyomu.holiday.business_calendar import BusinessCalendar
 from returns.result import Failure, Result, Success
@@ -241,7 +241,7 @@ class VariableTranslatorImpl:
 
     def parse(
         self, input_string: str, target_date: date
-    ) -> Result[str, DatabaseError | GyomuIOError | ValidationError]:
+    ) -> Result[str, DatabaseError | GyomuIoError | ValidationError]:
         """Recursively parse and replace variable placeholders within an input
         string.
         """

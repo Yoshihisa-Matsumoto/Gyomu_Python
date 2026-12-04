@@ -1,7 +1,7 @@
 from gyomu_facts.package.analysis import PackageFacts, TopScoreDirectorySelection
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.llm_context.input import LlmContextBuildContext
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from gyomu_schema.utility.serialization import dump_json
@@ -38,7 +38,7 @@ class LlmContextArchitectureUserData(BaseModel):
 
 def build_architecture_messages(
     context: LlmContextBuildContext,
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Builds architecture conversation messages from document context.
 
     Args:

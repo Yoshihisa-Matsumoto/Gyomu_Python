@@ -4,7 +4,7 @@ from gyomu_ai_compiler.pipelines.readme.renderer.architecture import (
     build_architecture_messages,
 )
 from gyomu_facts.package.analysis import TopScoreDirectorySelection
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
@@ -113,7 +113,7 @@ class TestBuildArchitectureMessages:
         self,
         mocker: MockerFixture,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "failed to load prompt",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

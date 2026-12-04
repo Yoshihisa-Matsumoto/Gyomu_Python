@@ -4,7 +4,7 @@ from gyomu_ai_compiler.pipelines.llm_context.renderer.important_constraints impo
     build_important_constraints_messages,
 )
 from gyomu_facts.package.analysis import ImportanceDirectorySelection
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.concept.directory.concept import DirectoryImportance
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from pytest_mock import MockerFixture
@@ -131,7 +131,7 @@ Directory Facts
         self,
         mocker: MockerFixture,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "failed to load prompt",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
@@ -152,7 +152,7 @@ Directory Facts
         self,
         mocker: MockerFixture,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "failed to load input prompt",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

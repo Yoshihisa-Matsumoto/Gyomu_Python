@@ -2,7 +2,7 @@ from gyomu_schema.error.base import BaseError
 from gyomu_schema.error.config import ConfigError
 from gyomu_schema.error.database import DatabaseError
 from gyomu_schema.error.gyomu import GyomuError, GyomuErrorReason
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.error.validation import ValidationError
 
 __all__ = [
@@ -11,7 +11,7 @@ __all__ = [
     "DatabaseError",
     "GyomuError",
     "GyomuErrorReason",
-    "GyomuIOError",
+    "GyomuIoError",
     "ValidationError",
 ]
 """Defines the public exports of the error module."""

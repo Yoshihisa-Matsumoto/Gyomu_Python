@@ -3,7 +3,7 @@ from pathlib import Path
 from gyomu_python_analysis.analysis.initialize import initialize_project_context
 from gyomu_python_analysis.error.analysis import AnalysisError
 from gyomu_python_analysis.project.workspace import WorkspaceContext
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.config.test.model_defaults import (
     CallParameter,
     ListParameter,
@@ -253,7 +253,7 @@ class TestCollectExistingHelperInventory:
         )
         assert isinstance(root_context_result, Success)
 
-        io_error = GyomuIOError(
+        io_error = GyomuIoError(
             message="test", layer=IOLayer.FILESYSTEM, operation=IOOperation.READ
         )
 

@@ -83,7 +83,7 @@ class CsvEncodingOptions:
 
 
 @dataclass(frozen=True)
-class CsvIOOptions(CsvParseOptions, CsvEncodingOptions):
+class CsvIoOptions(CsvParseOptions, CsvEncodingOptions):
     """Defines combined parsing and encoding options for CSV input/output operations."""
 
     filter_raw: Callable[[dict[str, str]], bool] | None = None
@@ -91,7 +91,7 @@ class CsvIOOptions(CsvParseOptions, CsvEncodingOptions):
 
 
 @dataclass(frozen=True)
-class CsvReadOptions[T](CsvIOOptions):
+class CsvReadOptions[T](CsvIoOptions):
     """Defines configuration options for reading CSV data into typed objects."""
 
     filter: Callable[[T], bool] | None = None

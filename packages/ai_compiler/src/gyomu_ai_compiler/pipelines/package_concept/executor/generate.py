@@ -4,7 +4,7 @@ from gyomu_ai.provider.pydantic_ai.route_service import PydanticAiRoutingExecuti
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
 from gyomu_schema.error.ai import AiError
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.package.analysis import PackageAnalysis
 from gyomu_schema.schemas.concept.package.concept import PackageConcept
 from returns.result import Failure, Result
@@ -18,7 +18,7 @@ from gyomu_ai_compiler.prompts.load import load_prompt
 
 async def generate_package_concept(
     context: PackageAnalysis,
-) -> Result[PackageConcept, GyomuIOError | AiError]:
+) -> Result[PackageConcept, GyomuIoError | AiError]:
     """Generate a package concept using package analysis context.
 
     Generates a package concept from package analysis context.

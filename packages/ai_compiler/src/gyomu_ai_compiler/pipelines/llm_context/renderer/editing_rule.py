@@ -1,6 +1,6 @@
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.llm_context.input import LlmContextBuildContext
 from gyomu_schema.schemas.knowledge.coding_guideline import CodingRule
 from gyomu_schema.utility.serialization import dump_json
@@ -22,7 +22,7 @@ class LlmContextEditingRuleUserData(BaseModel):
 
 def build_editing_rule_messages(
     context: LlmContextBuildContext,
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Builds editing rule messages from the LLM context.
 
     Args:

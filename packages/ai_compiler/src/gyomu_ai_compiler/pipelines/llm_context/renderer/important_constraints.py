@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from gyomu_facts.package.analysis import ImportanceDirectorySelection, PackageFacts
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.directory.concept import DirectoryImportance
 from gyomu_schema.schemas.concept.llm_context.input import LlmContextBuildContext
 from gyomu_schema.schemas.concept.package.concept import CapabilityConcept
@@ -82,7 +82,7 @@ class ConstraintsInput:
 
 def build_important_constraints_messages(
     context: LlmContextBuildContext,
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Builds important constraints conversation messages from context.
 
     Args:
@@ -145,7 +145,7 @@ def build_important_constraints_messages(
 
 def _render_constraint_input_markdown(
     input: ConstraintsInput,
-) -> Result[str, GyomuIOError]:
+) -> Result[str, GyomuIoError]:
     """Renders constraint input data into markdown.
 
     Args:

@@ -4,7 +4,7 @@ import pytest
 from gyomu_concept.directory.internal.load import load_directory_concept
 from gyomu_concept.error.concept import ConceptError
 from gyomu_python_analysis.project.context import ProjectContext
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.option.concept import ConceptOption
 from gyomu_schema.schemas.concept.directory.concept import DirectoryImportance
 from gyomu_schema.schemas.python.types import ProjectRelativePath
@@ -121,7 +121,7 @@ class TestLoadDirectoryConcept:
             return_value=concept_path,
         )
 
-        io_error = GyomuIOError(
+        io_error = GyomuIoError(
             "Failed to read Directory Concept.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

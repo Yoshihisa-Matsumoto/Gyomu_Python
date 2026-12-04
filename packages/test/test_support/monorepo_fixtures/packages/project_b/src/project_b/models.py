@@ -46,7 +46,7 @@ class MergeReplaceAction[T](BaseModel):
     value: T
 
 @dataclass(frozen=True)
-class CsvIOOptions:
+class CsvIoOptions:
     """Defines combined parsing and encoding options for CSV input/output operations."""
 
     filter_raw: Callable[[dict[str, str]], bool] | None = None

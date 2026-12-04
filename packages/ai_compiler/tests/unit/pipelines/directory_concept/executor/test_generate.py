@@ -14,7 +14,7 @@ from gyomu_schema.error.ai import (
     AiFailResolution,
     AiOperation,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.concept.directory.concept import (
     DirectoryConcept,
     DirectoryImportance,
@@ -91,7 +91,7 @@ class TestGenerateDirectoryConcept:
         mocker: MockerFixture,
         context: DirectoryConceptInput,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "Failed to load prompt.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
