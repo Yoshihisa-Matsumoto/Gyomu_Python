@@ -16,7 +16,10 @@ from gyomu_schema.schemas.testing.helper import (
     HelperInventoryItem,
     ParameterInfo,
 )
-from gyomu_test.helper.defaults.referenced_types import deduplicate_referenced_types
+from gyomu_test.helper.defaults.referenced_types import (
+    aggregate_referenced_types,
+    deduplicate_referenced_types,
+)
 from gyomu_test.helper.defaults.requirements import (
     ConfiguredParameterDefault,
     MissingParameterDefault,
@@ -79,9 +82,9 @@ def _define_helper_inventory_parameter(
         )
 
     parameter, resolved_types = parameter_result.unwrap()
-    # print(type(parameter).__name__)
+    print(type(parameter).__name__)
     # print(format_object(parameter, depth=4))
-    # print(f"resolve_function_parameter_default resolved_types: {len(resolved_types)}")
+    print(f"resolve_function_parameter_default resolved_types: {len(resolved_types)}")
 
     existing_parameter_default = (
         existing_parameter_info.default if existing_parameter_info is not None else None
@@ -248,13 +251,25 @@ def resolve_helper_inventory_item(
             return parameter_result
         parameter, ref_type = parameter_result.unwrap()
         create_parameters.append(parameter)
-        # print(f"ref_type count: {len(ref_type)}")
+        # print(f"Name: {parameter.name} ref_type count: {len(ref_type)}")
         # for ref in ref_type:
         #     print(
         #         ref.symbol.identity.symbol_id
         #         if isinstance(ref, SymbolType)
         #         else ref.symbol_id
         #     )
+        if parameter.value is not None:
+            aggregate_result = aggregate_referenced_types(
+                parameter=parameter.value,
+                referenced_types=referenced_types,
+                workspace_context=workspace_context,
+            )
+            if isinstance(aggregate_result, Failure):
+                return aggregate_result.alt(
+                    lambda error: wrap_gyomu_error(
+                        error=error, message="fail to analyze type of parameter"
+                    )
+                )
         referenced_types.extend(ref_type)
     model_default: ModelDefault = ModelDefault(
         symbol_name=expected_item.target_identity.get_symbol_name(),

@@ -1,3 +1,5 @@
+from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Literal, Self
 
 from gyomu_schema.schemas.types import FullPath
@@ -22,3 +24,11 @@ class ContextEntry(BaseModel):
     children: tuple[Self, ...]
     """Child context entries."""
     path: FullPath
+
+
+@dataclass(frozen=True)
+class CsvIoOptions:
+    """Defines combined parsing and encoding options for CSV input/output operations."""
+
+    filter_raw: Callable[[dict[str, str]], bool] | None = None
+    """Optional callback to filter raw dictionary rows."""

@@ -59,6 +59,7 @@ from gyomu_schema.schemas.testing.helper import (
     ParameterInfo,
     TargetClassKind,
 )
+from gyomu_schema.utility.fromatting import format_object
 from returns.result import Failure, Result, Success
 
 from gyomu_test.error.test import GyomuTestError
@@ -71,7 +72,10 @@ from gyomu_test.helper.defaults.models import (
     PrimitiveDefaultConfigContext,
     SymbolDefaultConfigContext,
 )
-from gyomu_test.helper.defaults.referenced_types import deduplicate_referenced_types
+from gyomu_test.helper.defaults.referenced_types import (
+    aggregate_referenced_types,
+    deduplicate_referenced_types,
+)
 from gyomu_test.helper.inventory.config import get_helper_file_path
 from gyomu_test.helper.inventory.expected import get_model_kind
 from gyomu_test.helper.inventory.naming import _build_helper_name_from_class_name
@@ -269,6 +273,7 @@ def _create_parameter(
                 workspace_context=workspace_context,
                 project_context=project_context,
             )
+            print(f"symbol param: {resolved_type.symbol.identity}")
             symbol_load_result = load_symbol_parameter_default_config(
                 context=symbol_context, config_manager=config_manager
             )
@@ -276,6 +281,14 @@ def _create_parameter(
                 return symbol_load_result
             symbol_default = symbol_load_result.unwrap()
             if symbol_default is not None:
+                aggregate_result = aggregate_referenced_types(
+                    parameter=symbol_default.parameter,
+                    referenced_types=referenced_types,
+                    workspace_context=workspace_context,
+                )
+                print(format_object(referenced_types))
+                if isinstance(aggregate_result, Failure):
+                    return aggregate_result
                 return Success(symbol_default.parameter)
             return Success(None)
 
@@ -742,6 +755,10 @@ def _resolve_callable_structure(
     missing_types: list[ResolvedType] = []
     callable_element_parameters: list[Parameter] = []
 
+    referenced_types.append(
+        PackageType(symbol_id=SymbolId("collections.abc::Callable"))
+    )
+
     return_result = _resolve_type_expression(
         expression=expression.return_type,
         context=context,
@@ -894,11 +911,18 @@ def resolve_function_parameter_default(
         return default_result
     resolved_default, referenced_types = default_result.unwrap()
 
+    return_referenced_types = referenced_types + (
+        tuple(resolved_default.referenced_types)
+        if isinstance(resolved_default, ResolvedParameter)
+        else ()
+    )
     # print(f"referenced_types: {len(referenced_types)}")
     if parameter_info.default is not None:
-        return Success((ConfiguredParameterDefault(parameter_info), referenced_types))
+        return Success(
+            (ConfiguredParameterDefault(parameter_info), return_referenced_types)
+        )
     if isinstance(resolved_default, MissingParameterDefault):
-        return Success((resolved_default, referenced_types))
+        return Success((resolved_default, return_referenced_types))
 
     return Success(
         (
@@ -909,7 +933,7 @@ def resolve_function_parameter_default(
                     resolved_default.referenced_types
                 ),
             ),
-            referenced_types,
+            return_referenced_types,
         )
     )
 

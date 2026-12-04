@@ -117,10 +117,9 @@ def update_helper_file(
         ] = function_lines
 
     # insert import statement
-
     # print(format_object(unique_ref_types))
     import_lines = generate_import_code_lines(
-        expected_item, referenced_types, self_paths=exclude_python_paths
+        reflected_item, referenced_types, self_paths=exclude_python_paths
     )
     update_file_lines[last_line : last_line + 1] = import_lines
 

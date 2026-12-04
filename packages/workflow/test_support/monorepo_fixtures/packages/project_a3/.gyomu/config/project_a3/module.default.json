@@ -1,0 +1,62 @@
+{
+  "models": [
+    {
+      "symbol_name": "NonDocumentableContext",
+      "parameters": [
+        {
+          "name": "reason",
+          "value": {
+            "kind": "literal",
+            "value": "generated"
+          }
+        },
+        {
+          "name": "documentable",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ContextEntry",
+      "parameters": [
+        {
+          "name": "children",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.types::FullPath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  ]
+}
