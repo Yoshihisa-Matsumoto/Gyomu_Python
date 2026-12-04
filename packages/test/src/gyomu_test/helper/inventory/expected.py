@@ -85,9 +85,8 @@ def _is_scope_of_helper(
                 return Success(False)
             elif isinstance(variable.type.structure, GenericsStructureAnalysis):
                 generics = variable.type.structure
-                if (
-                    isinstance(generics.base, NameStructureAnalysis)
-                    and generics.base.name == "type"
+                if isinstance(generics.base, NameStructureAnalysis) and (
+                    generics.base.name == "type" or generics.base.name == "Callable"
                 ):
                     return Success(False)
 

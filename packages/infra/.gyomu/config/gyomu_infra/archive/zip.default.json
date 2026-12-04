@@ -1,0 +1,44 @@
+{
+  "models": [
+    {
+      "symbol_name": "ZipEntry",
+      "parameters": [
+        {
+          "name": "index",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "path",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "crc32",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "uncompressed_size",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "is_directory",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    }
+  ]
+}

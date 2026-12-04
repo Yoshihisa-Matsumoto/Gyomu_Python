@@ -1,5 +1,5 @@
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from enum import Enum
 from typing import Literal
@@ -77,3 +77,9 @@ class NestedCallModel(BaseModel):
 class RequiredParameterModel:
     user_id: int
     name: str
+
+
+@dataclass(frozen=True)
+class CallableModel:
+
+    value: Callable[[dict[str, str]], bool] | None = None

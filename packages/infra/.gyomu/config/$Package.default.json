@@ -1,0 +1,21 @@
+{
+  "models_per_module_path": {
+    "gyomu_infra.csv.csv_options": {
+      "symbols": [
+        {
+          "symbol_name": "CsvColumnMode",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.infra.test_support.helpers::create_csv_no_header_mode",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  },
+  "primitives_per_type": {}
+}

@@ -127,6 +127,18 @@ class TestCollectModelHelperInventory:
         inventory_not_exist(
             inventories=inventories, symbol_id="project_b.models::MergeReplaceAction"
         )
+        equal_helper_inventory(
+            inventories=inventories,
+            symbol_id="project_b.models::CsvIOOptions",
+            function_name="create_csv_io_options",
+            parameters=(
+                ParameterSummary(
+                    name="filter_raw",
+                    parameter_type="Callable[[dict[str, str]], bool] | None",
+                    default=None,
+                ),
+            ),
+        )
 
         equal_helper_inventory(
             inventories,

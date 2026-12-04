@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -43,3 +44,10 @@ class MergeReplaceAction[T](BaseModel):
     """
 
     value: T
+
+@dataclass(frozen=True)
+class CsvIOOptions:
+    """Defines combined parsing and encoding options for CSV input/output operations."""
+
+    filter_raw: Callable[[dict[str, str]], bool] | None = None
+    """Optional callback to filter raw dictionary rows."""

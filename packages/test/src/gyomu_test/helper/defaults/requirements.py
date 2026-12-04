@@ -39,6 +39,7 @@ from gyomu_schema.schemas.python.type.structure import (
 from gyomu_schema.schemas.python.type.type_analysis import (
     ArrayStructureAnalysis,
     AttributeStructureAnalysis,
+    CallableStructureAnalysis,
     DictionaryStructureAnalysis,
     GenericsStructureAnalysis,
     LiteralStructureAnalysis,
@@ -730,6 +731,63 @@ def _resolve_generics_structure(
         )
 
 
+def _resolve_callable_structure(
+    expression: CallableStructureAnalysis,
+    context: ParameterConfigurationContext,
+    referenced_types: list[ReferencedType],
+) -> Result[
+    ResolvedParameter | MissingParameterDefault,
+    GyomuTestError,
+]:
+    missing_types: list[ResolvedType] = []
+    callable_element_parameters: list[Parameter] = []
+
+    return_result = _resolve_type_expression(
+        expression=expression.return_type,
+        context=context,
+        referenced_types=referenced_types,
+    )
+
+    if isinstance(return_result, Failure):
+        return return_result
+    return_parameter = return_result.unwrap()
+    if isinstance(return_parameter, MissingParameterDefault):
+        missing_types.extend(return_parameter.missing_types)
+    else:
+        callable_element_parameters.append(return_parameter.parameter)
+
+    if expression.parameters:
+        for parameter in expression.parameters:
+            element_result = _resolve_type_expression(
+                expression=parameter, context=context, referenced_types=referenced_types
+            )
+            if isinstance(element_result, Failure):
+                return element_result
+            element_parameter = element_result.unwrap()
+            if isinstance(element_parameter, MissingParameterDefault):
+                missing_types.extend(element_parameter.missing_types)
+                # resolved_types.extend(element_parameter.resolved_types)
+            else:
+                callable_element_parameters.append(element_parameter.parameter)
+    # print(format_object(referenced_types, depth=8))
+    # print("----")
+    if len(missing_types) == 0:
+        return Success(
+            ResolvedParameter(
+                parameter=TupleParameter(elements=tuple(callable_element_parameters)),
+                referenced_types=referenced_types,
+            )
+        )
+    else:
+        return Success(
+            MissingParameterDefault(
+                parameter=context.parameter,
+                missing_types=tuple(missing_types),
+                # resolved_types=tuple(resolved_types),
+            )
+        )
+
+
 def _resolve_type_expression(
     expression: TypeExpression,
     context: ParameterConfigurationContext,
@@ -790,10 +848,19 @@ def _resolve_type_expression(
         return _resolve_generics_structure(
             expression=expression, context=context, referenced_types=referenced_types
         )
+    elif isinstance(expression, CallableStructureAnalysis):
+        return _resolve_callable_structure(
+            expression=expression, context=context, referenced_types=referenced_types
+        )
 
     return Failure(
         GyomuTestError(
-            "Unsupported ", details={"type-of-expression": type(expression).__name__}
+            "Unsupported ",
+            details={
+                "type-of-expression": type(expression).__name__,
+                "module": context.module_analysis.module_name,
+                "symbol": context.class_name,
+            },
         )
     )
 
