@@ -21,7 +21,7 @@ from gyomu_schema.schemas.concept.directory.concept import (
 )
 from gyomu_schema.schemas.concept.directory.input import DirectoryConceptInput
 from gyomu_schema.schemas.concept.file_summary import (
-    DependencySummary,
+    FileDependencySummary,
 )
 from gyomu_schema.schemas.python.symbol_base import DeclarationKind
 from gyomu_schema.schemas.python.types import ProjectRelativePath
@@ -50,7 +50,7 @@ class TestGenerateDirectoryConcept:
                 ),
             ),
             dependencies=(
-                DependencySummary(
+                FileDependencySummary(
                     target="example::Dependency",
                     external=False,
                 ),

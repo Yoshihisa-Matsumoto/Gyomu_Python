@@ -3,7 +3,7 @@ from gyomu_python_analysis.path.conversion import (
 )
 from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_schema.schemas.concept.file_summary import (
-    DependencySummary,
+    FileDependencySummary,
     FileSummary,
     PublicDeclarationSummary,
 )
@@ -66,7 +66,7 @@ def _build_export_summary(item: SymbolAnalysis) -> PublicDeclarationSummary:
 
 def _aggregate_dependencies(
     file_context: FileAnalysisContext, package_name: str
-) -> tuple[DependencySummary, ...]:
+) -> tuple[FileDependencySummary, ...]:
     """Aggregates unique dependencies from a file analysis context.
 
     Returns:
@@ -98,13 +98,13 @@ def _aggregate_dependencies(
 
 def _build_dependency_summary(
     import_item: ImportedSymbolDependency, package_name: str
-) -> DependencySummary:
+) -> FileDependencySummary:
     """Builds a dependency summary for an imported symbol.
 
     Returns:
         DependencySummary: The constructed dependency summary.
     """
-    return DependencySummary(
+    return FileDependencySummary(
         target=import_item.symbol_id,
         external=not import_item.symbol_id.startswith(package_name),
     )

@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from enum import Enum
 
+from pydantic import BaseModel
+
 from gyomu_schema.schemas.config.test.model_defaults import Parameter
 from gyomu_schema.schemas.python.location import SourceLocation
 from gyomu_schema.schemas.python.type.type_analysis import TypeAnalysis
@@ -9,7 +11,6 @@ from gyomu_schema.schemas.python.types import (
     ProjectRelativePath,
     PythonPath,
 )
-from pydantic import BaseModel
 
 
 @dataclass(frozen=True)

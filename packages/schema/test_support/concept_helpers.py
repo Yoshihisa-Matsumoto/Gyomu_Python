@@ -11,7 +11,7 @@ from gyomu_schema.schemas.concept.directory.input import (
     SubDirectoryInput,
 )
 from gyomu_schema.schemas.concept.file_summary import (
-    DependencySummary,
+    FileDependencySummary,
     FileSummary,
     PublicDeclarationSummary,
 )
@@ -107,7 +107,7 @@ def create_file_summary(
     path: ProjectRelativePath,
     exports: tuple[PublicDeclarationSummary, ...],
     # re_exports: tuple[ReExportSummary, ...],
-    dependencies: tuple[DependencySummary, ...],
+    dependencies: tuple[FileDependencySummary, ...],
 ) -> FileSummary:
     return FileSummary(
         path=path,
@@ -135,8 +135,8 @@ def create_public_declaration_summary(
 
 def create_dependency_summary(
     target: str = "target", external: bool = True
-) -> DependencySummary:
-    return DependencySummary(target=target, external=external)
+) -> FileDependencySummary:
+    return FileDependencySummary(target=target, external=external)
 
 
 def create_py_project_analysis(

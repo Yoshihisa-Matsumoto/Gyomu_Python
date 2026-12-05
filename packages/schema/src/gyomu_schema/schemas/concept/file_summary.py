@@ -28,7 +28,7 @@ class PublicDeclarationSummary(BaseModel):
     """
 
 
-class DependencySummary(BaseModel):
+class FileDependencySummary(BaseModel):
     """Defines a summary of a dependency, including its target and an external
     indicator.
 
@@ -63,7 +63,7 @@ class FileSummary(BaseModel):
 
     None
     """
-    dependencies: tuple[DependencySummary, ...]
+    dependencies: tuple[FileDependencySummary, ...]
     """The dependencies required by the file.
 
     None

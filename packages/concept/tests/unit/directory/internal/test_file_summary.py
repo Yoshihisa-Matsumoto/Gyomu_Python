@@ -4,7 +4,7 @@ from gyomu_concept.directory.internal.file_summary import (
     build_file_summary_record,
 )
 from gyomu_schema.schemas.concept.file_summary import (
-    DependencySummary,
+    FileDependencySummary,
     PublicDeclarationSummary,
 )
 from gyomu_schema.schemas.python.symbol_base import DeclarationKind
@@ -161,8 +161,8 @@ class TestBuildFileSummary:
         )
 
         assert result.dependencies == (
-            DependencySummary(target="test.internal", external=False),
-            DependencySummary(target="pydantic.BaseModel", external=True),
+            FileDependencySummary(target="test.internal", external=False),
+            FileDependencySummary(target="pydantic.BaseModel", external=True),
         )
 
     def test_record_deduplicates_dependencies(self) -> None:
@@ -194,5 +194,5 @@ class TestBuildFileSummary:
         )
 
         assert result.dependencies == (
-            DependencySummary(target="pydantic.BaseModel", external=True),
+            FileDependencySummary(target="pydantic.BaseModel", external=True),
         )

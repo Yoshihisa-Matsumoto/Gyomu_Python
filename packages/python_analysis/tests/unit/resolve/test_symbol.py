@@ -35,7 +35,7 @@ from packages.schema.test_support.helpers import (
 
 @pytest.fixture
 def declaration_identity() -> DeclarationIdentity:
-    return simple_create_declaration_identity("sample.module")
+    return simple_create_declaration_identity("sample.module::Sample")
 
 
 @pytest.fixture
