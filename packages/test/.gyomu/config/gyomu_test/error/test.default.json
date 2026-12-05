@@ -1,13 +1,13 @@
 {
   "models": [
     {
-      "class_name": "TestError",
+      "symbol_name": "GyomuTestError",
       "parameters": [
         {
           "name": "message",
           "value": {
             "kind": "literal",
-            "value": "Test"
+            "value": "test"
           }
         },
         {

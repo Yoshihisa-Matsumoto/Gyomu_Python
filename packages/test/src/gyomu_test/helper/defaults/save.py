@@ -23,7 +23,7 @@ from gyomu_test.helper.defaults.resolution import (
 )
 
 
-class DefaultConfigPathResolver:
+class DefaultConfigPathPass:
     def get_path(self, context: FullPath) -> Result[Path, ConfigError]:
         return Success(context)
 
@@ -34,7 +34,7 @@ def build_config_request(
     return ConfigRequest(
         config_type=PackageModelDefaults,
         context=config_path,
-        path_resolver=DefaultConfigPathResolver(),
+        path_resolver=DefaultConfigPathPass(),
     )
 
 

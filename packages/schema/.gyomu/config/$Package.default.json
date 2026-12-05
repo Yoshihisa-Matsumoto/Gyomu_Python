@@ -94,6 +94,22 @@
           }
         }
       ]
+    },
+    "gyomu_schema.schemas.config.test.model_defaults": {
+      "symbols": [
+        {
+          "symbol_name": "Parameter",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_none_parameter",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
     }
   },
   "primitives_per_type": {}

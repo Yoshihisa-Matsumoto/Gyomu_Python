@@ -14,7 +14,7 @@ from gyomu_schema.schemas.python.types import PythonPath
 from gyomu_schema.schemas.types import FullPath
 from gyomu_test.error.test import GyomuTestError
 from gyomu_test.helper.defaults.save import (
-    DefaultConfigPathResolver,
+    DefaultConfigPathPass,
     _retrieve_existing_config,
     _save_config,
     _update_primitive,
@@ -44,7 +44,7 @@ class TestDefaultConfigPathResolver:
     def test_get_path_returns_context(self) -> None:
         context = cast(FullPath, Path("/workspace/config.json"))
 
-        result = DefaultConfigPathResolver().get_path(context)
+        result = DefaultConfigPathPass().get_path(context)
 
         assert isinstance(result, Success)
         assert result.unwrap() == context
