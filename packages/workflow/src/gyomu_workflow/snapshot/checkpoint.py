@@ -207,7 +207,6 @@ def load_checkpoint(
 
     Args:
         request (SnapshotRequest):
-        diff (tuple[FileChange, ...]):
     """
     checkfile_path = _get_checkpoint_path(request)
 

@@ -1,7 +1,30 @@
 {
   "models": [
     {
-      "class_name": "InputFingerprint",
+      "symbol_name": "SnapshotActionResult",
+      "parameters": [
+        {
+          "name": "checkpoint",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.workflow.test_support.helpers::create_checkpoint",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "snapshot",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "InputFingerprint",
       "parameters": [
         {
           "name": "paths",
@@ -25,7 +48,7 @@
       ]
     },
     {
-      "class_name": "Fingerprints",
+      "symbol_name": "Fingerprints",
       "parameters": [
         {
           "name": "deleted_files",
@@ -198,7 +221,7 @@
       ]
     },
     {
-      "class_name": "Checkpoint",
+      "symbol_name": "Checkpoint",
       "parameters": [
         {
           "name": "package",

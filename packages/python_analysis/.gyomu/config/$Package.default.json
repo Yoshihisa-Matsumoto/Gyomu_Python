@@ -40,6 +40,18 @@
             "args": [],
             "kwargs": []
           }
+        },
+        {
+          "symbol_name": "WorkspaceContext",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::build_workspace_context",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
         }
       ]
     }

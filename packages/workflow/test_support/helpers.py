@@ -3,7 +3,7 @@ from pathlib import Path
 
 from gyomu_config.manager import ConfigManager
 from gyomu_python_analysis.analysis.initialize import initialize_project_context
-from gyomu_python_analysis.project.context import ProjectContext
+from gyomu_python_analysis.project.context import ProjectContext, WorkspaceProject
 from gyomu_python_analysis.project.workspace import WorkspaceContext
 from gyomu_python_analysis.resolve.models import (
     LiteralValueType,
@@ -30,16 +30,20 @@ from gyomu_workflow.snapshot.checkpoint import (
     Fingerprints,
     InputFingerprint,
     PipelineStep,
+    SnapshotActionResult,
 )
+from gyomu_workflow.snapshot.error import SnapshotRequestValidationError
 from gyomu_workflow.snapshot.models import (
     DocstringExecutionOption,
     FileFilter,
     SnapshotActionOption,
     SnapshotExecutionOption,
+    SnapshotRequest,
     SnapshotTarget,
     SnapshotTargetOption,
 )
 from gyomu_workflow.test.helpers._internal.models import (
+    DefaultBaseTypeConfigPlaceContext,
     DefaultPackageTypeConfigPlaceContext,
     DefaultPrimitiveLiteralTypeConfigPlaceContext,
     DefaultPrimitiveLiteralTypeParameterContext,
@@ -54,6 +58,7 @@ from packages.python_analysis.test_support.helpers import (
     create_package_type,
     create_primitive_type,
     create_symbol_type,
+    create_workspace_project,
 )
 from packages.schema.test_support.helpers import (
     create_project_snapshot,
@@ -275,4 +280,70 @@ def create_default_package_type_config_place_context(
         test_project_context=test_project_context,
         resolved_type=resolved_type,
         model_project_context=model_project_context,
+    )
+
+
+def create_snapshot_action_result(
+    checkpoint: Checkpoint = create_checkpoint(),
+    snapshot: ProjectSnapshot | None = None,
+) -> SnapshotActionResult:
+    return SnapshotActionResult(
+        checkpoint=checkpoint,
+        snapshot=snapshot,
+    )
+
+
+def create_docstring_execution_option(
+    enabled: bool = False,
+    log_keyword: str | None = None,
+) -> DocstringExecutionOption:
+    return DocstringExecutionOption(
+        enabled=enabled,
+        log_keyword=log_keyword,
+    )
+
+
+def create_snapshot_request(
+    repository_root_path: FullPath = FullPath(Path("src")),
+    project_context: ProjectContext = build_project_context(),
+    option: SnapshotExecutionOption = create_snapshot_execution_option(),
+    project: WorkspaceProject = create_workspace_project(),
+    workspace: WorkspaceContext = build_workspace_context(),
+) -> SnapshotRequest:
+    return SnapshotRequest(
+        repository_root_path=repository_root_path,
+        project_context=project_context,
+        option=option,
+        project=project,
+        workspace=workspace,
+    )
+
+
+def create_default_base_type_config_place_context(
+    parameter: ParameterInfo = create_parameter_info(),
+    workspace_context: WorkspaceContext = build_workspace_context(),
+    test_project_context: ProjectContext = build_project_context(),
+) -> DefaultBaseTypeConfigPlaceContext:
+    return DefaultBaseTypeConfigPlaceContext(
+        parameter=parameter,
+        workspace_context=workspace_context,
+        test_project_context=test_project_context,
+    )
+
+
+def create_snapshot_request_validation_error(
+    message: str = "test",
+    code: str = "test",
+    field: str | None = None,
+    expected: object | None = None,
+    actual: object | None = None,
+    details: Mapping[str, object] | None = None,
+) -> SnapshotRequestValidationError:
+    return SnapshotRequestValidationError(
+        message=message,
+        code=code,
+        field=field,
+        expected=expected,
+        actual=actual,
+        details=details,
     )

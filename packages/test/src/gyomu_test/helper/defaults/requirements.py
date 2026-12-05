@@ -273,7 +273,7 @@ def _create_parameter(
                 workspace_context=workspace_context,
                 project_context=project_context,
             )
-            print(f"symbol param: {resolved_type.symbol.identity}")
+            # print(f"symbol param: {resolved_type.symbol.identity}")
             symbol_load_result = load_symbol_parameter_default_config(
                 context=symbol_context, config_manager=config_manager
             )

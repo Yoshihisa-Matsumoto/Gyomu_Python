@@ -230,7 +230,7 @@ def generate_import_code_lines(
     lines: list[str] = []
     identity = item.target_identity
     module_path = identity.get_module_name()
-    if module_path not in self_paths:
+    if module_path != PythonPath("") and module_path not in self_paths:
         lines.append(f"from {module_path} import {identity.get_symbol_name()}")
     for ref_type in ref_types:
         if isinstance(ref_type, SymbolType):
@@ -239,7 +239,7 @@ def generate_import_code_lines(
         else:
             identity = DeclarationIdentity.create_from_symbol_id(ref_type.symbol_id)
         module_path = identity.get_module_name()
-        if module_path not in self_paths:
+        if module_path != PythonPath("") and module_path not in self_paths:
             lines.append(f"from {module_path} import {identity.get_symbol_name()}")
 
     lines.append("\n")

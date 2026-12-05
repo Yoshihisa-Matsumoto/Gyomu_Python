@@ -29,3 +29,9 @@ def test_declaration_identity_get_module_name() -> None:
         declaration_id=DeclarationId(".::User"),
     )
     assert identity.get_module_name() == PythonPath("gyomu_schema.schemas.python.user")
+
+    identity = DeclarationIdentity(
+        symbol_id=SymbolId("frozenset"),
+        declaration_id=DeclarationId("."),
+    )
+    assert identity.get_module_name() == PythonPath("")

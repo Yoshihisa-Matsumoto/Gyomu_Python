@@ -1,7 +1,117 @@
 {
   "models": [
     {
-      "class_name": "SnapshotTargetOption",
+      "symbol_name": "DocstringExecutionOption",
+      "parameters": [
+        {
+          "name": "enabled",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "log_keyword",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SnapshotRequest",
+      "parameters": [
+        {
+          "name": "repository_root_path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.types::FullPath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "project_context",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::build_project_context",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "option",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.workflow.test_support.helpers::create_snapshot_execution_option",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "project",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::create_workspace_project",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "workspace",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::build_workspace_context",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "FileFilter",
+      "parameters": [
+        {
+          "name": "pattern",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SnapshotTargetOption",
       "parameters": [
         {
           "name": "all",
@@ -19,7 +129,7 @@
       ]
     },
     {
-      "class_name": "SnapshotActionOption",
+      "symbol_name": "SnapshotActionOption",
       "parameters": [
         {
           "name": "docstring",
@@ -50,7 +160,7 @@
       ]
     },
     {
-      "class_name": "SnapshotExecutionOption",
+      "symbol_name": "SnapshotExecutionOption",
       "parameters": [
         {
           "name": "commit",
@@ -86,7 +196,7 @@
       ]
     },
     {
-      "class_name": "SnapshotTarget",
+      "symbol_name": "SnapshotTarget",
       "parameters": [
         {
           "name": "files",
@@ -117,7 +227,7 @@
           "value": {
             "kind": "call",
             "callable_identity": {
-              "symbol_id": "packages.python_analysis.test_support.helpers::create_project_snapshot",
+              "symbol_id": "packages.schema.test_support.helpers::create_project_snapshot",
               "declaration_id": "."
             },
             "args": [],
