@@ -780,7 +780,7 @@ def create_llm_knowledge(
     )
 
 
-def create_llm_context_build_context(
+def build_llm_context_build_context(
     analysis: PackageAnalysis = create_package_analysis__default(),  # noqa: B008
     concept: PackageConcept = create_package_concept(),  # noqa: B008
     knowledge: LlmKnowledge = create_llm_knowledge(),  # noqa: B008

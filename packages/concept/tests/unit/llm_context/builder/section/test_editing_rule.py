@@ -19,13 +19,13 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.schema.test_support.concept_helpers import (
-    create_llm_context_build_context,
+    build_llm_context_build_context,
 )
 
 
 class TestBuildEditingRules:
     async def test_builds_section(self, mocker: MockerFixture) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
         option = ConceptOption()
         bullet_list = BulletList(
             items=(
@@ -63,7 +63,7 @@ class TestBuildEditingRules:
         )
 
     async def test_propagates_build_failure(self, mocker: MockerFixture) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
         error = DocumentBuilderError(
             "failed to build bullet list",
             package_name=context.analysis.package.name,
@@ -93,7 +93,7 @@ class TestBuildEditingRules:
         )
 
     def test_enabled(self) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
 
         assert _enabled(context) is True
 

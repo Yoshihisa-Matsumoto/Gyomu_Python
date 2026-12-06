@@ -11,8 +11,8 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.schema.test_support.concept_helpers import (
+    build_llm_context_build_context,
     create_capability_concept,
-    create_llm_context_build_context,
     create_llm_knowledge,
     create_package,
     create_package_concept,
@@ -24,7 +24,7 @@ class TestBuildImportantConstraintsMessages:
         self,
         mocker: MockerFixture,
     ) -> None:
-        context = create_llm_context_build_context(
+        context = build_llm_context_build_context(
             concept=create_package_concept(
                 responsibilities=["Package responsibility"],
                 capabilities=[
@@ -142,9 +142,7 @@ Directory Facts
             return_value=Failure(error),
         )
 
-        result = build_important_constraints_messages(
-            create_llm_context_build_context()
-        )
+        result = build_important_constraints_messages(build_llm_context_build_context())
 
         assert result == Failure(error)
 
@@ -166,8 +164,6 @@ Directory Facts
             ],
         )
 
-        result = build_important_constraints_messages(
-            create_llm_context_build_context()
-        )
+        result = build_important_constraints_messages(build_llm_context_build_context())
 
         assert result == Failure(error)

@@ -305,7 +305,9 @@ type SimpleResolvedType = (
 def create_package_type(
     symbol_id: SymbolId = SymbolId("package:Package"),
 ) -> PackageType:
-    return PackageType(symbol_id=symbol_id)
+    return PackageType(
+        symbol_id=symbol_id,
+    )
 
 
 def create_primitive_type(

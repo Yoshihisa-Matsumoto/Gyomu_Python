@@ -125,7 +125,7 @@
             "args": [
               {
                 "kind": "literal",
-                "value": "test::Test"
+                "value": "package:Package"
               }
             ],
             "kwargs": []

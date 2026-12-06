@@ -8,7 +8,7 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.schema.test_support.concept_helpers import (
-    create_llm_context_build_context,
+    build_llm_context_build_context,
     create_llm_knowledge,
     create_package,
 )
@@ -19,7 +19,7 @@ class TestBuildDesignPrinciplesMessages:
         self,
         mocker: MockerFixture,
     ) -> None:
-        context = create_llm_context_build_context(
+        context = build_llm_context_build_context(
             knowledge=create_llm_knowledge(
                 package=create_package(
                     policies=("Policy 1", "Policy 2"),
@@ -74,6 +74,6 @@ class TestBuildDesignPrinciplesMessages:
             return_value=Failure(error),
         )
 
-        result = build_design_principles_messages(create_llm_context_build_context())
+        result = build_design_principles_messages(build_llm_context_build_context())
 
         assert result == Failure(error)

@@ -17,13 +17,13 @@ from gyomu_schema.schemas.document.section import (
 from returns.result import Success
 
 from packages.schema.test_support.concept_helpers import (
-    create_llm_context_build_context,
+    build_llm_context_build_context,
 )
 
 
 class TestBuildNavigation:
     async def test_builds_section(self) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
 
         result = await _build(context)
 
@@ -101,7 +101,7 @@ class TestBuildNavigation:
         )
 
     def test_enabled(self) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
 
         assert _enabled(context) is True
 

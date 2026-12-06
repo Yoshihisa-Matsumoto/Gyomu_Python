@@ -13,7 +13,7 @@ from gyomu_schema.schemas.document.section import (
 from returns.result import Success
 
 from packages.schema.test_support.concept_helpers import (
-    create_llm_context_build_context,
+    build_llm_context_build_context,
     create_package_concept,
 )
 
@@ -25,7 +25,7 @@ class TestBuildPackageResponsibilities:
             "Provide document generation",
             "Coordinate AI execution",
         ]
-        context = create_llm_context_build_context(
+        context = build_llm_context_build_context(
             concept=create_package_concept(
                 responsibilities=responsibilities,
             ),
@@ -60,7 +60,7 @@ class TestBuildPackageResponsibilities:
         )
 
     async def test_builds_empty_list_when_no_responsibilities(self) -> None:
-        context = create_llm_context_build_context(
+        context = build_llm_context_build_context(
             concept=create_package_concept(responsibilities=[]),
         )
 
@@ -76,7 +76,7 @@ class TestBuildPackageResponsibilities:
         )
 
     def test_enabled(self) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
 
         assert _enabled(context) is True
 

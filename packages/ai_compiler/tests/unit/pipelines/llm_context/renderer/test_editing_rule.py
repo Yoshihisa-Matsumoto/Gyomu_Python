@@ -8,9 +8,9 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.schema.test_support.concept_helpers import (
+    build_llm_context_build_context,
     create_coding_guideline,
     create_coding_rule,
-    create_llm_context_build_context,
     create_llm_knowledge,
 )
 
@@ -20,7 +20,7 @@ class TestBuildEditingRuleMessages:
         self,
         mocker: MockerFixture,
     ) -> None:
-        context = create_llm_context_build_context(
+        context = build_llm_context_build_context(
             knowledge=create_llm_knowledge(
                 coding_guideline=create_coding_guideline(
                     rules=(
@@ -103,7 +103,7 @@ class TestBuildEditingRuleMessages:
         )
 
         result = build_editing_rule_messages(
-            create_llm_context_build_context(),
+            build_llm_context_build_context(),
         )
 
         assert result == Failure(error)

@@ -10,7 +10,7 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.schema.test_support.concept_helpers import (
-    create_llm_context_build_context,
+    build_llm_context_build_context,
 )
 
 
@@ -19,7 +19,7 @@ class TestBuildArchitectureMessages:
         self,
         mocker: MockerFixture,
     ) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
 
         load_prompt = mocker.patch(
             "gyomu_ai_compiler.pipelines.llm_context.renderer.architecture.load_prompt",
@@ -43,7 +43,7 @@ class TestBuildArchitectureMessages:
         self,
         mocker: MockerFixture,
     ) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
 
         ranked = [
             mocker.Mock(
@@ -93,6 +93,6 @@ class TestBuildArchitectureMessages:
             return_value=Failure(error),
         )
 
-        result = build_architecture_messages(create_llm_context_build_context())
+        result = build_architecture_messages(build_llm_context_build_context())
 
         assert result == Failure(error)
