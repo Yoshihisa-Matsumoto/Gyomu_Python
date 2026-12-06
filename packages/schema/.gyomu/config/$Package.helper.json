@@ -5,6 +5,8 @@
 		{"path":"gyomu_schema.schemas.concept", "helper_filename":"concept_helpers.py"},
 		{"path":"gyomu_schema.schemas.document", "helper_filename":"concept_helpers.py"},
 		{"path":"gyomu_schema.schemas.knowledge", "helper_filename":"concept_helpers.py"},
+		{"path":"gyomu_schema.schemas.python", "helper_filename":"python_helpers.py"},
+		{"path":"gyomu_schema.schemas.python.type", "helper_filename":"python_type_helpers.py"},
 		{"path":"gyomu_schema.schemas.testing", "helper_filename":"testing_helpers.py"}
 	]
 }

@@ -32,9 +32,9 @@ from packages.python_analysis.test_support.helpers import (
     create_resolve_error,
 )
 from packages.schema.test_support.python_helpers import (
-    STRUCTURE_FACTORIES,
     simple_create_declaration_identity,
 )
+from packages.schema.test_support.python_type_helpers import STRUCTURE_FACTORIES
 
 
 def test_all_structure_types_have_handlers(mocker) -> None:

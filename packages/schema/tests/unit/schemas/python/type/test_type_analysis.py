@@ -14,7 +14,7 @@ from gyomu_schema.schemas.python.type.type_analysis import (
 )
 from gyomu_schema.utility.serialization import _assert_json_round_trip
 
-from packages.schema.test_support.python_helpers import (
+from packages.schema.test_support.python_type_helpers import (
     create_array_structure_analysis,
     create_attribute_structure_analysis,
     create_call_structure_analysis,

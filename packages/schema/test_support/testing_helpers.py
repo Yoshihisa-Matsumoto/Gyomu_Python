@@ -21,9 +21,9 @@ from gyomu_schema.schemas.testing.helper import (
 
 from packages.schema.test_support.python_helpers import (
     create_source_location,
-    create_type_analysis,
     simple_create_declaration_identity,
 )
+from packages.schema.test_support.python_type_helpers import create_type_analysis
 
 
 def create_parameter_info(

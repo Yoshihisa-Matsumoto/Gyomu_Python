@@ -40,9 +40,9 @@ from packages.schema.test_support.python_helpers import (
     create_class_analysis,
     create_file_analysis_context,
     create_module_analysis,
-    create_type_analysis,
     simple_create_declaration_identity,
 )
+from packages.schema.test_support.python_type_helpers import create_type_analysis
 from packages.schema.test_support.testing_helpers import create_parameter_info
 from packages.test.test_support.helpers import (
     MONOREPO_FIXTURES_ROOT,

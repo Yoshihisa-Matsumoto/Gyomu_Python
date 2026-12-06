@@ -55,10 +55,12 @@ from packages.schema.test_support.python_helpers import (
     create_inner_class_analysis,
     create_method_analysis,
     create_module_analysis,
-    create_name_structure_analysis,
     create_source_location,
-    create_type_analysis,
     simple_create_declaration_identity,
+)
+from packages.schema.test_support.python_type_helpers import (
+    create_name_structure_analysis,
+    create_type_analysis,
 )
 
 

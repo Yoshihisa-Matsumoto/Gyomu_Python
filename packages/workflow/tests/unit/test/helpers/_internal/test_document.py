@@ -32,11 +32,13 @@ from packages.schema.test_support.helpers import (
     create_validation_error,
 )
 from packages.schema.test_support.python_helpers import (
-    create_attribute_structure_analysis,
     create_class_analysis,
+    simple_create_declaration_identity,
+)
+from packages.schema.test_support.python_type_helpers import (
+    create_attribute_structure_analysis,
     create_name_structure_analysis,
     create_type_analysis,
-    simple_create_declaration_identity,
 )
 from packages.schema.test_support.testing_helpers import create_parameter_info
 from packages.test.test_support.helpers import create_missing_parameter_default

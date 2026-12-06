@@ -36,9 +36,9 @@ from packages.schema.test_support.config_helpers import (
 from packages.schema.test_support.helpers import create_gyomu_error
 from packages.schema.test_support.python_helpers import (
     create_module_analysis,
-    create_type_analysis,
     simple_create_declaration_identity,
 )
+from packages.schema.test_support.python_type_helpers import create_type_analysis
 from packages.schema.test_support.testing_helpers import (
     create_helper_inventory_item,
     create_parameter_info,
