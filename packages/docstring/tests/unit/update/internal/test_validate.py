@@ -15,7 +15,9 @@ from packages.ai_compiler.test_support.helpers import (
     create_docstring_update_plan,
     create_nondocumentable_context,
 )
-from packages.schema.test_support.helpers import simple_create_declaration_identity
+from packages.schema.test_support.python_helpers import (
+    simple_create_declaration_identity,
+)
 
 
 def test_validate_docstring_update_plan_returns_valid_when_identities_match() -> None:

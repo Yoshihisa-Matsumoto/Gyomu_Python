@@ -72,7 +72,7 @@ from gyomu_schema.schemas.python.variable import VariableAnalysis
 from gyomu_schema.schemas.types import FullPath
 from returns.result import Failure
 
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     create_declaration_identity,
     create_docstring_analysis,
     create_source_location,

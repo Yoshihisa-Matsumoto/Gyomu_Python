@@ -15,7 +15,9 @@ from packages.python_analysis.test_support.helpers import (
     create_analysis_error,
     create_resolve_error,
 )
-from packages.schema.test_support.helpers import simple_create_declaration_identity
+from packages.schema.test_support.python_helpers import (
+    simple_create_declaration_identity,
+)
 from packages.test.test_support.helpers import MONOREPO_FIXTURES_ROOT
 from packages.test.tests.unit.helper.helpers import (
     create_gyomu_test_error,

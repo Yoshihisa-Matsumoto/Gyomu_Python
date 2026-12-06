@@ -93,7 +93,7 @@ from packages.schema.test_support.concept_helpers import (
     create_capability_concept,
     create_py_project_analysis,
 )
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     simple_create_declaration_identity,
 )
 

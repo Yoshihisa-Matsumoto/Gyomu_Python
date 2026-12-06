@@ -21,7 +21,7 @@ from packages.python_analysis.test_support.helpers import (
     build_project_context,
     build_workspace_context,
 )
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     create_class_analysis,
     create_class_variable_analysis,
     create_file_analysis_context,

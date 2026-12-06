@@ -59,7 +59,7 @@ from packages.schema.test_support.config_helpers import (
     create_none_parameter,
     create_primitive_default,
 )
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     create_declaration_identity,
     create_function_analysis,
 )

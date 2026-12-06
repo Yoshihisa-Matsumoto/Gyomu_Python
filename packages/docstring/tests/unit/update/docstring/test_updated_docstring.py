@@ -1,7 +1,7 @@
 from gyomu_docstring.update.docstring.updated_docstring import UpdatedDocstring
 from gyomu_schema.utility.serialization import _assert_json_round_trip
 
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     create_docstring_analysis,
     simple_create_declaration_identity,
 )

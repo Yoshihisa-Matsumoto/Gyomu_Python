@@ -30,7 +30,7 @@ from gyomu_schema.schemas.python.types import (
 from gyomu_schema.schemas.python.variable import VariableAnalysis
 from gyomu_schema.schemas.python.visibility import Visibility
 
-from packages.schema.test_support.helpers import create_import_analysis
+from packages.schema.test_support.python_helpers import create_import_analysis
 
 
 def create_symbol(name: str, symbol_id: SymbolId | None = None) -> SymbolAnalysis:

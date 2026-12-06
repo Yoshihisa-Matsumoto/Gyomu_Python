@@ -31,7 +31,9 @@ from returns.result import Failure, Success
 from packages.python_analysis.test_support.helpers import (
     create_primitive_type,
 )
-from packages.schema.test_support.helpers import simple_create_declaration_identity
+from packages.schema.test_support.python_helpers import (
+    simple_create_declaration_identity,
+)
 from packages.test.test_support.helpers import (
     create_missing_parameter_default,
 )

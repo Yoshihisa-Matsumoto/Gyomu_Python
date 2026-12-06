@@ -26,7 +26,9 @@ from gyomu_schema.schemas.config.test.model_defaults import (
 )
 from gyomu_schema.schemas.python.types import DeclarationIdentity, PythonPath, SymbolId
 
-from packages.schema.test_support.helpers import simple_create_declaration_identity
+from packages.schema.test_support.python_helpers import (
+    simple_create_declaration_identity,
+)
 
 
 def create_name_parameter(

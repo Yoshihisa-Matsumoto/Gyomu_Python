@@ -4,7 +4,7 @@ from gyomu_docstring.update.docstring.file_update_plan import (
 )
 
 from packages.docstring.test_support.helpers import create_entry
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     simple_create_declaration_identity,
 )
 

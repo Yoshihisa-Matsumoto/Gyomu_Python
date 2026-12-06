@@ -3,7 +3,7 @@ from gyomu_schema.schemas.python.import_analysis import ImportAnalysis, ImportKi
 from gyomu_schema.schemas.python.types import PythonPath, SymbolId
 from gyomu_schema.utility.serialization import _assert_json_round_trip
 
-from packages.schema.test_support.helpers import create_import_analysis
+from packages.schema.test_support.python_helpers import create_import_analysis
 
 
 class TestImportAnalysis:

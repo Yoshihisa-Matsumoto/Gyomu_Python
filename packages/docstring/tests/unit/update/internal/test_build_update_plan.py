@@ -29,7 +29,7 @@ from packages.ai_compiler.test_support.helpers import (
     create_docstring_update_entry,
     create_docstring_update_plan,
 )
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     build_file_analysis_context,
     create_class_analysis,
     create_source_location,

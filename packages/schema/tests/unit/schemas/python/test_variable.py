@@ -1,7 +1,7 @@
 from gyomu_schema.schemas.python.variable import VariableAnalysis
 from gyomu_schema.utility.serialization import _assert_json_round_trip
 
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     create_pydantic_field_analysis,
     create_source_location,
     create_variable_analysis,

@@ -12,7 +12,7 @@ from gyomu_schema.schemas.python.types import SourceRelativePath
 from gyomu_schema.schemas.python.visibility import Visibility
 
 from packages.concept.test_support.helpers import _create_directory_project_context
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     build_file_analysis_context,
     create_docstring_analysis,
     create_import_dependency_analysis,

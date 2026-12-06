@@ -36,7 +36,7 @@ from packages.python_analysis.test_support.helpers import (
     create_analysis_error,
     create_workspace_root,
 )
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     build_file_analysis_context,
     create_class_analysis,
 )

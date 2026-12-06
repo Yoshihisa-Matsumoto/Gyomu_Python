@@ -31,7 +31,7 @@ from packages.python_analysis.test_support.helpers import (
     build_workspace_context,
     create_resolve_error,
 )
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     STRUCTURE_FACTORIES,
     simple_create_declaration_identity,
 )

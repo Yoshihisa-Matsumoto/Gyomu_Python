@@ -41,7 +41,7 @@ from packages.python_analysis.test_support.helpers import (
 from packages.schema.test_support.concept_helpers import (
     create_directory_concept,
 )
-from packages.schema.test_support.helpers import create_declaration_identity
+from packages.schema.test_support.python_helpers import create_declaration_identity
 
 FIXTURES_ROOT = FullPath(Path(__file__).parent / "fixtures")
 

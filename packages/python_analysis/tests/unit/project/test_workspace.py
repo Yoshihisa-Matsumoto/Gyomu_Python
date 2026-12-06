@@ -13,7 +13,9 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import create_analysis_error
-from packages.schema.test_support.helpers import simple_create_declaration_identity
+from packages.schema.test_support.python_helpers import (
+    simple_create_declaration_identity,
+)
 from packages.test.test_support.helpers import MONOREPO_FIXTURES_ROOT
 from packages.test.tests.unit.helper.helpers import (
     get_project_context,

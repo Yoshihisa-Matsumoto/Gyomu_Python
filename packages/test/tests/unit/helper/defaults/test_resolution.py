@@ -46,6 +46,8 @@ from packages.schema.test_support.config_helpers import (
 )
 from packages.schema.test_support.helpers import (
     create_config_error,
+)
+from packages.schema.test_support.python_helpers import (
     simple_create_declaration_identity,
 )
 

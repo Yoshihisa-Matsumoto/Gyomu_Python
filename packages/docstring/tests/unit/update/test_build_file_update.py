@@ -19,7 +19,7 @@ from packages.docstring.test_support.helpers import (
     create_entry,
     create_rendered_docstring,
 )
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     _default_identity,
     build_file_analysis_context,
     create_class_analysis,

@@ -106,13 +106,13 @@ from gyomu_schema.schemas.types import FullPath
 from gyomu_schema.utility.fromatting import format_object
 from returns.result import Failure, Success
 
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.helpers import create_project_snapshot
+from packages.schema.test_support.python_helpers import (
     build_declaration_identity,
     create_class_analysis,
     create_declaration_identity,
     create_file_analysis_context,
     create_module_analysis,
-    create_project_snapshot,
 )
 
 TEST_SUPPORT_ROOT = FullPath(Path(__file__).parent)

@@ -42,7 +42,7 @@ from packages.python_analysis.test_support.helpers import (
     create_analysis_error,
     create_workspace_root,
 )
-from packages.schema.test_support.helpers import create_import_analysis
+from packages.schema.test_support.python_helpers import create_import_analysis
 
 
 @pytest.fixture

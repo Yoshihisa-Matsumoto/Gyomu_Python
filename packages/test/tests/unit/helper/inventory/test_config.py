@@ -19,6 +19,8 @@ from packages.python_analysis.test_support.helpers import (
 )
 from packages.schema.test_support.helpers import (
     create_config_error,
+)
+from packages.schema.test_support.python_helpers import (
     simple_create_declaration_identity,
 )
 from packages.schema.test_support.testing_helpers import create_helper_file_allocation
