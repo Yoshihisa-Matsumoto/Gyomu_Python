@@ -37,6 +37,10 @@ git switch -c ＜新ブランチ名＞
 
 1. 必要ならブランチ作業
 2. 開発
-3. version/**about**.pyでバージョンを更新
-4. git commit
-5.
+3. release script 実行
+
+## 脆弱性対応・依存パッケージアップデート
+1. uv lock --upgrade
+2. uv sync
+3. git diff --stat -- uv.lock
+4. git diff -- uv.lock
