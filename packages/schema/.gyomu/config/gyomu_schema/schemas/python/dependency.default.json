@@ -1,0 +1,108 @@
+{
+  "models": [
+    {
+      "symbol_name": "ImportedSymbolDependency",
+      "parameters": [
+        {
+          "name": "scope",
+          "value": {
+            "kind": "literal",
+            "value": "import"
+          }
+        },
+        {
+          "name": "symbol_id",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::SymbolId",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test::Test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DependencyAnalysis",
+      "parameters": [
+        {
+          "name": "source",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "target",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_local_file_dependency",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "LocalFileDependency",
+      "parameters": [
+        {
+          "name": "scope",
+          "value": {
+            "kind": "literal",
+            "value": "local-file"
+          }
+        },
+        {
+          "name": "symbol_id",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::SymbolId",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test::Test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DependencySummary",
+      "parameters": [
+        {
+          "name": "target",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_local_file_dependency",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  ]
+}

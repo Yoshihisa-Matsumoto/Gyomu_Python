@@ -14,7 +14,7 @@ from gyomu_schema.error.ai import (
     AiFailResolution,
     AiOperation,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.concept.package.analysis import PackageAnalysis
 from gyomu_schema.schemas.concept.package.concept import PackageConcept
 from gyomu_schema.schemas.python.types import ProjectRelativePath
@@ -32,7 +32,7 @@ from packages.schema.test_support.concept_helpers import (
     create_package_analysis,
     create_package_concept,
     create_public_declaration_summary,
-    create_pyproject_analysis,
+    create_py_project_analysis,
 )
 
 
@@ -40,7 +40,7 @@ class TestGeneratePackageConcept:
     @pytest.fixture
     def context(self) -> PackageAnalysis:
         return create_package_analysis(
-            package=create_pyproject_analysis(),
+            package=create_py_project_analysis(),
             dependencies=tuple([create_dependency_analysis()]),
             directories=tuple(
                 [
@@ -82,7 +82,7 @@ class TestGeneratePackageConcept:
         mocker: MockerFixture,
         context: PackageAnalysis,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "Failed to load prompt.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

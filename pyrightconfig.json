@@ -10,6 +10,9 @@
     "packages/workflow/src",
     "packages/concept/src",
     "packages/facts/src",
+    "packages/test/src",
+    "packages/config/src",
+    "packages/interaction_cli/src",
     "apps/cli/src"
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "models": [
+    {
+      "symbol_name": "ProcessError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "command",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "exit_code",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

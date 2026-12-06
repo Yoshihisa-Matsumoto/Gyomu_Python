@@ -5,7 +5,7 @@ from typing import Literal, TypeGuard, assert_never
 
 from dateutil.relativedelta import relativedelta
 from gyomu_schema.error.database import DatabaseError
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.error.validation import ValidationError
 from gyomu_schema.gyomu.holiday.business_calendar import BusinessCalendar
 from returns.result import Failure, Result, Success
@@ -176,7 +176,7 @@ class VariableTranslatorImpl:
                 )
             case "NEXTBBOM":
                 # Business Day of Beginning of Next Month
-                return business_calendar.business_day_of_beginning_of_next_month_with_offset(
+                return business_calendar.business_day_of_beginning_of_next_month_with_offset(  # noqa: E501
                     target_date, factor_index
                 )
             case "BOM":
@@ -187,7 +187,7 @@ class VariableTranslatorImpl:
                 return beginning_of_month + timedelta(days=(factor_index - 1))
             case "BEOM":
                 # Business Day of End Of Month
-                return business_calendar.business_day_of_beginning_of_next_month_with_offset(
+                return business_calendar.business_day_of_beginning_of_next_month_with_offset(  # noqa: E501
                     target_date, -factor_index
                 )
             case "NEXTBEOM":
@@ -241,7 +241,7 @@ class VariableTranslatorImpl:
 
     def parse(
         self, input_string: str, target_date: date
-    ) -> Result[str, DatabaseError | GyomuIOError | ValidationError]:
+    ) -> Result[str, DatabaseError | GyomuIoError | ValidationError]:
         """Recursively parse and replace variable placeholders within an input
         string.
         """
@@ -311,7 +311,8 @@ class VariableTranslatorImpl:
                 # Retrieve from DB Parameter
                 variable_type = VariableType.ParamMaster
             elif p == "PARAMDICTIONARY":
-                # return dictionary value based on specified key. Dictionary comes from DB Parameter
+                # return dictionary value based on specified key.
+                # Dictionary comes from DB Parameter
                 variable_type = VariableType.ParamMasterStringDictionary
             elif p == "ARGUMENT":
                 variable_type = VariableType.Argument

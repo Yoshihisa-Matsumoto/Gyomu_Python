@@ -1,7 +1,7 @@
 from gyomu_facts.package.analysis import PackageFacts, TopScoreDirectorySelection
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.llm_context.input import LlmContextBuildContext
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from gyomu_schema.utility.serialization import dump_json
@@ -11,7 +11,7 @@ from returns.result import Failure, Result, Success
 from gyomu_ai_compiler.prompts.load import load_prompt
 
 
-class DirectorySummary(BaseModel):
+class LlmContextArchitectureDirectorySummary(BaseModel):
     """Defines a summary of directory structure containing path, summary,
     responsibilities, and relationships.
     """
@@ -29,16 +29,16 @@ class DirectorySummary(BaseModel):
     """List of relationships associated with the directory."""
 
 
-class UserData(BaseModel):
+class LlmContextArchitectureUserData(BaseModel):
     """Defines user data containing a list of directory summaries."""
 
-    directories: list[DirectorySummary]
+    directories: list[LlmContextArchitectureDirectorySummary]
     """List of directory summaries."""
 
 
 def build_architecture_messages(
     context: LlmContextBuildContext,
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Builds architecture conversation messages from document context.
 
     Args:
@@ -57,9 +57,9 @@ def build_architecture_messages(
         TopScoreDirectorySelection(limit=5)
     )
 
-    user_data = UserData(
+    user_data = LlmContextArchitectureUserData(
         directories=[
-            DirectorySummary(
+            LlmContextArchitectureDirectorySummary(
                 path=directory.path,
                 summary=directory.concept.summary,
                 responsibilities=directory.concept.responsibilities,
@@ -71,6 +71,8 @@ def build_architecture_messages(
     conversation = ConversationSchema(
         system=MessageSchema.system_text(prompt_result.unwrap())
     ).with_request(
-        MessageSchema.user_text(dump_json(user_data, indent=2, model_type=UserData))
+        MessageSchema.user_text(
+            dump_json(user_data, indent=2, model_type=LlmContextArchitectureUserData)
+        )
     )
     return Success(conversation)

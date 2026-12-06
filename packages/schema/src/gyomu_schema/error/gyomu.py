@@ -1,7 +1,7 @@
 from collections.abc import Mapping
 from typing import Literal
 
-from gyomu_schema.error.base import BaseError
+from gyomu_schema.error.base import BaseError, caller_context
 
 GyomuErrorReason = Literal[
     "invalid_input",
@@ -19,10 +19,14 @@ found, external failure, unexpected errors, concurrent modification, or out of b
 class GyomuError(BaseError):
     """Application-level Gyomu error."""
 
+    operation: str
+    domain: str
+    reason: GyomuErrorReason
+    retryable: bool
+
     def __init__(
         self,
         message: str,
-        *,
         operation: str,
         domain: str,
         reason: GyomuErrorReason,
@@ -30,6 +34,8 @@ class GyomuError(BaseError):
         context: str | None = None,
         details: Mapping[str, object] | None = None,
     ) -> None:
+        if context is None:
+            context = caller_context()
         super().__init__(
             message,
             context=context,

@@ -2,7 +2,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Literal
 
-from gyomu_schema.error.base import BaseError
+from gyomu_schema.error.base import BaseError, caller_context
 
 type DocumentBuildPhase = Literal[
     "context-build", "section-build", "document-build", "translate", "render", "export"
@@ -23,6 +23,11 @@ class DocumentBuilderError(BaseError):
         details (Mapping[str, object] | None): Optional additional details mapping.
     """
 
+    phase: DocumentBuildPhase
+    package_name: str | None
+    file_path: Path | None
+    section_id: str | None
+
     def __init__(
         self,
         message: str,
@@ -31,12 +36,11 @@ class DocumentBuilderError(BaseError):
         package_name: str | None = None,
         file_path: Path | None = None,
         section_id: str | None = None,
-        context: str | None = None,
         details: Mapping[str, object] | None = None,
     ) -> None:
         super().__init__(
             message,
-            context=context,
+            context=caller_context(),
             details=details,
         )
         self.package_name = package_name

@@ -1,0 +1,281 @@
+{
+  "models": [
+    {
+      "symbol_name": "CsvHeaderField",
+      "parameters": [
+        {
+          "name": "header",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CsvIndexField",
+      "parameters": [
+        {
+          "name": "index",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CsvHeaderMode",
+      "parameters": [
+        {
+          "name": "fields",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CsvNoHeaderMode",
+      "parameters": [
+        {
+          "name": "fields",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CsvParseOptions",
+      "parameters": [
+        {
+          "name": "delimiter",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "quotechar",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "doublequote",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "escapechar",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "skipinitialspace",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "strict",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "columns",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.infra.test_support.helpers::create_csv_no_header_mode",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CsvEncodingOptions",
+      "parameters": [
+        {
+          "name": "utf8_bom",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "encoding",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CsvIoOptions",
+      "parameters": [
+        {
+          "name": "delimiter",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "quotechar",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "doublequote",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "escapechar",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "skipinitialspace",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "strict",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "columns",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.infra.test_support.helpers::create_csv_no_header_mode",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "utf8_bom",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "encoding",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "filter_raw",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CsvWriteOptions",
+      "parameters": [
+        {
+          "name": "delimiter",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "quotechar",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "doublequote",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "escapechar",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "columns",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "utf8_bom",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "encoding",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "lineterminator",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    }
+  ]
+}

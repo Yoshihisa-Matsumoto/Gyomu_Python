@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "symbol_name": "PyProjectToml",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "version",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    }
+  ]
+}

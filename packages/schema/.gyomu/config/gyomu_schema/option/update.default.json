@@ -1,0 +1,126 @@
+{
+  "models": [
+    {
+      "symbol_name": "UpdateDebugInfoOption",
+      "parameters": [
+        {
+          "name": "dump_to_file",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "keyword",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "trace",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "docstring_update_context",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "docstring_update_plan",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "merge_plan",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "updated_symbol_docstring",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "rendered_symbol_docstring",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "file_update_plan",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "UpdateActionOption",
+      "parameters": [
+        {
+          "name": "no_llm_request",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "no_update_docstring",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "UpdateOption",
+      "parameters": [
+        {
+          "name": "debug_info",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_update_debug_info_option",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "no_check_cache",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "action",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_update_action_option",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  ]
+}

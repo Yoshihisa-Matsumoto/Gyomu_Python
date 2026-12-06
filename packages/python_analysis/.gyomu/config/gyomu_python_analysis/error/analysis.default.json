@@ -1,0 +1,46 @@
+{
+  "models": [
+    {
+      "symbol_name": "AnalysisError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test error"
+          }
+        },
+        {
+          "name": "file_path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::PythonPath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "phase",
+          "value": {
+            "kind": "literal",
+            "value": "project-load"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

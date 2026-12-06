@@ -6,7 +6,7 @@ from gyomu_concept.document.builder.bullet_list import (
     GeneratedBulletListItem,
     build_bullet_list,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.document.content import BulletList
 from gyomu_schema.schemas.document.section import SectionPromptProvider
 from pydantic import BaseModel
@@ -30,7 +30,7 @@ class TestBuildBulletList:
         mocker: MockerFixture,
         context: UserTest,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "Failed to generate bullet list.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

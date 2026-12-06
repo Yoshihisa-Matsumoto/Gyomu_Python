@@ -1,0 +1,53 @@
+{
+  "models": [
+    {
+      "symbol_name": "MarketHoliday",
+      "parameters": [
+        {
+          "name": "id",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "uuid::uuid4",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "market",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "holiday",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "datetime::date",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": 2026
+              },
+              {
+                "kind": "literal",
+                "value": 11
+              },
+              {
+                "kind": "literal",
+                "value": 28
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  ]
+}

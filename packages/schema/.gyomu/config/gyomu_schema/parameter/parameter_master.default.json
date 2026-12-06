@@ -1,0 +1,126 @@
+{
+  "models": [
+    {
+      "symbol_name": "ParameterMasterBase",
+      "parameters": [
+        {
+          "name": "item_key",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "item_value",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "item_fromdate",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ParameterMaster",
+      "parameters": [
+        {
+          "name": "item_key",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "item_value",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "item_fromdate",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "id",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "uuid::uuid4",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ParameterMasterCreate",
+      "parameters": [
+        {
+          "name": "item_key",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "item_value",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "item_fromdate",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ParameterMasterUpdate",
+      "parameters": [
+        {
+          "name": "id",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "uuid::uuid4",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "item_key",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "item_value",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "item_fromdate",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

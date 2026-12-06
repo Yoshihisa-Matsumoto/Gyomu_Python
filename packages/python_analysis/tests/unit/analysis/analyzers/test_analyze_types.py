@@ -1,5 +1,6 @@
 from gyomu_python_analysis.analysis.analyzers.context import initialize_symbol_context
 from gyomu_python_analysis.analysis.analyzers.types import analyze_type
+from gyomu_schema.schemas.python.file_analysis import FileAnalysisContext
 from gyomu_schema.schemas.python.type.structure import (
     LiteralValue,
     NameStructureAnalysis,
@@ -17,7 +18,17 @@ from gyomu_schema.schemas.python.type.type_analysis import (
 )
 from gyomu_schema.schemas.python.types import PythonPath
 from gyomu_schema.schemas.python.variable import VariableAnalysis
-from test_support.helpers import AnalysisTestBase
+
+from packages.python_analysis.test_support.helpers import (
+    AnalysisTestBase,
+    BaseContext,
+    assert_type_analysis,
+    assert_type_default,
+    assert_variable_type,
+    build_simple_resolved_symbol,
+    create_literal_value_type,
+    create_primitive_type,
+)
 
 
 def test_analyze_type_returns_none_for_none() -> None:
@@ -45,6 +56,7 @@ def test_analyze_type_analyzes_none_string() -> None:
     assert result is not None
     assert result.text == "None"
     assert isinstance(result.structure, NoneStructureAnalysis)
+    assert_type_analysis(result)
 
 
 def test_analyze_type_preserves_string_annotation() -> None:
@@ -59,62 +71,121 @@ def test_analyze_type_preserves_string_annotation() -> None:
     assert result is not None
     assert result.text == "MyType"
     assert result.structure is None
+    assert_type_analysis(result)
 
 
 class TestAnalyzeType(AnalysisTestBase):
     def _analyze_variable_internal(
         self, name: str, module_name: PythonPath
-    ) -> VariableAnalysis:
+    ) -> tuple[VariableAnalysis, BaseContext, FileAnalysisContext]:
         return self._analyze_variable_base(module_name, name)
 
-    def _analyze_variable(self, name: str) -> VariableAnalysis:
+    def _analyze_variable(
+        self, name: str
+    ) -> tuple[VariableAnalysis, BaseContext, FileAnalysisContext]:
         return self._analyze_variable_internal(
             name, PythonPath("analysis.symbol.types")
         )
 
-    def _analyze_callable(self, name: str) -> VariableAnalysis:
+    def _analyze_callable(
+        self, name: str
+    ) -> tuple[VariableAnalysis, BaseContext, FileAnalysisContext]:
         return self._analyze_variable_internal(
             name, PythonPath("analysis.symbol.callable")
         )
 
-    def _analyze_generics(self, name: str) -> VariableAnalysis:
+    def _analyze_generics(
+        self, name: str
+    ) -> tuple[VariableAnalysis, BaseContext, FileAnalysisContext]:
         return self._analyze_variable_internal(
             name, PythonPath("analysis.symbol.generics")
         )
 
     def test_analyze_type_int(self) -> None:
-        result = self._analyze_variable("value_int")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_int"
+        )
 
         assert result.type is not None
         assert result.type.text == "int"
         assert isinstance(result.type.structure, NameStructureAnalysis)
         assert result.type.structure.name == "int"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            module=file_analysis_context.analysis,
+            workspace_context=base_context.workspace_context,
+            defaults=[
+                create_primitive_type(parameter_name="value_int", primitive_type="int")
+            ],
+        )
 
     def test_analyze_type_str(self) -> None:
-        result = self._analyze_variable("value_str")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_str"
+        )
 
         assert result.type is not None
         assert result.type.text == "str"
         assert isinstance(result.type.structure, NameStructureAnalysis)
         assert result.type.structure.name == "str"
+        assert_variable_type(result)
+
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(parameter_name="value_str", primitive_type="str")
+            ],
+        )
 
     def test_analyze_type_none(self) -> None:
-        result = self._analyze_variable("value_none")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_none"
+        )
 
         assert result.type is not None
         assert result.type.text == "None"
         assert isinstance(result.type.structure, NoneStructureAnalysis)
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[],
+        )
 
     def test_analyze_type_custom(self) -> None:
-        result = self._analyze_variable("value_custom")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_custom"
+        )
 
         assert result.type is not None
         assert result.type.text == "Foo"
         assert isinstance(result.type.structure, NameStructureAnalysis)
         assert result.type.structure.name == "Foo"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                build_simple_resolved_symbol(
+                    symbol_id="analysis.symbol.types::Foo",
+                    module_name="analysis.symbol.types",
+                )
+            ],
+        )
 
     def test_analyze_type_union(self) -> None:
-        result = self._analyze_variable("value_union")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_union"
+        )
 
         assert result.type is not None
         assert result.type.text == "int | None | str | None"
@@ -133,9 +204,27 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(types[3], NoneStructureAnalysis)
         # assert types[3].value == "None"
+        assert_variable_type(result)
+
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_union", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_union", primitive_type="int"
+                ),
+            ],
+        )
 
     def test_analyze_type_literal_int(self) -> None:
-        result = self._analyze_variable("value_literal_int")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_literal_int"
+        )
 
         assert result.type is not None
         assert result.type.text == "Literal[1]"
@@ -143,9 +232,21 @@ class TestAnalyzeType(AnalysisTestBase):
         assert isinstance(result.type.structure, LiteralStructureAnalysis)
         assert isinstance(result.type.structure.value, LiteralValue)
         assert result.type.structure.value.value == 1
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_literal_value_type(parameter_name="value_literal_int", value=1),
+            ],
+        )
 
     def test_analyze_type_literal_multiple_int(self) -> None:
-        result = self._analyze_variable("value_literal_int2")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_literal_int2"
+        )
 
         assert result.type is not None
         assert isinstance(result.type.structure, LiteralStructureAnalysis)
@@ -154,9 +255,22 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(value, TupleStructureAnalysis)
         assert len(value.elements) == 2
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_literal_value_type(parameter_name="value_literal_int2", value=1),
+                create_literal_value_type(parameter_name="value_literal_int2", value=2),
+            ],
+        )
 
     def test_analyze_type_list(self) -> None:
-        result = self._analyze_variable("value_list")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_list"
+        )
 
         assert result.type is not None
         assert result.type.text == "list[int]"
@@ -166,9 +280,21 @@ class TestAnalyzeType(AnalysisTestBase):
         element = result.type.structure.element
         assert isinstance(element, NameStructureAnalysis)
         assert element.name == "int"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(parameter_name="value_list", primitive_type="int")
+            ],
+        )
 
     def test_analyze_type_dict(self) -> None:
-        result = self._analyze_variable("value_dict")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_dict"
+        )
 
         assert result.type is not None
         assert result.type.text == "dict[str, int]"
@@ -183,9 +309,57 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(value, NameStructureAnalysis)
         assert value.name == "int"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_dict", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_dict", primitive_type="int"
+                ),
+            ],
+        )
+
+    def test_analyze_type_dict2(self) -> None:
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_dict2"
+        )
+
+        assert result.type is not None
+        assert result.type.text == "dict[str, str]"
+
+        assert isinstance(result.type.structure, DictionaryStructureAnalysis)
+
+        key = result.type.structure.keys
+        value = result.type.structure.values
+
+        assert isinstance(key, NameStructureAnalysis)
+        assert key.name == "str"
+
+        assert isinstance(value, NameStructureAnalysis)
+        assert value.name == "str"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_dict2", primitive_type="str"
+                ),
+            ],
+        )
 
     def test_analyze_type_set(self) -> None:
-        result = self._analyze_variable("value_set")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_set"
+        )
 
         assert result.type is not None
         assert result.type.text == "set[str]"
@@ -196,9 +370,21 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(element, NameStructureAnalysis)
         assert element.name == "str"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(parameter_name="value_set", primitive_type="str"),
+            ],
+        )
 
     def test_analyze_type_tuple(self) -> None:
-        result = self._analyze_variable("value_tuple2")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_tuple2"
+        )
 
         assert result.type is not None
         assert result.type.text == "tuple[str, int]"
@@ -215,9 +401,26 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(structure.elements[1], NameStructureAnalysis)
         assert structure.elements[1].name == "int"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_tuple2", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_tuple2", primitive_type="int"
+                ),
+            ],
+        )
 
     def test_analyze_type_tuple_variable_length(self) -> None:
-        result = self._analyze_variable("value_tuple")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_tuple"
+        )
 
         assert result.type is not None
         assert result.type.text == "tuple[str, ...]"
@@ -231,9 +434,23 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(structure.elements[0], NameStructureAnalysis)
         assert structure.elements[0].name == "str"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_tuple", primitive_type="str"
+                ),
+            ],
+        )
 
     def test_analyze_type_nested_tuple(self) -> None:
-        result = self._analyze_variable("value_tuple_nested")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_tuple_nested"
+        )
 
         assert result.type is not None
         assert isinstance(result.type.structure, TupleStructureAnalysis)
@@ -258,9 +475,29 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(inner.elements[1], NameStructureAnalysis)
         assert inner.elements[1].name == "bool"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_tuple_nested", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_tuple_nested", primitive_type="int"
+                ),
+                create_primitive_type(
+                    parameter_name="value_tuple_nested", primitive_type="bool"
+                ),
+            ],
+        )
 
     def test_analyze_type_nested_variable_length_tuple(self) -> None:
-        result = self._analyze_variable("value_tuple_nested2")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_tuple_nested2"
+        )
 
         assert result.type is not None
         assert isinstance(result.type.structure, TupleStructureAnalysis)
@@ -279,9 +516,26 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(inner.elements[0], NameStructureAnalysis)
         assert inner.elements[0].name == "int"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_tuple_nested2", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_tuple_nested2", primitive_type="int"
+                ),
+            ],
+        )
 
     def test_analyze_type_nested_variable_length_tuple_2(self) -> None:
-        result = self._analyze_variable("value_tuple_nested3")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_tuple_nested3"
+        )
 
         assert result.type is not None
         assert isinstance(result.type.structure, TupleStructureAnalysis)
@@ -300,9 +554,23 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(inner.elements[0], NameStructureAnalysis)
         assert inner.elements[0].name == "int"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_tuple_nested3", primitive_type="int"
+                ),
+            ],
+        )
 
     def test_analyze_type_callable(self) -> None:
-        result = self._analyze_variable("value_callable")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_callable"
+        )
 
         assert result.type is not None
         assert result.type.text == "Callable[[Exception], bool]"
@@ -319,9 +587,26 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(structure.return_type, NameStructureAnalysis)
         assert structure.return_type.name == "bool"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable", primitive_type="bool"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable", primitive_type="Exception"
+                ),
+            ],
+        )
 
     def test_analyze_type_callable_with_multiple_parameters(self) -> None:
-        result = self._analyze_variable("value_callable2")
+        result, base_context, file_analysis_context = self._analyze_variable(
+            "value_callable2"
+        )
 
         assert result.type is not None
         assert isinstance(result.type.structure, CallableStructureAnalysis)
@@ -340,9 +625,26 @@ class TestAnalyzeType(AnalysisTestBase):
         assert isinstance(structure.parameters[2], DictionaryStructureAnalysis)
 
         assert isinstance(structure.return_type, ArrayStructureAnalysis)
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable2", primitive_type="bool"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable2", primitive_type="str"
+                ),
+            ],
+        )
 
     def test_analyze_callable_single_parameter(self) -> None:
-        result = self._analyze_callable("value_callable_1")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_1"
+        )
 
         assert result.type is not None
         assert result.type.text == "Callable[[Exception], bool]"
@@ -360,17 +662,48 @@ class TestAnalyzeType(AnalysisTestBase):
         return_type = structure.return_type
         assert isinstance(return_type, NameStructureAnalysis)
         assert return_type.name == "bool"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable_1", primitive_type="bool"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_1", primitive_type="Exception"
+                ),
+            ],
+        )
 
     def test_analyze_callable_no_parameter(self) -> None:
-        result = self._analyze_callable("value_callable_3")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_3"
+        )
         assert result.type is not None
 
         structure = result.type.structure
         assert isinstance(structure, CallableStructureAnalysis)
         assert structure.parameters == ()
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable_3", primitive_type="str"
+                ),
+            ],
+        )
 
     def test_analyze_callable_no_parameter_with_return(self) -> None:
-        result = self._analyze_callable("value_callable_5")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_5"
+        )
         assert result.type is not None
 
         structure = result.type.structure
@@ -381,17 +714,41 @@ class TestAnalyzeType(AnalysisTestBase):
             structure.return_type,
             NoneStructureAnalysis,
         )
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[],
+        )
 
     def test_analyze_callable_variable_parameter(self) -> None:
-        result = self._analyze_callable("value_callable_15")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_15"
+        )
         assert result.type is not None
 
         structure = result.type.structure
         assert isinstance(structure, CallableStructureAnalysis)
         assert structure.parameters is None
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable_15", primitive_type="str"
+                ),
+            ],
+        )
 
     def test_analyze_callable_7(self) -> None:
-        result = self._analyze_callable("value_callable_7")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_7"
+        )
 
         assert result.type is not None
         assert result.type.text == "Callable[[str | None, int | float], bool]"
@@ -423,9 +780,32 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(structure.return_type, NameStructureAnalysis)
         assert structure.return_type.name == "bool"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable_7", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_7", primitive_type="int"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_7", primitive_type="float"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_7", primitive_type="bool"
+                ),
+            ],
+        )
 
     def test_analyze_callable_8(self) -> None:
-        result = self._analyze_callable("value_callable_8")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_8"
+        )
 
         assert result.type is not None
         assert result.type.text == "Callable[[str], str | None]"
@@ -447,9 +827,23 @@ class TestAnalyzeType(AnalysisTestBase):
         assert structure.return_type.types[0].name == "str"
 
         assert isinstance(structure.return_type.types[1], NoneStructureAnalysis)
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable_8", primitive_type="str"
+                ),
+            ],
+        )
 
     def test_analyze_callable_9(self) -> None:
-        result = self._analyze_callable("value_callable_9")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_9"
+        )
 
         assert result.type is not None
         assert result.type.text == "Callable[[Callable[[str], int]], bool]"
@@ -475,9 +869,29 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(structure.return_type, NameStructureAnalysis)
         assert structure.return_type.name == "bool"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable_9", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_9", primitive_type="int"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_9", primitive_type="bool"
+                ),
+            ],
+        )
 
     def test_analyze_callable_10(self) -> None:
-        result = self._analyze_callable("value_callable_10")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_10"
+        )
 
         assert result.type is not None
         assert result.type.text == "Callable[[str], Callable[[int], bool]]"
@@ -504,9 +918,29 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(return_type.return_type, NameStructureAnalysis)
         assert return_type.return_type.name == "bool"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable_10", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_10", primitive_type="int"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_10", primitive_type="bool"
+                ),
+            ],
+        )
 
     def test_analyze_callable_11(self) -> None:
-        result = self._analyze_callable("value_callable_11")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_11"
+        )
 
         assert result.type is not None
         assert result.type.text == (
@@ -544,9 +978,29 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(return_type.return_type, NameStructureAnalysis)
         assert return_type.return_type.name == "str"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable_11", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_11", primitive_type="int"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_11", primitive_type="bool"
+                ),
+            ],
+        )
 
     def test_analyze_callable_12(self) -> None:
-        result = self._analyze_callable("value_callable_12")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_12"
+        )
 
         assert result.type is not None
         assert result.type.text == "Callable[[tuple[str, int]], bool]"
@@ -570,9 +1024,29 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(structure.return_type, NameStructureAnalysis)
         assert structure.return_type.name == "bool"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable_12", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_12", primitive_type="int"
+                ),
+                create_primitive_type(
+                    parameter_name="value_callable_12", primitive_type="bool"
+                ),
+            ],
+        )
 
     def test_analyze_callable_13(self) -> None:
-        result = self._analyze_callable("value_callable_13")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_13"
+        )
 
         assert result.type is not None
         assert result.type.text == "Callable[[Literal['foo'], Literal[1]], bool]"
@@ -595,9 +1069,27 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(structure.return_type, NameStructureAnalysis)
         assert structure.return_type.name == "bool"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable_13", primitive_type="bool"
+                ),
+                create_literal_value_type(
+                    parameter_name="value_callable_13", value="foo"
+                ),
+                create_literal_value_type(parameter_name="value_callable_13", value=1),
+            ],
+        )
 
     def test_analyze_callable_14(self) -> None:
-        result = self._analyze_callable("value_callable_14")
+        result, base_context, file_analysis_context = self._analyze_callable(
+            "value_callable_14"
+        )
 
         assert result.type is not None
         assert result.type.text == "Callable[[str | None], None]"
@@ -618,9 +1110,23 @@ class TestAnalyzeType(AnalysisTestBase):
         assert isinstance(parameter.types[1], NoneStructureAnalysis)
 
         assert isinstance(structure.return_type, NoneStructureAnalysis)
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_callable_14", primitive_type="str"
+                ),
+            ],
+        )
 
     def test_analyze_generic_simple(self) -> None:
-        result = self._analyze_generics("value_generic_simple")
+        result, base_context, file_analysis_context = self._analyze_generics(
+            "value_generic_simple"
+        )
 
         assert result.type is not None
         assert result.type.text == "GenericClass[str]"
@@ -636,9 +1142,27 @@ class TestAnalyzeType(AnalysisTestBase):
         parameter = structure.parameters[0]
         assert isinstance(parameter, NameStructureAnalysis)
         assert parameter.name == "str"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_generic_simple", primitive_type="str"
+                ),
+                build_simple_resolved_symbol(
+                    symbol_id="analysis.symbol.generics::GenericClass",
+                    module_name="analysis.symbol.generics",
+                ),
+            ],
+        )
 
     def test_analyze_generic_nested(self) -> None:
-        result = self._analyze_generics("value_generic_nested")
+        result, base_context, file_analysis_context = self._analyze_generics(
+            "value_generic_nested"
+        )
 
         assert result.type is not None
         assert result.type.text == "GenericClass[list[str]]"
@@ -656,9 +1180,27 @@ class TestAnalyzeType(AnalysisTestBase):
 
         assert isinstance(parameter.element, NameStructureAnalysis)
         assert parameter.element.name == "str"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_generic_nested", primitive_type="str"
+                ),
+                build_simple_resolved_symbol(
+                    symbol_id="analysis.symbol.generics::GenericClass",
+                    module_name="analysis.symbol.generics",
+                ),
+            ],
+        )
 
     def test_analyze_generic_multiple(self) -> None:
-        result = self._analyze_generics("value_generic_multiple")
+        result, base_context, file_analysis_context = self._analyze_generics(
+            "value_generic_multiple"
+        )
 
         assert result.type is not None
         assert result.type.text == "GenericPair[str, int]"
@@ -678,9 +1220,30 @@ class TestAnalyzeType(AnalysisTestBase):
         second = structure.parameters[1]
         assert isinstance(second, NameStructureAnalysis)
         assert second.name == "int"
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_generic_multiple", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_generic_multiple", primitive_type="int"
+                ),
+                build_simple_resolved_symbol(
+                    symbol_id="analysis.symbol.generics::GenericPair",
+                    module_name="analysis.symbol.generics",
+                ),
+            ],
+        )
 
     def test_analyze_generic_deep_nested(self) -> None:
-        result = self._analyze_generics("value_generic_deep_nested")
+        result, base_context, file_analysis_context = self._analyze_generics(
+            "value_generic_deep_nested"
+        )
 
         assert result.type is not None
         assert result.type.text == "GenericClass[GenericPair[str, int]]"
@@ -708,123 +1271,26 @@ class TestAnalyzeType(AnalysisTestBase):
         second = parameter.parameters[1]
         assert isinstance(second, NameStructureAnalysis)
         assert second.name == "int"
-
-    # def test_analyze_type_dict_empty(self) -> None:
-    #     result = self._analyze_variable("CONFIG_OPTIONS")
-
-    #     assert result.type is not None
-    #     assert result.type.text == "Mapping[str, str]"
-
-    #     # assert isinstance(result.value_expression, DictionaryStructureAnalysis)
-
-    #     # key = result.value_expression.keys
-    #     # value = result.value_expression.values
-
-    #     assert key is None
-    #     assert value is None
-
-    # def test_analyzes_variable_with_type_annotation(self) -> None:
-    #     result = self._analyze_variable(
-    #         "value_int",
-    #     )
-
-    #     # assert result.type is not None
-    #     # assert result.type.text == "int"
-
-    #     result = self._analyze_variable(
-    #         "value_str",
-    #     )
-
-    #     result = self._analyze_variable(
-    #         "value_none",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_custom",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_list",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_union",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_dict",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_tuple",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_literal_int",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_literal_int2",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_literal_str",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_literal_str2",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_literal_bool",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_literal_bool2",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_callable",
-    #     )
-    #     result = self._analyze_variable(
-    #         "value_callable2",
-    #     )
-
-    #     result = self._analyze_variable("value_tuple2")
-    #     result = self._analyze_variable("value_tuple_nested")
-    #     result = self._analyze_variable("value_tuple_nested2")
-    #     result = self._analyze_variable("value_tuple_empty")
-    #     result = self._analyze_variable("value_tuple_nested3")
-    #     # print(result)
-    #     result = self._analyze_variable("value_set")
-    #     result = self._analyze_variable("value_set_nested")
-
-    # @pytest.mark.parametrize(
-    #     ("name"),
-    #     [
-    #         ("value_callable_1"),
-    #         ("value_callable_2"),
-    #         ("value_callable_3"),
-    #         ("value_callable_4"),
-    #         ("value_callable_5"),
-    #         ("value_callable_6"),
-    #         ("value_callable_7"),
-    #         ("value_callable_8"),
-    #         ("value_callable_9"),
-    #         ("value_callable_10"),
-    #         ("value_callable_11"),
-    #         ("value_callable_12"),
-    #         ("value_callable_13"),
-    #         ("value_callable_14"),
-    #         ("value_callable_15"),
-    #     ],
-    # )
-    # def test_analyzes_variable_with_callable(
-    #     self,
-    #     name: str,
-    # ) -> None:
-    #     self._analyze_callable(name)
-
-    # @pytest.mark.parametrize(
-    #     ("name"),
-    #     [
-    #         ("value_generic_simple"),
-    #         ("value_generic_nested"),
-    #         ("value_generic_multiple"),
-    #         ("value_generic_deep_nested"),
-    #     ],
-    # )
-    # def test_analyzes_variable_with_generics(
-    #     self,
-    #     name: str,
-    # ) -> None:
-    #     result = self._analyze_generics(name)
-    #     print(result)
+        assert_variable_type(result)
+        assert_type_default(
+            type_analysis=result.type,
+            parameter_name=result.name,
+            workspace_context=base_context.workspace_context,
+            module=file_analysis_context.analysis,
+            defaults=[
+                create_primitive_type(
+                    parameter_name="value_generic_deep_nested", primitive_type="str"
+                ),
+                create_primitive_type(
+                    parameter_name="value_generic_deep_nested", primitive_type="int"
+                ),
+                build_simple_resolved_symbol(
+                    symbol_id="analysis.symbol.generics::GenericPair",
+                    module_name="analysis.symbol.generics",
+                ),
+                build_simple_resolved_symbol(
+                    symbol_id="analysis.symbol.generics::GenericClass",
+                    module_name="analysis.symbol.generics",
+                ),
+            ],
+        )

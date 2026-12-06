@@ -1,0 +1,33 @@
+{
+  "models": [
+    {
+      "symbol_name": "HelperFunctionCandidate",
+      "parameters": [
+        {
+          "name": "function",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_function_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "target_identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  ]
+}

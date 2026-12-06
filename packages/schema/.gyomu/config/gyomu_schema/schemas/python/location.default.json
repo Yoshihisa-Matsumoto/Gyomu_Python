@@ -1,0 +1,51 @@
+{
+  "models": [
+    {
+      "symbol_name": "SourceLocation",
+      "parameters": [
+        {
+          "name": "start_line",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "start_column",
+          "value": {
+            "kind": "literal",
+            "value": 0
+          }
+        },
+        {
+          "name": "start_offset",
+          "value": {
+            "kind": "literal",
+            "value": 0
+          }
+        },
+        {
+          "name": "end_line",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "end_column",
+          "value": {
+            "kind": "literal",
+            "value": 0
+          }
+        },
+        {
+          "name": "end_offset",
+          "value": {
+            "kind": "literal",
+            "value": 0
+          }
+        }
+      ]
+    }
+  ]
+}

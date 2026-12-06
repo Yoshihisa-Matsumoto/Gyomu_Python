@@ -21,7 +21,7 @@ from returns.result import Failure, Success
 from packages.python_analysis.test_support.helpers import (
     _create_context,
 )
-from packages.workflow.test_support.helper import (
+from packages.workflow.test_support.helpers import (
     create_snapshot_target,
 )
 
@@ -331,7 +331,7 @@ class TestBuildDocstringUpdateOption:
                 docstring_update_context=True,
                 keyword="test-keyword",
             ),
-            no_check_cache=True,
+            no_check_cache=False,
         )
 
     def test_builds_option_without_log_keyword(self) -> None:
@@ -347,7 +347,7 @@ class TestBuildDocstringUpdateOption:
                 docstring_update_context=True,
                 keyword=None,
             ),
-            no_check_cache=True,
+            no_check_cache=False,
         )
 
 

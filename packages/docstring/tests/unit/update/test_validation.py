@@ -15,12 +15,12 @@ from gyomu_schema.schemas.python.types import ProjectRelativePath
 from gyomu_schema.schemas.types import FullPath
 from returns.result import Failure, Success
 
-from packages.schema.test_support.helpers import create_file_analysis_context
+from packages.schema.test_support.python_helpers import build_file_analysis_context
 
 
 @pytest.fixture
 def file_context() -> FileAnalysisContext:
-    return create_file_analysis_context()
+    return build_file_analysis_context()
 
 
 def test_run_ruff_format_success(
@@ -187,7 +187,6 @@ def test_validate_source_does_not_check_when_format_fails(
         file_path=file_context.analysis.module_name,
         phase="post-update",
         identity=None,
-        context="test",
     )
 
     mocker.patch(
@@ -217,7 +216,6 @@ def test_validate_source_returns_check_failure(
         file_path=file_context.analysis.module_name,
         phase="post-update",
         identity=None,
-        context="test",
     )
 
     mocker.patch(
@@ -346,7 +344,6 @@ def test_validate_source_does_not_import_fix_when_format_fails(
         file_path=file_context.analysis.module_name,
         phase="post-update",
         identity=None,
-        context="test",
     )
 
     mocker.patch(
@@ -380,7 +377,6 @@ def test_validate_source_does_not_check_when_import_fix_fails(
         file_path=file_context.analysis.module_name,
         phase="post-update",
         identity=None,
-        context="test",
     )
 
     mocker.patch(

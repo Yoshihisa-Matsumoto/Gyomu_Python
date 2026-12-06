@@ -1,7 +1,7 @@
 from collections.abc import Mapping
 from enum import StrEnum
 
-from gyomu_schema.error.base import BaseError
+from gyomu_schema.error.base import BaseError, caller_context
 
 
 class IOLayer(StrEnum):
@@ -40,15 +40,21 @@ class IOOperation(StrEnum):
 
     DELETE = "delete"
     """Delete operation."""
+    CHECK = "check"
 
 
-class GyomuIOError(BaseError):
+class GyomuIoError(BaseError):
     """I/O operation error."""
+
+    layer: IOLayer
+    operation: IOOperation
+    target: str | None
+    retryable: bool
+    reason: str | None
 
     def __init__(
         self,
         message: str,
-        *,
         layer: IOLayer,
         operation: IOOperation,
         target: str | None = None,
@@ -57,6 +63,8 @@ class GyomuIOError(BaseError):
         context: str | None = None,
         details: Mapping[str, object] | None = None,
     ) -> None:
+        if context is None:
+            context = caller_context()
         super().__init__(
             message,
             context=context,

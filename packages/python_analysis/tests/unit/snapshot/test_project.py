@@ -8,7 +8,7 @@ from gyomu_python_analysis.snapshot.project import (
     ensure_project_workspace,
     to_project_id,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.python.types import WorkspaceRelativePath
 from gyomu_schema.schemas.types import FullPath
 from pytest_mock import MockerFixture
@@ -70,7 +70,7 @@ def test_ensure_project_workspace_returns_failure_when_directory_creation_fails(
     repository_root_path = FullPath(tmp_path)
     project_path = WorkspaceRelativePath(Path("packages/python_analysis"))
 
-    io_error = GyomuIOError(
+    io_error = GyomuIoError(
         "Failed to create directory.",
         layer=IOLayer.FILESYSTEM,
         operation=IOOperation.WRITE,
@@ -93,4 +93,7 @@ def test_ensure_project_workspace_returns_failure_when_directory_creation_fails(
     assert isinstance(error, AnalysisError)
     assert error.message == "fail to prepare project snapshot folder"
     assert error.phase == "snapshot"
-    assert error.context == "gyomu_python_analysis.snapshot.project.ensure_workspace"
+    assert (
+        error.context
+        == "gyomu_python_analysis.snapshot.project.ensure_project_workspace"
+    )

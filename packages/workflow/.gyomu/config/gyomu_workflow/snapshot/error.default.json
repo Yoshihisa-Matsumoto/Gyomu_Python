@@ -1,0 +1,47 @@
+{
+  "models": [
+    {
+      "symbol_name": "SnapshotRequestValidationError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "code",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "field",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "expected",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "actual",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

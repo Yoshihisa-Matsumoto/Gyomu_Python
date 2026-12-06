@@ -20,7 +20,7 @@ from gyomu_schema.error.ai import (
     AiFailResolution,
     AiOperation,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.python.types import SourceRelativePath
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
@@ -48,7 +48,7 @@ class TestGenerateDocstringUpdatePlan:
         mocker: MockerFixture,
         context: DocstringFileContext,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "Failed to load prompt.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

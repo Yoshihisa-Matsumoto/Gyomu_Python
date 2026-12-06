@@ -13,7 +13,6 @@ from gyomu_python_analysis.analysis.initialize import (
 from gyomu_python_analysis.analysis.load_file_context import load_file_analysis_context
 from gyomu_python_analysis.analysis.workspace import (
     find_root,
-    initialize_workspace_context,
 )
 from gyomu_python_analysis.project.workspace import WorkspaceRootKind
 from gyomu_schema.option.update import (
@@ -29,17 +28,17 @@ async def update_with_real_llm(
     project_full_path: FullPath, source_project_relative_path: ProjectRelativePath
 ) -> None:
     load_dotenv()
-    result = initialize_project_context(
+    project_context_result = initialize_project_context(
         project_root=project_full_path,
         source_root=ProjectRelativePath(Path("src")),
     )
-    if isinstance(result, Failure):
-        print(repr(result.failure()))
+    if isinstance(project_context_result, Failure):
+        print(repr(project_context_result.failure()))
         return
 
-    assert isinstance(result, Success)
+    assert isinstance(project_context_result, Success)
 
-    project_context = result.unwrap()
+    project_context = project_context_result.unwrap()
 
     file_path = source_project_relative_path
 
@@ -55,12 +54,12 @@ async def update_with_real_llm(
         # action=UpdateActionOption(no_llm_request=True),
         no_check_cache=True,
     )
-    result = load_file_analysis_context(
+    file_analysis_result = load_file_analysis_context(
         context=project_context, file_path=file_path, option=option
     )
-    assert isinstance(result, Success)
+    assert isinstance(file_analysis_result, Success)
 
-    file_context = result.unwrap()
+    file_context = file_analysis_result.unwrap()
     result = await process_docstring_update(
         context=project_context, file_context=file_context, option=option
     )
@@ -72,20 +71,16 @@ async def update_with_real_llm(
     assert isinstance(result, Success)
 
 
-async def main():
+async def main() -> None:
     args = sys.argv[1:]
     current_path = FullPath(Path(getcwd()))
     result = find_root(current_path)
     if isinstance(result, Failure):
         logger.error_object(result.failure())
         return
-    workspace = result.unwrap()
-    assert workspace.kind == WorkspaceRootKind.UV_WORKSPACE
-    result = initialize_workspace_context(workspace)
-    if isinstance(result, Failure):
-        logger.error_object(result.failure())
-        return
     workspace_context = result.unwrap()
+    assert workspace_context.workspace_root.kind == WorkspaceRootKind.UV_WORKSPACE
+
     target_package = next(
         project
         for project in workspace_context.projects
@@ -96,7 +91,7 @@ async def main():
         return
     package_fullpath = FullPath(workspace_context.config.path / target_package.path)
     project_context = initialize_project_from_workspace(
-        workspace_context.path, target_package
+        workspace_context.workspace_root.path, target_package
     )
     target_file_path = find_included_file(project_context.included_files, args[1])
     if target_file_path is None:

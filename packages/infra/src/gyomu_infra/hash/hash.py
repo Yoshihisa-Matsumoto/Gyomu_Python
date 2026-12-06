@@ -2,7 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from returns.result import Failure, Result, Success
 
 
@@ -50,7 +50,7 @@ def short_sha256(value: str | bytes) -> str:
     return sha256(value)[:12]
 
 
-def hash_file(path: Path) -> Result[str, GyomuIOError]:
+def hash_file(path: Path) -> Result[str, GyomuIoError]:
     """Compute the SHA-256 hash of a file at the given path.
 
     Compute the SHA-256 hash of a file at the specified path.
@@ -75,7 +75,7 @@ def hash_file(path: Path) -> Result[str, GyomuIOError]:
         return Success(hasher.hexdigest())
     except OSError as error:
         return Failure(
-            GyomuIOError(
+            GyomuIoError(
                 message="fail to hash file",
                 layer=IOLayer.FILESYSTEM,
                 operation=IOOperation.READ,

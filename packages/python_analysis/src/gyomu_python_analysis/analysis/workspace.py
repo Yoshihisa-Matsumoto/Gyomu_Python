@@ -11,9 +11,9 @@ from returns.result import Failure, Result, Success
 
 from gyomu_python_analysis.analysis.initialize import analyze_project_config
 from gyomu_python_analysis.error.analysis import AnalysisError
+from gyomu_python_analysis.project.context import WorkspaceProject
 from gyomu_python_analysis.project.workspace import (
     WorkspaceContext,
-    WorkspaceProject,
     WorkspaceRoot,
     WorkspaceRootKind,
 )
@@ -21,7 +21,7 @@ from gyomu_python_analysis.project.workspace import (
 
 def find_root(
     start_directory: FullPath,
-) -> Result[WorkspaceRoot, AnalysisError]:
+) -> Result[WorkspaceContext, AnalysisError]:
     """Finds the workspace root from a starting directory.
 
     Finds the workspace root directory by searching upwards from the given start
@@ -49,9 +49,10 @@ def find_root(
                 return toml_result
             toml_data = toml_result.unwrap()
             if is_uv_workspace(toml_data):
-                return Success(
-                    WorkspaceRoot(path=current, kind=WorkspaceRootKind.UV_WORKSPACE)
+                workspace_root = WorkspaceRoot(
+                    path=current, kind=WorkspaceRootKind.UV_WORKSPACE
                 )
+                return initialize_workspace_context(workspace_root)
 
         parent = current.parent
 
@@ -61,18 +62,16 @@ def find_root(
         current = FullPath(parent)
 
     if first_pyproject is not None:
-        return Success(
-            WorkspaceRoot(
-                path=first_pyproject, kind=WorkspaceRootKind.STANDALONE_PROJECT
-            )
+        workspace_root = WorkspaceRoot(
+            path=first_pyproject, kind=WorkspaceRootKind.STANDALONE_PROJECT
         )
+        return initialize_workspace_context(workspace_root)
 
     return Failure(
         AnalysisError(
             "pyproject.toml not found",
             file_path=PythonPath(""),
             phase="workspace-discovery",
-            context="gyomu_python_analysis.analysis.workspace.find_workspace_root",
         )
     )
 
@@ -98,9 +97,6 @@ def read_pyproject_toml(
                 "fail to read pyproject.toml",
                 file_path=path,
                 phase="workspace-discovery",
-                context=(
-                    "gyomu_python_analysis.analysis.workspace.read_pyproject_toml"
-                ),
             ).chain(read_result.failure())
         )
 
@@ -185,7 +181,7 @@ def initialize_workspace_context(
             return project_config_result
         return Success(
             WorkspaceContext(
-                path=root.path,
+                workspace_root=root,
                 config=config_result.unwrap(),
                 projects=tuple(
                     [
@@ -209,7 +205,6 @@ def initialize_workspace_context(
                         "fail to read pyproject.toml",
                         file_path=pyproject_path,
                         phase="workspace-discovery",
-                        context="gyomu_python_analysis.analysis.initialize.initialize_workspace_context",
                     ).chain(read_result.failure())
                 )
             toml_data = loads(read_result.unwrap())
@@ -229,7 +224,7 @@ def initialize_workspace_context(
             )
         return Success(
             WorkspaceContext(
-                path=root.path,
+                workspace_root=root,
                 config=config_result.unwrap(),
                 projects=tuple(projects),
             )
@@ -251,7 +246,7 @@ def enumerate_workspace_target_files(
     """
     files: list[WorkspaceRelativePath] = []
     concept_files = FileSearch.search(
-        workspace_context.path / ".gyomu" / "knowledge",
+        workspace_context.workspace_root.path / ".gyomu" / "knowledge",
         [
             FileFilterInfo(
                 kind=FileFilterType.FILE_NAME,
@@ -262,7 +257,9 @@ def enumerate_workspace_target_files(
     )
     for info in concept_files:
         files.append(
-            WorkspaceRelativePath(info.full_path.relative_to(workspace_context.path))
+            WorkspaceRelativePath(
+                info.full_path.relative_to(workspace_context.workspace_root.path)
+            )
         )
 
     return tuple(files)

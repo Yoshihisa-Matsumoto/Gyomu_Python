@@ -2,11 +2,10 @@ from pathlib import Path
 
 import pytest
 from dotenv import load_dotenv
+from gyomu_infra.db.connection.factory import DbConnectionFactory
 from gyomu_schema.config.config_loader_option import EnvironmentLoaderOption
 from gyomu_schema.error.config import ConfigError
 from sqlalchemy import Engine
-
-from gyomu_infra.db.connection.factory import DbConnectionFactory
 
 load_dotenv()
 

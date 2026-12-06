@@ -1,0 +1,171 @@
+{
+  "models": [
+    {
+      "symbol_name": "CodeBlock",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocumentContentType",
+              "symbol_id": "gyomu_schema.schemas.document.content::DocumentContentType"
+            },
+            "attribute": "CODE"
+          }
+        },
+        {
+          "name": "language",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "code",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "title",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Paragraph",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocumentContentType",
+              "symbol_id": "gyomu_schema.schemas.document.content::DocumentContentType"
+            },
+            "attribute": "PARAGRAPH"
+          }
+        },
+        {
+          "name": "lines",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "this is a pen"
+              },
+              {
+                "kind": "literal",
+                "value": "that is an apple"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Table",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocumentContentType",
+              "symbol_id": "gyomu_schema.schemas.document.content::DocumentContentType"
+            },
+            "attribute": "TABLE"
+          }
+        },
+        {
+          "name": "header",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.concept_helpers::create_table_row",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "rows",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "BulletListItem",
+      "parameters": [
+        {
+          "name": "translation_id",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "text",
+          "value": {
+            "kind": "literal",
+            "value": "this is list item"
+          }
+        },
+        {
+          "name": "children",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "BulletList",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocumentContentType",
+              "symbol_id": "gyomu_schema.schemas.document.content::DocumentContentType"
+            },
+            "attribute": "BULLET_LIST"
+          }
+        },
+        {
+          "name": "items",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TableRow",
+      "parameters": [
+        {
+          "name": "cells",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

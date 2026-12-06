@@ -2,6 +2,8 @@ from enum import StrEnum
 
 from pydantic import BaseModel
 
+from gyomu_schema.schemas.python.types import PythonPath, SymbolId
+
 
 class ImportKind(StrEnum):
     """Enumeration representing the kind of import.
@@ -32,3 +34,26 @@ class ImportAnalysis(BaseModel):
 
     kind: ImportKind
     """The kind of import (module or symbol)."""
+
+    start_line: int
+    end_line: int
+
+    def get_module_path(self) -> PythonPath:
+        if self.kind == ImportKind.MODULE:
+            return PythonPath(self.imported_name)
+
+        if "." not in self.imported_name:
+            return PythonPath("")
+
+        module_name, _ = self.imported_name.rsplit(".", maxsplit=1)
+        return PythonPath(module_name)
+
+    def get_symbol_id(self) -> SymbolId | None:
+        if self.kind != ImportKind.SYMBOL:
+            return None
+
+        if "." not in self.imported_name:
+            return None
+
+        module_path, symbol_name = self.imported_name.rsplit(".", maxsplit=1)
+        return SymbolId(f"{module_path}::{symbol_name}")

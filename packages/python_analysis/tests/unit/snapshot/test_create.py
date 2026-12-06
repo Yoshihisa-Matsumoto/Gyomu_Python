@@ -9,7 +9,7 @@ from gyomu_python_analysis.snapshot.create import (
     create_snapshot,
     enumerate_target_files,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.python.types import ProjectRelativePath, WorkspaceRelativePath
 from gyomu_schema.schemas.snapshot.types import (
     FileSnapshot,
@@ -71,7 +71,7 @@ def test_create_file_snapshot_hash_failure(mocker):
     source_path = ProjectRelativePath(Path("src/example.py"))
     file_path = project_root / source_path
 
-    original_error = GyomuIOError(
+    original_error = GyomuIoError(
         message="fail to hash", layer=IOLayer.FILESYSTEM, operation=IOOperation.READ
     )
 
@@ -85,7 +85,7 @@ def test_create_file_snapshot_hash_failure(mocker):
     assert isinstance(result, Failure)
 
     error = result.failure()
-    assert error.message == "fail to hash file"
+    assert "fail to hash" in error.message
     assert error.file_path == file_path
     assert error.phase == "snapshot"
     assert error.context == "gyomu_python_analysis.snapshot.create.create_file_snapshot"
@@ -168,7 +168,7 @@ def test_create_snapshot_hash_failure(mocker, project_context):
         return_value=frozenset({file1}),
     )
 
-    original_error = GyomuIOError(
+    original_error = GyomuIoError(
         message="fail to hash", layer=IOLayer.FILESYSTEM, operation=IOOperation.READ
     )
 

@@ -1,0 +1,90 @@
+{
+  "models": [
+    {
+      "symbol_name": "CodingRule",
+      "parameters": [
+        {
+          "name": "category",
+          "value": {
+            "kind": "literal",
+            "value": "category"
+          }
+        },
+        {
+          "name": "rule",
+          "value": {
+            "kind": "literal",
+            "value": "rule"
+          }
+        },
+        {
+          "name": "rationale",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CodingGuideline",
+      "parameters": [
+        {
+          "name": "display_name",
+          "value": {
+            "kind": "literal",
+            "value": "Test Guideline"
+          }
+        },
+        {
+          "name": "principles",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "principle 1"
+              },
+              {
+                "kind": "literal",
+                "value": "principle 2"
+              }
+            ]
+          }
+        },
+        {
+          "name": "rules",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_coding_rule",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "forbidden",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "forbidden practice 1"
+              },
+              {
+                "kind": "literal",
+                "value": "forbidden practice 2"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

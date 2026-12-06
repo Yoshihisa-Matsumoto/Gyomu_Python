@@ -1,5 +1,5 @@
 from gyomu_schema.conversation.conversation import ConversationSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.base import DocumentBaseContext, Knowledge
 from gyomu_schema.schemas.concept.readme.types import ReadmeSectionId
 from gyomu_schema.schemas.document.section import SectionPromptProvider
@@ -12,7 +12,7 @@ from gyomu_ai_compiler.pipelines.readme.renderer.section import (
 
 def _render(
     section_id: ReadmeSectionId, context: DocumentBaseContext[Knowledge]
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Render a README section prompt based on the provided section ID and context.
 
     Renders the appropriate prompt conversation schema for a given README section and

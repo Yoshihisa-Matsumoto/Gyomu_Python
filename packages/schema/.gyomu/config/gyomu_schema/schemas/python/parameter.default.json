@@ -1,0 +1,40 @@
+{
+  "models": [
+    {
+      "symbol_name": "ParameterAnalysis",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ParameterKind",
+              "symbol_id": "gyomu_schema.schemas.python.parameter::ParameterKind"
+            },
+            "attribute": "KEYWORD_ONLY"
+          }
+        },
+        {
+          "name": "type",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "default",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

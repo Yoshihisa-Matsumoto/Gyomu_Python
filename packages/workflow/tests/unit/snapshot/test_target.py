@@ -17,14 +17,16 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
+    build_file_added,
+    build_file_deleted,
+    build_file_updated,
     create_analyze_project_change,
-    create_file_added,
-    create_file_deleted,
-    create_file_snapshot,
-    create_file_updated,
 )
-from packages.schema.test_support.helpers import create_gyomu_io_error
-from packages.workflow.test_support.helper import (
+from packages.schema.test_support.helpers import (
+    create_file_snapshot,
+    create_gyomu_io_error,
+)
+from packages.workflow.test_support.helpers import (
     create_py_project_structure_validation_errors,
 )
 
@@ -121,12 +123,12 @@ class TestResolveSnapshotTarget:
             return_value=Success(None),
         )
         diff = (
-            create_file_added(
+            build_file_added(
                 current=create_file_snapshot(
                     project_relative_path=ProjectRelativePath(Path("foo.py"))
                 )
             ),
-            create_file_updated(
+            build_file_updated(
                 current=create_file_snapshot(
                     project_relative_path=ProjectRelativePath(Path("bar.py"))
                 ),
@@ -134,7 +136,7 @@ class TestResolveSnapshotTarget:
                     project_relative_path=ProjectRelativePath(Path("bar.py"))
                 ),
             ),
-            create_file_deleted(
+            build_file_deleted(
                 previous=create_file_snapshot(
                     project_relative_path=ProjectRelativePath(Path("par.py"))
                 ),
@@ -204,14 +206,14 @@ class TestResolveSnapshotTarget:
             return_value=Success(
                 create_analyze_project_change(
                     diff=(
-                        create_file_added(
+                        build_file_added(
                             current=create_file_snapshot(
                                 project_relative_path=ProjectRelativePath(
                                     Path("foo.py")
                                 )
                             )
                         ),
-                        create_file_updated(
+                        build_file_updated(
                             current=create_file_snapshot(
                                 project_relative_path=ProjectRelativePath(
                                     Path("bar.py")
@@ -269,14 +271,14 @@ class TestResolveSnapshotTarget:
             return_value=Success(
                 create_analyze_project_change(
                     diff=(
-                        create_file_added(
+                        build_file_added(
                             current=create_file_snapshot(
                                 project_relative_path=ProjectRelativePath(
                                     Path("foo.py")
                                 )
                             )
                         ),
-                        create_file_updated(
+                        build_file_updated(
                             current=create_file_snapshot(
                                 project_relative_path=ProjectRelativePath(
                                     Path("bar.py")
@@ -327,7 +329,6 @@ class TestResolveSnapshotTarget:
     def test_resolve_snapshot_target_wraps_analysis_error(self, mocker) -> None:
         analysis_error = AnalysisError(
             message="test",
-            context="analysis",
             file_path=FullPath(Path("/tmp")),
             phase="snapshot",
         )

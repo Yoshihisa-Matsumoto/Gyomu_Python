@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "symbol_name": "LlmContextEditingRuleUserData",
+      "parameters": [
+        {
+          "name": "rules",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "forbidden",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,9 @@
 from collections.abc import Iterator
 from pathlib import Path
 
-from pydantic import BaseModel
-
 from gyomu_infra.csv.csv_options import CsvWriteOptions
 from gyomu_infra.csv.csv_write import CsvWriter, csv_to_file, csv_to_string
+from pydantic import BaseModel
 
 
 class Customer(BaseModel):

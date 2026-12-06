@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "symbol_name": "LlmContextDesignPrinciplesUserData",
+      "parameters": [
+        {
+          "name": "policies",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "constraints",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "rationale",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

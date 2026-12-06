@@ -1,0 +1,625 @@
+{
+  "models": [
+    {
+      "symbol_name": "LiteralParameter",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ParameterExpressionType",
+              "symbol_id": "gyomu_schema.schemas.config.test.model_defaults::ParameterExpressionType"
+            },
+            "attribute": "LITERAL"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "NoneParameter",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ParameterExpressionType",
+              "symbol_id": "gyomu_schema.schemas.config.test.model_defaults::ParameterExpressionType"
+            },
+            "attribute": "NONE"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "NameParameter",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ParameterExpressionType",
+              "symbol_id": "gyomu_schema.schemas.config.test.model_defaults::ParameterExpressionType"
+            },
+            "attribute": "NAME"
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "parameter1"
+          }
+        },
+        {
+          "name": "symbol_id",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AttributeParameter",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ParameterExpressionType",
+              "symbol_id": "gyomu_schema.schemas.config.test.model_defaults::ParameterExpressionType"
+            },
+            "attribute": "ATTR"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_name_parameter",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "attribute",
+          "value": {
+            "kind": "literal",
+            "value": "member"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TupleParameter",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ParameterExpressionType",
+              "symbol_id": "gyomu_schema.schemas.config.test.model_defaults::ParameterExpressionType"
+            },
+            "attribute": "TUPLE"
+          }
+        },
+        {
+          "name": "elements",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_literal_parameter",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ListParameter",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ParameterExpressionType",
+              "symbol_id": "gyomu_schema.schemas.config.test.model_defaults::ParameterExpressionType"
+            },
+            "attribute": "LIST"
+          }
+        },
+        {
+          "name": "elements",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_literal_parameter",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DictEntry",
+      "parameters": [
+        {
+          "name": "key",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_parameter",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_parameter",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DictParameter",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ParameterExpressionType",
+              "symbol_id": "gyomu_schema.schemas.config.test.model_defaults::ParameterExpressionType"
+            },
+            "attribute": "DICT"
+          }
+        },
+        {
+          "name": "entries",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_dict_entry",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "KeywordArgument",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "arg1"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_parameter",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CallParameter",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ParameterExpressionType",
+              "symbol_id": "gyomu_schema.schemas.config.test.model_defaults::ParameterExpressionType"
+            },
+            "attribute": "CALL"
+          }
+        },
+        {
+          "name": "callable_identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::simple_create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "args",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "kwargs",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Argument",
+      "parameters": [
+        {
+          "name": "arg",
+          "value": {
+            "kind": "literal",
+            "value": "arg"
+          }
+        },
+        {
+          "name": "annotation",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_name_parameter",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Arguments",
+      "parameters": [
+        {
+          "name": "posonlyargs",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "args",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "vararg",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "kwonlyargs",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "kw_defaults",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "kwarg",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "defaults",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "LambdaParameter",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ParameterExpressionType",
+              "symbol_id": "gyomu_schema.schemas.config.test.model_defaults::ParameterExpressionType"
+            },
+            "attribute": "LAMBDA"
+          }
+        },
+        {
+          "name": "args",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_arguments",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_name_parameter",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ParameterDefault",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "parameter"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ModelDefault",
+      "parameters": [
+        {
+          "name": "symbol_name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "parameters",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_parameter_default",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ModelDefaults",
+      "parameters": [
+        {
+          "name": "models",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_model_default",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PrimitiveDefault",
+      "parameters": [
+        {
+          "name": "type_name",
+          "value": {
+            "kind": "literal",
+            "value": "str"
+          }
+        },
+        {
+          "name": "parameter",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_parameter",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SymbolDefault",
+      "parameters": [
+        {
+          "name": "symbol_name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "parameter",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_call_parameter",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SymbolDefaults",
+      "parameters": [
+        {
+          "name": "symbols",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_symbol_default",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PackageModelDefaults",
+      "parameters": [
+        {
+          "name": "models_per_module_path",
+          "value": {
+            "kind": "dict",
+            "entries": [
+              {
+                "key": {
+                  "kind": "call",
+                  "callable_identity": {
+                    "symbol_id": "gyomu_schema.schemas.python.types::PythonPath",
+                    "declaration_id": "."
+                  },
+                  "args": [
+                    {
+                      "kind": "literal",
+                      "value": "test"
+                    }
+                  ],
+                  "kwargs": []
+                },
+                "value": {
+                  "kind": "call",
+                  "callable_identity": {
+                    "symbol_id": "packages.schema.test_support.helpers::create_symbol_defaults",
+                    "declaration_id": "."
+                  },
+                  "args": [],
+                  "kwargs": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "primitives_per_type",
+          "value": {
+            "kind": "dict",
+            "entries": [
+              {
+                "key": {
+                  "kind": "literal",
+                  "value": "str"
+                },
+                "value": {
+                  "kind": "call",
+                  "callable_identity": {
+                    "symbol_id": "packages.schema.test_support.helpers::create_primitive_default",
+                    "declaration_id": "."
+                  },
+                  "args": [],
+                  "kwargs": []
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

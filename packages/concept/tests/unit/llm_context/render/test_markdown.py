@@ -5,7 +5,7 @@ from gyomu_schema.schemas.document.content import paragraph_from_text
 from gyomu_schema.schemas.document.section import LanguageCodes, Section
 
 from packages.schema.test_support.concept_helpers import (
-    create_llm_context_build_context,
+    build_llm_context_build_context,
     create_package_analysis__default,
 )
 
@@ -22,7 +22,7 @@ def create_translated_document(
 
 class TestRenderReadmeMarkdown:
     def test_renders_title_and_section(self) -> None:
-        context = create_llm_context_build_context(
+        context = build_llm_context_build_context(
             analysis=create_package_analysis__default()
         )
         context.analysis.package.name = "gyomu-test"
@@ -49,7 +49,7 @@ Overview text."""
         )
 
     def test_uses_explicit_section_title(self) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
         context.knowledge.package.display_name = "Package"
         plan = create_translated_document(
             language="en",
@@ -74,7 +74,7 @@ Overview text."""
         )
 
     def test_does_not_render_language_link_when_not_needed(self) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
         plan = create_translated_document(
             language="en",
             sections=(

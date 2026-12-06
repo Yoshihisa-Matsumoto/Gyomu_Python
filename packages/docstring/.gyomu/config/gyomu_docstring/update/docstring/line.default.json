@@ -1,0 +1,54 @@
+{
+  "models": [
+    {
+      "symbol_name": "DocstringText",
+      "parameters": [
+        {
+          "name": "text",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "text"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringBlank",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "blank"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringSectionItem",
+      "parameters": [
+        {
+          "name": "text",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "section"
+          }
+        }
+      ]
+    }
+  ]
+}

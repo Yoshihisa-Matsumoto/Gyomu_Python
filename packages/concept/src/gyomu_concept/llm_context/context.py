@@ -10,7 +10,6 @@ from gyomu_schema.schemas.knowledge.coding_guideline import (
     CodingGuideline,
     merge_coding_guideline,
 )
-from gyomu_schema.utility.context import caller_context
 from returns.result import Failure, Result, Success
 
 from gyomu_concept.document.context import initialize_document_base_context
@@ -21,16 +20,13 @@ from gyomu_concept.document.path.knowledge import (
 from gyomu_concept.error.document import DocumentBuilderError
 
 
-def _wrap_error(
-    error: BaseError, caller: str, context: ProjectContext
-) -> DocumentBuilderError:
+def _wrap_error(error: BaseError, context: ProjectContext) -> DocumentBuilderError:
     """Wrap an error into a DocumentBuilderError with context information."""
 
     return DocumentBuilderError(
         message="fail to initialize llm context base context",
         phase="context-build",
         package_name=context.config.name,
-        context=caller,
     ).chain(error)
 
 
@@ -40,7 +36,6 @@ def initialize_llm_context_build_context(
     """Initialize the LLM context build context with project information and coding
     guidelines.
     """
-    caller = caller_context()
     base_result = initialize_document_base_context(context, option)
     if isinstance(base_result, Failure):
         return base_result
@@ -56,7 +51,7 @@ def initialize_llm_context_build_context(
     )
     if isinstance(root_coding_guideline_result, Failure):
         return root_coding_guideline_result.alt(
-            lambda error: _wrap_error(error, caller, context)
+            lambda error: _wrap_error(error, context)
         )
     root_coding_guideline = root_coding_guideline_result.unwrap()
     knowledge_path = get_knowledge_path(context, option)
@@ -70,7 +65,7 @@ def initialize_llm_context_build_context(
 
         if isinstance(coding_guideline_result, Failure):
             return coding_guideline_result.alt(
-                lambda error: _wrap_error(error, caller, context)
+                lambda error: _wrap_error(error, context)
             )
         coding_guideline = coding_guideline_result.unwrap()
 

@@ -15,18 +15,18 @@ from gyomu_schema.error.validation import ValidationError
 from gyomu_schema.schemas.python.location import SourceLocation
 from returns.result import Failure, Success
 
-from packages.docstring.test_support.helper import (
+from packages.docstring.test_support.helpers import (
     create_entry,
     create_rendered_docstring,
 )
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
     _default_identity,
+    build_file_analysis_context,
     create_class_analysis,
-    create_declaration_identity,
-    create_file_analysis_context,
     create_function_analysis,
-    create_location,
     create_method_analysis,
+    create_source_location,
+    simple_create_declaration_identity,
 )
 
 
@@ -212,7 +212,7 @@ class TestBuildAdditionEntry:
     def test_builds_entry_for_function(self) -> None:
         analysis = create_function_analysis(
             indent=0,
-            location=create_location(start_offset=0, end_offset=48),
+            location=create_source_location(start_offset=0, end_offset=48),
         )
         rendered = create_rendered_docstring(
             docstring='    """new"""',
@@ -225,7 +225,7 @@ class TestBuildAdditionEntry:
             analysis=analysis,
             rendered=rendered,
         ).unwrap()
-
+        assert entry is not None
         assert entry.identity == rendered.identity
         assert entry.location.start_offset == 31
         assert entry.location.end_offset == 31
@@ -235,7 +235,7 @@ class TestBuildAdditionEntry:
         source = "    class Foo:\n        pass\n"
         analysis = create_class_analysis(
             indent=4,
-            location=create_location(start_offset=4, end_offset=16),
+            location=create_source_location(start_offset=4, end_offset=16),
         )
         rendered = create_rendered_docstring(
             docstring='        """new"""',
@@ -248,7 +248,7 @@ class TestBuildAdditionEntry:
             analysis=analysis,
             rendered=rendered,
         ).unwrap()
-
+        assert entry is not None
         assert entry.identity == rendered.identity
         assert entry.location.start_offset == source.index("\n")
         assert entry.location.end_offset == source.index("\n")
@@ -260,7 +260,7 @@ class TestBuildAdditionEntry:
         start_offset = source.index("def bar")
         analysis = create_method_analysis(
             indent=8,
-            location=create_location(
+            location=create_source_location(
                 start_offset=start_offset,
                 end_offset=start_offset + len("def bar(self):"),
             ),
@@ -276,7 +276,7 @@ class TestBuildAdditionEntry:
             analysis=analysis,
             rendered=rendered,
         ).unwrap()
-
+        assert entry is not None
         assert entry.identity == rendered.identity
 
         expected = source.index("\n", start_offset)
@@ -290,12 +290,12 @@ class TestBuildFileUpdatePlanEntry:
         source = "    def add(a1: int, a2: int) -> int:\n        return a1 + a2"
         analysis = create_function_analysis(
             indent=4,
-            location=create_location(
+            location=create_source_location(
                 start_offset=4,
                 end_offset=38,
             ),
         )
-        context = create_file_analysis_context(analysis)
+        context = build_file_analysis_context(analysis)
 
         rendered = create_rendered_docstring(
             docstring='        """new"""',
@@ -311,7 +311,7 @@ class TestBuildFileUpdatePlanEntry:
         ).unwrap()
 
         expected = source.index("\n")
-
+        assert entry is not None
         assert entry.identity == rendered.identity
         assert entry.location.start_offset == expected
         assert entry.location.end_offset == expected
@@ -320,9 +320,9 @@ class TestBuildFileUpdatePlanEntry:
     def test_builds_replacement_entry(self) -> None:
         analysis = create_function_analysis(
             indent=4,
-            location=create_location(start_offset=10, end_offset=20),
+            location=create_source_location(start_offset=10, end_offset=20),
         )
-        context = create_file_analysis_context(analysis)
+        context = build_file_analysis_context(analysis)
 
         rendered = create_rendered_docstring(
             docstring='"""new"""',
@@ -336,7 +336,7 @@ class TestBuildFileUpdatePlanEntry:
             context=context,
             rendered=rendered,
         ).unwrap()
-
+        assert entry is not None
         assert entry.identity == rendered.identity
         assert entry.location == rendered.location
         assert entry.new_text == '"""new"""'
@@ -345,9 +345,9 @@ class TestBuildFileUpdatePlanEntry:
         source = '    """test"""    \n'
         analysis = create_function_analysis(
             indent=4,
-            location=create_location(start_offset=0, end_offset=20),
+            location=create_source_location(start_offset=0, end_offset=20),
         )
-        context = create_file_analysis_context(analysis)
+        context = build_file_analysis_context(analysis)
 
         rendered = create_rendered_docstring(
             docstring=None, start_offset=4, end_offset=14, identity=analysis.identity
@@ -358,7 +358,7 @@ class TestBuildFileUpdatePlanEntry:
             context=context,
             rendered=rendered,
         ).unwrap()
-
+        assert entry is not None
         assert entry.identity == rendered.identity
         assert entry.location.start_offset == 0
         assert entry.location.end_offset == 18
@@ -367,9 +367,9 @@ class TestBuildFileUpdatePlanEntry:
     def test_builds_deletion_entry_for_empty_docstring(self) -> None:
         analysis = create_function_analysis(
             indent=4,
-            location=create_location(start_offset=0, end_offset=20),
+            location=create_source_location(start_offset=0, end_offset=20),
         )
-        context = create_file_analysis_context(analysis)
+        context = build_file_analysis_context(analysis)
 
         rendered = create_rendered_docstring(
             docstring="", start_offset=4, end_offset=15, identity=analysis.identity
@@ -380,11 +380,11 @@ class TestBuildFileUpdatePlanEntry:
             context=context,
             rendered=rendered,
         ).unwrap()
-
+        assert entry is not None
         assert entry.new_text == ""
 
     def test_rejects_unknown_identity(self) -> None:
-        context = create_file_analysis_context()
+        context = build_file_analysis_context()
 
         rendered = create_rendered_docstring(
             docstring='"""new"""',
@@ -407,7 +407,7 @@ class TestBuildFileUpdatePlanEntry:
             indent=None,
             location=None,
         )
-        context = create_file_analysis_context(analysis)
+        context = build_file_analysis_context(analysis)
 
         rendered = create_rendered_docstring(
             docstring='"""new"""',
@@ -434,17 +434,17 @@ class TestBuildFileUpdatePlanEntry:
 class TestBuildFileUpdatePlan:
     def test_builds_file_update_plan(self) -> None:
         first_analysis = create_function_analysis(
-            identity=create_declaration_identity("first"),
+            identity=simple_create_declaration_identity("first"),
             indent=4,
-            location=create_location(start_offset=10, end_offset=20),
+            location=create_source_location(start_offset=10, end_offset=20),
         )
         second_analysis = create_function_analysis(
-            identity=create_declaration_identity("second"),
+            identity=simple_create_declaration_identity("second"),
             indent=4,
-            location=create_location(start_offset=30, end_offset=40),
+            location=create_source_location(start_offset=30, end_offset=40),
         )
 
-        context = create_file_analysis_context(
+        context = build_file_analysis_context(
             first_analysis,
             second_analysis,
         )
@@ -453,7 +453,7 @@ class TestBuildFileUpdatePlan:
             RenderedSymbolDocstring(
                 identity=first_analysis.identity,
                 docstring='"""first"""',
-                location=create_location(
+                location=create_source_location(
                     start_offset=50,
                     end_offset=60,
                 ),
@@ -461,7 +461,7 @@ class TestBuildFileUpdatePlan:
             RenderedSymbolDocstring(
                 identity=second_analysis.identity,
                 docstring='"""second"""',
-                location=create_location(
+                location=create_source_location(
                     start_offset=70,
                     end_offset=80,
                 ),
@@ -488,17 +488,17 @@ class TestBuildFileUpdatePlan:
 
     def test_rejects_overlapping_entries(self) -> None:
         first_analysis = create_function_analysis(
-            identity=create_declaration_identity("first"),
+            identity=simple_create_declaration_identity("first"),
             indent=4,
-            location=create_location(start_offset=10, end_offset=20),
+            location=create_source_location(start_offset=10, end_offset=20),
         )
         second_analysis = create_function_analysis(
-            identity=create_declaration_identity("second"),
+            identity=simple_create_declaration_identity("second"),
             indent=4,
-            location=create_location(start_offset=30, end_offset=40),
+            location=create_source_location(start_offset=30, end_offset=40),
         )
 
-        context = create_file_analysis_context(
+        context = build_file_analysis_context(
             first_analysis,
             second_analysis,
         )
@@ -507,7 +507,7 @@ class TestBuildFileUpdatePlan:
             RenderedSymbolDocstring(
                 identity=first_analysis.identity,
                 docstring='"""first"""',
-                location=create_location(
+                location=create_source_location(
                     start_offset=10,
                     end_offset=25,
                 ),
@@ -515,7 +515,7 @@ class TestBuildFileUpdatePlan:
             RenderedSymbolDocstring(
                 identity=second_analysis.identity,
                 docstring='"""second"""',
-                location=create_location(
+                location=create_source_location(
                     start_offset=20,
                     end_offset=30,
                 ),
@@ -537,7 +537,7 @@ class TestBuildFileUpdatePlan:
         assert "Overlapping" in error.__cause__.message
 
     def test_builds_empty_file_update_plan(self) -> None:
-        context = create_file_analysis_context()
+        context = build_file_analysis_context()
 
         plan = build_file_update_plan(
             context=context,
@@ -569,29 +569,32 @@ class TestBuildFileUpdatePlan:
         add_analysis = create_function_analysis(
             name="add",
             indent=4,
-            location=create_location(
+            location=create_source_location(
                 start_offset=add_start,
                 end_offset=add_end,
             ),
+            identity=simple_create_declaration_identity("add"),
         )
         replace_analysis = create_function_analysis(
             name="replace",
             indent=4,
-            location=create_location(
+            location=create_source_location(
                 start_offset=25,
                 end_offset=50,
             ),
+            identity=simple_create_declaration_identity("replace"),
         )
         delete_analysis = create_function_analysis(
             name="delete",
             indent=4,
-            location=create_location(
+            location=create_source_location(
                 start_offset=78,
                 end_offset=90,
             ),
+            identity=simple_create_declaration_identity("delete"),
         )
 
-        context = create_file_analysis_context(
+        context = build_file_analysis_context(
             add_analysis,
             replace_analysis,
             delete_analysis,
@@ -674,7 +677,9 @@ class TestGetDeclarationDefinitionEndOffset:
 
         result = _get_declaration_definition_end_offset(
             source=source,
-            analysis=create_function_analysis(0, location=self._location(source)),
+            analysis=create_function_analysis(
+                indent=0, location=self._location(source)
+            ),
         )
 
         expected = source.index(":\n    pass")
@@ -719,7 +724,7 @@ class TestGetDeclarationDefinitionEndOffset:
             source=source,
             analysis=create_method_analysis(
                 indent=4,
-                location=create_location(
+                location=create_source_location(
                     start_line=2,
                     start_column=4,
                     start_offset=15,

@@ -1,6 +1,6 @@
 from gyomu_concept.error.concept import ConceptError
 from gyomu_concept.package.internal.save import save_package_concept
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.concept.package.concept import PackageConcept
 from returns.result import Failure, Success
 
@@ -60,7 +60,7 @@ def test_save_package_concept_failure(
         design_decisions=["design decision"],
     )
     concept_path = context.project_root / ".gyomu" / "concept" / "$Package.json"
-    io_error = GyomuIOError(
+    io_error = GyomuIoError(
         message="failed to write",
         layer=IOLayer.FILESYSTEM,
         operation=IOOperation.WRITE,

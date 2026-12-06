@@ -1,0 +1,42 @@
+{
+  "models": [
+    {
+      "symbol_name": "GeneratedBulletListItem",
+      "parameters": [
+        {
+          "name": "text",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "children",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "GeneratedBulletList",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "literal",
+            "value": "bullet-list"
+          }
+        },
+        {
+          "name": "items",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

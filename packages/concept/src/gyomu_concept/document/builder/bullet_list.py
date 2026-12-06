@@ -5,7 +5,7 @@ from typing import Literal
 
 from gyomu_ai_compiler.pipelines.document.executor.object import build_section_object
 from gyomu_schema.error.ai import AiError
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.document.content import BulletList, BulletListItem
 from gyomu_schema.schemas.document.section import SectionPromptProvider
 from pydantic import BaseModel, Field
@@ -125,7 +125,7 @@ async def build_bullet_list[TSectionId: str, TContext: BaseModel](
     section_id: TSectionId,
     context: TContext,
     provider: SectionPromptProvider[TSectionId, TContext],
-) -> Result[BulletList, GyomuIOError | AiError]:
+) -> Result[BulletList, GyomuIoError | AiError]:
     """Builds a bullet list section asynchronously.
 
     Args:

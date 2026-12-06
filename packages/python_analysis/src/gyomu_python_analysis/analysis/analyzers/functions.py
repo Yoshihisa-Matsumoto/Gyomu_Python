@@ -12,7 +12,10 @@ from gyomu_schema.schemas.python.type.expression import (
     StatementAnalysis,
 )
 
-from gyomu_python_analysis.analysis.analyzers.ast.statement import analyze_statement
+from gyomu_python_analysis.analysis.analyzers.ast.statement import (
+    analyze_expression,
+    analyze_statement,
+)
 from gyomu_python_analysis.analysis.analyzers.context import (
     SymbolContext,
 )
@@ -57,7 +60,7 @@ def analyze_function(
     func: Function,
     name: str,
     context: SymbolContext,
-    ast: ast.FunctionDef | ast.AsyncFunctionDef,
+    ast_func: ast.FunctionDef | ast.AsyncFunctionDef,
     option: AnalysisOption | None = None,
 ) -> FunctionAnalysis:
     """Analyzes a function definition and returns its detailed analysis structure.
@@ -65,21 +68,60 @@ def analyze_function(
     Returns:
         FunctionAnalysis: The analyzed function representation.
     """
-    # for dec in func.decorators:
-    #     print(dec.as_dict())
     parameters: list[ParameterAnalysis] = []
+    ast_args = ast_func.args
+
+    # 位置専用引数と通常の位置引数のデフォルト値
+    positional_args = [*ast_args.posonlyargs, *ast_args.args]
+    default_start_index = len(positional_args) - len(ast_args.defaults)
+
+    defaults_by_name: dict[str, ast.expr | None] = {
+        arg.arg: (
+            ast_args.defaults[index - default_start_index]
+            if index >= default_start_index
+            else None
+        )
+        for index, arg in enumerate(positional_args)
+    }
+
+    # キーワード専用引数のデフォルト値
+    defaults_by_name.update(
+        {
+            arg.arg: default
+            for arg, default in zip(
+                ast_args.kwonlyargs,
+                ast_args.kw_defaults,
+                strict=True,
+            )
+        }
+    )
+
     for param in func.parameters:
+        if param.kind in (
+            GriffeParameterKind.var_positional,
+            GriffeParameterKind.var_keyword,
+        ):
+            default = None
+        else:
+            default_expr = defaults_by_name[param.name]
+            default = (
+                analyze_expression(default_expr, context, option, False)
+                if default_expr is not None
+                else None
+            )
+
         parameters.append(
             ParameterAnalysis(
                 name=param.name,
                 kind=_get_function_parameter_kind(param.kind),
                 type=analyze_type(param.annotation, context, option),
-                default=None,
+                default=default,
             )
         )
 
     statements: list[StatementAnalysis] = [
-        analyze_statement(statement, context, option, False) for statement in ast.body
+        analyze_statement(statement, context, option, False)
+        for statement in ast_func.body
     ]
     is_ellipsis_only = check_ellipsis_only(statements)
 

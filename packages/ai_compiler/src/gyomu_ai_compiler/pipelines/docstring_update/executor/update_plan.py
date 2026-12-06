@@ -5,7 +5,7 @@ from gyomu_ai.provider.pydantic_ai.route_service import PydanticAiRoutingExecuti
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
 from gyomu_schema.error.ai import AiError
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.utility.serialization import dump_json
 from returns.result import Failure, Result
 
@@ -23,7 +23,7 @@ from gyomu_ai_compiler.prompts.load import (
 
 async def generate_docstring_update_plan(
     context: DocstringFileContext,
-) -> Result[DocstringUpdatePlan, GyomuIOError | AiError]:
+) -> Result[DocstringUpdatePlan, GyomuIoError | AiError]:
     """Generate a docstring update plan for a given file context.
 
     Generate a docstring update plan from the provided file context using AI routing.

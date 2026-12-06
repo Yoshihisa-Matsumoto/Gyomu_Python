@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "symbol_name": "WorkspaceRoot",
+      "parameters": [
+        {
+          "name": "path",
+          "value": {
+            "kind": "name",
+            "name": "FIXTURES_ROOT",
+            "symbol_id": "packages.python_analysis.test_support.helpers::FIXTURES_ROOT"
+          }
+        },
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "WorkspaceRootKind",
+              "symbol_id": "gyomu_python_analysis.project.workspace::WorkspaceRootKind"
+            },
+            "attribute": "UV_WORKSPACE"
+          }
+        }
+      ]
+    }
+  ]
+}

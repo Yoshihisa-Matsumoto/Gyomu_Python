@@ -1,0 +1,174 @@
+{
+  "models": [
+    {
+      "symbol_name": "MypyCheckResults",
+      "parameters": [
+        {
+          "name": "src",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::create_mypy_check_result",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "test_support",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::create_mypy_check_result",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "tests",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::create_mypy_check_result",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MypyCheckReport",
+      "parameters": [
+        {
+          "name": "results",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::create_mypy_check_results",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MypyCheckConfig",
+      "parameters": [
+        {
+          "name": "targets",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "test.py"
+                  }
+                ],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "config_file",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "pathlib::Path",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "./pyproject.toml"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "cache_dir",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "explicit_package_bases",
+          "value": {
+            "kind": "literal",
+            "value": true
+          }
+        },
+        {
+          "name": "mypy_path",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "working_directory",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "pathlib::Path",
+              "declaration_id": ".::cwd"
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "target",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MypyCheckResult",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": ""
+          }
+        },
+        {
+          "name": "diagnostics",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "skipped_reason",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

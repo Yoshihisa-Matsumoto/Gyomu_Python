@@ -1,7 +1,5 @@
 from io import StringIO
 
-from gyomu_schema.error.io import GyomuIOError
-
 from gyomu_infra.csv.csv_options import (
     CsvHeaderField,
     CsvHeaderMode,
@@ -10,6 +8,7 @@ from gyomu_infra.csv.csv_options import (
     CsvReadOptions,
 )
 from gyomu_infra.csv.csv_reader import CsvRawReader
+from gyomu_schema.error.io import GyomuIoError
 
 
 class TestCsvRawReader:
@@ -70,7 +69,7 @@ class TestCsvRawReader:
 
         error = results[0].failure()
 
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
         assert error.__cause__ is not None
 
     def test_header_mode_without_fields_uses_all_columns(self) -> None:

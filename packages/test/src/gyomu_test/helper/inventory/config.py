@@ -1,0 +1,146 @@
+from dataclasses import dataclass
+from pathlib import Path
+
+from gyomu_config.file.retrieve import retrieve_config
+from gyomu_config.request import ConfigRequest
+from gyomu_python_analysis.project.context import ProjectContext
+from gyomu_schema.error.config import ConfigError
+from gyomu_schema.schemas.config.test.model_defaults import ModelDefaults
+from gyomu_schema.schemas.python.file_analysis import FileAnalysisContext
+from gyomu_schema.schemas.python.types import (
+    DeclarationIdentity,
+    ProjectRelativePath,
+    PythonPath,
+)
+from gyomu_schema.schemas.testing.helper import HelperConfig, HelperFileAllocation
+from gyomu_schema.schemas.types import FullPath
+from returns.result import Failure, Result, Success
+
+from gyomu_test.error.test import GyomuTestError
+from gyomu_test.helper.inventory.path import get_default_config_path
+
+
+@dataclass
+class DefaultConfigPathContext:
+    python_path: PythonPath
+    project_context: ProjectContext
+
+
+class DefaultConfigPathResolver:
+    def get_path(self, context: DefaultConfigPathContext) -> Result[Path, ConfigError]:
+        return Success(
+            get_default_config_path(
+                python_path=context.python_path, project_context=context.project_context
+            )
+        )
+
+
+def build_config_request(
+    file_analysis: FileAnalysisContext, project_context: ProjectContext
+) -> ConfigRequest[ModelDefaults, DefaultConfigPathContext]:
+    return ConfigRequest(
+        config_type=ModelDefaults,
+        context=DefaultConfigPathContext(
+            python_path=file_analysis.analysis.module_name,
+            project_context=project_context,
+        ),
+        path_resolver=DefaultConfigPathResolver(),
+    )
+
+
+class HelperConfigPathResolver:
+    def get_path(self, context: ProjectContext) -> Result[Path, ConfigError]:
+        return Success(
+            context.project_root / ".gyomu" / "config" / "$Package.helper.json"
+        )
+
+
+def get_helper_file_paths(
+    project_context: ProjectContext, existing_only: bool
+) -> Result[tuple[ProjectRelativePath, ...], GyomuTestError]:
+    return _get_helper_file_paths_from_project_context(
+        project_context=project_context, existing_only=existing_only
+    )
+
+
+def _get_helper_file_paths_from_project_context(
+    project_context: ProjectContext, existing_only: bool
+) -> Result[tuple[ProjectRelativePath, ...], GyomuTestError]:
+    config_result = _load_helper_config_with_default(project_context=project_context)
+    if isinstance(config_result, Failure):
+        return config_result
+
+    config = config_result.unwrap()
+    helper_path = Path(config.helper_directory)
+
+    paths = dict.fromkeys(
+        path
+        for path in (
+            ProjectRelativePath(helper_path / "helpers.py"),
+            *(
+                ProjectRelativePath(helper_path / allocation.helper_filename)
+                for allocation in config.file_allocation
+            ),
+        )
+        if not existing_only or (project_context.project_root / path).exists()
+    )
+
+    return Success(tuple(paths))
+
+
+def _load_helper_config_with_default(
+    project_context: ProjectContext,
+) -> Result[HelperConfig, GyomuTestError]:
+
+    helper_config: HelperConfig | None = None
+
+    default_config_result = retrieve_config(
+        request=ConfigRequest[HelperConfig, ProjectContext](
+            config_type=HelperConfig,
+            context=project_context,
+            path_resolver=HelperConfigPathResolver(),
+        ),
+    )
+    if isinstance(default_config_result, Failure):
+        return default_config_result.alt(
+            lambda error: GyomuTestError(
+                message="fail to retrieve project helper config"
+            ).chain(error)
+        )
+    helper_config = default_config_result.unwrap()
+
+    if helper_config is None:
+        helper_config = HelperConfig()
+
+    return Success(helper_config)
+
+
+def get_helper_file_path(
+    model_identity: DeclarationIdentity, project_context: ProjectContext
+) -> Result[FullPath, GyomuTestError]:
+    config_result = _load_helper_config_with_default(project_context=project_context)
+    if isinstance(config_result, Failure):
+        return config_result
+    helper_config = config_result.unwrap()
+    python_path = model_identity.get_module_name()
+    target_allocation: HelperFileAllocation | None = None
+    for allocation in helper_config.file_allocation:
+        if (
+            python_path.startswith(allocation.path + ".")
+            or python_path == allocation.path
+        ) and (
+            target_allocation is None
+            or len(target_allocation.path) < len(allocation.path)
+        ):
+            target_allocation = allocation
+
+    if target_allocation is None:
+        return Success(
+            project_context.project_root / helper_config.helper_directory / "helpers.py"
+        )
+
+    return Success(
+        project_context.project_root
+        / helper_config.helper_directory
+        / target_allocation.helper_filename
+    )

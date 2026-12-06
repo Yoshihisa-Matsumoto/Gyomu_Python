@@ -1,0 +1,158 @@
+{
+  "models_per_module_path": {
+    "typing": {
+      "symbols": [
+        {
+          "symbol_name": "Any",
+          "parameter": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    "datetime": {
+      "symbols": [
+        {
+          "symbol_name": "datetime",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "datetime::datetime",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": 2026
+              },
+              {
+                "kind": "literal",
+                "value": 11
+              },
+              {
+                "kind": "literal",
+                "value": 28
+              },
+              {
+                "kind": "literal",
+                "value": 19
+              },
+              {
+                "kind": "literal",
+                "value": 30
+              },
+              {
+                "kind": "literal",
+                "value": 0
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "symbol_name": "date",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "datetime::date",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": 2026
+              },
+              {
+                "kind": "literal",
+                "value": 11
+              },
+              {
+                "kind": "literal",
+                "value": 28
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    "pydantic_ai.agent.abstract": {
+      "symbols": [
+        {
+          "symbol_name": "AgentInstructions",
+          "parameter": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    "pathlib": {
+      "symbols": [
+        {
+          "symbol_name": "Path",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "pathlib::Path",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "src"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    "uuid": {
+      "symbols": [
+        {
+          "symbol_name": "UUID",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "uuid::uuid4",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  },
+  "primitives_per_type": {
+    "str": {
+      "type_name": "str",
+      "parameter": {
+        "kind": "literal",
+        "value": "test"
+      }
+    },
+    "int": {
+      "type_name": "int",
+      "parameter": {
+        "kind": "literal",
+        "value": 1
+      }
+    },
+    "bool": {
+      "type_name": "bool",
+      "parameter": {
+        "kind": "literal",
+        "value": false
+      }
+    },
+    "float": {
+      "type_name": "float",
+      "parameter": {
+        "kind": "literal",
+        "value": 1.0
+      }
+    }
+  }
+}

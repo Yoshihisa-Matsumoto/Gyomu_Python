@@ -1,19 +1,20 @@
 from pathlib import Path
 
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
-from gyomu_schema.error.validation import ValidationError
-from pydantic import BaseModel
-from returns.result import Failure, Success
-
 from gyomu_infra.filesystem.file_io import (
+    create_temp_file,
     ensure_directory,
     enumerate_files,
     read_json,
+    read_json_data,
     read_text,
     read_yaml,
     write_json,
     write_text,
 )
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
+from gyomu_schema.error.validation import ValidationError
+from pydantic import BaseModel
+from returns.result import Failure, Success
 
 
 class TestEnsureDirectory:
@@ -57,7 +58,7 @@ class TestEnsureDirectory:
         assert isinstance(result, Failure)
         error = result.failure()
 
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
         assert error.layer == IOLayer.FILESYSTEM
         assert error.operation == IOOperation.WRITE
         assert error.target == str(path)
@@ -83,7 +84,7 @@ class TestReadText:
         assert isinstance(result, Failure)
 
         error = result.failure()
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
         assert error.layer == IOLayer.FILESYSTEM
         assert error.operation == IOOperation.READ
         assert error.target == str(path)
@@ -121,7 +122,7 @@ class TestWriteText:
         assert isinstance(result, Failure)
 
         error = result.failure()
-        assert isinstance(error, GyomuIOError)
+        assert isinstance(error, GyomuIoError)
         assert error.operation == IOOperation.WRITE
         assert not path.exists()
 
@@ -212,7 +213,7 @@ class TestReadJson:
         result = read_json(path, ExampleModel)
 
         assert isinstance(result, Failure)
-        assert isinstance(result.failure(), GyomuIOError)
+        assert isinstance(result.failure(), GyomuIoError)
 
     def test_round_trip(self, tmp_path: Path) -> None:
         path = tmp_path / "example.json"
@@ -328,4 +329,142 @@ class TestReadYaml:
         result = read_yaml(path, ExampleModel)
 
         assert isinstance(result, Failure)
-        assert isinstance(result.failure(), GyomuIOError)
+        assert isinstance(result.failure(), GyomuIoError)
+
+
+class TestReadJsonData:
+    def test_reads_json_object(self, tmp_path: Path) -> None:
+        path = tmp_path / "example.json"
+        path.write_text(
+            '{"name": "example", "value": 42}',
+            encoding="utf-8",
+        )
+
+        result = read_json_data(path)
+
+        assert result == Success({"name": "example", "value": 42})
+
+    def test_returns_validation_error_for_invalid_json(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        path = tmp_path / "example.json"
+        path.write_text('{"name": "example",', encoding="utf-8")
+
+        result = read_json_data(path)
+
+        assert isinstance(result, Failure)
+        error = result.failure()
+        assert isinstance(error, ValidationError)
+        assert error.context == "serialization.parse_json"
+        assert error.details
+        assert "line" in error.details
+        assert "column" in error.details
+
+    def test_returns_validation_error_when_root_is_not_object(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        path = tmp_path / "example.json"
+        path.write_text('[{"name": "example"}]', encoding="utf-8")
+
+        result = read_json_data(path)
+
+        assert isinstance(result, Failure)
+        error = result.failure()
+        assert isinstance(error, ValidationError)
+
+    def test_returns_io_error_when_file_does_not_exist(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        path = tmp_path / "missing.json"
+
+        result = read_json_data(path)
+
+        assert isinstance(result, Failure)
+        error = result.failure()
+        assert isinstance(error, GyomuIoError)
+        assert error.layer == IOLayer.FILESYSTEM
+        assert error.operation == IOOperation.READ
+        assert error.target == str(path)
+
+
+class TestCreateTempFile:
+    def test_creates_temp_file(self, tmp_path: Path, monkeypatch) -> None:
+        monkeypatch.setattr(
+            "gyomu_infra.filesystem.file_io.tempfile.tempdir",
+            str(tmp_path),
+        )
+
+        result = create_temp_file()
+
+        assert isinstance(result, Success)
+
+        path = result.unwrap()
+        try:
+            assert path.is_file()
+            assert path.parent == tmp_path
+
+            # The file is closed and can be opened normally.
+            with path.open("w", encoding="utf-8") as file:
+                file.write("Hello, Gyomu!")
+
+            assert path.read_text(encoding="utf-8") == "Hello, Gyomu!"
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_creates_temp_file_in_specified_directory(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        temporary_directory = tmp_path / "validation-workspace"
+        temporary_directory.mkdir()
+
+        result = create_temp_file(
+            temporary_directory=temporary_directory,
+        )
+
+        assert isinstance(result, Success)
+
+        path = result.unwrap()
+        try:
+            assert path.is_file()
+            assert path.parent == temporary_directory
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_returns_failure_when_temporary_directory_does_not_exist(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        temporary_directory = tmp_path / "nonexistent"
+
+        result = create_temp_file(
+            temporary_directory=temporary_directory,
+        )
+
+        assert isinstance(result, Failure)
+
+        error = result.failure()
+        assert isinstance(error, GyomuIoError)
+        assert error.layer == IOLayer.FILESYSTEM
+        assert error.operation == IOOperation.WRITE
+
+    def test_returns_failure_when_temp_file_creation_fails(
+        self,
+        mocker,
+    ) -> None:
+        mocker.patch(
+            "gyomu_infra.filesystem.file_io.tempfile.NamedTemporaryFile",
+            side_effect=OSError("Permission denied"),
+        )
+
+        result = create_temp_file()
+
+        assert isinstance(result, Failure)
+
+        error = result.failure()
+        assert isinstance(error, GyomuIoError)
+        assert error.layer == IOLayer.FILESYSTEM
+        assert error.operation == IOOperation.WRITE

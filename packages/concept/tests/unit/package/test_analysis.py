@@ -1,24 +1,23 @@
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 import pytest
 from gyomu_concept.error.concept import ConceptError
 from gyomu_concept.package.analysis import build_package_analysis
 from gyomu_python_analysis.error.analysis import AnalysisError
 from gyomu_python_analysis.project.context import ProjectContext
-from gyomu_python_analysis.project.workspace import WorkspaceRootKind
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from gyomu_schema.schemas.types import FullPath
 from returns.result import Failure, Success
 
 from packages.concept.test_support.helpers import (
-    create_monorepo_project_context,
+    build_monorepo_project_context,
 )
 
 
 @pytest.fixture
 def project_a_context():
-    return create_monorepo_project_context("project_a")
+    return build_monorepo_project_context("project_a")
 
 
 class TestBuildPackageAnalysis:
@@ -110,37 +109,6 @@ class TestBuildPackageAnalysis:
         assert concept_error.package_name == "project-a"
         assert concept_error.__cause__ is error
 
-    def test_initialize_workspace_context_failure(
-        self,
-        project_a_context: ProjectContext,
-    ) -> None:
-        workspace = MagicMock()
-        workspace.kind = WorkspaceRootKind.UV_WORKSPACE
-
-        error = AnalysisError(
-            "find root failed",
-            file_path=FullPath(Path("/tmp/test.py")),
-            phase="analysis",
-        )
-
-        with (
-            patch(
-                "gyomu_concept.package.analysis.find_root",
-                return_value=Success(workspace),
-            ),
-            patch(
-                "gyomu_concept.package.analysis.initialize_workspace_context",
-                return_value=Failure(error),
-            ),
-        ):
-            result = build_package_analysis(context=project_a_context)
-
-        assert isinstance(result, Failure)
-
-        concept_error = result.failure()
-        assert concept_error.phase == "package-concept"
-        assert concept_error.package_name == "project-a"
-
     def test_aggregate_concept_error(
         self,
         project_a_context: ProjectContext,
@@ -151,7 +119,6 @@ class TestBuildPackageAnalysis:
             package_name=project_a_context.config.name,
             phase="directory-summary",
             identity=None,
-            context=None,
         )
 
         with patch(

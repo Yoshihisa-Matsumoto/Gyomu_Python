@@ -62,7 +62,7 @@ class TestFindBulletListItemFromItem:
 class TestFindBulletListItem:
     def test_returns_matching_top_level_item(self) -> None:
         item = create_bullet_list_item(translation_id=1)
-        bullet_list = create_bullet_list((item,))
+        bullet_list = create_bullet_list(items=(item,))
 
         result = _find_bullet_list_item(bullet_list, 1)
 
@@ -74,14 +74,16 @@ class TestFindBulletListItem:
             translation_id=1,
             children=(child,),
         )
-        bullet_list = create_bullet_list((parent,))
+        bullet_list = create_bullet_list(items=(parent,))
 
         result = _find_bullet_list_item(bullet_list, 2)
 
         assert result is child
 
     def test_returns_none_when_not_found(self) -> None:
-        bullet_list = create_bullet_list((create_bullet_list_item(translation_id=1),))
+        bullet_list = create_bullet_list(
+            items=(create_bullet_list_item(translation_id=1),)
+        )
 
         result = _find_bullet_list_item(bullet_list, 999)
 
@@ -129,7 +131,7 @@ class TestRetrieveValidIdListItem:
 class TestRetrieveValidIdList:
     def test_retrieve_valid_id_list_returns_all_valid_ids(self) -> None:
         bullet_list = create_bullet_list(
-            (
+            items=(
                 create_bullet_list_item(translation_id=1),
                 create_bullet_list_item(translation_id=2),
             )
@@ -142,7 +144,7 @@ class TestRetrieveValidIdList:
 
     def test_retrieve_valid_id_list_excludes_invalid_ids(self) -> None:
         bullet_list = create_bullet_list(
-            (
+            items=(
                 create_bullet_list_item(translation_id=1),
                 create_bullet_list_item(translation_id=2),
             )
@@ -161,7 +163,7 @@ class TestRetrieveValidIdList:
             translation_id=1,
             children=(child,),
         )
-        bullet_list = create_bullet_list((parent,))
+        bullet_list = create_bullet_list(items=(parent,))
         validation = create_validation_result()
 
         result = _retrieve_valid_id_list(validation, bullet_list)
@@ -176,7 +178,7 @@ class TestMergeValidationResult:
         current_validation = create_validation_result(
             issues=(create_validation_issue(translation_id=1),)
         )
-        context = create_bullet_list((create_bullet_list_item(translation_id=1),))
+        context = create_bullet_list(items=(create_bullet_list_item(translation_id=1),))
 
         result = _merge_validation_result(
             current_validation,
@@ -188,7 +190,7 @@ class TestMergeValidationResult:
 
     def test_keeps_current_issues_for_previous_invalid_ids(self) -> None:
         context = create_bullet_list(
-            (
+            items=(
                 create_bullet_list_item(translation_id=1),
                 create_bullet_list_item(translation_id=2),
             )
@@ -219,10 +221,10 @@ class TestUpdateBulletListRetryContext:
         self,
     ) -> None:
         original_context = create_bullet_list(
-            (create_bullet_list_item(translation_id=1, text="Hello"),)
+            items=(create_bullet_list_item(translation_id=1, text="Hello"),)
         )
         translated_context = create_bullet_list(
-            (create_bullet_list_item(translation_id=1, text="こんにちは"),)
+            items=(create_bullet_list_item(translation_id=1, text="こんにちは"),)
         )
         validation = create_validation_result()
 
@@ -247,13 +249,13 @@ class TestUpdateBulletListRetryContext:
         self,
     ) -> None:
         original_context = create_bullet_list(
-            (
+            items=(
                 create_bullet_list_item(translation_id=1, text="Hello"),
                 create_bullet_list_item(translation_id=2, text="World"),
             )
         )
         translated_context = create_bullet_list(
-            (
+            items=(
                 create_bullet_list_item(translation_id=1, text="こんにちは"),
                 create_bullet_list_item(translation_id=2, text="世界"),
             )
@@ -286,13 +288,13 @@ class TestUpdateBulletListRetryContext:
         self,
     ) -> None:
         original_context = create_bullet_list(
-            (
+            items=(
                 create_bullet_list_item(translation_id=1, text="Hello"),
                 create_bullet_list_item(translation_id=2, text="World"),
             )
         )
         translated_context = create_bullet_list(
-            (
+            items=(
                 create_bullet_list_item(translation_id=1, text="こんにちは"),
                 create_bullet_list_item(translation_id=2, text="世界"),
             )

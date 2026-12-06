@@ -3,7 +3,7 @@ from pathlib import Path
 from gyomu_python_analysis.analysis.load_module import load_module_analysis
 from gyomu_python_analysis.error.analysis import AnalysisError
 from gyomu_python_analysis.project.context import ProjectContext, PyProjectConfig
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.python.docstring import DocstringAnalysis, DocstringStyle
 from gyomu_schema.schemas.python.module import ModuleAnalysis
 from gyomu_schema.schemas.python.types import (
@@ -17,7 +17,7 @@ from gyomu_schema.utility.fromatting import format_object
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
-from packages.schema.test_support.helpers import create_location
+from packages.schema.test_support.python_helpers import create_source_location
 
 config = PyProjectConfig(
     path=WorkspaceRelativePath(Path(".")),
@@ -117,7 +117,7 @@ class TestLoadModuleAnalysis:
         if isinstance(result, Failure):
             failure = result.failure()
             print(format_object(failure))
-        assert result == Success(expected)
+        assert result.unwrap()[0] == expected
 
         load_mock.assert_called_once_with(context, PythonPath("foo"))
 
@@ -154,7 +154,7 @@ class TestLoadModuleAnalysis:
         read_mock = mocker.patch(
             "gyomu_python_analysis.analysis.load_module.read_source_text",
             return_value=Failure(
-                GyomuIOError(
+                GyomuIoError(
                     "message", layer=IOLayer.FILESYSTEM, operation=IOOperation.READ
                 )
             ),
@@ -223,7 +223,7 @@ class TestLoadModuleAnalysis:
             summary="",
             description=None,
             style=DocstringStyle.GOOGLE,
-            location=create_location(),
+            location=create_source_location(),
             sections=tuple(),
             indent=0,
         )
@@ -263,7 +263,7 @@ class TestLoadModuleAnalysis:
             docstring=analyzed_docstring,
         )
 
-        assert result == Success(expected)
+        assert result.unwrap()[0] == expected
 
         extract_mock.assert_called_once_with(
             source_file=source_file,

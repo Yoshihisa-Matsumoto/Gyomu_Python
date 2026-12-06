@@ -1,0 +1,410 @@
+{
+  "models": [
+    {
+      "symbol_name": "TypeAnalysis",
+      "parameters": [
+        {
+          "name": "text",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "structure",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "UnionStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "UNION"
+          }
+        },
+        {
+          "name": "types",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AttributeStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "values",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TupleStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "TUPLE"
+          }
+        },
+        {
+          "name": "elements",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "variable_length",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SetStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "SET"
+          }
+        },
+        {
+          "name": "element_type",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "LiteralStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "LITERAL"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ArrayStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "ARRAY"
+          }
+        },
+        {
+          "name": "element",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DictionaryStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "DICTIONARY"
+          }
+        },
+        {
+          "name": "keys",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "values",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CallableStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "CALLABLE"
+          }
+        },
+        {
+          "name": "parameters",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "return_type",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CallStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "CALL"
+          }
+        },
+        {
+          "name": "function",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "arguments",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "GenericsStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "GENERIC"
+          }
+        },
+        {
+          "name": "base",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "parameters",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "KeywordStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "KEYWORD"
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "param"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_name_structure_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  ]
+}

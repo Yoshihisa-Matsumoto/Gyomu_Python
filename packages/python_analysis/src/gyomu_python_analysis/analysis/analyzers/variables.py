@@ -2,6 +2,7 @@ import ast
 
 from griffe import Attribute
 from gyomu_schema.option.analysis import AnalysisOption
+from gyomu_schema.schemas.python.import_analysis import ImportAnalysis
 from gyomu_schema.schemas.python.pydantic import PydanticFieldAnalysis
 from gyomu_schema.schemas.python.variable import VariableAnalysis
 
@@ -24,7 +25,8 @@ def analyze_variable(
     variable: Attribute,
     name: str,
     context: SymbolContext,
-    asy_symbol: AstTargetSymbolType | None,
+    ast_symbol: AstTargetSymbolType | None,
+    imported: tuple[ImportAnalysis, ...],
     option: AnalysisOption | None = None,
 ) -> VariableAnalysis:
     """Analyze a variable attribute and return its analysis.
@@ -33,7 +35,7 @@ def analyze_variable(
         variable (Attribute): The attribute representing the variable to analyze.
         name (str): The name of the variable.
         context (SymbolContext): The symbol context for the analysis.
-        asy_symbol (AstTargetSymbolType | None): Ast target symbol type for the
+        ast_symbol (AstTargetSymbolType | None): Ast target symbol type for the
             variable.
         option (AnalysisOption | None): Optional analysis options.
 
@@ -55,8 +57,8 @@ def analyze_variable(
     #     else None
     # )
     ast_value_expression = (
-        analyze_expression(asy_symbol.value, context, option, False)
-        if asy_symbol is not None and isinstance(asy_symbol, ast.Assign | ast.AnnAssign)
+        analyze_expression(ast_symbol.value, context, option, False)
+        if ast_symbol is not None and isinstance(ast_symbol, ast.Assign | ast.AnnAssign)
         else None
     )
 
@@ -67,14 +69,14 @@ def analyze_variable(
     #     if not isinstance(assumed_type, LiteralValue):
     #         pydantic = analyze_pydantic(assumed_type, target_type)
     pydantic = (
-        analyze_pydantic(type.structure, ast_value_expression)
+        analyze_pydantic(type.structure, ast_value_expression, imported=imported)
         if type is not None
         and type.structure is not None
         and ast_value_expression is not None
         else None
     )
     if pydantic is None and ast_value_expression is not None:
-        pydantic = get_pydantic_from_value_only(ast_value_expression)
+        pydantic = get_pydantic_from_value_only(ast_value_expression, imported=imported)
 
     return VariableAnalysis(
         **variable_common,
@@ -82,6 +84,6 @@ def analyze_variable(
         type=type,
         value_source=str(variable.value) if variable.value is not None else None,
         identity=context.declaration,
-        # value_expression=value_expression,
+        value_expression=ast_value_expression,
         pydantic=pydantic,
     )

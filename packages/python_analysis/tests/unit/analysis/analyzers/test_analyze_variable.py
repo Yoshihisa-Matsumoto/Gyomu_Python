@@ -15,12 +15,18 @@ from gyomu_schema.schemas.python.types import (
 )
 from gyomu_schema.schemas.python.variable import VariableAnalysis
 from gyomu_schema.schemas.python.visibility import Visibility
-from test_support.helpers import AnalysisTestBase
+
+from packages.python_analysis.test_support.helpers import (
+    AnalysisTestBase,
+    assert_variable_type,
+)
 
 
 class TestAnalyzeVariable(AnalysisTestBase):
     def _analyze_variable(self, name: str) -> VariableAnalysis:
-        return self._analyze_variable_base(PythonPath("analysis.symbol.variable"), name)
+        return self._analyze_variable_base(
+            PythonPath("analysis.symbol.variable"), name
+        )[0]
 
     def test_analyzes_public_variable(self) -> None:
         result = self._analyze_variable(
@@ -49,13 +55,14 @@ class TestAnalyzeVariable(AnalysisTestBase):
                 symbol_id=SymbolId("analysis.symbol.variable::VERSION"),
                 declaration_id=DeclarationId("."),
             ),
-            value_expression=LiteralValue(value=5),
             pydantic=None,
+            value_expression=LiteralValue(value=5),
         )
-
+        assert_variable_type(result)
         result = self._analyze_variable(
             "VERSION_STR",
         )
+        assert_variable_type(result)
 
     def test_analyzes_private_variable(self) -> None:
         result = self._analyze_variable(
@@ -66,6 +73,7 @@ class TestAnalyzeVariable(AnalysisTestBase):
         assert result.kind == DeclarationKind.VARIABLE
         assert result.name == "_internal_value"
         assert result.value_source == "10"
+        assert_variable_type(result)
 
     def test_analyzes_variable_without_value(self) -> None:
         result = self._analyze_variable(
@@ -79,6 +87,7 @@ class TestAnalyzeVariable(AnalysisTestBase):
             text="int", structure=NameStructureAnalysis(name="int")
         )
         assert result.value_source is None
+        assert_variable_type(result)
 
     def test_analyzes_variable_expression(self) -> None:
         result = self._analyze_variable(
@@ -90,6 +99,7 @@ class TestAnalyzeVariable(AnalysisTestBase):
         assert result.visibility == Visibility.PUBLIC
         assert result.type is None
         assert result.value_source == "2 + 3"
+        assert_variable_type(result)
 
     def test_analyzes_variable_pydantic(self) -> None:
         result = self._analyze_variable(
@@ -104,6 +114,7 @@ class TestAnalyzeVariable(AnalysisTestBase):
         assert result.pydantic.description
         assert "AI decision" in result.pydantic.description
         assert result.pydantic.required
+        assert_variable_type(result)
 
     def test_analyzes_variable_pydantic2(self) -> None:
         result = self._analyze_variable(
@@ -118,6 +129,7 @@ class TestAnalyzeVariable(AnalysisTestBase):
         assert result.pydantic.description
         assert "AI decision" in result.pydantic.description
         assert result.pydantic.required
+        assert_variable_type(result)
 
     def test_analyzes_variable_pydantic3(self) -> None:
         result = self._analyze_variable(
@@ -132,6 +144,7 @@ class TestAnalyzeVariable(AnalysisTestBase):
         assert result.pydantic.description
         assert "AI decision" in result.pydantic.description
         assert not result.pydantic.required
+        assert_variable_type(result)
 
     def test_analyzes_variable_pydantic4(self) -> None:
         result = self._analyze_variable(
@@ -146,3 +159,4 @@ class TestAnalyzeVariable(AnalysisTestBase):
         assert result.pydantic.description
         assert "AI decision" in result.pydantic.description
         assert not result.pydantic.required
+        assert_variable_type(result)

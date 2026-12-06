@@ -3,9 +3,8 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from gyomu_schema.logger.config import LoggerConfig, LogLevel
-
 from gyomu_infra.logger.impl import LoggerImpl
+from gyomu_schema.logger.config import LoggerConfig, LogLevel
 
 
 @pytest.fixture

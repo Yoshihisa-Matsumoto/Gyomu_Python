@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "symbol_name": "ReadmeMarkdownRendererOption",
+      "parameters": [
+        {
+          "name": "need_link",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    }
+  ]
+}

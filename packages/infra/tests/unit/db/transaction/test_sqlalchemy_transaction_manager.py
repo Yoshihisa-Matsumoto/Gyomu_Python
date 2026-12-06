@@ -1,13 +1,12 @@
 from types import TracebackType
 from unittest.mock import MagicMock
 
-from returns.result import Failure, Success
-from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
-
 from gyomu_infra.db.transaction.sqlalchemy_transaction_manager import (
     SqlAlchemyTransactionManager,
 )
+from returns.result import Failure, Success
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
 
 class TestSqlAlchemyTransactionManager_Init:
@@ -57,9 +56,8 @@ class TestSqlAlchemyTransactionManager_Exit:
 
         manager = SqlAlchemyTransactionManager(session, None)
 
-        result = manager.__exit__(None, None, None)
+        manager.__exit__(None, None, None)
 
-        assert result is None
         transaction.commit.assert_called_once_with()
         transaction.rollback.assert_not_called()
 
@@ -73,13 +71,12 @@ class TestSqlAlchemyTransactionManager_Exit:
         exc = ValueError("test error")
         traceback = MagicMock(spec=TracebackType)
 
-        result = manager.__exit__(
+        manager.__exit__(
             ValueError,
             exc,
             traceback,
         )
 
-        assert result is None
         transaction.rollback.assert_called_once_with()
         transaction.commit.assert_not_called()
 

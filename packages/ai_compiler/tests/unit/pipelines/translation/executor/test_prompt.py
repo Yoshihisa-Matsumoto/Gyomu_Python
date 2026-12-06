@@ -4,7 +4,7 @@ from gyomu_ai_compiler.pipelines.translation.executor.prompt import (
     build_translation_prompt,
     format_validation_issues,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.error.translation import TranslationError
 from gyomu_schema.schemas.document.translation.paragraph import (
     paragraph_translation_strategy,
@@ -162,7 +162,7 @@ class TestBuildTranslationPrompt:
         section_definition = create_section_translation()
         strategy = paragraph_translation_strategy
 
-        original_error = GyomuIOError(
+        original_error = GyomuIoError(
             "test",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

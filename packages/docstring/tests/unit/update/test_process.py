@@ -15,7 +15,7 @@ from gyomu_python_analysis.path.conversion import (
     source_relative_path_to_project_relative_path,
 )
 from gyomu_python_analysis.project.context import ProjectContext, PyProjectConfig
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.option.update import (
     UpdateActionOption,
     UpdateDebugInfoOption,
@@ -26,10 +26,10 @@ from gyomu_schema.schemas.python.types import ProjectRelativePath
 from gyomu_schema.schemas.types import FullPath
 from returns.result import Failure, Success
 
-from packages.schema.test_support.helpers import (
-    create_file_analysis_context,
+from packages.schema.test_support.python_helpers import (
+    build_file_analysis_context,
     create_function_analysis,
-    create_location,
+    create_source_location,
 )
 
 
@@ -47,10 +47,10 @@ def context(mocker) -> ProjectContext:
 
 @pytest.fixture
 def file_context() -> FileAnalysisContext:
-    return create_file_analysis_context(
+    return build_file_analysis_context(
         create_function_analysis(
             indent=0,
-            location=create_location(),
+            location=create_source_location(),
         )
     )
 
@@ -67,7 +67,7 @@ class TestProcessDocstringUpdate:
         mocker,
         context: ProjectContext,
     ) -> None:
-        file_context = create_file_analysis_context()
+        file_context = build_file_analysis_context()
 
         read_text = mocker.patch(
             "gyomu_docstring.update.process.read_source_text",
@@ -694,7 +694,7 @@ class TestProcessDocstringUpdate:
             return_value=updated_source,
         )
 
-        rollback_error = GyomuIOError(
+        rollback_error = GyomuIoError(
             "rollback failed", layer=IOLayer.FILESYSTEM, operation=IOOperation.WRITE
         )
 

@@ -1,0 +1,193 @@
+{
+  "models": [
+    {
+      "symbol_name": "PackageTerminology",
+      "parameters": [
+        {
+          "name": "term",
+          "value": {
+            "kind": "literal",
+            "value": "Term 1"
+          }
+        },
+        {
+          "name": "definition",
+          "value": {
+            "kind": "literal",
+            "value": "Definition 1"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PackageExample",
+      "parameters": [
+        {
+          "name": "title",
+          "value": {
+            "kind": "literal",
+            "value": "example1"
+          }
+        },
+        {
+          "name": "input",
+          "value": {
+            "kind": "literal",
+            "value": "input1"
+          }
+        },
+        {
+          "name": "output",
+          "value": {
+            "kind": "literal",
+            "value": "output1"
+          }
+        },
+        {
+          "name": "explanation",
+          "value": {
+            "kind": "literal",
+            "value": "explanation1"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PackageUsage",
+      "parameters": [
+        {
+          "name": "situation",
+          "value": {
+            "kind": "literal",
+            "value": "situation1"
+          }
+        },
+        {
+          "name": "guidance",
+          "value": {
+            "kind": "literal",
+            "value": "guidance1"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Package",
+      "parameters": [
+        {
+          "name": "display_name",
+          "value": {
+            "kind": "literal",
+            "value": "Test Package"
+          }
+        },
+        {
+          "name": "mission",
+          "value": {
+            "kind": "literal",
+            "value": "Mission 1"
+          }
+        },
+        {
+          "name": "policies",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "Policy 1"
+              }
+            ]
+          }
+        },
+        {
+          "name": "constraints",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "Constraint 1"
+              }
+            ]
+          }
+        },
+        {
+          "name": "non_goals",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "Non-Goal 1"
+              }
+            ]
+          }
+        },
+        {
+          "name": "terminology",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_package_terminology",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "rationale",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "Rationale 1"
+              }
+            ]
+          }
+        },
+        {
+          "name": "usage",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_package_usage",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "examples",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_package_example",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

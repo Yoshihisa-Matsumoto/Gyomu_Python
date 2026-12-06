@@ -4,7 +4,7 @@ from gyomu_ai.provider.pydantic_ai.route_service import PydanticAiRoutingExecuti
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
 from gyomu_schema.error.ai import AiError
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.directory.concept import DirectoryConcept
 from gyomu_schema.schemas.concept.directory.input import DirectoryConceptInput
 from returns.result import Failure, Result
@@ -21,7 +21,7 @@ from gyomu_ai_compiler.prompts.load import load_prompt
 
 async def generate_directory_concept(
     context: DirectoryConceptInput,
-) -> Result[DirectoryConcept, GyomuIOError | AiError]:
+) -> Result[DirectoryConcept, GyomuIoError | AiError]:
     """Generate a directory concept from input files and subdirectories.
 
     Generates a directory concept based on input files and subdirectories.

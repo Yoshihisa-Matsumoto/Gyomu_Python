@@ -1,7 +1,7 @@
 from gyomu_facts.package.analysis import PackageFacts, TopScoreDirectorySelection
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.base import DocumentBaseContext, Knowledge
 from gyomu_schema.schemas.concept.package.concept import CapabilityConcept
 from gyomu_schema.schemas.python.types import ProjectRelativePath
@@ -12,7 +12,7 @@ from returns.result import Failure, Result, Success
 from gyomu_ai_compiler.prompts.load import load_prompt
 
 
-class DirectorySummary(BaseModel):
+class ReadmeArchitectureDirectorySummary(BaseModel):
     """Defines a summary of directory structure containing path, summary,
     responsibilities, and relationships.
     """
@@ -30,7 +30,7 @@ class DirectorySummary(BaseModel):
     """List of relationships associated with the directory."""
 
 
-class UserData(BaseModel):
+class ReadmeArchitectureUserData(BaseModel):
     """Defines user data for architecture generation containing concept summary,
     responsibilities, capabilities, and directory summaries.
     """
@@ -44,13 +44,13 @@ class UserData(BaseModel):
     capabilities: list[CapabilityConcept]
     """List of capabilities associated with the concept."""
 
-    directories: list[DirectorySummary]
+    directories: list[ReadmeArchitectureDirectorySummary]
     """List of directory summaries."""
 
 
 def build_architecture_messages(
     context: DocumentBaseContext[Knowledge],
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Builds architecture conversation messages from document context.
 
     Args:
@@ -69,12 +69,12 @@ def build_architecture_messages(
         TopScoreDirectorySelection(limit=5)
     )
 
-    user_data = UserData(
+    user_data = ReadmeArchitectureUserData(
         concept_summary=context.concept.summary,
         responsibilities=context.concept.responsibilities,
         capabilities=context.concept.capabilities,
         directories=[
-            DirectorySummary(
+            ReadmeArchitectureDirectorySummary(
                 path=directory.path,
                 summary=directory.concept.summary,
                 responsibilities=directory.concept.responsibilities,
@@ -86,6 +86,8 @@ def build_architecture_messages(
     conversation = ConversationSchema(
         system=MessageSchema.system_text(prompt_result.unwrap())
     ).with_request(
-        MessageSchema.user_text(dump_json(user_data, indent=2, model_type=UserData))
+        MessageSchema.user_text(
+            dump_json(user_data, indent=2, model_type=ReadmeArchitectureUserData)
+        )
     )
     return Success(conversation)

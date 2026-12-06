@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from gyomu_infra.config.loader import ConfigLoader
 from gyomu_schema.config.config_loader_option import (
     EnvironmentLoaderOption,
     JsonLoaderOption,
@@ -13,8 +14,6 @@ from gyomu_schema.config.config_loader_option import (
 from gyomu_schema.error.config import ConfigError
 from pydantic import BaseModel
 from returns.result import Failure, Success
-
-from gyomu_infra.config.loader import ConfigLoader
 
 
 class DummyConfig(BaseModel):

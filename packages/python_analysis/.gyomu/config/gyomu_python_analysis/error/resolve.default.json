@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "symbol_name": "ResolveError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test error"
+          }
+        },
+        {
+          "name": "reference",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

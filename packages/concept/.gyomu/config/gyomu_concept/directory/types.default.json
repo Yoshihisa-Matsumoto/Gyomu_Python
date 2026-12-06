@@ -1,0 +1,47 @@
+{
+  "models": [
+    {
+      "symbol_name": "BuildResult",
+      "parameters": [
+        {
+          "name": "concept",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.concept_helpers::create_directory_concept",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "changed",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "BuildRootResult",
+      "parameters": [
+        {
+          "name": "concepts",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "changed",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    }
+  ]
+}

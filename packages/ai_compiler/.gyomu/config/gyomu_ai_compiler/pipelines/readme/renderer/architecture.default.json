@@ -1,0 +1,125 @@
+{
+  "models": [
+    {
+      "symbol_name": "ReadmeArchitectureDirectorySummary",
+      "parameters": [
+        {
+          "name": "path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "summary",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "responsibilities",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ]
+          }
+        },
+        {
+          "name": "relationships",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ReadmeArchitectureUserData",
+      "parameters": [
+        {
+          "name": "concept_summary",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "responsibilities",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ]
+          }
+        },
+        {
+          "name": "capabilities",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_capability_concept",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "directories",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.ai_compiler.test_support.helpers::create_readme_architecture_directory_summary",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

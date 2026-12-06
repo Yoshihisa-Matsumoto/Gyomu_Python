@@ -4,15 +4,15 @@ from gyomu_ai_compiler.pipelines.llm_context.renderer.important_constraints impo
     build_important_constraints_messages,
 )
 from gyomu_facts.package.analysis import ImportanceDirectorySelection
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.concept.directory.concept import DirectoryImportance
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.schema.test_support.concept_helpers import (
+    build_llm_context_build_context,
     create_capability_concept,
-    create_llm_context_build_context,
     create_llm_knowledge,
     create_package,
     create_package_concept,
@@ -24,7 +24,7 @@ class TestBuildImportantConstraintsMessages:
         self,
         mocker: MockerFixture,
     ) -> None:
-        context = create_llm_context_build_context(
+        context = build_llm_context_build_context(
             concept=create_package_concept(
                 responsibilities=["Package responsibility"],
                 capabilities=[
@@ -131,7 +131,7 @@ Directory Facts
         self,
         mocker: MockerFixture,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "failed to load prompt",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
@@ -142,9 +142,7 @@ Directory Facts
             return_value=Failure(error),
         )
 
-        result = build_important_constraints_messages(
-            create_llm_context_build_context()
-        )
+        result = build_important_constraints_messages(build_llm_context_build_context())
 
         assert result == Failure(error)
 
@@ -152,7 +150,7 @@ Directory Facts
         self,
         mocker: MockerFixture,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "failed to load input prompt",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
@@ -166,8 +164,6 @@ Directory Facts
             ],
         )
 
-        result = build_important_constraints_messages(
-            create_llm_context_build_context()
-        )
+        result = build_important_constraints_messages(build_llm_context_build_context())
 
         assert result == Failure(error)

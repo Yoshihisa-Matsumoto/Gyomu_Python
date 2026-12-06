@@ -14,17 +14,17 @@ from gyomu_schema.error.ai import (
     AiFailResolution,
     AiOperation,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.concept.directory.concept import (
     DirectoryConcept,
     DirectoryImportance,
 )
 from gyomu_schema.schemas.concept.directory.input import DirectoryConceptInput
 from gyomu_schema.schemas.concept.file_summary import (
-    DependencySummary,
+    FileDependencySummary,
 )
 from gyomu_schema.schemas.python.symbol_base import DeclarationKind
-from gyomu_schema.schemas.python.types import ProjectRelativePath
+from gyomu_schema.schemas.python.types import DirectoryRelativePath, ProjectRelativePath
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
@@ -50,7 +50,7 @@ class TestGenerateDirectoryConcept:
                 ),
             ),
             dependencies=(
-                DependencySummary(
+                FileDependencySummary(
                     target="example::Dependency",
                     external=False,
                 ),
@@ -58,7 +58,7 @@ class TestGenerateDirectoryConcept:
         )
 
         sub_directory = create_sub_directory_input(
-            path=Path("internal"),
+            path=DirectoryRelativePath(Path("internal")),
             concept=create_directory_concept(
                 summary="Internal implementation.",
                 responsibilities=["Provide internal implementation."],
@@ -91,7 +91,7 @@ class TestGenerateDirectoryConcept:
         mocker: MockerFixture,
         context: DirectoryConceptInput,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "Failed to load prompt.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

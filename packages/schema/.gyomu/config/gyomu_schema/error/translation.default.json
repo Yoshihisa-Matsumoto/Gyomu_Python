@@ -1,0 +1,61 @@
+{
+  "models": [
+    {
+      "symbol_name": "TranslationError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "phase",
+          "value": {
+            "kind": "literal",
+            "value": "translate"
+          }
+        },
+        {
+          "name": "section_id",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "content_type",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "translation_id",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "validation_code",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "context",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

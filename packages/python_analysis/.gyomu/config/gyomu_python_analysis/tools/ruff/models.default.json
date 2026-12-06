@@ -1,0 +1,74 @@
+{
+  "models": [
+    {
+      "symbol_name": "RuffCheckConfig",
+      "parameters": [
+        {
+          "name": "target",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "pathlib::Path",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "src"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "working_directory",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "pathlib::Path",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "src"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "RuffCheckResult",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": ""
+          }
+        },
+        {
+          "name": "diagnostics",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "skipped_reason",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

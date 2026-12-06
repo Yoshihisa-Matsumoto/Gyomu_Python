@@ -1,0 +1,12 @@
+{
+  "models_per_module_path": {},
+  "primitives_per_type": {
+    "str": {
+      "type_name": "str",
+      "parameter": {
+        "kind": "literal",
+        "value": "hello"
+      }
+    }
+  }
+}

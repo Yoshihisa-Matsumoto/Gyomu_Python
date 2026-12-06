@@ -14,9 +14,9 @@ from gyomu_schema.schemas.python.type_alias import TypeAliasAnalysis
 from gyomu_schema.schemas.python.types import PythonPath, SourceRelativePath
 from gyomu_schema.schemas.python.visibility import Visibility
 
-from packages.schema.test_support.helpers import (
-    create_declaration_identity,
-    create_location,
+from packages.schema.test_support.python_helpers import (
+    create_source_location,
+    simple_create_declaration_identity,
 )
 
 
@@ -41,10 +41,10 @@ class TestCreateFileAnalysisMetadata:
     ) -> None:
         symbol = TypeAliasAnalysis(
             name="test",
-            identity=create_declaration_identity("test"),
+            identity=simple_create_declaration_identity("test"),
             visibility=Visibility.PUBLIC,
             decorators=tuple(),
-            location=create_location(),
+            location=create_source_location(),
             dependencies=tuple(),
             indent=0,
             alias_type=None,
@@ -53,7 +53,7 @@ class TestCreateFileAnalysisMetadata:
                 summary="test",
                 description=None,
                 style=DocstringStyle.GOOGLE,
-                location=create_location(),
+                location=create_source_location(),
                 sections=tuple(),
                 indent=0,
             ),
@@ -85,10 +85,10 @@ class TestCreateFileAnalysisMetadata:
     ) -> None:
         symbol = TypeAliasAnalysis(
             name="test",
-            identity=create_declaration_identity("test"),
+            identity=simple_create_declaration_identity("test"),
             visibility=Visibility.PUBLIC,
             decorators=tuple(),
-            location=create_location(),
+            location=create_source_location(),
             dependencies=tuple(),
             indent=0,
             alias_type=None,
@@ -181,7 +181,7 @@ def create_class(
             summary="test",
             description=None,
             style=DocstringStyle.GOOGLE,
-            location=create_location(),
+            location=create_source_location(),
             sections=tuple(),
             indent=4,
         )
@@ -190,15 +190,16 @@ def create_class(
         name=id,
         visibility=Visibility.PUBLIC,
         decorators=tuple(),
-        identity=create_declaration_identity(id),
+        identity=simple_create_declaration_identity(id),
         indent=0,
         dependencies=tuple(),
-        location=create_location(),
+        location=create_source_location(),
         methods=methods,
         docstring=docstring,
         variables=variables,
         type_aliases=type_aliases,
         inner_classes=inner_classes,
+        has_type_parameters=False,
     )
 
 
@@ -211,7 +212,7 @@ def create_method(id: str, doc: bool) -> MethodAnalysis:
             summary="test",
             description=None,
             style=DocstringStyle.GOOGLE,
-            location=create_location(),
+            location=create_source_location(),
             sections=tuple(),
             indent=indent,
         )
@@ -221,13 +222,12 @@ def create_method(id: str, doc: bool) -> MethodAnalysis:
         name=id,
         visibility=Visibility.PUBLIC,
         decorators=tuple(),
-        identity=create_declaration_identity(id),
-        location=create_location(),
+        identity=simple_create_declaration_identity(id),
+        location=create_source_location(),
         indent=indent,
         docstring=docstring,
         parameters=tuple(),
         is_ellipsis_only=False,
-        statements=tuple(),
     )
 
 
@@ -240,7 +240,7 @@ def create_class_variable(id: str, doc: bool) -> ClassVariableAnalysis:
             summary="test",
             description=None,
             style=DocstringStyle.GOOGLE,
-            location=create_location(),
+            location=create_source_location(),
             sections=tuple(),
             indent=indent,
         )
@@ -249,13 +249,13 @@ def create_class_variable(id: str, doc: bool) -> ClassVariableAnalysis:
         visibility=Visibility.PUBLIC,
         docstring=docstring,
         decorators=tuple(),
-        identity=create_declaration_identity(id),
-        location=create_location(),
+        identity=simple_create_declaration_identity(id),
+        location=create_source_location(),
         pydantic=None,
         indent=4,
         type=None,
         value_source=None,
-        value_expression=None,
+        is_property=False,
     )
 
 
@@ -268,7 +268,7 @@ def create_class_typealias(id: str, doc: bool) -> ClassTypeAliasAnalysis:
             summary="test",
             description=None,
             style=DocstringStyle.GOOGLE,
-            location=create_location(),
+            location=create_source_location(),
             sections=tuple(),
             indent=indent,
         )
@@ -277,8 +277,8 @@ def create_class_typealias(id: str, doc: bool) -> ClassTypeAliasAnalysis:
         visibility=Visibility.PUBLIC,
         docstring=docstring,
         decorators=tuple(),
-        identity=create_declaration_identity(id),
-        location=create_location(),
+        identity=simple_create_declaration_identity(id),
+        location=create_source_location(),
         indent=4,
         alias_type=None,
     )
@@ -300,7 +300,7 @@ def create_class_inner_class(
             summary="test",
             description=None,
             style=DocstringStyle.GOOGLE,
-            location=create_location(),
+            location=create_source_location(),
             sections=tuple(),
             indent=indent,
         )
@@ -309,8 +309,8 @@ def create_class_inner_class(
         visibility=Visibility.PUBLIC,
         docstring=docstring,
         decorators=tuple(),
-        identity=create_declaration_identity(id),
-        location=create_location(),
+        identity=simple_create_declaration_identity(id),
+        location=create_source_location(),
         indent=4,
         bases=tuple(),
         methods=methods,

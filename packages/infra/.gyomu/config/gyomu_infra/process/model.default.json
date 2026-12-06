@@ -1,0 +1,56 @@
+{
+  "models": [
+    {
+      "symbol_name": "ProcessResult",
+      "parameters": [
+        {
+          "name": "exit_code",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "stdout",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "stderr",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ProcessHandle",
+      "parameters": [
+        {
+          "name": "process",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "unittest.mock::Mock",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": [
+              {
+                "name": "spec",
+                "value": {
+                  "kind": "name",
+                  "name": "Popen",
+                  "symbol_id": "subprocess::Popen"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

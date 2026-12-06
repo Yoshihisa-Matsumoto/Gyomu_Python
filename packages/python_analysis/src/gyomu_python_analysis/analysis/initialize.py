@@ -13,8 +13,12 @@ from gyomu_schema.schemas.types import FullPath
 from returns.result import Failure, Result, Success
 
 from gyomu_python_analysis.error.analysis import AnalysisError
-from gyomu_python_analysis.project.context import ProjectContext, PyProjectConfig
-from gyomu_python_analysis.project.workspace import WorkspaceProject
+from gyomu_python_analysis.project.context import (
+    PackageRoot,
+    ProjectContext,
+    PyProjectConfig,
+    WorkspaceProject,
+)
 
 
 def resolve_source_root(project_root: FullPath) -> ProjectRelativePath:
@@ -31,8 +35,9 @@ def initialize_project_from_workspace(
 ) -> ProjectContext:
     """Initialize a project context from workspace and project configurations."""
 
-    project_root = FullPath(workspace_path / project.path)
-    source_root = resolve_source_root(project_root)
+    project_root, source_root = _initialize_project_root_source_root(
+        workspace_path=workspace_path, project=project
+    )
     files = find_included_python_files(
         project_root=project_root, source_root=source_root
     )
@@ -62,7 +67,6 @@ def initialize_project_context(
                 "fail to read pyproject.toml",
                 file_path=PythonPath(""),
                 phase="project-load",
-                context="gyomu_python_analysis.analysis.initialize.initialize_project_context",
             ).chain(read_result.failure())
         )
     toml_data = loads(read_result.unwrap())
@@ -93,10 +97,27 @@ def initialize_project_context(
     )
 
 
+def _initialize_project_root_source_root(
+    workspace_path: FullPath, project: WorkspaceProject
+) -> tuple[FullPath, ProjectRelativePath]:
+    project_root = FullPath(workspace_path / project.path)
+    source_root = resolve_source_root(project_root)
+    return (project_root, source_root)
+
+
+def find_package_roots_from_workspace_project(
+    workspace_path: FullPath, project: WorkspaceProject
+) -> tuple[PackageRoot, ...]:
+    project_root, source_root = _initialize_project_root_source_root(
+        workspace_path=workspace_path, project=project
+    )
+    return find_package_roots(project_root=project_root, source_root=source_root)
+
+
 def find_package_roots(
     project_root: FullPath,
     source_root: ProjectRelativePath,
-) -> tuple[ProjectRelativePath, ...]:
+) -> tuple[PackageRoot, ...]:
     """Find package root directories within the source root.
 
     Find all package root directories containing an `__init__.py` file within the source
@@ -105,7 +126,10 @@ def find_package_roots(
     source_path = project_root / source_root
 
     return tuple(
-        ProjectRelativePath(path.relative_to(project_root))
+        PackageRoot(
+            path=ProjectRelativePath(path.relative_to(project_root)),
+            module_name=path.name,
+        )
         for path in sorted(source_path.iterdir(), key=lambda path: path.name)
         if path.is_dir() and (path / "__init__.py").is_file()
     )
@@ -203,7 +227,6 @@ def read_version(path: Path) -> Result[str | None, AnalysisError]:
                 "fail to read version file",
                 file_path=PythonPath(""),
                 phase="project-load",
-                context="gyomu_python_analysis.analysis.initialize.read_version",
                 details={"path": path},
             )
         )

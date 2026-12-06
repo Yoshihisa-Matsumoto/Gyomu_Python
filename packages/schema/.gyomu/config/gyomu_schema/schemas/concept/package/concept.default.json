@@ -1,0 +1,63 @@
+{
+  "models": [
+    {
+      "symbol_name": "CapabilityConcept",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "description"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PackageConcept",
+      "parameters": [
+        {
+          "name": "summary",
+          "value": {
+            "kind": "literal",
+            "value": "summary"
+          }
+        },
+        {
+          "name": "responsibilities",
+          "value": {
+            "kind": "list",
+            "elements": []
+          }
+        },
+        {
+          "name": "capabilities",
+          "value": {
+            "kind": "list",
+            "elements": []
+          }
+        },
+        {
+          "name": "design_decisions",
+          "value": {
+            "kind": "list",
+            "elements": []
+          }
+        },
+        {
+          "name": "usage_guidance",
+          "value": {
+            "kind": "list",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

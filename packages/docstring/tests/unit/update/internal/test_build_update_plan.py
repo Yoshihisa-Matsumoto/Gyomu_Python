@@ -22,18 +22,18 @@ from gyomu_schema.option.update import UpdateDebugInfoOption, UpdateOption
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
-from packages.ai_compiler.test_support.helper import (
-    create_declaration_info_from_declaration_identity,
+from packages.ai_compiler.test_support.helpers import (
+    build_declaration_info_from_declaration_identity,
     create_docstring_declaration_context,
     create_docstring_file_context,
     create_docstring_update_entry,
     create_docstring_update_plan,
 )
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
+    build_file_analysis_context,
     create_class_analysis,
-    create_declaration_identity,
-    create_file_analysis_context,
-    create_location,
+    create_source_location,
+    simple_create_declaration_identity,
 )
 
 
@@ -43,17 +43,19 @@ class TestBuildDocstringUpdatePlanWithRetry:
         self,
         mocker: MockerFixture,
     ) -> None:
-        foo = create_declaration_identity("foo")
+        foo = simple_create_declaration_identity("foo")
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
             )
         )
-        file_context = create_file_analysis_context(
-            create_class_analysis(indent=0, location=create_location(), identity=foo)
+        file_context = build_file_analysis_context(
+            create_class_analysis(
+                indent=0, location=create_source_location(), identity=foo
+            )
         )
 
         plan = create_docstring_update_plan(
@@ -83,17 +85,19 @@ class TestBuildDocstringUpdatePlanWithRetry:
         self,
         mocker: MockerFixture,
     ) -> None:
-        foo = create_declaration_identity("foo")
+        foo = simple_create_declaration_identity("foo")
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
             )
         )
-        file_context = create_file_analysis_context(
-            create_class_analysis(indent=0, location=create_location(), identity=foo)
+        file_context = build_file_analysis_context(
+            create_class_analysis(
+                indent=0, location=create_source_location(), identity=foo
+            )
         )
         plan = create_docstring_update_plan(
             entries=(
@@ -136,17 +140,19 @@ class TestBuildDocstringUpdatePlanWithRetry:
         self,
         mocker: MockerFixture,
     ) -> None:
-        foo = create_declaration_identity("foo")
+        foo = simple_create_declaration_identity("foo")
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
             )
         )
-        file_context = create_file_analysis_context(
-            create_class_analysis(indent=0, location=create_location(), identity=foo)
+        file_context = build_file_analysis_context(
+            create_class_analysis(
+                indent=0, location=create_source_location(), identity=foo
+            )
         )
         plan = create_docstring_update_plan(
             entries=(
@@ -178,17 +184,19 @@ class TestBuildDocstringUpdatePlanWithRetry:
         self,
         mocker: MockerFixture,
     ) -> None:
-        foo = create_declaration_identity("foo")
+        foo = simple_create_declaration_identity("foo")
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
             )
         )
-        file_context = create_file_analysis_context(
-            create_class_analysis(indent=0, location=create_location(), identity=foo)
+        file_context = build_file_analysis_context(
+            create_class_analysis(
+                indent=0, location=create_source_location(), identity=foo
+            )
         )
         plan = create_docstring_update_plan(
             entries=(
@@ -224,23 +232,27 @@ class TestBuildDocstringUpdatePlanWithRetry:
         self,
         mocker: MockerFixture,
     ) -> None:
-        foo = create_declaration_identity("foo")
-        bar = create_declaration_identity("bar")
+        foo = simple_create_declaration_identity("foo")
+        bar = simple_create_declaration_identity("bar")
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(bar),
-                    bar,
+                    symbol=build_declaration_info_from_declaration_identity(bar),
+                    target=bar,
                 ),
             )
         )
-        file_context = create_file_analysis_context(
-            create_class_analysis(indent=0, location=create_location(), identity=foo),
-            create_class_analysis(indent=0, location=create_location(), identity=bar),
+        file_context = build_file_analysis_context(
+            create_class_analysis(
+                indent=0, location=create_source_location(), identity=foo
+            ),
+            create_class_analysis(
+                indent=0, location=create_source_location(), identity=bar
+            ),
         )
 
         foo_entry = create_docstring_update_entry(identity=foo)
@@ -285,23 +297,27 @@ class TestBuildDocstringUpdatePlanWithRetry:
         self,
         mocker: MockerFixture,
     ) -> None:
-        foo = create_declaration_identity("foo")
-        bar = create_declaration_identity("bar")
+        foo = simple_create_declaration_identity("foo")
+        bar = simple_create_declaration_identity("bar")
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(bar),
-                    bar,
+                    symbol=build_declaration_info_from_declaration_identity(bar),
+                    target=bar,
                 ),
             )
         )
-        file_context = create_file_analysis_context(
-            create_class_analysis(indent=0, location=create_location(), identity=foo),
-            create_class_analysis(indent=0, location=create_location(), identity=bar),
+        file_context = build_file_analysis_context(
+            create_class_analysis(
+                indent=0, location=create_source_location(), identity=foo
+            ),
+            create_class_analysis(
+                indent=0, location=create_source_location(), identity=bar
+            ),
         )
 
         foo_entry = create_docstring_update_entry(identity=foo)
@@ -331,17 +347,19 @@ class TestBuildDocstringUpdatePlanWithRetry:
         self,
         mocker: MockerFixture,
     ) -> None:
-        foo = create_declaration_identity("foo")
+        foo = simple_create_declaration_identity("foo")
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
             )
         )
-        file_context = create_file_analysis_context(
-            create_class_analysis(indent=0, location=create_location(), identity=foo)
+        file_context = build_file_analysis_context(
+            create_class_analysis(
+                indent=0, location=create_source_location(), identity=foo
+            )
         )
 
         cause = AiError(
@@ -377,16 +395,16 @@ class TestOverrideDocstringUpdatePlan:
     def test_filters_entries_not_in_context(
         self,
     ) -> None:
-        foo = create_declaration_identity("foo")
-        unknown = create_declaration_identity("unknown")
+        foo = simple_create_declaration_identity("foo")
+        unknown = simple_create_declaration_identity("unknown")
         foo_entry = create_docstring_update_entry(identity=foo)
         unknown_entry = create_docstring_update_entry(identity=unknown)
 
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
             )
         )
@@ -407,16 +425,16 @@ class TestOverrideDocstringUpdatePlan:
     def test_filters_entries_when_retry_is_none(
         self,
     ) -> None:
-        foo = create_declaration_identity("foo")
-        unknown = create_declaration_identity("unknown")
+        foo = simple_create_declaration_identity("foo")
+        unknown = simple_create_declaration_identity("unknown")
         foo_entry = create_docstring_update_entry(identity=foo)
         unknown_entry = create_docstring_update_entry(identity=unknown)
 
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
             )
         )
@@ -440,20 +458,20 @@ class TestOverrideDocstringUpdatePlan:
     def test_adds_missing_entries_to_original_plan(
         self,
     ) -> None:
-        foo = create_declaration_identity("foo")
-        bar = create_declaration_identity("bar")
+        foo = simple_create_declaration_identity("foo")
+        bar = simple_create_declaration_identity("bar")
         foo_entry = create_docstring_update_entry(identity=foo)
         bar_entry = create_docstring_update_entry(identity=bar)
 
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(bar),
-                    bar,
+                    symbol=build_declaration_info_from_declaration_identity(bar),
+                    target=bar,
                 ),
             ),
             retry=DocstringRetryOption(
@@ -482,20 +500,20 @@ class TestOverrideDocstringUpdatePlan:
     def test_keeps_original_when_missing_entry_is_not_in_plan(
         self,
     ) -> None:
-        foo = create_declaration_identity("foo")
-        bar = create_declaration_identity("bar")
+        foo = simple_create_declaration_identity("foo")
+        bar = simple_create_declaration_identity("bar")
         foo_entry = create_docstring_update_entry(identity=foo)
         # bar_entry = create_docstring_update_entry(identity=bar)
 
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(bar),
-                    bar,
+                    symbol=build_declaration_info_from_declaration_identity(bar),
+                    target=bar,
                 ),
             ),
             retry=DocstringRetryOption(
@@ -522,9 +540,9 @@ class TestOverrideDocstringUpdatePlan:
     def test_override_docstring_update_plan_only_adds_entries_for_missing_identities(
         self,
     ) -> None:
-        foo = create_declaration_identity("foo")
-        bar = create_declaration_identity("bar")
-        baz = create_declaration_identity("baz")
+        foo = simple_create_declaration_identity("foo")
+        bar = simple_create_declaration_identity("bar")
+        baz = simple_create_declaration_identity("baz")
         foo_entry = create_docstring_update_entry(identity=foo)
         bar_entry = create_docstring_update_entry(identity=bar)
         baz_entry = create_docstring_update_entry(identity=baz)
@@ -532,16 +550,16 @@ class TestOverrideDocstringUpdatePlan:
         context = create_docstring_file_context(
             symbols=(
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(foo),
-                    foo,
+                    symbol=build_declaration_info_from_declaration_identity(foo),
+                    target=foo,
                 ),
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(bar),
-                    bar,
+                    symbol=build_declaration_info_from_declaration_identity(bar),
+                    target=bar,
                 ),
                 create_docstring_declaration_context(
-                    create_declaration_info_from_declaration_identity(baz),
-                    baz,
+                    symbol=build_declaration_info_from_declaration_identity(baz),
+                    target=baz,
                 ),
             ),
             retry=DocstringRetryOption(

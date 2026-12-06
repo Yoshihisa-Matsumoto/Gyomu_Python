@@ -3,7 +3,7 @@ from unittest.mock import ANY
 
 from gyomu_infra.hash.hash import hash_object
 from gyomu_schema.error.gyomu import GyomuError
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.python.types import (
     ProjectRelativePath,
     WorkspaceRelativePath,
@@ -26,10 +26,10 @@ from gyomu_workflow.snapshot.checkpoint import (
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
-    create_file_snapshot,
     create_project_snapshot,
 )
-from packages.workflow.test_support.helper import (
+from packages.schema.test_support.helpers import create_file_snapshot
+from packages.workflow.test_support.helpers import (
     create_checkpoint,
     create_fingerprints,
     create_input_fingerprint,
@@ -148,14 +148,14 @@ class TestIsFingerprintSame:
 class TestUpdateFingerprints:
     def test_preserves_completed_steps_when_fingerprints_are_same(self) -> None:
         fingerprints = create_fingerprints()
-        checkpoint = create_checkpoint(fingerprints)
+        checkpoint = create_checkpoint(fingerprints=fingerprints)
 
         _update_fingerprints(checkpoint, fingerprints)
 
         assert checkpoint.completed_steps == tuple()
 
     def test_clears_all_steps_when_source_fingerprint_changes(self) -> None:
-        checkpoint = create_checkpoint(create_fingerprints())
+        checkpoint = create_checkpoint(fingerprints=create_fingerprints())
         updated = create_fingerprints()
 
         _update_fingerprints(checkpoint, updated)
@@ -164,7 +164,7 @@ class TestUpdateFingerprints:
         assert checkpoint.fingerprints == updated
 
     def test_clears_all_steps_when_deleted_files_change(self) -> None:
-        checkpoint = create_checkpoint(create_fingerprints())
+        checkpoint = create_checkpoint(fingerprints=create_fingerprints())
         updated = create_fingerprints(
             deleted_files=frozenset({ProjectRelativePath(Path("src/deleted.py"))})
         )
@@ -451,22 +451,20 @@ class TestLoadCheckpoint:
 
 class TestToHashError:
     def test_converts_io_error_to_gyomu_error(self) -> None:
-        io_error = GyomuIOError(
+        io_error = GyomuIoError(
             message="file access failed",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
             context="hash_file",
         )
         path = WorkspaceRelativePath(Path(".gyomu/knowledge/Package.yaml"))
-        caller = "test_caller"
 
-        result = _to_hash_error(err=io_error, path=path, caller=caller)
+        result = _to_hash_error(err=io_error, path=path)
 
         assert result.message == f"fail to hash file: {path}"
         assert result.domain == "snapshot"
         assert result.operation == "calculate workspace hash"
         assert result.reason == "external_failure"
-        assert result.context == caller
 
 
 class TestCalculateWorkspaceHash:
@@ -519,7 +517,7 @@ class TestCalculateWorkspaceHash:
     def test_returns_failure_when_hash_file_fails(self, mocker) -> None:
         workspace_path = FullPath(Path("/workspace"))
         path = WorkspaceRelativePath(Path(".gyomu/knowledge/Package.yaml"))
-        io_error = GyomuIOError(
+        io_error = GyomuIoError(
             message="file access failed",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
@@ -565,7 +563,7 @@ class TestGetWorkspaceFingerprint:
             hash="WORKSPACE_HASH",
         )
         calculate_hash.assert_called_once_with(
-            workspace_path=snapshot_request.workspace.path,
+            workspace_path=snapshot_request.workspace.workspace_root.path,
             paths=paths,
         )
 
@@ -719,7 +717,7 @@ class TestUpdateCheckpoint:
         checkpoint = create_checkpoint()
         fingerprints = create_fingerprints()
 
-        io_error = GyomuIOError(
+        io_error = GyomuIoError(
             message="file access failed",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

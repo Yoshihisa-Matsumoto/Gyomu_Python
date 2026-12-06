@@ -1,10 +1,9 @@
 from uuid import UUID
 
+from gyomu_infra.db.mapper.parameter_master import to_model_for_update
 from gyomu_schema.error.validation import ValidationError
 from gyomu_schema.parameter.parameter_master import ParameterMasterUpdate
 from returns.result import Failure, Success
-
-from gyomu_infra.db.mapper.parameter_master import to_model_for_update
 
 id = UUID("019dbc9c-221b-7aa9-b2b7-3cacf8bcb8d6")
 

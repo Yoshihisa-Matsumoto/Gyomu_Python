@@ -1,6 +1,6 @@
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.base import DocumentBaseContext, Knowledge
 from gyomu_schema.utility.serialization import dump_json
 from pydantic import BaseModel
@@ -9,7 +9,7 @@ from returns.result import Failure, Result, Success
 from gyomu_ai_compiler.prompts.load import load_prompt
 
 
-class UserData(BaseModel):
+class ReadmeOverviewUserData(BaseModel):
     """Represents user data containing a mission and concept summary for overview
     generation.
 
@@ -26,7 +26,7 @@ class UserData(BaseModel):
 
 def build_overview_messages(
     context: DocumentBaseContext[Knowledge],
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Builds conversation messages for overview generation.
 
     Constructs the conversation messages for generating the overview section of the
@@ -43,13 +43,15 @@ def build_overview_messages(
     prompt_result = load_prompt(name="readme/overview-generate.md")
     if isinstance(prompt_result, Failure):
         return prompt_result
-    user_data = UserData(
+    user_data = ReadmeOverviewUserData(
         mission=context.knowledge.package.mission,
         concept_summary=context.concept.summary,
     )
     conversation = ConversationSchema(
         system=MessageSchema.system_text(prompt_result.unwrap())
     ).with_request(
-        MessageSchema.user_text(dump_json(user_data, indent=2, model_type=UserData))
+        MessageSchema.user_text(
+            dump_json(user_data, indent=2, model_type=ReadmeOverviewUserData)
+        )
     )
     return Success(conversation)

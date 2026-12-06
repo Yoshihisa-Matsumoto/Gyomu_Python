@@ -4,7 +4,7 @@ from gyomu_concept.directory.internal.file_summary import (
     build_file_summary_record,
 )
 from gyomu_schema.schemas.concept.file_summary import (
-    DependencySummary,
+    FileDependencySummary,
     PublicDeclarationSummary,
 )
 from gyomu_schema.schemas.python.symbol_base import DeclarationKind
@@ -12,12 +12,12 @@ from gyomu_schema.schemas.python.types import SourceRelativePath
 from gyomu_schema.schemas.python.visibility import Visibility
 
 from packages.concept.test_support.helpers import _create_directory_project_context
-from packages.schema.test_support.helpers import (
-    create_docstring,
-    create_file_analysis_context,
+from packages.schema.test_support.python_helpers import (
+    build_file_analysis_context,
+    create_docstring_analysis,
     create_import_dependency_analysis,
-    create_location,
     create_pydantic_field_analysis,
+    create_source_location,
     create_variable_analysis,
 )
 
@@ -27,19 +27,19 @@ class TestBuildFileSummary:
         project_context = _create_directory_project_context()
         public_symbol = create_variable_analysis(
             indent=0,
-            location=create_location(),
+            location=create_source_location(),
             name="public_value",
         )
         private_symbol = create_variable_analysis(
             indent=0,
-            location=create_location(),
+            location=create_source_location(),
             name="_private_value",
         )
         private_symbol = private_symbol.model_copy(
             update={"visibility": Visibility.PRIVATE}
         )
 
-        file_context = create_file_analysis_context(
+        file_context = build_file_analysis_context(
             symbol=public_symbol,
             symbol2=private_symbol,
             module_path=SourceRelativePath(Path("test.py")),
@@ -64,11 +64,11 @@ class TestBuildFileSummary:
         project_context = _create_directory_project_context()
         symbol = create_variable_analysis(
             indent=0,
-            location=create_location(),
+            location=create_source_location(),
             name="public_value",
-            docstring=create_docstring(summary="Public value."),
+            docstring=create_docstring_analysis(summary="Public value."),
         )
-        file_context = create_file_analysis_context(symbol=symbol)
+        file_context = build_file_analysis_context(symbol=symbol)
 
         result = build_file_summary_record(
             project_context=project_context,
@@ -81,14 +81,14 @@ class TestBuildFileSummary:
         project_context = _create_directory_project_context()
         symbol = create_variable_analysis(
             indent=0,
-            location=create_location(),
+            location=create_source_location(),
             name="public_value",
             pydantic=create_pydantic_field_analysis(
                 description="Description from Pydantic.",
             ),
         )
 
-        file_context = create_file_analysis_context(symbol=symbol)
+        file_context = build_file_analysis_context(symbol=symbol)
 
         result = build_file_summary_record(
             project_context=project_context,
@@ -101,7 +101,7 @@ class TestBuildFileSummary:
         project_context = _create_directory_project_context()
         symbol = create_variable_analysis(
             indent=0,
-            location=create_location(),
+            location=create_source_location(),
             name="public_value",
             pydantic=create_pydantic_field_analysis(
                 description="Description from Pydantic.",
@@ -111,7 +111,7 @@ class TestBuildFileSummary:
         # replacing it with a parsed docstring in accordance with the actual
         # DocstringAnalysis schema.
 
-        file_context = create_file_analysis_context(symbol=symbol)
+        file_context = build_file_analysis_context(symbol=symbol)
 
         result = build_file_summary_record(
             project_context=project_context,
@@ -124,11 +124,11 @@ class TestBuildFileSummary:
         project_context = _create_directory_project_context()
         symbol = create_variable_analysis(
             indent=0,
-            location=create_location(),
+            location=create_source_location(),
             name="public_value",
         )
 
-        file_context = create_file_analysis_context(symbol=symbol)
+        file_context = build_file_analysis_context(symbol=symbol)
 
         result = build_file_summary_record(
             project_context=project_context,
@@ -141,7 +141,7 @@ class TestBuildFileSummary:
         project_context = _create_directory_project_context()
         symbol = create_variable_analysis(
             indent=0,
-            location=create_location(),
+            location=create_source_location(),
             name="public_value",
         )
         symbol = symbol.model_copy(
@@ -153,7 +153,7 @@ class TestBuildFileSummary:
             },
         )
 
-        file_context = create_file_analysis_context(symbol=symbol)
+        file_context = build_file_analysis_context(symbol=symbol)
 
         result = build_file_summary_record(
             project_context=project_context,
@@ -161,20 +161,20 @@ class TestBuildFileSummary:
         )
 
         assert result.dependencies == (
-            DependencySummary(target="test.internal", external=False),
-            DependencySummary(target="pydantic.BaseModel", external=True),
+            FileDependencySummary(target="test.internal", external=False),
+            FileDependencySummary(target="pydantic.BaseModel", external=True),
         )
 
     def test_record_deduplicates_dependencies(self) -> None:
         project_context = _create_directory_project_context()
         symbol = create_variable_analysis(
             indent=0,
-            location=create_location(),
+            location=create_source_location(),
             name="public_value",
         )
         symbol2 = create_variable_analysis(
             indent=0,
-            location=create_location(),
+            location=create_source_location(),
             name="another_value",
         )
 
@@ -183,7 +183,7 @@ class TestBuildFileSummary:
         symbol = symbol.model_copy(update={"dependencies": (dependency,)})
         symbol2 = symbol2.model_copy(update={"dependencies": (dependency,)})
 
-        file_context = create_file_analysis_context(
+        file_context = build_file_analysis_context(
             symbol=symbol,
             symbol2=symbol2,
         )
@@ -194,5 +194,5 @@ class TestBuildFileSummary:
         )
 
         assert result.dependencies == (
-            DependencySummary(target="pydantic.BaseModel", external=True),
+            FileDependencySummary(target="pydantic.BaseModel", external=True),
         )

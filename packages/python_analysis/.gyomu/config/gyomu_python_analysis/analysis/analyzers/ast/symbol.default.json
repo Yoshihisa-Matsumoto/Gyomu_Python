@@ -1,0 +1,35 @@
+{
+  "models": [
+    {
+      "symbol_name": "AstClassFunctionKey",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "end_line",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AstImportKey",
+      "parameters": [
+        {
+          "name": "line_no",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    }
+  ]
+}

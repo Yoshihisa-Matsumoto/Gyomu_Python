@@ -40,8 +40,7 @@ class LoggerFactory:
         """Get the application-wide logger instance.
 
         Args:
-            dot_env_path,sort_order:0}],raises:[],reasoning:{param_mapping: (Path |
-                None): Optional path to an explicit .env file.
+            dot_env_path: Optional path to an explicit .env file.
 
         Returns:
             Logger: The application-wide logger instance.

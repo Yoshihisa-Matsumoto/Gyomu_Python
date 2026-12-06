@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "symbol_name": "CallableAnalysisBase",
+      "parameters": [
+        {
+          "name": "parameters",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "return_type",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "is_async",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "is_ellipsis_only",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    }
+  ]
+}

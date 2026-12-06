@@ -13,13 +13,15 @@ from gyomu_schema.schemas.python.type.expression import (
 )
 from pytest_mock import MockerFixture
 
-from packages.schema.test_support.helpers import create_declaration_identity
+from packages.schema.test_support.python_helpers import (
+    simple_create_declaration_identity,
+)
 
 
 @pytest.fixture
 def context() -> SymbolContext:
     return SymbolContext(
-        declaration=create_declaration_identity("test"),
+        declaration=simple_create_declaration_identity("test"),
         dependencies=[],
         source_lines=[],
         line_start_offsets=[],
@@ -48,6 +50,7 @@ def context() -> SymbolContext:
         ("def foo():\n    pass", "_analyze_function"),
         ("async def foo():\n    pass", "_analyze_function"),
         ("global x", None),
+        ("del items[1]", "_analyze_delete"),
     ],
 )
 def test_analyze_statement_dispatches_to_correct_analyzer(

@@ -1,0 +1,76 @@
+{
+  "models": [
+    {
+      "symbol_name": "DirectoryConcept",
+      "parameters": [
+        {
+          "name": "summary",
+          "value": {
+            "kind": "literal",
+            "value": "summary"
+          }
+        },
+        {
+          "name": "responsibilities",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "responsibility"
+              }
+            ]
+          }
+        },
+        {
+          "name": "concepts",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "concept"
+              }
+            ]
+          }
+        },
+        {
+          "name": "relationships",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "relationship"
+              }
+            ]
+          }
+        },
+        {
+          "name": "design_decisions",
+          "value": {
+            "kind": "list",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": "design"
+              }
+            ]
+          }
+        },
+        {
+          "name": "importance",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DirectoryImportance",
+              "symbol_id": "gyomu_schema.schemas.concept.directory.concept::DirectoryImportance"
+            },
+            "attribute": "CORE"
+          }
+        }
+      ]
+    }
+  ]
+}

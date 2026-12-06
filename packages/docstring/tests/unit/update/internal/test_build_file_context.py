@@ -20,7 +20,6 @@ from gyomu_docstring.update.internal.build_file_context import (
     build_existing_docstring,
     is_documentable_child_entry,
 )
-from gyomu_python_analysis.analysis.analyzers.cls import is_base_class_pydantic
 from gyomu_schema.schemas.python.dependency import (
     DependencyAnalysis,
     DependencySummary,
@@ -38,23 +37,29 @@ from gyomu_schema.schemas.python.docstring import (
     DocstringSection,
     DocstringStyle,
 )
+from gyomu_schema.schemas.python.import_analysis import ImportKind
 from gyomu_schema.schemas.python.location import SourceLocation
+from gyomu_schema.schemas.python.symbol import MemberAnalysis
 from gyomu_schema.schemas.python.symbol_base import DeclarationKind
 from gyomu_schema.schemas.python.type.type_analysis import TypeAnalysis
 from gyomu_schema.schemas.python.types import SymbolId
 
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.python_helpers import (
+    build_file_analysis_context,
     create_class_analysis,
     create_class_type_alias_analysis,
     create_class_variable_analysis,
-    create_declaration_identity,
-    create_docstring,
-    create_file_analysis_context,
+    create_docstring_analysis,
     create_function_analysis,
+    create_import_analysis,
     create_inner_class_analysis,
-    create_location,
     create_method_analysis,
-    create_name_structure,
+    create_module_analysis,
+    create_source_location,
+    simple_create_declaration_identity,
+)
+from packages.schema.test_support.python_type_helpers import (
+    create_name_structure_analysis,
     create_type_analysis,
 )
 
@@ -78,7 +83,7 @@ def _docstring(sections: tuple[DocstringSection, ...]) -> DocstringAnalysis:
         summary="Summary.",
         description="Description.",
         style=DocstringStyle.GOOGLE,
-        location=create_location(),
+        location=create_source_location(),
         indent=4,
         sections=sections,
     )
@@ -104,7 +109,7 @@ class TestBuildExistingDocstring:
             summary="Summary.",
             description="Description.",
             style=DocstringStyle.GOOGLE,
-            location=create_location(),
+            location=create_source_location(),
             indent=4,
             sections=(
                 DocstringParametersSection(
@@ -307,7 +312,7 @@ class TestBuildCode:
 
 class TestBuildDeclarationInfo:
     def test_build_declaration_info(self) -> None:
-        analysis = create_function_analysis(indent=0, location=create_location())
+        analysis = create_function_analysis(indent=0, location=create_source_location())
 
         result = _build_declaration_info(analysis)
 
@@ -321,13 +326,13 @@ class TestBuildDependencies:
     def test_build_dependencies(self) -> None:
         dependencies = (
             DependencyAnalysis(
-                source=create_declaration_identity("id1"),
+                source=simple_create_declaration_identity("id1"),
                 target=LocalFileDependency(
                     symbol_id=SymbolId("symbol1"),
                 ),
             ),
             DependencyAnalysis(
-                source=create_declaration_identity("id2"),
+                source=simple_create_declaration_identity("id2"),
                 target=ImportedSymbolDependency(
                     symbol_id=SymbolId("symbol2"),
                 ),
@@ -346,16 +351,31 @@ class TestBuildDependencies:
         )
 
 
+module = create_module_analysis(
+    symbols=tuple(),
+    docstring=None,
+    imports=(
+        create_import_analysis(
+            local_name="BaseModel",
+            imported_name="pydantic.BaseModel",
+            kind=ImportKind.SYMBOL,
+        ),
+    ),
+)
+
+
 class TestBuildContextEntry:
     def test_build_context_entry(self) -> None:
-        cls = create_class_analysis(indent=0, location=create_location(), bases=tuple())
+        cls = create_class_analysis(
+            indent=0, location=create_source_location(), bases=tuple()
+        )
         member = create_method_analysis(
             indent=4,
             name="foo",
-            location=create_location(),
+            location=create_source_location(),
         )
 
-        result = build_context_entry(cls, member)
+        result = build_context_entry(cls, member, module=module)
 
         assert result == ContextEntry(
             target=member.identity,
@@ -369,18 +389,20 @@ class TestBuildContextEntry:
         )
 
     def test_build_context_entry_with_docstring(self) -> None:
-        cls = create_class_analysis(indent=0, location=create_location(), bases=tuple())
-        docstring = create_docstring(
+        cls = create_class_analysis(
+            indent=0, location=create_source_location(), bases=tuple()
+        )
+        docstring = create_docstring_analysis(
             summary="Do something.",
         )
         member = create_method_analysis(
             indent=4,
             name="foo",
-            location=create_location(),
+            location=create_source_location(),
             docstring=docstring,
         )
 
-        result = build_context_entry(cls, member)
+        result = build_context_entry(cls, member, module=module)
 
         assert result.existing_docstring == build_existing_docstring(docstring)
 
@@ -393,35 +415,39 @@ class TestBuildContextEntry:
         )
 
     def test_build_context_entry_without_location(self) -> None:
-        cls = create_class_analysis(indent=0, location=create_location(), bases=tuple())
+        cls = create_class_analysis(
+            indent=0, location=create_source_location(), bases=tuple()
+        )
         member = create_method_analysis(
             indent=4,
             name="foo",
             location=None,
         )
 
-        result = build_context_entry(cls, member)
+        result = build_context_entry(cls, member, module=module)
 
         assert result.documentable == NonDocumentableContext(
             reason="non-documentable-member",
         )
 
     def test_build_context_entry_builds_inner_class_children(self) -> None:
-        cls = create_class_analysis(indent=0, location=create_location(), bases=tuple())
+        cls = create_class_analysis(
+            indent=0, location=create_source_location(), bases=tuple()
+        )
         method = create_method_analysis(
             indent=8,
             name="foo",
-            location=create_location(),
+            location=create_source_location(),
         )
 
         inner_class = create_inner_class_analysis(
             indent=4,
             name="Inner",
-            location=create_location(),
+            location=create_source_location(),
             methods=(method,),
         )
 
-        result = build_context_entry(cls, inner_class)
+        result = build_context_entry(cls, inner_class, module=module)
 
         assert result.children == (
             ContextEntry(
@@ -437,23 +463,27 @@ class TestBuildContextEntry:
         )
 
     def test_build_context_entries(self) -> None:
-        variable = create_class_variable_analysis(indent=4, location=create_location())
-        typealias = create_class_type_alias_analysis(
-            indent=4, location=create_location()
+        variable = create_class_variable_analysis(
+            indent=4, location=create_source_location()
         )
-        method = create_method_analysis(indent=4, location=create_location())
-        inner_class = create_inner_class_analysis(indent=4, location=create_location())
+        typealias = create_class_type_alias_analysis(
+            indent=4, location=create_source_location()
+        )
+        method = create_method_analysis(indent=4, location=create_source_location())
+        inner_class = create_inner_class_analysis(
+            indent=4, location=create_source_location()
+        )
 
         cls = create_class_analysis(
             indent=0,
-            location=create_location(),
+            location=create_source_location(),
             variables=(variable,),
             type_aliases=(typealias,),
             methods=(method,),
             inner_classes=(inner_class,),
         )
 
-        result = build_context_entries(cls)
+        result = build_context_entries(cls, module=module)
 
         assert tuple(entry.target for entry in result) == (
             variable.identity,
@@ -473,14 +503,14 @@ class TestBuildDocstringDeclarationContext:
 
         analysis = create_function_analysis(
             indent=0,
-            location=create_location(start_offset=0, end_offset=len(source)),
+            location=create_source_location(start_offset=0, end_offset=len(source)),
             name="foo",
-            docstring=create_docstring(
+            docstring=create_docstring_analysis(
                 summary="Do something.",
             ),
             dependencies=(
                 DependencyAnalysis(
-                    source=create_declaration_identity("id1"),
+                    source=simple_create_declaration_identity("id1"),
                     target=LocalFileDependency(
                         symbol_id=SymbolId("symbol1"),
                     ),
@@ -489,8 +519,7 @@ class TestBuildDocstringDeclarationContext:
         )
 
         result = build_docstring_declaration_context(
-            analysis=analysis,
-            source=source,
+            analysis=analysis, source=source, module=module
         )
 
         assert result.target == analysis.identity
@@ -520,20 +549,19 @@ class TestBuildDocstringDeclarationContext:
         method = create_method_analysis(
             indent=4,
             name="run",
-            location=create_location(),
+            location=create_source_location(),
         )
 
         source = "class Service:\n    def run(self) -> None:\n        pass\n"
         analysis = create_class_analysis(
             indent=0,
-            location=create_location(start_offset=0, end_offset=len(source)),
+            location=create_source_location(start_offset=0, end_offset=len(source)),
             name="Service",
             methods=(method,),
         )
 
         result = build_docstring_declaration_context(
-            analysis=analysis,
-            source=source,
+            analysis=analysis, source=source, module=module
         )
 
         assert len(result.children) == 1
@@ -550,22 +578,22 @@ class TestBuildDocstringFileContext:
         source = "def foo() -> None:\n    pass\n\nclass Foo:\n    pass\n"
         function1 = create_function_analysis(
             indent=0,
-            location=create_location(start_offset=0, end_offset=len(source)),
+            location=create_source_location(start_offset=0, end_offset=len(source)),
             name="foo",
         )
         function2 = create_function_analysis(
             indent=0,
-            location=create_location(start_offset=0, end_offset=len(source)),
+            location=create_source_location(start_offset=0, end_offset=len(source)),
             name="foo",
             is_ellipsis_only=True,
         )
         cls = create_class_analysis(
             indent=0,
             name="Foo",
-            location=create_location(start_offset=0, end_offset=len(source)),
+            location=create_source_location(start_offset=0, end_offset=len(source)),
         )
 
-        file_result = create_file_analysis_context(
+        file_result = build_file_analysis_context(
             symbol=function1, symbol2=cls, symbol3=function2
         )
 
@@ -608,29 +636,31 @@ def test_is_documentable_child_entry(
         bases = tuple(
             [
                 create_type_analysis(
-                    "BaseModel", structure=create_name_structure("BaseModel")
+                    "BaseModel",
+                    structure=create_name_structure_analysis(name="BaseModel"),
                 )
             ]
         )
-    cls = create_class_analysis(indent=0, location=create_location(), bases=bases)
-    member = None
+    cls = create_class_analysis(
+        indent=0, location=create_source_location(), bases=bases
+    )
+    member: MemberAnalysis | None = None
     match kind:
         case DeclarationKind.VARIABLE:
             member = create_class_variable_analysis(
                 indent=4,
-                location=create_location(),
+                location=create_source_location(),
                 name=name,
-                identity=create_declaration_identity(name),
+                identity=simple_create_declaration_identity(name),
             )
         case DeclarationKind.FUNCTION:
             member = create_method_analysis(
                 indent=4,
-                location=create_location(),
+                location=create_source_location(),
                 name=name,
-                identity=create_declaration_identity(name),
+                identity=simple_create_declaration_identity(name),
                 is_ellipsis_only=is_ellipsis_only,
             )
     assert member
-    print(is_base_class_pydantic(list(cls.bases)))
     print(expected)
-    assert is_documentable_child_entry(cls, member) is expected
+    assert is_documentable_child_entry(cls, member, module=module) is expected

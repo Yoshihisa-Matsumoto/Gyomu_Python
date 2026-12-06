@@ -1,0 +1,54 @@
+{
+  "models": [
+    {
+      "symbol_name": "GyomuTimeoutError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "action",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "timeout_seconds",
+          "value": {
+            "kind": "literal",
+            "value": 1.0
+          }
+        },
+        {
+          "name": "interval_seconds",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "elapsed_seconds",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "context",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

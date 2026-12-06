@@ -1,0 +1,445 @@
+{
+  "models": [
+    {
+      "symbol_name": "UpdatePreserveAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "preserve"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "UpdateDeleteAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "delete"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ParamActionValue",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ParamUpdateReplaceAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "replace"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai_compiler.test_support.helpers::create_param_action_value",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "RaiseActionValue",
+      "parameters": [
+        {
+          "name": "error_type",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "RaiseUpdateReplaceAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "replace"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai_compiler.test_support.helpers::create_raise_action_value",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ReturnActionValue",
+      "parameters": [
+        {
+          "name": "return_type",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ReturnUpdateReplaceAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "replace"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.ai_compiler.test_support.helpers::create_return_action_value",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "UpdateReplaceAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "replace"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "literal",
+            "value": "replace"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ReturnUpdatePlan",
+      "parameters": [
+        {
+          "name": "action",
+          "value": {
+            "kind": "name",
+            "name": "_preserve_action",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_preserve_action"
+          }
+        },
+        {
+          "name": "confidence",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "RaiseUpdatePlan",
+      "parameters": [
+        {
+          "name": "action",
+          "value": {
+            "kind": "name",
+            "name": "_preserve_action",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_preserve_action"
+          }
+        },
+        {
+          "name": "confidence",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "error_type",
+          "value": {
+            "kind": "literal",
+            "value": "AiError"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ParamUpdatePlan",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "param1"
+          }
+        },
+        {
+          "name": "sort_order",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "action",
+          "value": {
+            "kind": "name",
+            "name": "_preserve_action",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_preserve_action"
+          }
+        },
+        {
+          "name": "confidence",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DescriptionPlan",
+      "parameters": [
+        {
+          "name": "action",
+          "value": {
+            "kind": "name",
+            "name": "_preserve_action",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_preserve_action"
+          }
+        },
+        {
+          "name": "confidence",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SummaryPlan",
+      "parameters": [
+        {
+          "name": "action",
+          "value": {
+            "kind": "name",
+            "name": "_preserve_action",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_preserve_action"
+          }
+        },
+        {
+          "name": "confidence",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Reasoning",
+      "parameters": [
+        {
+          "name": "summary",
+          "value": {
+            "kind": "literal",
+            "value": "summary"
+          }
+        },
+        {
+          "name": "param_mapping",
+          "value": {
+            "kind": "literal",
+            "value": "parameter_mapping"
+          }
+        },
+        {
+          "name": "return_mapping",
+          "value": {
+            "kind": "literal",
+            "value": "return_mapping"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Risk",
+      "parameters": [
+        {
+          "name": "has_human_conflict",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "risk_level",
+          "value": {
+            "kind": "literal",
+            "value": "low"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringUpdateEntry",
+      "parameters": [
+        {
+          "name": "identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::simple_create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "summary",
+          "value": {
+            "kind": "name",
+            "name": "_default_summary",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_default_summary"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "name",
+            "name": "_default_description",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_default_description"
+          }
+        },
+        {
+          "name": "params",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "raises",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "returns",
+          "value": {
+            "kind": "name",
+            "name": "_default_return",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_default_return"
+          }
+        },
+        {
+          "name": "reasoning",
+          "value": {
+            "kind": "name",
+            "name": "_default_reasoning",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_default_reasoning"
+          }
+        },
+        {
+          "name": "risk",
+          "value": {
+            "kind": "name",
+            "name": "_default_risk",
+            "symbol_id": "packages.ai_compiler.test_support.helpers::_default_risk"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringUpdatePlan",
+      "parameters": [
+        {
+          "name": "entries",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.ai_compiler.test_support.helpers::create_docstring_update_entry",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

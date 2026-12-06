@@ -18,7 +18,8 @@ from gyomu_schema.schemas.python.function_analysis import FunctionAnalysis
 from gyomu_schema.schemas.python.module import ModuleAnalysis
 from gyomu_schema.schemas.python.types import PythonPath
 from gyomu_schema.schemas.python.variable import VariableAnalysis
-from test_support.helpers import AnalysisTestBase
+
+from packages.python_analysis.test_support.helpers import AnalysisTestBase
 
 
 class TestExtractReturnDescription:
@@ -57,7 +58,7 @@ class TestAnalyzeDocstring(AnalysisTestBase):
     def _analyze_variable(self, file_name: str, name: str) -> VariableAnalysis:
         return self._analyze_variable_base(
             PythonPath(f"analysis.docstring.{file_name}"), name
-        )
+        )[0]
 
     def _analyze_file(self, file_name: str) -> ModuleAnalysis:
         return self._analyze_module_base(PythonPath(f"analysis.docstring.{file_name}"))

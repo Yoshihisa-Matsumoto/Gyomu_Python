@@ -2,7 +2,8 @@ from gyomu_schema.schemas.python.class_analysis import ClassAnalysis
 from gyomu_schema.schemas.python.type.structure import NameStructureAnalysis
 from gyomu_schema.schemas.python.types import PythonPath
 from gyomu_schema.schemas.python.variable import VariableAnalysis
-from test_support.helpers import AnalysisTestBase
+
+from packages.python_analysis.test_support.helpers import AnalysisTestBase
 
 
 class TestAnalyzeType(AnalysisTestBase):
@@ -12,7 +13,7 @@ class TestAnalyzeType(AnalysisTestBase):
         )
 
     def _analyze_variable(self, name: str) -> VariableAnalysis:
-        return self._analyze_variable_base(PythonPath("analysis.types.name"), name)
+        return self._analyze_variable_base(PythonPath("analysis.types.name"), name)[0]
 
     def _check_name_analysis(self, variable: VariableAnalysis, expected_name: str):
         assert variable.type
@@ -60,11 +61,11 @@ class TestAnalyzeType(AnalysisTestBase):
             "value_union",
         )
 
-        result = self._analyze_class(
+        class_result = self._analyze_class(
             "Box",
         )
-        assert result.variables[0].name == "value"
-        val = result.variables[0]
+        assert class_result.variables[0].name == "value"
+        val = class_result.variables[0]
         assert val.type
         assert val.type.structure
         assert isinstance(val.type.structure, NameStructureAnalysis)

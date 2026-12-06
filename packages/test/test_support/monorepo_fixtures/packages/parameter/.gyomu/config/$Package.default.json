@@ -1,0 +1,12 @@
+{
+  "models_per_module_path": {},
+  "primitives_per_type": {
+    "int": {
+      "type_name":"int",
+      "parameter": {
+        "kind": "literal",
+        "value": 9
+      }         
+    }
+  }
+}

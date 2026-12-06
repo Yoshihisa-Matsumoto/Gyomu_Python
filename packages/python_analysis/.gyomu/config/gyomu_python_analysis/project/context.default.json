@@ -1,0 +1,135 @@
+{
+  "models": [
+    {
+      "symbol_name": "PyProjectConfig",
+      "parameters": [
+        {
+          "name": "path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::WorkspaceRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "."
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "version",
+          "value": {
+            "kind": "literal",
+            "value": "1.0"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": ""
+          }
+        },
+        {
+          "name": "formatter_line_length",
+          "value": {
+            "kind": "literal",
+            "value": 88
+          }
+        },
+        {
+          "name": "_toml_data",
+          "value": {
+            "kind": "dict",
+            "entries": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "WorkspaceProject",
+      "parameters": [
+        {
+          "name": "path",
+          "value": {
+            "kind": "name",
+            "name": "_default_workspace_path",
+            "symbol_id": "packages.python_analysis.test_support.helpers::_default_workspace_path"
+          }
+        },
+        {
+          "name": "config",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::create_py_project_config",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PackageRoot",
+      "parameters": [
+        {
+          "name": "path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": ""
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "module_name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    }
+  ]
+}

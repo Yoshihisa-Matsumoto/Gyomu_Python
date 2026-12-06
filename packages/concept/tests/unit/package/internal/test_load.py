@@ -2,7 +2,7 @@ import pytest
 from gyomu_concept.error.concept import ConceptError
 from gyomu_concept.package.internal.load import load_package_concept
 from gyomu_python_analysis.project.context import ProjectContext
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.option.concept import ConceptOption
 from gyomu_schema.schemas.concept.package.concept import PackageConcept
 from pytest_mock import MockerFixture
@@ -108,7 +108,7 @@ class TestLoadPackageConcept:
             return_value=concept_path,
         )
 
-        io_error = GyomuIOError(
+        io_error = GyomuIoError(
             "Failed to read Package Concept.",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,

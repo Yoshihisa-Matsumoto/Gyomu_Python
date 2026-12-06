@@ -1,9 +1,14 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from griffe import GriffeLoader
-from gyomu_schema.schemas.python.types import ProjectRelativePath, WorkspaceRelativePath
+from gyomu_schema.schemas.python.types import (
+    ProjectRelativePath,
+    PythonPath,
+    WorkspaceRelativePath,
+)
 from gyomu_schema.schemas.types import FullPath
 from pydantic import TypeAdapter
 from typing_extensions import TypeForm
@@ -96,6 +101,15 @@ class PyProjectConfig:
         return data
 
 
+@dataclass(frozen=True)
+class PackageRoot:
+    path: ProjectRelativePath
+    module_name: str
+
+
+DEFAULT_TEST_PATH = ProjectRelativePath(Path("tests"))
+
+
 class ProjectContext:
     """Encapsulates project context including roots, configuration, and loader.
 
@@ -109,7 +123,8 @@ class ProjectContext:
         source_root: ProjectRelativePath,
         config: PyProjectConfig,
         included_files: frozenset[ProjectRelativePath] = frozenset(),
-        package_roots: tuple[ProjectRelativePath, ...] = tuple(),
+        package_roots: tuple[PackageRoot, ...] = tuple(),
+        test_root: ProjectRelativePath = DEFAULT_TEST_PATH,
     ) -> None:
         self.project_root = project_root
         self.source_root = source_root
@@ -120,3 +135,21 @@ class ProjectContext:
         self.config = config
         self.included_files = included_files
         self.package_roots = package_roots
+        self.test_root = test_root
+
+    def includes(self, module_path: PythonPath) -> bool:
+        root_module_name = module_path.split(".")[0]
+        return any(root.module_name == root_module_name for root in self.package_roots)
+
+
+@dataclass(frozen=True)
+class WorkspaceProject:
+    """Represents a project within a workspace, defined by its path and pyproject
+    configuration.
+    """
+
+    path: WorkspaceRelativePath
+    """The workspace-relative path of the project."""
+
+    config: PyProjectConfig
+    """The pyproject configuration associated with the project."""

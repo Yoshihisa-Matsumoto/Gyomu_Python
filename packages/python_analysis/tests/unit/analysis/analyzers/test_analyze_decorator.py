@@ -9,7 +9,8 @@ from gyomu_schema.schemas.python.type.structure import (
 )
 from gyomu_schema.schemas.python.types import PythonPath
 from gyomu_schema.schemas.python.variable import VariableAnalysis
-from test_support.helpers import AnalysisTestBase
+
+from packages.python_analysis.test_support.helpers import AnalysisTestBase
 
 
 class TestAnalyzeDecorator(AnalysisTestBase):
@@ -24,7 +25,7 @@ class TestAnalyzeDecorator(AnalysisTestBase):
     def _analyze_variable(self, name: str) -> VariableAnalysis:
         return self._analyze_variable_base(
             PythonPath("analysis.symbol.decorator"), name
-        )
+        )[0]
 
     def _analyze_file(self) -> ModuleAnalysis:
         return self._analyze_module_base(PythonPath("analysis.symbol.decorator"))

@@ -1,0 +1,104 @@
+{
+  "models": [
+    {
+      "symbol_name": "MethodAnalysis",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test_func"
+          }
+        },
+        {
+          "name": "visibility",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "Visibility",
+              "symbol_id": "gyomu_schema.schemas.python.visibility::Visibility"
+            },
+            "attribute": "PUBLIC"
+          }
+        },
+        {
+          "name": "docstring",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "decorators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::simple_create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "location",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "indent",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "parameters",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "return_type",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "is_async",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "is_ellipsis_only",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DeclarationKind",
+              "symbol_id": "gyomu_schema.schemas.python.symbol_base::DeclarationKind"
+            },
+            "attribute": "METHOD"
+          }
+        }
+      ]
+    }
+  ]
+}

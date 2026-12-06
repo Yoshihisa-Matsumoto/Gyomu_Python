@@ -1,0 +1,181 @@
+{
+  "models": [
+    {
+      "symbol_name": "MergeDeleteAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "delete"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MergePreserveAction",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "preserve"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "RaiseMergePlan",
+      "parameters": [
+        {
+          "name": "exception_type",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "action",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.docstring.test_support.helpers::create_merge_preserve_action",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ParamMergePlan",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "sort_order",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "action",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.docstring.test_support.helpers::create_merge_preserve_action",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MergeConflict",
+      "parameters": [
+        {
+          "name": "symbol",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "type",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ConflictType",
+              "symbol_id": "gyomu_docstring.update.docstring.merge_plan::ConflictType"
+            },
+            "attribute": "STRUCTURAL_MISMATCH"
+          }
+        },
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MergePlan",
+      "parameters": [
+        {
+          "name": "identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "summary",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.docstring.test_support.helpers::create_merge_preserve_action",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "params",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "returns",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "raises",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MergePlans",
+      "parameters": [
+        {
+          "name": "plans",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

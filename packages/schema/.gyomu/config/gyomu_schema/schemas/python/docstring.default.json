@@ -1,0 +1,398 @@
+{
+  "models": [
+    {
+      "symbol_name": "DocstringTextSection",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocstringSectionKind",
+              "symbol_id": "gyomu_schema.schemas.python.docstring::DocstringSectionKind"
+            },
+            "attribute": "TEXT"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringParametersSectionItem",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "type",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringParametersSection",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocstringSectionKind",
+              "symbol_id": "gyomu_schema.schemas.python.docstring::DocstringSectionKind"
+            },
+            "attribute": "ARGS"
+          }
+        },
+        {
+          "name": "items",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringReturnsSectionItem",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringReturnsSection",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocstringSectionKind",
+              "symbol_id": "gyomu_schema.schemas.python.docstring::DocstringSectionKind"
+            },
+            "attribute": "RETURNS"
+          }
+        },
+        {
+          "name": "item",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_docstring_returns_section_item",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringRaisesSectionItem",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringRaisesSection",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocstringSectionKind",
+              "symbol_id": "gyomu_schema.schemas.python.docstring::DocstringSectionKind"
+            },
+            "attribute": "RAISES"
+          }
+        },
+        {
+          "name": "items",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringExamplesSectionItem",
+      "parameters": [
+        {
+          "name": "value",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringExamplesSection",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocstringSectionKind",
+              "symbol_id": "gyomu_schema.schemas.python.docstring::DocstringSectionKind"
+            },
+            "attribute": "EXAMPLES"
+          }
+        },
+        {
+          "name": "items",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringGyomuContextSection",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocstringSectionKind",
+              "symbol_id": "gyomu_schema.schemas.python.docstring::DocstringSectionKind"
+            },
+            "attribute": "GYOMU_CONTEXT"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringCustomSection",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocstringSectionKind",
+              "symbol_id": "gyomu_schema.schemas.python.docstring::DocstringSectionKind"
+            },
+            "attribute": "CUSTOM"
+          }
+        },
+        {
+          "name": "title",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringCustomNamedSectionItem",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringCustomListSection",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocstringSectionKind",
+              "symbol_id": "gyomu_schema.schemas.python.docstring::DocstringSectionKind"
+            },
+            "attribute": "CUSTOM_LIST"
+          }
+        },
+        {
+          "name": "title",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "items",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringNotesSection",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocstringSectionKind",
+              "symbol_id": "gyomu_schema.schemas.python.docstring::DocstringSectionKind"
+            },
+            "attribute": "NOTES"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DocstringAnalysis",
+      "parameters": [
+        {
+          "name": "raw",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "summary",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "style",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocstringStyle",
+              "symbol_id": "gyomu_schema.schemas.python.docstring::DocstringStyle"
+            },
+            "attribute": "GOOGLE"
+          }
+        },
+        {
+          "name": "location",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_source_location",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "sections",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "indent",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    }
+  ]
+}

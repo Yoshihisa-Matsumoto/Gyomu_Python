@@ -1,0 +1,59 @@
+{
+  "models": [
+    {
+      "symbol_name": "FileAnalysisMetadata",
+      "parameters": [
+        {
+          "name": "parsed_docstring",
+          "value": {
+            "kind": "dict",
+            "entries": []
+          }
+        },
+        {
+          "name": "symbols",
+          "value": {
+            "kind": "dict",
+            "entries": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "FileAnalysisContext",
+      "parameters": [
+        {
+          "name": "metadata",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_file_analysis_metadata",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "analysis",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_module_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "source_lines",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,5 @@
-from returns.result import Failure, Result, Success
-
 from gyomu_infra.stream.record_stream import RecordStream
+from returns.result import Failure, Result, Success
 
 
 class TestRecordStream:

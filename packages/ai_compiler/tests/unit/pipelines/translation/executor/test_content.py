@@ -108,7 +108,7 @@ class TestExecuteDocumentContentTranslation:
                 ),
             )
         )
-        valid_validation = create_validation_result()
+        valid_validation = create_validation_result(is_valid=True)
 
         strategy = paragraph_translation_strategy
         mocker.patch.object(

@@ -1,0 +1,34 @@
+{
+  "models": [
+    {
+      "symbol_name": "PydanticFieldAnalysis",
+      "parameters": [
+        {
+          "name": "default_source",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "alias",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "required",
+          "value": {
+            "kind": "literal",
+            "value": true
+          }
+        }
+      ]
+    }
+  ]
+}

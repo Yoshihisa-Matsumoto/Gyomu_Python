@@ -1,0 +1,493 @@
+{
+  "models": [
+    {
+      "symbol_name": "ClassBase",
+      "parameters": [
+        {
+          "name": "bases",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "methods",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "variables",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "type_aliases",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "inner_classes",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ClassTypeAliasAnalysis",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test_func"
+          }
+        },
+        {
+          "name": "visibility",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "Visibility",
+              "symbol_id": "gyomu_schema.schemas.python.visibility::Visibility"
+            },
+            "attribute": "PUBLIC"
+          }
+        },
+        {
+          "name": "docstring",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "decorators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::simple_create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "location",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "indent",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DeclarationKind",
+              "symbol_id": "gyomu_schema.schemas.python.symbol_base::DeclarationKind"
+            },
+            "attribute": "TYPEALIAS"
+          }
+        },
+        {
+          "name": "alias_type",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ClassVariableAnalysis",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test_variable"
+          }
+        },
+        {
+          "name": "visibility",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "Visibility",
+              "symbol_id": "gyomu_schema.schemas.python.visibility::Visibility"
+            },
+            "attribute": "PUBLIC"
+          }
+        },
+        {
+          "name": "docstring",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "decorators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::simple_create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test_variable"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "location",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "indent",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DeclarationKind",
+              "symbol_id": "gyomu_schema.schemas.python.symbol_base::DeclarationKind"
+            },
+            "attribute": "VARIABLE"
+          }
+        },
+        {
+          "name": "type",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "value_source",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "pydantic",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "is_property",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ClassAnalysis",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test_class"
+          }
+        },
+        {
+          "name": "visibility",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "Visibility",
+              "symbol_id": "gyomu_schema.schemas.python.visibility::Visibility"
+            },
+            "attribute": "PUBLIC"
+          }
+        },
+        {
+          "name": "docstring",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "decorators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::simple_create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "location",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_source_location",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "dependencies",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "indent",
+          "value": {
+            "kind": "literal",
+            "value": 0
+          }
+        },
+        {
+          "name": "bases",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "methods",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "variables",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "type_aliases",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "inner_classes",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DeclarationKind",
+              "symbol_id": "gyomu_schema.schemas.python.symbol_base::DeclarationKind"
+            },
+            "attribute": "CLASS"
+          }
+        },
+        {
+          "name": "has_type_parameters",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "InnerClassAnalysis",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test_class"
+          }
+        },
+        {
+          "name": "visibility",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "Visibility",
+              "symbol_id": "gyomu_schema.schemas.python.visibility::Visibility"
+            },
+            "attribute": "PUBLIC"
+          }
+        },
+        {
+          "name": "docstring",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "decorators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::simple_create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "location",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "indent",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "bases",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "methods",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "variables",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "type_aliases",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "inner_classes",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DeclarationKind",
+              "symbol_id": "gyomu_schema.schemas.python.symbol_base::DeclarationKind"
+            },
+            "attribute": "CLASS"
+          }
+        }
+      ]
+    }
+  ]
+}

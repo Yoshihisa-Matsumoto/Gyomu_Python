@@ -1,0 +1,60 @@
+{
+  "models_per_module_path": {
+    "gyomu_python_analysis.resolve.models": {
+      "symbols": [
+        {
+          "symbol_name": "UnresolvedClassReason",
+          "parameter": {
+            "kind": "literal",
+            "value": "reference-not-resolved"
+          }
+        }
+      ]
+    },
+    "gyomu_python_analysis.project.context": {
+      "symbols": [
+        {
+          "symbol_name": "ProjectContext",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::create_project_context",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    "gyomu_python_analysis.project.workspace": {
+      "symbols": [
+        {
+          "symbol_name": "_FileAnalysisCache",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_python_analysis.project.workspace::_FileAnalysisCache",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "symbol_name": "WorkspaceContext",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::build_workspace_context",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  },
+  "primitives_per_type": {}
+}

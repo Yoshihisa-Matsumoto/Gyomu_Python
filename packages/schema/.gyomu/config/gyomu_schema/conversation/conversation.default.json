@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "symbol_name": "ConversationSchema",
+      "parameters": [
+        {
+          "name": "system",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "messages",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "request",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

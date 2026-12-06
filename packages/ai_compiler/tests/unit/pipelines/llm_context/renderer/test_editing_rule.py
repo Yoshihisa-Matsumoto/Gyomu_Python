@@ -3,14 +3,14 @@ import json
 from gyomu_ai_compiler.pipelines.llm_context.renderer.editing_rule import (
     build_editing_rule_messages,
 )
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.schema.test_support.concept_helpers import (
+    build_llm_context_build_context,
     create_coding_guideline,
     create_coding_rule,
-    create_llm_context_build_context,
     create_llm_knowledge,
 )
 
@@ -20,7 +20,7 @@ class TestBuildEditingRuleMessages:
         self,
         mocker: MockerFixture,
     ) -> None:
-        context = create_llm_context_build_context(
+        context = build_llm_context_build_context(
             knowledge=create_llm_knowledge(
                 coding_guideline=create_coding_guideline(
                     rules=(
@@ -91,7 +91,7 @@ class TestBuildEditingRuleMessages:
         self,
         mocker: MockerFixture,
     ) -> None:
-        error = GyomuIOError(
+        error = GyomuIoError(
             "failed to load prompt",
             layer=IOLayer.FILESYSTEM,
             operation=IOOperation.READ,
@@ -103,7 +103,7 @@ class TestBuildEditingRuleMessages:
         )
 
         result = build_editing_rule_messages(
-            create_llm_context_build_context(),
+            build_llm_context_build_context(),
         )
 
         assert result == Failure(error)

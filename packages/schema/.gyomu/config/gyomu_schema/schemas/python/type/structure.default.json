@@ -1,0 +1,91 @@
+{
+  "models": [
+    {
+      "symbol_name": "LiteralValue",
+      "parameters": [
+        {
+          "name": "value",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "NameStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "name"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "NoneStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "UnknownStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "UNKNOWN"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "EllipsisStructureAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "ELLIPSIS"
+          }
+        }
+      ]
+    }
+  ]
+}

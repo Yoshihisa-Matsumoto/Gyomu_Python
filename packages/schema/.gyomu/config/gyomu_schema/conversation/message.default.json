@@ -1,0 +1,84 @@
+{
+  "models": [
+    {
+      "symbol_name": "AiTextPart",
+      "parameters": [
+        {
+          "name": "type",
+          "value": {
+            "kind": "literal",
+            "value": "text"
+          }
+        },
+        {
+          "name": "text",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MessageSchema",
+      "parameters": [
+        {
+          "name": "id",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "uuid::uuid4",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "role",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "MessageRole",
+              "symbol_id": "gyomu_schema.conversation.message::MessageRole"
+            },
+            "attribute": "system"
+          }
+        },
+        {
+          "name": "parts",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "created_at",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "datetime::datetime",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": 2026
+              },
+              {
+                "kind": "literal",
+                "value": 11
+              },
+              {
+                "kind": "literal",
+                "value": 28
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  ]
+}

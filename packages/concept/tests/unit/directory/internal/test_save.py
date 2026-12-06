@@ -2,7 +2,7 @@ from pathlib import Path
 
 from gyomu_concept.directory.internal.save import save_directory_concept
 from gyomu_concept.error.concept import ConceptError
-from gyomu_schema.error.io import GyomuIOError, IOLayer, IOOperation
+from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.concept.directory.concept import (
     DirectoryConcept,
     DirectoryImportance,
@@ -70,7 +70,7 @@ def test_save_directory_concept_failure(
         importance=DirectoryImportance.CORE,
     )
     concept_path = context.project_root / ".gyomu" / "concept" / "gyomu.json"
-    io_error = GyomuIOError(
+    io_error = GyomuIoError(
         message="failed to write",
         layer=IOLayer.FILESYSTEM,
         operation=IOOperation.WRITE,

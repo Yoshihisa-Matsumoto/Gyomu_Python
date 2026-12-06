@@ -2,7 +2,6 @@ import ast
 from dataclasses import dataclass
 
 from griffe import Alias, Attribute, Class, Function, Module, TypeAlias
-from gyomu_infra.logger import logger
 from gyomu_schema.option.analysis import AnalysisOption
 from gyomu_schema.schemas.python.import_analysis import ImportAnalysis
 from gyomu_schema.schemas.python.symbol import SymbolAnalysis
@@ -13,6 +12,7 @@ from gyomu_schema.schemas.python.types import (
 from gyomu_python_analysis.analysis.analyzers.ast.symbol import (
     AstClassFunctionKey,
     AstTargetSymbolType,
+    build_import_index,
     get_ast_index,
 )
 from gyomu_python_analysis.analysis.analyzers.cls import analyze_class
@@ -24,7 +24,10 @@ from gyomu_python_analysis.analysis.analyzers.dependency import (
     resolve_dependencies,
 )
 from gyomu_python_analysis.analysis.analyzers.functions import analyze_function
-from gyomu_python_analysis.analysis.analyzers.imports import analyze_import
+from gyomu_python_analysis.analysis.analyzers.imports import (
+    analyze_ast_import,
+    analyze_import,
+)
 from gyomu_python_analysis.analysis.analyzers.type_alias import analyze_type_alias
 from gyomu_python_analysis.analysis.analyzers.variables import analyze_variable
 from gyomu_python_analysis.analysis.file.source_file_context import SourceFileContext
@@ -58,7 +61,9 @@ def extract_symbols(
     Returns:
         SymbolExtractContext: Extracted symbol and import context.
     """
-    imported: list[ImportAnalysis] = _extract_imports(source_file.module, source_lines)
+    imported: tuple[ImportAnalysis, ...] = tuple(
+        _extract_imports(source_file.module, source, source_lines)
+    )
     symbols: list[SymbolAnalysis] = _extract_symbols_internal(
         source_file, source, source_lines, imported, option
     )
@@ -69,6 +74,7 @@ def extract_symbols(
 
 def _extract_imports(
     module: Module,
+    source: str,
     source_lines: list[str],
 ) -> list[ImportAnalysis]:
     """Extracts import statements from a module.
@@ -81,9 +87,19 @@ def _extract_imports(
         list[ImportAnalysis]: List of extracted import analyses.
     """
     imported: list[ImportAnalysis] = []
+    module_name: PythonPath = PythonPath(module.path)
+    index = build_import_index(source=source, source_path=module_name)
     for symbol_name, value in module.members.items():
         if isinstance(value, Alias):
-            imported.append(analyze_import(value, symbol_name, source_lines))
+            griffe_import = analyze_import(value, symbol_name, source_lines)
+            if griffe_import is not None:
+                imported.append(griffe_import)
+
+    for ast_import_key in index:
+        ast_import = index.get(ast_import_key)
+        if isinstance(ast_import, ast.Import):
+            imported.extend(analyze_ast_import(ast_import))
+
     return imported
 
 
@@ -91,7 +107,7 @@ def _extract_symbols_internal(
     source_file: SourceFileContext,
     source: str,
     source_lines: list[str],
-    imported: list[ImportAnalysis],
+    imported: tuple[ImportAnalysis, ...],
     option: AnalysisOption | None = None,
 ) -> list[SymbolAnalysis]:
     """Internal helper to extract and analyze symbols from a source file module.
@@ -122,7 +138,7 @@ def _extract_symbols_internal(
         | None
     ) = None
 
-    logger.info(f"module_name:{module_name}")
+    # logger.info(f"module_name:{module_name}")
     for symbol_name, symbol in source_file.module.members.items():
         if isinstance(symbol, Alias):
             continue
@@ -138,14 +154,19 @@ def _extract_symbols_internal(
             # print(symbol.name)
             # print(index)
             if ast_symbol is not None:
-                assert isinstance(ast_symbol, ast.Assign | ast.AnnAssign)
+                # FunctionDef/AsyncFunctionDef is for property decorator
+                assert isinstance(
+                    ast_symbol,
+                    ast.Assign | ast.AnnAssign | ast.FunctionDef | ast.AsyncFunctionDef,
+                )
             symbols.append(
                 analyze_variable(
                     variable=symbol,
                     name=symbol_name,
                     context=context,
                     option=option,
-                    asy_symbol=ast_symbol,
+                    ast_symbol=ast_symbol,
+                    imported=imported,
                 )
             )
         elif isinstance(symbol, Function):
@@ -159,7 +180,7 @@ def _extract_symbols_internal(
                     name=symbol_name,
                     context=context,
                     option=option,
-                    ast=ast_symbol,
+                    ast_func=ast_symbol,
                 )
             )
         elif isinstance(symbol, Class):
@@ -173,6 +194,7 @@ def _extract_symbols_internal(
                     name=symbol_name,
                     context=context,
                     ast=ast_symbol,
+                    imported=imported,
                     option=option,
                 )
             )

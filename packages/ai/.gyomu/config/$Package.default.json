@@ -1,0 +1,21 @@
+{
+  "models_per_module_path": {
+    "gyomu_ai.model.ai_model": {
+      "symbols": [
+        {
+          "symbol_name": "AiModelKey",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "AiModelKey",
+              "symbol_id": "gyomu_ai.model.ai_model::AiModelKey"
+            },
+            "attribute": "FAST"
+          }
+        }
+      ]
+    }
+  },
+  "primitives_per_type": {}
+}

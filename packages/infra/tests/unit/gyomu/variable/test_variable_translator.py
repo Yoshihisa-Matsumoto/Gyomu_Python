@@ -2,11 +2,10 @@ from datetime import date
 from unittest.mock import MagicMock, patch
 
 import pytest
-from gyomu_schema.error.database import DatabaseError
-from returns.result import Failure, Success
-
 from gyomu_infra.gyomu.date.business_calendar import BusinessCalendarService
 from gyomu_infra.gyomu.variable.variable_translator import VariableTranslatorImpl
+from gyomu_schema.error.database import DatabaseError
+from returns.result import Failure, Success
 
 
 @pytest.fixture

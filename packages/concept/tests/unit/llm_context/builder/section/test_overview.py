@@ -23,7 +23,7 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.schema.test_support.concept_helpers import (
-    create_llm_context_build_context,
+    build_llm_context_build_context,
 )
 
 
@@ -32,7 +32,7 @@ class TestBuildOverview:
         self,
         mocker: MockerFixture,
     ) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
         option = ConceptOption()
 
         build_section_item_mock = mocker.patch(
@@ -62,7 +62,7 @@ class TestBuildOverview:
         self,
         mocker: MockerFixture,
     ) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
         error = AiError(
             "failed to build overview",
             operation=AiOperation.GENERATE,
@@ -99,7 +99,7 @@ class TestBuildOverview:
     def test_enabled(
         self,
     ) -> None:
-        context = create_llm_context_build_context()
+        context = build_llm_context_build_context()
 
         assert _enabled(context) is True
 

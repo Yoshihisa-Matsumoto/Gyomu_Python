@@ -30,6 +30,9 @@ members = [
     "packages/workflow",
     "packages/concept",
     "packages/facts",
+    "packages/test",
+    "packages/config",
+    "packages/interaction_cli",
     "apps/cli",
 ]
 
@@ -39,29 +42,23 @@ members = [
 python_version = "3.13"
 strict = true
 plugins = ["returns.contrib.mypy.returns_plugin"]
-files = [
-    "packages/schema/src",
-    "packages/infra/src",
-    "packages/ai/src",
-    "packages/python_analysis/src",
-    "packages/docstring/src",
-    "packages/ai_compiler/src",
-    "packages/workflow/src",
-    "packages/concept/src",
-    "packages/facts/src",
-    "apps/cli/src"
-]
+
 
 [tool.ruff]
 target-version = "py313"
 line-length = 88
+force-exclude = true
 exclude = [
     "packages/infra/src/gyomu_infra/db/model/generated",
+    "packages/infra/test_support/resources",
     "packages/python_analysis/python_analysis_test_support/fixtures",
     "packages/python_analysis/test_support/fixtures",
+    "packages/python_analysis/test_support/monorepo_fixtures",
     "packages/python_analysis/experiments",
     "packages/concept/concept_test_support/fixtures",
     "packages/concept/test_support/fixtures",
+    "packages/test/test_support/monorepo_fixtures",
+    "packages/worksflow/test_support/monorepo_fixtures",
     "version",
     "docs"
 ]
@@ -78,10 +75,15 @@ select = [
 
 [tool.ruff.format]
 quote-style = "double"
+exclude = ["*.md"]
+
+[tool.ruff.lint.per-file-ignores]
+"packages/*/test_support/*.py" = ["B008","B006"]
 
 [tool.pytest.ini_options]
 markers = [
     "integration: tests requiring external infrastructure",
+    "interactive: tests requiring interactive terminal input",
     "package: tests requiring independent venv while installing built packages"
 ]
 testpaths = [
@@ -107,7 +109,10 @@ source_pkgs = [
     "gyomu_ai_compiler",
     "gyomu_concept",
     "gyomu_facts",
-    "gyomu_workflow"
+    "gyomu_workflow",
+    "gyomu_test",
+    "gyomu_config",
+    "gyomu_interaction_cli"
 ]
 branch = true
 

@@ -2,7 +2,7 @@ from gyomu_ai.execution.parameter import GenerateObjectParams
 from gyomu_ai.model.ai_model import AiModelKey
 from gyomu_ai.provider.pydantic_ai.route_service import PydanticAiRoutingExecution
 from gyomu_schema.error.ai import AiError
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.document.section import SectionPromptProvider
 from pydantic import BaseModel
 from returns.result import Failure, Result
@@ -19,7 +19,7 @@ async def build_section_object[
     context: TContext,
     provider: SectionPromptProvider[TSectionId, TContext],
     schema: type[TSchema],
-) -> Result[TSchema, GyomuIOError | AiError]:
+) -> Result[TSchema, GyomuIoError | AiError]:
     """Build a section object using AI generation.
 
     Builds a structured section object using an AI model based on the provided section

@@ -1,6 +1,6 @@
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import MessageSchema
-from gyomu_schema.error.io import GyomuIOError
+from gyomu_schema.error.io import GyomuIoError
 from gyomu_schema.schemas.concept.base import DocumentBaseContext, Knowledge
 from gyomu_schema.schemas.knowledge.technical import Compatibility, Dependency
 from gyomu_schema.schemas.python.types import ProjectRelativePath
@@ -11,7 +11,7 @@ from returns.result import Failure, Result, Success
 from gyomu_ai_compiler.prompts.load import load_prompt
 
 
-class DirectorySummary(BaseModel):
+class ReadmeDependenciesDirectorySummary(BaseModel):
     """Defines a directory summary containing its path, description,
     responsibilities, and relationships.
     """
@@ -29,7 +29,7 @@ class DirectorySummary(BaseModel):
     """List of relationships associated with the directory."""
 
 
-class UserData(BaseModel):
+class ReadmeDependenciesUserData(BaseModel):
     """Defines user data containing technical dependencies and compatibility
     information.
     """
@@ -43,7 +43,7 @@ class UserData(BaseModel):
 
 def build_dependencies_messages(
     context: DocumentBaseContext[Knowledge],
-) -> Result[ConversationSchema, GyomuIOError]:
+) -> Result[ConversationSchema, GyomuIoError]:
     """Builds conversation messages for technical dependencies and compatibility
     documentation.
 
@@ -58,13 +58,15 @@ def build_dependencies_messages(
     prompt_result = load_prompt(name="readme/dependencies-assemble.md")
     if isinstance(prompt_result, Failure):
         return prompt_result
-    user_data = UserData(
+    user_data = ReadmeDependenciesUserData(
         dependencies=context.knowledge.technical.dependencies,
         compatibility=context.knowledge.technical.compatibility,
     )
     conversation = ConversationSchema(
         system=MessageSchema.system_text(prompt_result.unwrap())
     ).with_request(
-        MessageSchema.user_text(dump_json(user_data, indent=2, model_type=UserData))
+        MessageSchema.user_text(
+            dump_json(user_data, indent=2, model_type=ReadmeDependenciesUserData)
+        )
     )
     return Success(conversation)
