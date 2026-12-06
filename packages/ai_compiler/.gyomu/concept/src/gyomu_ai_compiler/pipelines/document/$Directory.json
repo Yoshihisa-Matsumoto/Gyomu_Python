@@ -1,15 +1,18 @@
 {
-  "summary": "Provides pipeline routing identifiers and configuration for document processing tasks within the gyomu AI compiler.",
+  "summary": "Defines the document pipeline route identifier and houses modular execution logic for building document sections via prompt rendering and AI generation.",
   "responsibilities": [
-    "Defines route identifiers for document processing pipelines."
+    "Defines the pipeline route identifier and coordinates document compilation workflows."
   ],
   "concepts": [
-    "Document Route ID",
-    "Document Pipeline"
+    "document pipeline",
+    "model route identifier",
+    "document section compilation"
   ],
-  "relationships": [],
+  "relationships": [
+    "The document pipeline utilizes the executor directory to perform section item and section object compilation tasks."
+  ],
   "design_decisions": [
-    "Exports a document route identifier for pipeline routing."
+    "Modular organization separating pipeline routing identifiers from execution logic."
   ],
   "importance": "Core"
 }

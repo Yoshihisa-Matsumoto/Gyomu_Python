@@ -1,18 +1,17 @@
 {
-  "summary": "Coordinates and builds structured README documentation sections using modular section builders.",
+  "summary": "Provides the core components and builders responsible for orchestrating and constructing structured README documentation sections in order.",
   "responsibilities": [
-    "Construct and assemble README documentation sections in order."
+    "Construct and generate individual sections of a README document in an ordered sequence using modular section builders."
   ],
   "concepts": [
-    "README Builder",
-    "Section Builders",
-    "Documentation Generation"
+    "README document construction",
+    "Section builders"
   ],
   "relationships": [
-    "README builder coordinates the section builders to construct the README document sections in order."
+    "README section builders construct individual parts of a README document in order."
   ],
   "design_decisions": [
-    "Uses modular section builders to construct specific parts of the README documentation in order."
+    "Modular section builders coordinate to construct individual parts of a README document in order."
   ],
-  "importance": "Supporting"
+  "importance": "Core"
 }

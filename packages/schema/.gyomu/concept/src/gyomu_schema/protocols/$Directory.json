@@ -1,0 +1,21 @@
+{
+  "summary": "Defines interaction protocols that specify structural interfaces for value codecs, document codecs, text providers, selection providers, and interaction executors.",
+  "responsibilities": [
+    "Define structural interface protocols for handling user interaction, value decoding, document decoding, text provisioning, selection options, and interaction execution."
+  ],
+  "concepts": [
+    "interaction protocols",
+    "value codec",
+    "document codec",
+    "document text provider",
+    "selection provider",
+    "interaction executor"
+  ],
+  "relationships": [
+    "The interaction protocols define interfaces for decoding values and documents, providing text and selections, and executing interactions."
+  ],
+  "design_decisions": [
+    "Uses Python protocols to define structural interfaces for interaction components."
+  ],
+  "importance": "Core"
+}

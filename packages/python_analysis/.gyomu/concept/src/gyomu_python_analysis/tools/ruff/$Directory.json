@@ -1,0 +1,20 @@
+{
+  "summary": "Provides integration with Ruff for code formatting, linting, configuration management, and execution results across files, projects, and workspaces.",
+  "responsibilities": [
+    "Provide integration with the Ruff tool for code formatting, lint checks, and configuration management across files, projects, and workspaces."
+  ],
+  "concepts": [
+    "Ruff integration",
+    "Code formatting",
+    "Lint checking",
+    "Tool configuration",
+    "Execution results"
+  ],
+  "relationships": [
+    "Ruff tool execution depends on configuration models to set up check parameters."
+  ],
+  "design_decisions": [
+    "Modular separation of configuration, execution models, and formatting or linting operations for Ruff tools."
+  ],
+  "importance": "Supporting"
+}

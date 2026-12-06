@@ -37,7 +37,7 @@ def build_overview_messages(
             and concept information.
 
     Returns:
-        Result[ConversationSchema, GyomuIOError]: A Result containing either the
+        Result[ConversationSchema, GyomuIoError]: A Result containing either the
             ConversationSchema conversation or a GyomuIOError.
     """
     prompt_result = load_prompt(name="readme/overview-generate.md")

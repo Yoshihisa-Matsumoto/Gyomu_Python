@@ -12,9 +12,20 @@ from returns.result import Failure, Result, Success
 
 
 class SimpleConfirmationSelectionProvider:
+    """Provides simple confirmation selection options (Yes/No)."""
+
     def create_selections(
         self, context: None
     ) -> Result[tuple[SelectionOption[bool], ...], GyomuError]:
+        """Creates confirmation selection options (Yes/No).
+
+        Args:
+            context (None):
+
+        Returns:
+            Result[tuple[SelectionOption[bool], ...], GyomuError]: A tuple of boolean
+                selection options (Yes/No) or a GyomuError.
+        """
         selections: list[SelectionOption[bool]] = []
 
         selections.append(SelectionOption[bool](label="Yes", value=True))
@@ -30,6 +41,16 @@ def _build_simple_confirm_selection_request(
     None,
     bool,
 ]:
+    """Builds a selection request for simple confirmation.
+
+    Args:
+        instructuion (str): The instruction text for the confirmation.
+        initial_value (bool | None): Optional initial boolean value.
+
+    Returns:
+        InteractionRequest[str, Path, None, bool]: An InteractionRequest configured for
+            simple confirmation.
+    """
     return InteractionSelectRequest[None, bool](
         instruction=instructuion,
         context=None,
@@ -43,6 +64,18 @@ def simple_confirm(
     interaction: InteractionExecutor[str, Path],
     initial_value: bool | None,
 ) -> Result[bool | None, GyomuError]:
+    """Executes a simple confirmation interaction.
+
+    Args:
+        instruction (str): The instruction text for the confirmation.
+        interaction (InteractionExecutor[str, Path]): The interaction executor to run
+            the request.
+        initial_value (bool | None): Optional initial boolean value.
+
+    Returns:
+        Result[bool | None, GyomuError]: Result containing the confirmed boolean value,
+            None if cancelled, or a GyomuError.
+    """
     request = _build_simple_confirm_selection_request(
         instructuion=instruction, initial_value=initial_value
     )

@@ -1,17 +1,19 @@
 {
-  "summary": "Provides path conversion and manipulation utilities to translate between different path formats including project-relative paths, source-relative paths, python paths, and full paths.",
+  "summary": "Provides path conversion utilities to transform and translate paths between project-relative, source-relative, Python dotted module, and absolute representations.",
   "responsibilities": [
-    "converts various path representations such as project-relative paths, source-relative paths, python paths, and full paths"
+    "Provide utility functions for converting paths between different representations such as project-relative paths, source-relative paths, Python module paths, and absolute paths."
   ],
   "concepts": [
-    "path conversion",
-    "path manipulation"
+    "Path conversion",
+    "Project-relative path",
+    "Source-relative path",
+    "Python module path"
   ],
   "relationships": [
-    "converts project-relative paths, source-relative paths, python paths, and full paths to each other using path conversion functions"
+    "Path conversion functions map project-relative paths, source-relative paths, Python dotted module paths, and absolute paths to one another using project context."
   ],
   "design_decisions": [
-    "provides functions to convert between project-relative paths, source-relative paths, python paths, and full paths"
+    "Pure functions operating on path strings and project context"
   ],
   "importance": "Core"
 }

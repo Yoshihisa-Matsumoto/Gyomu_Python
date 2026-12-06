@@ -1,0 +1,21 @@
+{
+  "summary": "Provides internal utilities for managing test helper parameters, configuring type parameter defaults, resolving and reconciling helper inventories, and validating helper files within the workflow package.",
+  "responsibilities": [
+    "Provide internal utility functions and classes for defining test helper parameters, managing type parameter configurations, reconciling helper inventory, resolving helper inventory items, and validating helper files."
+  ],
+  "concepts": [
+    "Primitive Value Codec",
+    "Complex Value Provider",
+    "Type Parameter Contexts",
+    "Type Parameter Configuration",
+    "Helper Inventory Resolution",
+    "Helper File Validation"
+  ],
+  "relationships": [
+    "Type parameter configuration uses type parameter contexts to manage default settings across workspaces and model projects."
+  ],
+  "design_decisions": [
+    "Internal helper utilities are organized into modular functional components for test helper management, parameter definition, inventory reconciliation, and validation."
+  ],
+  "importance": "Supporting"
+}

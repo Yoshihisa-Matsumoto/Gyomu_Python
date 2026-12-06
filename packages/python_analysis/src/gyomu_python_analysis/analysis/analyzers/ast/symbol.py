@@ -58,8 +58,15 @@ def get_ast_index(
     """Returns the provided AST index if available, otherwise analyzes the module to
     build one.
 
+    Returns the provided AST index if available, otherwise analyzes the module to build
+    one.
+
     Args:
-        index (str): The Python source code content.
+        index (dict[
+            AstClassFunctionKey,
+            AstTargetSymbolType,
+            ]
+            | None): The pre-computed AST index, if available.
         source (str): The Python source code content.
         source_path (PythonPath): The file path of the source code.
 
@@ -121,10 +128,20 @@ def build_class_function_index(
 
 @dataclass(frozen=True)
 class AstImportKey:
+    """Represents a lookup key for an import based on its line number.
+
+    Represents a lookup key for an import based on its line number.
+    """
+
     line_no: int
+    """The line number of the import statement."""
 
 
 type AstTargetImportType = ast.Import
+"""Represents target AST nodes for import analysis.
+
+Represents target AST nodes for import analysis.
+"""
 
 
 def build_import_index(
@@ -134,6 +151,18 @@ def build_import_index(
     AstImportKey,
     AstTargetImportType,
 ]:
+    """Builds an index of import statements from an AST tree.
+
+    Builds an index of import statements from an AST tree.
+
+    Args:
+        source (str): The Python source code content.
+        source_path (PythonPath): The file path of the source code.
+
+    Returns:
+        dict[\n    AstImportKey,\n    AstTargetImportType,\n]: A dictionary mapping
+            AstImportKey to import definitions.
+    """
     index: dict[
         AstImportKey,
         AstTargetImportType,

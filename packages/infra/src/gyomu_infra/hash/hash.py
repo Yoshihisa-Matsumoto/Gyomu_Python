@@ -59,7 +59,7 @@ def hash_file(path: Path) -> Result[str, GyomuIoError]:
         path (Path): The path to the file to hash.
 
     Returns:
-        Result[str, GyomuIOError]: A Result containing the SHA-256 hexadecimal digest
+        Result[str, GyomuIoError]: A Result containing the SHA-256 hexadecimal digest
             string on success, or a GyomuIOError on failure.
 
     Raises:

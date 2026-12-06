@@ -37,6 +37,7 @@ def analyze_variable(
         context (SymbolContext): The symbol context for the analysis.
         ast_symbol (AstTargetSymbolType | None): Ast target symbol type for the
             variable.
+        imported (tuple[ImportAnalysis, ...]): Tuple of imported symbols.
         option (AnalysisOption | None): Optional analysis options.
 
     Returns:

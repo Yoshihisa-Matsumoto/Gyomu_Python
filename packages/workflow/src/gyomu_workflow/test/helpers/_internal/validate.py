@@ -19,6 +19,16 @@ def validate_helper_files(
     workspace_context: WorkspaceContext,
     project_context: ProjectContext,
 ) -> Result[None, GyomuError]:
+    """Validates helper files using mypy and ruff linting.
+
+    Args:
+        workspace_context (WorkspaceContext): Workspace context for analysis
+        project_context (ProjectContext): Project context for the target project
+
+    Returns:
+        Result[None, GyomuError]: A Result indicating success with None or a GyomuError
+            on failure.
+    """
 
     # run mypy validation
     check_mypy_result = check_project_target(

@@ -19,7 +19,6 @@ class DocumentBuilderError(BaseError):
         package_name (str | None): Optional package name associated with the error.
         file_path (Path | None): Optional file path associated with the error.
         section_id (str | None): Optional section ID associated with the error.
-        context (str | None): Optional context information.
         details (Mapping[str, object] | None): Optional additional details mapping.
     """
 

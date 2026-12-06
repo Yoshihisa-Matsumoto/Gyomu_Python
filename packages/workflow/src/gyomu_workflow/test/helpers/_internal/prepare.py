@@ -18,6 +18,22 @@ def prepare_helper_file_for_update(
     project_context: ProjectContext,
     workspace_context: WorkspaceContext,
 ) -> Result[ProjectRelativePath, GyomuError]:
+    """Prepare a temporary helper file for update.
+
+    Prepares a temporary helper file copy for update testing.
+
+    Args:
+        helper_file_full_path (FullPath): Full path to the helper file to be prepared.
+        project_context (ProjectContext): Project context containing root path
+            information.
+        workspace_context (WorkspaceContext): Workspace context containing root project
+            references.
+
+    Returns:
+        Result[ProjectRelativePath, GyomuError]: A Result containing the project
+            relative path to the prepared temporary file on success, or a GyomuError on
+            failure.
+    """
 
     temp_dir = project_context.project_root / "test_support" / "validation_workspace"
     dir_result = ensure_directory(temp_dir)

@@ -4,19 +4,17 @@ US English | [JP 日本語](README.ja.md)
 
 ## Overview
 
-This package provides canonical data schemas, type definitions, error types, protocols, and general utilities shared across the entire Gyomu ecosystem. Its primary purpose is to define data contracts passed between system components—including Python analysis, concepts, documents, knowledge, and snapshots. 
+The package provides canonical data schemas and validation models for the Gyomu ecosystem, acting as the foundational layer for shared types, error definitions, and utility components. Its primary purpose is to define explicit data contracts for functional domains such as Python analysis, structured documents, knowledge management, and application snapshots. 
 
-By establishing these centralized definitions, the package maintains type safety and data consistency while keeping inter-package dependencies loosely coupled. It specializes in Python AST and code structure analysis, structured document validation and translation, and domain-specific knowledge representation.
+By establishing these standardized representations using Pydantic, the package ensures rigorous type safety and data consistency across system components. This design enables seamless data exchange between modules while maintaining loose coupling and clean boundaries throughout the architecture.
 
 ## Architecture
 
-The package is organized around collaborating schema and data model components that divide responsibilities across distinct domain boundaries within the Gyomu system. 
+The package is organized around dedicated domains, dividing responsibilities into specialized Pydantic-based schema models and error handling architectures. Responsibilities are partitioned into distinct subdirectories that collaborate to provide canonical data structures for the Gyomu ecosystem.
 
-Core code analysis is handled by specialized Python components. The Python code structure components define models for symbols, modules, files, configuration, and structural elements like classes, functions, and docstrings. Working alongside them, the AST and type components supply schema models, union types, and kinds for representing expressions, statements, and type structures.
+Python AST analysis is handled by dedicated schemas that model source code structures, expressions, statements, and types. Concurrently, structured document schemas manage document content elements, logical sections, translation instructions, and validation rules. Knowledge domain schemas organize specialized information such as coding guidelines, developer operational knowledge, project roadmaps, and technical integration references. 
 
-Document processing and domain knowledge are supported by dedicated structuring components. The document components provide validation rules, translation strategies, and data models for structured documents, sections, and content elements. Meanwhile, the knowledge management components structure diverse domains such as coding guidelines, operational knowledge, project roadmaps, and technical integration references. 
-
-Finally, cross-cutting concerns are addressed by a centralized error handling component that defines base errors, domain-specific error classes for AI, configuration, database, and validation operations, alongside recovery and resolution strategies.
+A unified error handling architecture establishes a consistent foundation for application errors. It provides domain-specific classifications—covering AI, configuration, database, IO, timeout, translation, and validation errors—alongside associated error resolutions and retry strategies. Application support components complement these domains by supplying conversation message schemas, configuration models, option definitions, and utility structures.
 
 ## Installation
 
@@ -28,23 +26,21 @@ uv add gyomu-schema
 
 ## Dependencies
 
-This package is compatible with Pydantic version 2.x, which it is designed to use. 
-
-For its runtime dependencies, the package relies on Pydantic for schema definition, data validation, serialization, and deserialization. It also uses the returns library to provide explicit success and failure expressions through Success, Failure, and Result types.
+This package requires Pydantic version 2.x for schema definition, data validation, and serialization or deserialization. For runtime dependencies, it utilizes Pydantic and the returns library to handle explicit success and failure expressions using Success, Failure, and Result.
 
 ## Development
 
-To maintain strict type safety and data consistency across all Gyomu features—such as Python Analysis, Concept, Document, Knowledge, and Snapshot—contributors must define all shared data contracts strictly within this foundational package. Because this package serves as an independent shared base that must not depend on any other Gyomu packages, all data structures traversing external boundaries like JSON, persistence layers, and MCP must be modeled as Pydantic schemas. Contributors should omit implementation-specific details that are restricted solely to internal processing from these public schemas. Furthermore, to prevent value mix-ups, identifiers, paths, and meaningful values must be encapsulated as distinct types to encode domain semantics directly into the type system.
+Contributors must maintain this package as an independent foundation that Gyomu packages can utilize without introducing reverse dependencies. All shared data contracts across multiple packages must reside here, using Pydantic schemas for data handled at external boundaries such as JSON, persistence, and MCP. Internal implementation details that are restricted to local processing must not be exposed as public Pydantic schemas. Furthermore, contributors must apply comprehensive annotations to all Pydantic schemas, as these annotations serve runtime type information as well as AI code generation, documentation generation, and knowledge generation.
 
-Annotations on Pydantic schemas are mandatory rather than optional because they supply critical metadata for AI code generation, documentation generation, and knowledge creation, in addition to runtime type checking. When defining contracts, developers must keep APIs immutable and declarative, ensuring that utilities remain strictly generic and free of specific Gyomu business logic. Protocols must be reserved strictly for cross-package interface contracts that do not belong to the responsibilities of any single package; domain-specific protocols and concrete implementations must remain within their respective packages. Finally, contributors are required to implement error handling using domain-specific error models that adhere to a uniform structure, guaranteeing consistent error handling across all interacting packages.
+To preserve type safety and prevent value missubstitution, contributors must model identifiers, paths, and meaningful values as distinct types whenever possible. APIs must be designed to be immutable and declarative. Protocols should be established strictly as interface contracts separated from implementations, housing only those interfaces that are shared across multiple packages without belonging to a single package's specific responsibilities. Domain-specific protocols and generic utilities must remain free of business logic, while application-level error definitions must adhere to a consistent error structure to ensure uniform error handling across the system.
 
 ## Public API
 
-- Python AST and Type Models - Defines schema models, union types, and kinds for representing Python AST expressions, statements, and type structures to support analysis.
-- Python Code Structure Analysis - Provides data models and schemas for Python code structures, symbols, modules, files, project configuration, and dependencies.
-- Structured Document Schemas - Defines data models, validation rules, translation strategies, and content elements for structured documents and sections.
-- Error Handling Models - Provides core error handling models, domain-specific error classes, and resolution strategies for AI, configuration, database, and validation.
-- Knowledge Management Schemas - Defines schemas for structuring knowledge domains including coding guidelines, technical documentation, operational knowledge, and roadmaps.
+- Python AST Schema Modeling - Defines comprehensive data structures and analysis models for parsing and representing Python Abstract Syntax Trees, including expressions, statements, types, and structural components.
+- Structured Document Schemas - Provides structured schemas for document content elements, logical sections, validation rules, and translation strategies for document processing.
+- Application Error Hierarchy - Defines a unified error handling architecture with domain-specific classifications, retry strategies, and error resolutions.
+- Knowledge Domain Schemas - Defines structured schemas for organizing knowledge domains, such as coding guidelines, operational development knowledge, package roadmaps, and technical integration references.
+- Application Support and Utilities - Provides conversation message schemas, configuration models, option definitions, and utility structures to support application operations.
 
 ## License
 

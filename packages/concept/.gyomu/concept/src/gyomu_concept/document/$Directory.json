@@ -1,23 +1,21 @@
 {
-  "summary": "The document directory manages document generation, context initialization, data models, rendering, translation, and building operations for creating structured documents.",
+  "summary": "Manages document generation, definitions, and rendering workflows, providing data structures and core orchestration to initialize contexts and build rendered documents.",
   "responsibilities": [
-    "Initialize document contexts and load package knowledge files.",
-    "Define data structures, output configurations, and file path resolvers for documents.",
-    "Coordinate document generation using definitions and project context."
+    "Initializing document base contexts and loading knowledge files., Defining document structures, building blocks, and output configurations., Managing document generation based on definitions and project contexts., Representing text and binary rendered documents and resolving output file paths."
   ],
   "concepts": [
-    "Document context",
-    "Document generation",
-    "Document models",
-    "Document building",
-    "Document rendering",
-    "Document translation"
+    "Document Generation",
+    "Document Definition",
+    "Rendered Document",
+    "Document Context"
   ],
   "relationships": [
-    "Document generation coordinates document building, rendering, and translation processes."
+    "The document generator uses document definitions, project context, and output configurations to produce rendered documents.",
+    "Document context initialization loads package knowledge files for document processing."
   ],
   "design_decisions": [
-    "Modular organization of document generation, context initialization, models, rendering, translation, and building components."
+    "Object-oriented models for document definition, rendering, and output configuration.",
+    "Modular separation of builders, paths, renderers, and translation logic."
   ],
   "importance": "Core"
 }

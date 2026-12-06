@@ -1,23 +1,22 @@
 {
-  "summary": "Internal utilities for building file contexts, planning updates and merges, rendering docstrings, and validating update plans.",
+  "summary": "Internal implementation modules for building docstring contexts, constructing and validating update plans, creating merge plans, and rendering formatted docstrings.",
   "responsibilities": [
-    "Build file and declaration contexts for docstring updates.",
-    "Build and override docstring update plans with retry support.",
-    "Create merge plans for docstring updates.",
-    "Render docstring lines, tags, and strings.",
-    "Validate docstring update plans and signatures."
+    "Builds docstring file contexts and declaration contexts from analysis data.",
+    "Builds and validates docstring update plans with retry capabilities.",
+    "Creates merge plans from update plans.",
+    "Renders docstring lines and formatted strings with custom tags and wrapping."
   ],
   "concepts": [
-    "file context building",
-    "update plan creation",
-    "merge plan creation",
-    "line rendering",
-    "string rendering",
-    "validation"
+    "docstring file context",
+    "docstring update plan",
+    "merge plan",
+    "docstring line rendering",
+    "docstring string rendering",
+    "docstring validation"
   ],
   "relationships": [],
   "design_decisions": [
-    "Internal helper functions and modules are encapsulated to support docstring updates."
+    "Internal helper module implementing core logic for building contexts, generating plans, rendering lines and strings, and validating docstring updates."
   ],
   "importance": "Core"
 }

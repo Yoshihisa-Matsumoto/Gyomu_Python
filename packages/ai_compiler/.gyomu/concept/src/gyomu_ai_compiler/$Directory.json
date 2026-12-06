@@ -1,20 +1,20 @@
 {
-  "summary": "Serves as the core package for the gyomu_ai_compiler, organizing specialized processing pipelines and prompt template management for code analysis, documentation, translation, and compiler workflows.",
+  "summary": "Serves as the core package for the AI compiler system, housing processing pipelines for code analysis, documentation, and translation, alongside prompt template management.",
   "responsibilities": [
-    "Implements core processing pipelines for documentation, code analysis, translation, and LLM context management.",
-    "Manages and loads prompt templates used across compiler workflows."
+    "Implement compilation, generation, and rendering pipelines for code analysis and documentation tasks.",
+    "Manage and provide prompt templates and base prompts for compilation tasks."
   ],
   "concepts": [
-    "core processing pipelines",
-    "prompt templates",
-    "AI compiler workflows"
+    "AI compiler system",
+    "processing pipelines",
+    "prompt templates"
   ],
   "relationships": [
-    "The core package coordinates processing pipelines and prompt templates to drive AI compiler workflows."
+    "The pipelines directory and prompts directory serve as core components of the AI compiler system."
   ],
   "design_decisions": [
-    "Organizes modular pipelines for compiler tasks such as code analysis, documentation, and translation.",
-    "Encapsulates prompt loading utilities and templates for compiler workflows."
+    "Modular pipeline organization with dedicated sub-directories for specific tasks",
+    "Load prompt templates by name"
   ],
   "importance": "Core"
 }

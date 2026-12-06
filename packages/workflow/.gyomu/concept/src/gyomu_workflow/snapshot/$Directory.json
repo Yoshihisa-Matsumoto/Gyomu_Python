@@ -1,20 +1,25 @@
 {
-  "summary": "Manages the core snapshot workflow execution, including checkpoints, request validation, target resolution, package structure verification, and specialized pipeline actions.",
+  "summary": "Implements the snapshot workflow pipeline for the application, providing request validation, checkpoint management, project target resolution, and execution of various snapshot actions such as docstrings, packages, and LLM contexts.",
   "responsibilities": [
-    "Manage snapshot workflow execution, targets, checkpoints, and action configurations. Validate and repair Python package structures and snapshot requests. Execute specific workflow actions such as directory generation, docstring updates, LLM context generation, package processing, and README generation."
+    "Manages the execution of the snapshot workflow pipeline, including actions for directories, docstrings, LLM context, packages, and READMEs.",
+    "Handles checkpoint loading, updating, and input fingerprint validation for workflow steps.",
+    "Defines snapshot request parameters, options, filters, and target states.",
+    "Validates, translates, and normalizes snapshot requests and configuration options.",
+    "Resolves snapshot target files and project context within the workspace."
   ],
   "concepts": [
-    "Snapshot workflow",
-    "Checkpoints and state",
-    "Snapshot requests and options",
-    "Package structure validation and repair",
-    "Action execution and actions runner"
+    "Snapshot Workflow",
+    "Snapshot Request Models",
+    "Checkpoint Management",
+    "Snapshot Execution Actions",
+    "Project and Target Resolution"
   ],
   "relationships": [
-    "The workflow runner coordinates snapshot execution, action execution, and checkpoint management."
+    "Snapshot execution relies on checkpoint management for tracking completed workflow steps and input validation.",
+    "Snapshot execution utilizes project and target resolution to determine target files and state."
   ],
   "design_decisions": [
-    "Modular action runners handle specific tasks like directories, docstrings, LLM context, packages, and READMEs within the snapshot pipeline."
+    "Modularizes snapshot actions into distinct functional handlers (directory, docstring, LLM context, package, and README) coordinated by a main workflow runner."
   ],
   "importance": "Core"
 }

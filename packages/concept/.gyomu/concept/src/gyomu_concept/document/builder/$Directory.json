@@ -1,19 +1,21 @@
 {
-  "summary": "The document builder directory provides components and functions for asynchronously building document sections and bullet lists, supporting translation and enablement definitions.",
+  "summary": "Provides builder components and asynchronous generation functions for document structures such as sections and bullet lists within the gyomu_concept document domain.",
   "responsibilities": [
-    "Provides builder components for generating document sections and bullet lists asynchronously."
+    "Constructing document sections with translation and enablement support.",
+    "Asynchronously generating bullet lists and their items for documents."
   ],
   "concepts": [
-    "Document builder",
-    "Bullet list builder",
-    "Section builder"
+    "Bullet List Builder",
+    "Section Builder",
+    "Document Generation"
   ],
   "relationships": [
-    "SectionBuilder utilizes translation and enablement definitions for document sections.",
-    "build_sections coordinates building all enabled sections using section builders."
+    "The bullet list builder provides schema and generation functions for bullet list items.",
+    "The section builder provides section construction utilizing translation and enablement definitions."
   ],
   "design_decisions": [
-    "Asynchronous building functions are provided for generating document components like bullet lists and sections."
+    "Asynchronous section and bullet list building functions.",
+    "Object-oriented builders for document components like sections and bullet lists."
   ],
   "importance": "Core"
 }

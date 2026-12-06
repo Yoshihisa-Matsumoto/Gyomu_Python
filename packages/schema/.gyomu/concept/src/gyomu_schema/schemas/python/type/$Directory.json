@@ -1,19 +1,18 @@
 {
-  "summary": "Defines schema models and union types for representing Python AST expressions, statements, and type structures to support AST and type analysis.",
+  "summary": "Defines schema models and data structures for Python AST analysis, covering expressions, statements, types, and type structures.",
   "responsibilities": [
-    "Defines schema models and structures for representing Python expressions, statements, and type analyses.",
-    "Provides union types and kinds for categorizing various Python AST elements and type expressions."
+    "Define schema models and representations for analyzing Python expressions, statements, types, and structures for AST analysis."
   ],
   "concepts": [
-    "Python expression analysis",
-    "Python statement analysis",
-    "Python type analysis"
+    "Python AST analysis",
+    "Expression analysis",
+    "Statement analysis",
+    "Type analysis",
+    "Structure analysis"
   ],
-  "relationships": [
-    "The expression analysis and statement analysis models together form the schema for Python AST analysis."
-  ],
+  "relationships": [],
   "design_decisions": [
-    "Defines schema definitions and union type models for AST components, statements, and types."
+    "Data models defined using classes and type aliases for python constructs"
   ],
   "importance": "Core"
 }

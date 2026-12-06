@@ -1,18 +1,22 @@
 {
-  "summary": "Provides internal functionality for building, loading, processing, saving, and managing directory concepts and file summary records.",
+  "summary": "Internal implementation modules for building, processing, loading, saving, and managing directory concepts and file summary records within a project.",
   "responsibilities": [
-    "Build directory concepts from paths",
-    "Build file summary records",
-    "Load directory concepts",
-    "Get directory concept paths",
-    "Process directory concepts",
-    "Save directory concepts"
+    "Builds directory concepts asynchronously from paths and input data",
+    "Manages file summary records for project file contexts",
+    "Loads, saves, and processes directory concepts within project storage"
   ],
   "concepts": [
-    "Directory Concept",
-    "File Summary Record"
+    "directory concept",
+    "file summary record",
+    "project storage"
   ],
-  "relationships": [],
-  "design_decisions": [],
+  "relationships": [
+    "Directory concept building relies on path resolution and file summary records to process and manage directory concepts.",
+    "Loaded and built directory concepts are persisted to project storage through save operations."
+  ],
+  "design_decisions": [
+    "Asynchronous directory concept building",
+    "Error handling during directory concept processing"
+  ],
   "importance": "Core"
 }

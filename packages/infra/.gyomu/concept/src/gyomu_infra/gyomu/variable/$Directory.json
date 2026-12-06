@@ -1,20 +1,19 @@
 {
-  "summary": "The variable directory provides mechanisms for translating and resolving date and parameter placeholders, defining supported variable types and date parameter keywords.",
+  "summary": "Provides variable translation functionality, including resolving date and parameter placeholders, defining supported variable types, and managing variable date parameter keywords.",
   "responsibilities": [
-    "Defines supported variable types and date parameter keywords.",
-    "Resolves and translates date and parameter placeholders."
+    "Translating and resolving variable date parameters and placeholders.",
+    "Defining supported variable types and date parameter keywords."
   ],
   "concepts": [
-    "Variable Translator",
+    "Variable Translation",
     "Variable Date Parameter",
     "Variable Type"
   ],
   "relationships": [
-    "VariableTranslatorImpl resolves date and parameter placeholders using VariableType, VariableDateParameter, and VARIABLE_DATE_PARAMETERS."
+    "VariableTranslatorImpl uses VariableType and VariableDateParameter keywords to resolve placeholders."
   ],
   "design_decisions": [
-    "Uses an enumeration and type alias to define supported variable types and date parameter keywords.",
-    "Provides an implementation class for resolving date and parameter placeholders."
+    "Implements a variable translator for resolving date and parameter placeholders using defined variable types and date parameter keywords."
   ],
   "importance": "Core"
 }

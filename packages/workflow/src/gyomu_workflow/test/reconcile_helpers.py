@@ -12,6 +12,15 @@ def reconcile_helper_inventories(
     workspace_project_context: WorkspaceProject,
     # additional_filename: str | None = None,
 ) -> None:
+    """Reconciles helper inventories for the given workspace and project.
+
+    Args:
+        workspace_context (WorkspaceContext): Workspace context
+        workspace_project_context (WorkspaceProject): Workspace project context
+
+    Returns:
+        None: None
+    """
 
     reconcile_result, project_context = reconcile_package(
         workspace_context=workspace_context,
@@ -24,6 +33,15 @@ def reconcile_helper_inventories(
 
 
 def get_update_reconcile_result(update: HelperUpdate) -> str:
+    """Generates a formatted string detailing differences in helper updates.
+
+    Args:
+        update (HelperUpdate): Helper update details
+
+    Returns:
+        str: Formatted string detailing differences between expected and existing
+            updates
+    """
     output = ""
     for existing_param in update.existing.parameters:
         target_expected = next(
@@ -84,6 +102,15 @@ def get_update_reconcile_result(update: HelperUpdate) -> str:
 def dump_reconcile_result(
     reconcile_result: HelperReconcileResult, project_context: ProjectContext
 ) -> None:
+    """Dumps the helper reconciliation results and prints summary statements.
+
+    Args:
+        reconcile_result (HelperReconcileResult): Helper reconciliation result
+        project_context (ProjectContext): Project context
+
+    Returns:
+        None: None
+    """
     create_statement = (
         (
             "CREATE\n"

@@ -1,20 +1,17 @@
 {
-  "summary": "Defines Python code structure analysis schemas and data models covering classes, functions, modules, symbols, parameters, dependencies, and documentation strings.",
+  "summary": "Defines schema models and data structures for Python AST analysis, covering expressions, statements, types, and type structures.",
   "responsibilities": [
-    "Defines schema definitions and analysis models for Python code structures, symbols, modules, files, and project configuration.",
-    "Provides data models for representing Python classes, functions, methods, parameters, decorators, variables, type aliases, and docstring sections."
+    "Define schema models and representations for analyzing Python expressions, statements, types, and structures for AST analysis."
   ],
   "concepts": [
-    "Python schema models",
-    "Python AST analysis",
-    "symbol analysis",
-    "code structure analysis"
+    "Python schemas",
+    "AST analysis",
+    "data structures",
+    "type aliases"
   ],
-  "relationships": [
-    "Python schema models and union types represent code structures including classes, functions, methods, callables, variables, imports, dependencies, and docstrings."
-  ],
+  "relationships": [],
   "design_decisions": [
-    "Defines schema models and union types for Python code elements, classes, functions, modules, and source structure analyses."
+    "Data models defined using classes and type aliases for python constructs"
   ],
   "importance": "Core"
 }

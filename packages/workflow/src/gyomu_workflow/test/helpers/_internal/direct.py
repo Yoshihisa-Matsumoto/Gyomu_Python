@@ -29,9 +29,28 @@ from gyomu_workflow.test.helpers._internal.type_parameter_config import (
 
 
 class PrimitiveValueCodec:
+    """Codec for parsing primitive value parameters.
+
+    Codec for parsing primitive value parameters from raw input strings.
+    """
+
     def parse(
         self, raw_input: str, context: DefaultPrimitiveLiteralTypeParameterContext
     ) -> Result[LiteralParameter, ValidationError]:
+        """Parses a raw input string into a literal parameter.
+
+        Parses raw input strings into typed literal parameters based on the parameter
+        context.
+
+        Args:
+            raw_input (str): The raw input string to parse.
+            context (DefaultPrimitiveLiteralTypeParameterContext): The primitive literal
+                type parameter context.
+
+        Returns:
+            Result[LiteralParameter, ValidationError]: A Result containing the parsed
+                LiteralParameter or a ValidationError.
+        """
         parameter_type = context.parameter_type_name()
         try:
             match parameter_type:
@@ -71,6 +90,19 @@ def _build_direct_interaction_request(
     ],
     GyomuError,
 ]:
+    """Builds a direct interaction request for a parameter.
+
+    Builds a direct interaction request for a primitive literal type parameter.
+
+    Args:
+        parameter_context (DefaultPrimitiveLiteralTypeParameterContext): The parameter
+            context for the primitive literal type.
+
+    Returns:
+        Result[InteractionRequest[str, Path,
+            DefaultPrimitiveLiteralTypeParameterContext, Parameter], GyomuError]: A
+            Result containing the interaction request or a GyomuError.
+    """
     return Success(
         InteractionDirectRequest[
             str, DefaultPrimitiveLiteralTypeParameterContext, Parameter
@@ -92,6 +124,20 @@ def define_direct_parameter(
     parameter_context: DefaultPrimitiveLiteralTypeParameterContext,
     interaction: InteractionExecutor[str, Path],
 ) -> Result[ResolvedParameterDefault, GyomuError]:
+    """Defines a direct parameter through user interaction.
+
+    Interacts with the user to define a direct primitive parameter and saves it in the
+    workspace.
+
+    Args:
+        parameter_context (DefaultPrimitiveLiteralTypeParameterContext): The primitive
+            literal type parameter context.
+        interaction (InteractionExecutor[str, Path]): The interaction executor.
+
+    Returns:
+        Result[ResolvedParameterDefault, GyomuError]: A Result containing the resolved
+            parameter default or a GyomuError.
+    """
     request_result = _build_direct_interaction_request(
         parameter_context=parameter_context
     )

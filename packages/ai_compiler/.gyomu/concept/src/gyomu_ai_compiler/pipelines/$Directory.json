@@ -1,22 +1,24 @@
 {
-  "summary": "Organizes the core processing pipelines of the AI compiler, housing specialized workflows for directory concepts, docstring updates, document routing, LLM context management, package analysis, README generation, and content translation.",
+  "summary": "Houses the collection of processing pipelines for the application, organizing modular execution logic, context management, prompt rendering, and data schemas for tasks such as directory analysis, docstring updates, documentation, LLM context generation, package concepts, README generation, and translation.",
   "responsibilities": [
-    "Implements and organizes processing pipelines for the AI compiler, handling tasks such as directory concept generation, docstring updates, document routing, LLM context management, package concept analysis, README generation, and content translation."
+    "Implement various generation, rendering, and compilation pipelines for code analysis, documentation, and translation tasks.",
+    "Coordinate execution logic, context data structures, prompt providers, and rendering modules for distinct pipeline routes."
   ],
   "concepts": [
     "pipelines",
-    "documentation generation",
+    "directory concepts",
     "docstring updates",
-    "package analysis",
-    "content translation",
-    "LLM context management"
+    "document compilation",
+    "LLM context",
+    "package concepts",
+    "README generation",
+    "translation"
   ],
   "relationships": [
-    "The pipelines directory organizes distinct processing workflows for documentation, docstrings, package analysis, translation, LLM context, and document routing."
+    "The pipelines directory contains specialized sub-pipelines for directory concepts, docstring updates, document compilation, LLM context management, package concepts, README generation, and document translation."
   ],
   "design_decisions": [
-    "Organizes modular pipelines for various compiler tasks including documentation, code analysis, translation, and context building.",
-    "Encapsulates pipeline execution logic, prompts, and rendering capabilities within dedicated sub-packages."
+    "Modular pipeline organization with dedicated sub-directories for specific tasks, separation of routing identifiers, context management, execution logic, and rendering capabilities across pipelines."
   ],
   "importance": "Core"
 }

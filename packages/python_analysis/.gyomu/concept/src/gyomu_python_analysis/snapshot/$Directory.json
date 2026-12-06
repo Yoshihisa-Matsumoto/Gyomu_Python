@@ -1,24 +1,24 @@
 {
-  "summary": "Manages project snapshots, including creation, file enumeration, difference computation, change analysis, validation, and workspace management.",
+  "summary": "Manages project snapshots, change analysis, diff computation, and workspace persistence to track modifications across target files over time.",
   "responsibilities": [
-    "Create project snapshots by enumerating target files and generating file metadata.",
-    "Compute and analyze differences between project snapshots.",
-    "Validate and commit project snapshot changes.",
-    "Manage filesystem workspaces and identification for project snapshots."
+    "Creating project and file snapshots from target files",
+    "Computing differences and analyzing project changes between snapshots",
+    "Validating and committing project snapshot changes",
+    "Managing filesystem workspaces and identifiers for project snapshots"
   ],
   "concepts": [
-    "Project Snapshot",
-    "Snapshot Analysis",
-    "Project Workspace"
+    "project snapshot",
+    "change analysis",
+    "snapshot workspace",
+    "file snapshot"
   ],
   "relationships": [
-    "Project change analysis compares previous and current snapshots.",
-    "Project snapshot creation enumerates target files and generates file snapshots containing hashes and modification timestamps.",
-    "Snapshot diffing computes differences between previous and current project snapshots."
+    "Project snapshots are compared to compute differences and analyze project changes.",
+    "Project snapshots are created by enumerating target files and generating file snapshots."
   ],
   "design_decisions": [
-    "Modular organization of snapshot creation, diffing, analysis, and commitment into separate modules.",
-    "Dataclasses or structured models representing project change analysis results."
+    "Snapshots are structured using explicit models and versioning constants.",
+    "Workspaces manage filesystem persistence for project snapshots."
   ],
   "importance": "Core"
 }

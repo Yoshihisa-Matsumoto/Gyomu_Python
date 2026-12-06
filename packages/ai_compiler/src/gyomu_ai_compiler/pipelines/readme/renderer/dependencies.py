@@ -52,7 +52,7 @@ def build_dependencies_messages(
             and configuration.
 
     Returns:
-        Result[ConversationSchema, GyomuIOError]: A Result containing the assembled
+        Result[ConversationSchema, GyomuIoError]: A Result containing the assembled
             conversation schema or a GyomuIOError on failure.
     """
     prompt_result = load_prompt(name="readme/dependencies-assemble.md")

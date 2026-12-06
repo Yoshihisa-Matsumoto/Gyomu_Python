@@ -31,7 +31,7 @@ async def generate_directory_concept(
             for generating the directory concept.
 
     Returns:
-        Result[DirectoryConcept, GyomuIOError | AiError]: A Result containing the
+        Result[DirectoryConcept, GyomuIoError | AiError]: A Result containing the
             generated DirectoryConcept on success, or a GyomuIOError or AiError on
             failure.
     """

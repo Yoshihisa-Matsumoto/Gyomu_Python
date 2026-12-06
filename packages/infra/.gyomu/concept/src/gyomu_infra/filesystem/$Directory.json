@@ -1,21 +1,21 @@
 {
-  "summary": "Provides filesystem infrastructure utilities including file I/O operations for text and JSON, file enumeration and search functionality, and file operation helpers for access checking and exclusive access handling.",
+  "summary": "Provides infrastructure utilities for filesystem interactions, including file I/O operations, text and structured data reading/writing, file search, and file manipulation helpers.",
   "responsibilities": [
-    "Read and write text and JSON files with directory management and file deletion capabilities",
-    "Enumerate files and provide file search functionality based on filter conditions",
-    "Provide file operation helpers such as access checking and waiting for exclusive access"
+    "Providing utilities for reading, writing, copying, moving, deleting, and inspecting files and directories.",
+    "Supporting file search and filtering functionality based on specified conditions.",
+    "Offering file operation helpers such as access checking and exclusive access handling."
   ],
   "concepts": [
-    "File I/O",
     "File Operations",
+    "File I/O",
     "File Search"
   ],
   "relationships": [
-    "FileSearch uses filter conditions to provide search functionality",
-    "FileOperation provides access checking and waiting for exclusive access helpers"
+    "File operations utilize file system utilities for checking access and managing file states.",
+    "File search relies on file enumeration and filtering capabilities within the filesystem module."
   ],
   "design_decisions": [
-    "Normalizes line endings to LF when reading Python source files"
+    "File system interaction utilities are grouped into a dedicated filesystem package providing helper functions and classes for file and directory management."
   ],
-  "importance": "Core"
+  "importance": "Supporting"
 }

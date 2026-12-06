@@ -1,19 +1,24 @@
 {
-  "summary": "Implements the package concept pipeline, providing core input context definitions, execution logic, and rendering capabilities for analyzing packages, dependencies, and public API symbols.",
+  "summary": "Implements the package concept pipeline by organizing context data structures, execution logic, and rendering capabilities into a cohesive architectural unit.",
   "responsibilities": [
-    "Defines input context data structures, execution logic, and rendering capabilities for processing package concepts, dependencies, and public API symbols within the package concept pipeline."
+    "Define input context data structures and classes for handling package concepts, dependencies, public API symbols, modules, and top directories",
+    "Execute the generation of package concepts based on package analysis context",
+    "Provide rendering and input building capabilities for the package concept pipeline"
   ],
   "concepts": [
-    "package concept pipeline",
-    "input context",
-    "package analysis rendering",
-    "package concept execution"
+    "Package Concept Pipeline",
+    "Input Context",
+    "Execution Logic",
+    "Rendering Capabilities"
   ],
   "relationships": [
-    "The package concept pipeline utilizes context data structures, execution logic, and rendering capabilities to process package concepts."
+    "Package Concept Input utilizes Package Dependency Input, Public API Symbol, Public Symbols Module, and Top Directory to model the input context for package concepts.",
+    "Package concept generation relies on package analysis context to generate concepts.",
+    "Package Concept Renderer coordinates input building and package analysis rendering."
   ],
   "design_decisions": [
-    "Organized into subcomponents handling input context data structures, execution logic, and rendering capabilities for the package concept pipeline."
+    "Organizes pipeline components into dedicated sub-directories for context, execution, and rendering",
+    "Function-based rendering and input building organization"
   ],
   "importance": "Core"
 }

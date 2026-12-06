@@ -1,18 +1,22 @@
 {
-  "summary": "Provides functionality for executing system processes and managing their results and associated errors.",
+  "summary": "Provides infrastructure for executing subprocess commands, handling process results, managing background process handles, and managing subprocess errors.",
   "responsibilities": [
-    "Execute external processes or commands and manage their results and errors."
+    "Execute commands synchronously and in the background.",
+    "Represent execution results, running process handles, and subprocess errors."
   ],
   "concepts": [
-    "Process execution",
-    "Subprocess error",
-    "Process result"
+    "Process Execution",
+    "Subprocess Error",
+    "Process Result",
+    "Process Handle"
   ],
   "relationships": [
-    "Process execution produces a process result and raises a subprocess error when failures occur."
+    "Process execution functions return process result and process handle models.",
+    "Process execution raises subprocess error when execution fails."
   ],
   "design_decisions": [
-    "Modularizes process handling into distinct components for execution, result representation, and error handling."
+    "Encapsulates subprocess execution into synchronous execution and background execution helpers.",
+    "Defines dedicated process error handling and result models."
   ],
-  "importance": "Supporting"
+  "importance": "Core"
 }

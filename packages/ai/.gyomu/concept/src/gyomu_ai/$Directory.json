@@ -1,26 +1,25 @@
 {
-  "summary": "The core gyomu_ai package organizes application logic into modules handling error definitions, execution contexts, model identification, provider integrations, and AI tool execution.",
+  "summary": "Serves as the root package for gyomu_ai, organizing core functionalities including model routing, execution management, provider integrations, tool execution, and error handling.",
   "responsibilities": [
-    "Define application-specific error types and exception handling.",
-    "Manage execution contexts, parameters, and results for AI model interactions.",
+    "Define custom error classes for routing and route table operations.",
+    "Manage execution contexts, runtime policies, and result structures for AI model interactions.",
     "Provide foundational definitions and identifiers for AI models and buckets.",
-    "Implement provider integrations, prompt building, and error mapping for AI models.",
-    "Define core domain logic, configurations, and results for AI tool execution."
+    "Implement provider integrations, routing, and agent creation for AI models.",
+    "Define domain logic, configurations, and results for AI tool execution."
   ],
   "concepts": [
-    "AI model execution",
-    "error handling",
+    "model routing",
     "execution environment",
-    "model reference",
-    "provider integration",
+    "AI models",
+    "provider integrations",
     "tool execution"
   ],
   "relationships": [
-    "The execution package manages runtime parameters and contexts for AI model operations, while the provider package implements model integration and registry management.",
-    "The tool package defines execution logic and results for AI tools utilized across the application."
+    "Error handling and exception definitions support model routing and execution operations.",
+    "Execution environments and provider integrations manage AI model invocation and result handling."
   ],
   "design_decisions": [
-    "Defines custom application errors, execution contexts, model identifiers, provider integrations, and tool execution logic for AI operations."
+    "Organizes the package into core domain modules covering error definitions, execution context, model references, provider integrations, and tool execution."
   ],
   "importance": "Core"
 }

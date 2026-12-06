@@ -1,18 +1,22 @@
 {
-  "summary": "Provides AST-based code analysis capabilities, including functions to analyze Python statements and expressions as well as utilities for building symbol indexes.",
+  "summary": "Performs AST-based analysis of Python code, including analyzing statements, expressions, tuples, sets, arrays, and dictionaries, as well as building structural indices for symbols and imports.",
   "responsibilities": [
-    "Provides functions to analyze statements, expressions, tuples, slices, sets, arrays, and dictionaries using Abstract Syntax Trees.",
-    "Builds class and function indexes and AST indexes from source code symbols."
+    "Analyze AST statements and expressions",
+    "Build lookup indices for classes, functions, and imports from AST trees"
   ],
   "concepts": [
-    "AST statement analysis",
-    "AST symbol indexing"
+    "AST analysis",
+    "statement analysis",
+    "expression analysis",
+    "symbol indexing",
+    "import indexing"
   ],
   "relationships": [
-    "Statement analysis and symbol indexing are components of AST-based code analysis."
+    "AST analysis provides modules for analyzing statements, expressions, and symbols."
   ],
   "design_decisions": [
-    "Organizes analysis routines into specialized modules for statements, expressions, and symbols."
+    "Function-based AST processing for statements and expressions",
+    "Key-based indexing for classes, functions, and imports"
   ],
   "importance": "Core"
 }

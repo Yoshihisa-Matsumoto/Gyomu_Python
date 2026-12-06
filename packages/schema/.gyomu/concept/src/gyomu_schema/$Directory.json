@@ -1,19 +1,17 @@
 {
-  "summary": "Serves as the root package for gyomu schema definitions, providing core conversion and validation utilities along with market holiday data structures.",
+  "summary": "Provides top-level schema conversion and validation utilities along with domain representations like market holidays for the package.",
   "responsibilities": [
-    "Provide functions to convert and validate input values and JSON strings against Pydantic models.",
-    "Define market holiday data structures."
+    "Converts and validates input values and JSON strings against Pydantic models, and represents market holidays."
   ],
   "concepts": [
     "Pydantic model conversion",
-    "market holiday schema",
-    "schema package root"
+    "market holiday representation"
   ],
   "relationships": [
-    "convert functions validate and convert input values and JSON strings against Pydantic models."
+    "convert and convert_json functions utilize Pydantic models for validation and conversion."
   ],
   "design_decisions": [
-    "Exports functions for converting and validating input values and JSON strings against Pydantic models."
+    "Provides top-level conversion functions for validating and converting values and JSON strings against Pydantic models."
   ],
   "importance": "Core"
 }

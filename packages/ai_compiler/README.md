@@ -4,17 +4,17 @@ US English | [JP 日本語](README.ja.md)
 
 ## Overview
 
-This package provides an AI processing compilation and execution infrastructure designed for the Gyomu project. Its mission is to transform AI processing definitions and contexts into structured components such as routes, prompts, execution strategies, and validation rules, executing them consistently through gyomu-ai. 
+The package provides an AI processing compilation and execution infrastructure for the Gyomu project. Its primary purpose is to transform AI processing definitions and contexts from upper-level packages into essential components such as routes, prompts, execution strategies, and validations, executing them consistently through gyomu-ai.
 
-Serving as a specialized AI orchestration and compilation toolkit, the package automates documentation, docstring updates, package analysis, and document translation. It establishes a modular pipeline architecture that encompasses context modeling, prompt rendering, execution engines, and deterministic schema definitions tailored for code intelligence operations.
+To achieve this, the software supplies specialized AI-driven compilation pipelines and rendering engines dedicated to software documentation tasks. It leverages structured schemas, context models, and execution workflows to handle automated documentation updates, context generation, document translation, and conceptual analysis.
 
 ## Architecture
 
-The `gyomu-ai-compiler` package is organized around a modular pipeline architecture that divides responsibilities into distinct functional components for AI-driven orchestration, documentation generation, and translation operations. 
+The `gyomu-ai-compiler` package is organized into specialized AI-driven compilation pipelines and rendering engines that divide responsibilities across distinct functional domains. Data modeling and schema definitions establish the foundational structures for deterministic code analysis, including declaration and file contexts used alongside update plans for docstrings, reasoning, risks, and replacement actions.
 
-Core capabilities are structured into specialized pipelines. The docstring update pipeline collaborates with dedicated schema components to define deterministic update plans, actions, and values, while context modules model file states and code declarations. Concurrently, rendering components construct LLM conversation messages, prompts, and user data structures to generate documentation sections such as architectural overviews, design principles, and README contents. 
+Rendering engines manage prompt management, centralized template loading, and the construction of conversation messages and user data structures. These renderers map specific section identifiers across distinct pipelines, handling architecture, design principles, editing rules, and documentation sections for both LLM context generation and README building.
 
-Execution responsibilities are handled by specialized engines, such as the translation execution component, which manages document content translation alongside retry mechanisms, temporary state tracking, and validation formatting. Together, these collaborating components separate context modeling, prompt rendering, execution, and schema definition to support automated code intelligence and documentation workflows.
+Execution workflows handle active transformations, such as document translation. The translation executor coordinates content updates by integrating prompt building, temporary state handling, validation error formatting, and retry mechanisms with attempt limits to ensure reliable output generation across the package pipelines.
 
 ## Installation
 
@@ -26,21 +26,21 @@ uv add gyomu-ai-compiler
 
 ## Dependencies
 
-This package relies on several runtime dependencies to function. It uses the `returns` package for explicit success and failure expression using Success, Failure, and Result. Additionally, it integrates `gyomu-schema` for schemas and common types, `gyomu-infra` for general infrastructure processing such as I/O, and `gyomu-ai` for LLM processing.
+This package relies on several runtime dependencies to function. The `returns` package is used for explicit success and failure representation via Success, Failure, and Result. Additionally, `gyomu-schema` serves as a repository for schemas and common types, `gyomu-infra` handles general foundational processing such as I/O, and `gyomu-ai` is utilized for LLM processing.
 
 ## Development
 
-Contributors must ensure that all AI processing relies strictly on the execution mechanisms of `gyomu-ai` rather than accessing AI models or providers directly. This separation of concerns requires that AI tasks be identified exclusively through explicit Routes, effectively decoupling the underlying model configuration from the actual content of the AI processing. Furthermore, every interaction with the AI must be assembled as an explicit Prompt that clearly structures the necessary execution context. To guarantee reliability, all AI outputs must pass through defined Schemas and Validators before use, and any execution failures must be handled as structured Errors that retain diagnostic details such as the failure cause and the specific execution phase, while execution retries are strictly governed by defined Retry strategies.
+Contributors must strictly enforce the separation of concerns by delegating all direct AI model and provider interactions to `gyomu-ai`, ensuring that no provider-specific logic leaks into the compiler. AI tasks must be decoupled from their underlying model configurations by utilizing Routes for identification, while all necessary inputs, context transformations, and prompt assembly operations are performed exclusively on the compiler side. 
 
-All transformations, translations, and assembly required for AI processing must occur entirely within the Compiler side, prohibiting the introduction of provider-specific logic into the execution flow. Pipelines must be purposefully engineered as reusable components that accept context and definitions from upper packages and translate them into standardized operational elements like Routes, Prompts, execution strategies, and validation layers. Contributors are expected to maintain these architectural boundaries rigidly, ensuring that the codebase preserves a deterministic, decoupled design where execution strategy, validation, and provider access remain cleanly isolated.
+All interactions with the execution layer mandate the use of explicit Prompts, structured Schemas, and predefined Validators to verify AI outputs before consumption. Contributors are required to handle execution failures through structured Errors that retain diagnostic context such as the failure cause and execution phase, while relying strictly on built-in Retry strategies for execution recovery rather than implementing custom retry mechanisms.
 
 ## Public API
 
-- Docstring Management Schemas - Defines structured schemas, replacement actions, and execution plans for deterministic AI-driven docstring generation and code updates.
-- LLM Context Rendering - Constructs conversation messages, prompts, and context structures for generating architectural overviews, constraints, and design sections.
-- README Generation Pipelines - Builds prompts, data structures, and message flows for creating comprehensive README documentation sections.
-- Translation Execution Engine - Executes document translation tasks incorporating retry mechanisms, temporary state tracking, and validation formatting.
-- Code Declaration Contexts - Models declaration contexts, file states, and retry options to support code analysis and docstring pipelines.
+- Docstring Update Generation - Define schemas, plans, and actions for generating and applying deterministic AI-driven docstring updates.
+- LLM Context and Documentation Rendering - Build conversation messages, user data structures, and prompt mappings for generating LLM context and documentation sections.
+- Declaration and File Context Modeling - Model file contexts, declaration details, and metadata required for parsing and updating code documentation.
+- Translation Pipeline Execution - Execute document translation workflows with retry mechanisms, state tracking, and validation error formatting.
+- Prompt Management - Provide centralized prompt template loading and section-specific prompt mapping capabilities.
 
 ## License
 

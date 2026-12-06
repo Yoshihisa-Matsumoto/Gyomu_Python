@@ -47,7 +47,7 @@ async def build_docstring_update_plan_with_retry(
     current_context = context
     original_plan: DocstringUpdatePlan | None = None
 
-    for attempt in range(5):
+    for attempt in range(7):
         plan_result = await generate_docstring_update_plan(
             current_context,
         )

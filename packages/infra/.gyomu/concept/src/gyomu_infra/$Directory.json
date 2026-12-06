@@ -1,29 +1,32 @@
 {
-  "summary": "Provides comprehensive infrastructure components and core domain logic, encompassing database management, file system operations, configuration, logging, process execution, and specialized data processing utilities.",
+  "summary": "Provides foundational infrastructure capabilities for the package, including database access, CSV and stream processing, filesystem and archive management, configuration, logging, hashing, process execution, and core business domain services.",
   "responsibilities": [
-    "Provide infrastructure utilities for file I/O, archives, hashing, streams, CSV parsing, and process execution",
-    "Manage database connections, persistence, and ORM mapping",
-    "Handle configuration loading and logging infrastructure",
-    "Implement core domain logic including business calendars and parameter access"
+    "Provide database connectivity, ORM mapping, and repository persistence.",
+    "Handle CSV parsing, validation via Pydantic models, and serialization.",
+    "Manage filesystem operations, file search, and I/O helpers.",
+    "Offer configuration loading, archive extraction, hashing, and logging utilities.",
+    "Execute subprocess commands and process streams.",
+    "Provide business calendar calculations, parameter access, and variable translation."
   ],
   "concepts": [
-    "ZIP archives",
-    "Configuration management",
-    "CSV parsing and serialization",
-    "Database infrastructure",
-    "Filesystem utilities",
-    "Core domain logic",
-    "Hashing utilities",
-    "Logging infrastructure",
-    "Process execution",
-    "Stream processing"
+    "archive management",
+    "configuration management",
+    "csv processing",
+    "database infrastructure",
+    "filesystem utilities",
+    "business domain services",
+    "hashing utilities",
+    "logging infrastructure",
+    "process execution",
+    "stream processing"
   ],
   "relationships": [
-    "The gyomu package encapsulates core domain logic and services supporting the infrastructure package."
+    "Database repositories rely on connection and transaction management utilities for data persistence operations.",
+    "CSV reading and writing depend on configuration options."
   ],
   "design_decisions": [
-    "Organizes infrastructure and domain logic into modular subcomponents across specialized domains",
-    "Leverages external frameworks such as SQLAlchemy and Pydantic for data handling and persistence"
+    "Modular organization of core infrastructure capabilities into dedicated sub-packages",
+    "Integration with standard libraries and external frameworks like SQLAlchemy and Pydantic"
   ],
   "importance": "Core"
 }

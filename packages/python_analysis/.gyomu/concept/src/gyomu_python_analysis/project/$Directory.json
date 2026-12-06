@@ -1,24 +1,26 @@
 {
-  "summary": "Manages project and workspace contexts, including configuration parsing, project metadata representation, and workspace root handling.",
+  "summary": "Manages project configuration, package roots, workspace contexts, and test file enumeration for analyzing Python projects.",
   "responsibilities": [
-    "Parse and represent configuration settings and metadata from project configuration files.",
-    "Encapsulate project context including roots, configuration, and loaders.",
-    "Manage workspace context containing workspace configurations and constituent projects.",
-    "Define and represent workspace roots and workspace-specific project structures."
+    "Manage project configuration settings and metadata parsed from pyproject files.",
+    "Represent package roots and project directories within a workspace.",
+    "Enumerate Python test files within a project.",
+    "Encapsulate workspace structure and context for multi-project or standalone setups."
   ],
   "concepts": [
-    "PyProjectConfig",
-    "ProjectContext",
-    "WorkspaceProject",
-    "WorkspaceContext",
-    "WorkspaceRoot"
+    "Project Context",
+    "Configuration Settings",
+    "Package Root",
+    "Workspace Project",
+    "Workspace Root",
+    "Test Files Enumeration"
   ],
   "relationships": [
-    "ProjectContext encapsulates project configuration and roots parsed from configuration files.",
-    "WorkspaceContext encapsulates workspace configuration and its associated projects."
+    "WorkspaceContext encapsulates WorkspaceRoot and WorkspaceProject, linking projects to their workspace configuration.",
+    "ProjectContext encapsulates PackageRoot and PyProjectConfig to represent project-level settings and structure."
   ],
   "design_decisions": [
-    "Encapsulates project context, configuration settings, and workspace-level project collections using object-oriented abstractions."
+    "Encapsulates project context and workspace information in dedicated classes.",
+    "Provides utilities for parsing project configuration and enumerating test files."
   ],
   "importance": "Core"
 }

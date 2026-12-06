@@ -24,7 +24,7 @@ def _render(
             prompt.
 
     Returns:
-        Result[ConversationSchema, GyomuIOError]: A Result containing the rendered
+        Result[ConversationSchema, GyomuIoError]: A Result containing the rendered
             ConversationSchema or a GyomuIOError.
     """
     return README_SECTION_PROMPT_MAP[section_id](context)

@@ -1,36 +1,41 @@
 {
-  "summary": "Gyomu Concept is a python package responsible for generating structured project documentation—such as README files and LLM contexts—through modular document definitions, section builders, and underlying package and directory concept analyses.",
+  "summary": "Gyomu Concept is a core project documentation and concept management package that analyzes package metadata and directory structures to automatically generate structured README files and LLM context documentation. It provides robust document building workflows, section builders, and data models to render multi-language project documentation.",
   "responsibilities": [
-    "Orchestrate the generation and translation of structured project documentation like READMEs and LLM contexts.",
-    "Define and configure document sections, output renderers, and file path resolvers.",
-    "Process, analyze, and manage hierarchical package and directory concepts."
+    "Manage document generation workflows, context initialization, and markdown rendering.",
+    "Build and maintain directory and package concept records within project storage.",
+    "Construct structured README and LLM context documentation sections.",
+    "Analyze package metadata and dependencies to support documentation generation."
   ],
   "capabilities": [
     {
-      "name": "Document Generation and Rendering",
-      "description": "Manages structured document generation, rendering, translation, and context initialization for creating project documentation."
-    },
-    {
-      "name": "LLM Context Composition",
-      "description": "Composes specialized sections—such as architecture, design principles, and guidelines—for constructing LLM contexts."
+      "name": "Document Generation Engine",
+      "description": "Orchestrates document generation workflows, structures, definitions, and rendering engines for text and binary outputs."
     },
     {
       "name": "Directory Concept Management",
-      "description": "Builds, loads, processes, and persists hierarchical directory concepts and file summary records."
+      "description": "Builds and manages directory concepts, file summary records, and project file contexts."
     },
     {
-      "name": "Package Concept Operations",
-      "description": "Handles package-level concepts, dependency collection, path resolution, and persistence operations."
+      "name": "Package Analysis and Concepts",
+      "description": "Collects project dependencies, analyzes package information, and processes package concepts."
+    },
+    {
+      "name": "README Builder",
+      "description": "Constructs modular README documentation sections including architecture, dependencies, installation, and public APIs."
+    },
+    {
+      "name": "LLM Context Builder",
+      "description": "Generates specialized LLM context documentation covering design principles, constraints, editing rules, and architecture."
     }
   ],
   "design_decisions": [
-    "Modular section-based building architecture separates content definition from rendering and formatting.",
-    "Asynchronous document and section building supports efficient generation workflows.",
-    "Explicit context initialization loads necessary package knowledge files prior to building documents."
+    "Modular section-based document construction allowing customizable builders for different documentation types like READMEs and LLM contexts.",
+    "Separation of core concept data models (packages and directories) from rendering and generation pipelines.",
+    "Asynchronous building and processing of project directory and package concepts for performance."
   ],
   "usage_guidance": [
-    "Use the document generation modules to initialize contexts and build rendered documents based on defined templates and translations.",
-    "Leverage section builders and LLM context tools to assemble structured prompts or context files for AI tooling.",
-    "Utilize package and directory concept utilities to analyze, load, and save architectural metadata."
+    "Use the document generation workflows to initialize project contexts and build structured markdown files.",
+    "Leverage directory and package concept builders to analyze project layouts and dependencies.",
+    "Extend documentation output by composing custom section builders for READMEs or LLM contexts."
   ]
 }

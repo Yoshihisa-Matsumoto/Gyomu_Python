@@ -9,6 +9,20 @@ def for_file(
     workspace_relative_file_path: WorkspaceRelativePath,
     workspace_context: WorkspaceContext,
 ) -> RuffCheckConfig:
+    """Create RuffCheckConfig for a specific file.
+
+    Constructs and returns a RuffCheckConfig for checking a specific file within the
+    workspace.
+
+    Args:
+        workspace_relative_file_path (WorkspaceRelativePath): Workspace-relative path of
+            the target file.
+        workspace_context (WorkspaceContext): Workspace context containing root project
+            and path information.
+
+    Returns:
+        RuffCheckConfig: Configuration for checking the specified file.
+    """
 
     return RuffCheckConfig(
         target=(
@@ -23,6 +37,19 @@ def for_project(
     target_project_context: ProjectContext,
     workspace_context: WorkspaceContext,
 ) -> RuffCheckConfig:
+    """Create RuffCheckConfig for a target project.
+
+    Constructs and returns a RuffCheckConfig for checking a target project within the
+    workspace.
+
+    Args:
+        target_project_context (ProjectContext): Target project context to be checked.
+        workspace_context (WorkspaceContext): Workspace context containing root project
+            information.
+
+    Returns:
+        RuffCheckConfig: Configuration for checking the target project.
+    """
 
     return RuffCheckConfig(
         target=target_project_context.project_root,
@@ -33,6 +60,17 @@ def for_project(
 def for_workspace(
     workspace_context: WorkspaceContext,
 ) -> RuffCheckConfig:
+    """Create RuffCheckConfig for the workspace.
+
+    Constructs and returns a RuffCheckConfig for checking the entire workspace.
+
+    Args:
+        workspace_context (WorkspaceContext): Workspace context containing workspace
+            root paths.
+
+    Returns:
+        RuffCheckConfig: Configuration for checking the entire workspace.
+    """
     workspace_root = workspace_context.workspace_root
 
     return RuffCheckConfig(

@@ -34,13 +34,14 @@ class LoggerFactory:
     """
 
     _logger: Logger | None = None
+    """Cached application-wide logger instance."""
 
     @classmethod
     def get(cls, dot_env_path: Path | None = None) -> Logger:
         """Get the application-wide logger instance.
 
         Args:
-            dot_env_path: Optional path to an explicit .env file.
+            dot_env_path (Path | None): Optional path to an explicit .env file.
 
         Returns:
             Logger: The application-wide logger instance.
@@ -53,6 +54,8 @@ class LoggerFactory:
 
     @classmethod
     def _create(cls, dot_env_path: Path | None = None) -> Logger:
+        """Create the logger instance from configuration."""
+
         config = ConfigLoader.load(
             LoggerConfig,
             EnvironmentLoaderOption(
@@ -75,6 +78,8 @@ class LoggerFactory:
 
     @classmethod
     def _reset(cls) -> None:
+        """Reset the cached logger instance for test isolation."""
+
         if cls._logger is None:
             return
 

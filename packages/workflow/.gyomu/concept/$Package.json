@@ -1,31 +1,42 @@
 {
-  "summary": "The gyomu-workflow package provides the core workflow orchestration engine for the Gyomu CLI. It manages snapshot execution, request validation, target resolution, and incremental processing through checkpoints, while executing specialized pipeline actions like docstring updates, LLM context generation, and package structuring.",
+  "summary": "The gyomu-workflow package serves as the core workflow engine for the Gyomu CLI, orchestrating snapshot generation pipelines, project structure validation, and test helper management. It provides robust mechanisms for checkpoint-based execution, target resolution, content generation actions, and automated project repairs.",
   "responsibilities": [
-    "Manage snapshot workflow execution, targets, checkpoints, and action configurations.",
-    "Validate and repair Python package structures and snapshot requests.",
-    "Execute specific workflow actions such as directory generation, docstring updates, LLM context generation, package processing, and README generation."
+    "Manage the execution and validation of snapshot workflow pipelines.",
+    "Validate and repair Python project structures and package symbols.",
+    "Handle test helper inventories and type parameter configuration defaults.",
+    "Coordinate user interaction prompts and configuration migrations."
   ],
   "capabilities": [
     {
-      "name": "Workflow Pipeline and Checkpoints",
-      "description": "Orchestrates workflow execution steps, manages checkpoints for incremental processing, and tracks pipeline states."
+      "name": "Snapshot Workflow Execution",
+      "description": "Executes snapshot pipelines, managing request validation, workspace and project target resolution, and incremental updates through checkpoints and input fingerprints."
     },
     {
-      "name": "Request Validation and Target Resolution",
-      "description": "Resolves target files, validates snapshot requests, and verifies Python package structures."
+      "name": "Content Generation Actions",
+      "description": "Provides generators and processors for documentation, packages, directories, READMEs, and LLM contexts within snapshot pipelines."
     },
     {
-      "name": "Specialized Pipeline Actions",
-      "description": "Executes specialized pipeline tasks including directory generation, docstring updates, LLM context generation, and README creation."
+      "name": "Project Structure Validation and Repair",
+      "description": "Validates Python package structures, project symbols, and pyproject configurations, while offering automated structural repairs."
+    },
+    {
+      "name": "Test Helper Management",
+      "description": "Manages test helper inventories, parameter definitions, type parameter defaults, and helper file validation."
+    },
+    {
+      "name": "User Interaction and Configuration",
+      "description": "Supports user interaction prompts, confirmations, and configuration migration utilities."
     }
   ],
   "design_decisions": [
-    "Implements checkpointing and fingerprinting to support incremental workflow execution and track completed steps.",
-    "Uses distinct models for snapshot requests, targets, options, and actions to maintain separation of concerns.",
-    "Integrates specialized modular packages for python analysis, docstring processing, and concept generation."
+    "Organizes workflow execution around stateful checkpoints and input fingerprints to enable incremental processing.",
+    "Separates snapshot pipeline orchestration from specific content generation actions (docstrings, LLM context, packages, READMEs).",
+    "Bundles Python project structural validation alongside automated repair mechanisms to handle missing files or symbols.",
+    "Provides specialized internal utilities for managing test helper inventories and type parameter defaults."
   ],
   "usage_guidance": [
-    "Use the snapshot execution runner to initiate workspace or project-level snapshot workflows based on validated configuration requests.",
-    "Leverage checkpoint utilities to track pipeline progress and avoid redundant execution of completed workflow steps."
+    "Use the snapshot module to initiate and configure snapshot workflow pipelines with customized targets and filters.",
+    "Leverage project validation and repair modules to ensure Python packages and symbols adhere to expected workspace structures.",
+    "Utilize test helper utilities to reconcile inventories and configure default type parameters during testing workflows."
   ]
 }

@@ -1,40 +1,41 @@
 {
-  "summary": "gyomu-schema provides canonical data schemas and models for the Gyomu system, specializing in Python AST and code structure analysis, structured document validation and translation, and domain-specific knowledge representation.",
+  "summary": "gyomu-schema provides the canonical data schemas and validation models for the Gyomu ecosystem. It defines comprehensive representations for Python AST analysis, structured document elements, application error hierarchies, and knowledge management domains using Pydantic.",
   "responsibilities": [
-    "Define canonical schemas and data models for Python code structures, AST analysis, and type representation.",
-    "Provide validation rules, translation instructions, and structured models for documents and sections.",
-    "Define domain-specific error handling and recovery strategy models.",
-    "Offer shared utility functions for serialization, timing, results wrapping, and filesystem operations."
+    "Define canonical data schemas and validation models for Gyomu packages and tools.",
+    "Model Python source code structures, expressions, statements, and type analysis for AST processing.",
+    "Represent structured document elements, sections, and translation instructions.",
+    "Establish consistent application-level error definitions, recovery strategies, and domain classifications."
   ],
   "capabilities": [
     {
-      "name": "Python AST and Type Models",
-      "description": "Defines schema models, union types, and kinds for representing Python AST expressions, statements, and type structures to support analysis."
-    },
-    {
-      "name": "Python Code Structure Analysis",
-      "description": "Provides data models and schemas for Python code structures, symbols, modules, files, project configuration, and dependencies."
+      "name": "Python AST Schema Modeling",
+      "description": "Defines comprehensive data structures and analysis models for parsing and representing Python Abstract Syntax Trees, including expressions, statements, types, and structural components."
     },
     {
       "name": "Structured Document Schemas",
-      "description": "Defines data models, validation rules, translation strategies, and content elements for structured documents and sections."
+      "description": "Provides structured schemas for document content elements, logical sections, validation rules, and translation strategies for document processing."
     },
     {
-      "name": "Error Handling Models",
-      "description": "Provides core error handling models, domain-specific error classes, and resolution strategies for AI, configuration, database, and validation."
+      "name": "Application Error Hierarchy",
+      "description": "Defines a unified error handling architecture with domain-specific classifications, retry strategies, and error resolutions."
     },
     {
-      "name": "Knowledge Management Schemas",
-      "description": "Defines schemas for structuring knowledge domains including coding guidelines, technical documentation, operational knowledge, and roadmaps."
+      "name": "Knowledge Domain Schemas",
+      "description": "Defines structured schemas for organizing knowledge domains, such as coding guidelines, operational development knowledge, package roadmaps, and technical integration references."
+    },
+    {
+      "name": "Application Support and Utilities",
+      "description": "Provides conversation message schemas, configuration models, option definitions, and utility structures to support application operations."
     }
   ],
   "design_decisions": [
-    "Leverages Pydantic base models and type adapters for robust data serialization, validation, and JSON schema conversion.",
-    "Uses union types and discriminated models to accurately represent complex Python AST nodes, statement kinds, and document content elements.",
-    "Provides modularized domain-specific schemas covering code analysis, documents, errors, and knowledge bases."
+    "Uses Pydantic as the underlying modeling framework to ensure robust data validation and serialization across all schemas.",
+    "Organizes schemas into distinct domain-specific packages (such as python AST, document content, and knowledge) to maintain clear separation of concerns.",
+    "Employs discriminated unions and protocol definitions to represent complex, polymorphic structures like symbols, expressions, and document elements cleanly."
   ],
   "usage_guidance": [
-    "Use the provided Pydantic models to validate, serialize, and deserialize Python analysis results and document structures.",
-    "Leverage utility functions for JSON and YAML validation, execution timing, and result handling."
+    "Import schema definitions directly from their respective submodules (e.g., gyomu_schema.schemas.python or gyomu_schema.error) to validate or construct domain objects.",
+    "Use conversion and serialization helpers provided in the utility modules to transform models to and from JSON or YAML formats securely.",
+    "Extend base error and model classes when implementing domain-specific components that integrate with the Gyomu architecture."
   ]
 }

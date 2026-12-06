@@ -1,41 +1,41 @@
 {
-  "summary": "The gyomu-ai-compiler package is a specialized AI orchestration and compilation toolkit designed to automate documentation, docstring updates, package analysis, and document translation. It provides a modular pipeline architecture encompassing context modeling, prompt rendering, execution engines, and deterministic schema definitions for code intelligence operations.",
+  "summary": "The gyomu-ai-compiler package provides a collection of specialized AI-driven compilation pipelines and rendering engines for software documentation tasks. It supports automated docstring updates, LLM context generation, README building, document translation, and package/directory concept analysis through structured schemas, context models, and execution workflows.",
   "responsibilities": [
-    "Define data structures and schemas for deterministic docstring update plans, actions, and values.",
-    "Build LLM conversation messages from document context for various sections including architecture, design principles, editing rules, important constraints, and overview.",
-    "Model declaration contexts and file contexts for updating docstrings within the docstring update pipeline.",
-    "Execute document content translation with retry support and temporary state tracking."
+    "Provide AI-powered pipelines for compiling and transforming source code documentation, context, and project metadata.",
+    "Define data schemas and context models for deterministic AI code analysis and generation plans.",
+    "Render conversation messages and structured prompts for various documentation and context sections.",
+    "Execute translation and update operations with built-in retry support, state handling, and validation formatting."
   ],
   "capabilities": [
     {
-      "name": "Docstring Management Schemas",
-      "description": "Defines structured schemas, replacement actions, and execution plans for deterministic AI-driven docstring generation and code updates."
+      "name": "Docstring Update Generation",
+      "description": "Define schemas, plans, and actions for generating and applying deterministic AI-driven docstring updates."
     },
     {
-      "name": "LLM Context Rendering",
-      "description": "Constructs conversation messages, prompts, and context structures for generating architectural overviews, constraints, and design sections."
+      "name": "LLM Context and Documentation Rendering",
+      "description": "Build conversation messages, user data structures, and prompt mappings for generating LLM context and documentation sections."
     },
     {
-      "name": "README Generation Pipelines",
-      "description": "Builds prompts, data structures, and message flows for creating comprehensive README documentation sections."
+      "name": "Declaration and File Context Modeling",
+      "description": "Model file contexts, declaration details, and metadata required for parsing and updating code documentation."
     },
     {
-      "name": "Translation Execution Engine",
-      "description": "Executes document translation tasks incorporating retry mechanisms, temporary state tracking, and validation formatting."
+      "name": "Translation Pipeline Execution",
+      "description": "Execute document translation workflows with retry mechanisms, state tracking, and validation error formatting."
     },
     {
-      "name": "Code Declaration Contexts",
-      "description": "Models declaration contexts, file states, and retry options to support code analysis and docstring pipelines."
+      "name": "Prompt Management",
+      "description": "Provide centralized prompt template loading and section-specific prompt mapping capabilities."
     }
   ],
   "design_decisions": [
-    "Organizes functionality into discrete pipeline modules that separate context modeling, prompt rendering, and execution logic.",
-    "Relies on structured schemas and action plans to make AI-driven code modifications deterministic and self-contained.",
-    "Incorporates robust execution controls such as retry limits and state tracking for AI content operations."
+    "Organize code around explicit processing pipelines (such as docstring updates, LLM context, README generation, translation, and package/directory concept analysis).",
+    "Use dedicated schema definitions and data structures to enforce deterministic AI plans and actions.",
+    "Isolate rendering logic, user data preparation, and execution steps into separate submodules within pipelines."
   ],
   "usage_guidance": [
-    "Utilize the pipeline modules to orchestrate AI-driven generation tasks such as docstring updates, README creation, and content translation.",
-    "Leverage the schema definitions to ensure AI-driven modifications remain structured, deterministic, and self-contained.",
-    "Combine context modeling and rendering components to build custom prompt messages for specific document and architecture sections."
+    "Utilize the pipeline execution modules to run specific compilation tasks such as docstring updates, document translation, or package concept generation.",
+    "Leverage the schema and context definitions to construct precise input data structures required by AI generation plans.",
+    "Use the rendering modules and prompt providers to build conversation messages and templates tailored to different documentation sections."
   ]
 }

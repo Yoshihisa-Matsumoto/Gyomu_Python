@@ -1,12 +1,17 @@
 {
-  "summary": "Provides file-level analysis context and source file representation for Python code analysis.",
+  "summary": "Provides file-level context representation and analysis support for source files within the python analysis package.",
   "responsibilities": [
-    "Manage source file context for analysis"
+    "Manages and represents source file contexts for analysis."
   ],
   "concepts": [
-    "source file context"
+    "Source File Context",
+    "Source File Analysis"
   ],
-  "relationships": [],
-  "design_decisions": [],
+  "relationships": [
+    "SourceFileContext represents the context of a source file including its module representation and relative path."
+  ],
+  "design_decisions": [
+    "Represents source files using context objects containing module representations and relative paths."
+  ],
   "importance": "Core"
 }

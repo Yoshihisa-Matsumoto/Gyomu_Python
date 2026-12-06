@@ -1,23 +1,26 @@
 {
-  "summary": "Implements the Pydantic AI provider integration, offering model registries, execution logic, routing, prompt building, agent creation, tool mapping, and result/error mapping for AI operations.",
+  "summary": "Implements the Pydantic AI provider integration for gyomu_ai, providing model registries, agent creation, prompt building, model execution, routing, and mapping utilities for results, errors, and tools.",
   "responsibilities": [
-    "Implements the Pydantic AI provider integration for AI model execution, routing, and registry management.",
-    "Handles prompt building, agent creation, tool mapping, and stream processing for Pydantic AI models.",
-    "Maps Pydantic AI errors, results, and finish reasons to standard formats."
+    "Provides Pydantic AI integration including model definition, registry management, routing, and execution.",
+    "Handles prompt construction, agent creation, and streaming for Pydantic AI models.",
+    "Maps errors, results, finish reasons, and tools between Pydantic AI and standard AI abstractions.",
+    "Configures Google API access, model settings, and AI initialization routes."
   ],
   "concepts": [
-    "Pydantic AI provider",
-    "AI model registry",
-    "model execution and routing",
-    "prompt and tool mapping",
-    "error and result mapping"
+    "Pydantic AI model registry",
+    "model routing",
+    "AI operation execution",
+    "prompt building",
+    "agent creation",
+    "result mapping",
+    "error mapping",
+    "tool conversion",
+    "model settings",
+    "Google API configuration"
   ],
-  "relationships": [
-    "Pydantic AI provider interacts with Google API configuration to create models, embeddings, and model registries."
-  ],
+  "relationships": [],
   "design_decisions": [
-    "Uses PydanticAI library for agent creation, model execution, and streaming responses.",
-    "Provides configuration and registry mechanisms for Google API access and model routing."
+    "Integrates Pydantic AI with provider-specific abstractions, model route management, execution handling, and mapping utilities for errors, results, and tools."
   ],
   "importance": "Core"
 }

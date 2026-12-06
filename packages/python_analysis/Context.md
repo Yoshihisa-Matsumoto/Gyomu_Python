@@ -2,76 +2,79 @@
 
 ## Repository Overview
 
-`gyomu-python-analysis` serves as the Python source code analysis foundation for Gyomu. Its primary responsibility is to analyze Python projects and workspaces, extracting source code structures, declarations, and dependencies into a structured analysis model. 
+Gyomu Python Analysis functions as a static analysis and workspace management library for Python codebases within Gyomu. Its primary responsibility is to analyze Python projects and workspaces to extract structured analysis models of source code structures, declarations, and dependencies. 
 
-The package manages analysis targets and configurations consistently through Project Context and Workspace Context. By treating analysis results and project states as reusable formats, it establishes a common analysis infrastructure utilized by upper layers such as Concept, Facts, and Docstring.
+The package manages analysis targets and configurations consistently through Project Context and Workspace Context, handling analysis results and project states in a reusable format. By doing so, it establishes a common analysis infrastructure that supplies structured data to upper layers such as Concept, Facts, and Docstring, while supporting AST parsing, cross-module reference and type hierarchy resolution, modification tracking via snapshots, and integration with Mypy and Ruff.
 
 ## Package Responsibilities
 
-- Analyze Python source code structures, metadata, and dependencies.
-- Manage project workspaces, configuration, and module discovery.
-- Generate and compare project snapshots to track code evolution.
-- Provide AST-based parsing utilities for statements, expressions, and symbols.
+- Analyze Python source code semantics, structures, and documentation.
+- Resolve symbols, types, and code dependencies within a workspace.
+- Manage project configuration, workspace structure, and file discovery.
+- Track code changes and manage snapshots over time.
+- Integrate linting, type-checking, and formatting utilities.
 
 ## Architecture
 
-The package is structured hierarchically around two primary architectural areas located under `src/gyomu_python_analysis/`: `analysis` and `snapshot`.
+The package is structured around core analysis coordination, resolution mechanisms, and snapshot management:
 
-The `src/gyomu_python_analysis/snapshot` directory manages project-level state, handling project snapshots, file enumeration, difference computation, change analysis, validation, and workspace management.
-
-The `src/gyomu_python_analysis/analysis` directory provides core project initialization, workspace discovery, configuration parsing, module loading, caching, and metadata registration. It contains the `analyzers` component (`src/gyomu_python_analysis/analysis/analyzers`), which extracts structure and metadata from Python code elements—such as classes, functions, variables, types, decorators, imports, docstrings, and dependencies—while maintaining symbol context and dependency resolution.
-
-Within `analyzers`, specialized sub-components handle specific granular constructs:
-- `src/gyomu_python_analysis/analysis/analyzers/ast` provides AST-based code analysis, statement and expression evaluation, and builds symbol, class, and function indexes.
-- `src/gyomu_python_analysis/analysis/analyzers/expression` delegates and processes various Python expressions (including constants, subscripts, dictionaries, arrays, literals, type expressions, tuples, sets, and expression names) and parses literal values.
+- **`src/gyomu_python_analysis/analysis`**: Coordinates core code analysis, module loading, project and workspace initialization, and metadata creation. It relies on workspace configuration management to initialize contexts and load modules.
+- **`src/gyomu_python_analysis/analysis/analyzers`**: Contains core analysis modules for examining Python code elements, classes, functions, variables, dependencies, docstrings, imports, types, and Pydantic models. Internal sub-modules provide shared calculation utilities.
+- **`src/gyomu_python_analysis/analysis/analyzers/ast`**: Performs AST-based analysis of statements, expressions, and data structures, building structural lookup indices for classes, functions, and imports.
+- **`src/gyomu_python_analysis/resolve`**: Handles reference, symbol, class, and type resolution within a workspace context, managing project membership, module analysis caches, and type serialization. It utilizes import analysis and module symbols to resolve code references.
+- **`src/gyomu_python_analysis/snapshot`**: Manages project snapshots, change analysis, diff computation, workspace persistence, and snapshot validation by enumerating target files and generating file snapshots.
 
 ## Design Principles
 
-- Derive analysis results deterministically from source code and project settings using unified path resolution rules and centralized Python analysis logic to prevent upper layers from depending directly on external parsing implementation details.
-- Separate project and source file analyses into independent responsibilities managed consistently through Project Context and Workspace Context while maintaining clear project boundaries and source roots.
-- Provide analysis results exclusively as read-only structured models and persist project states as immutable snapshots, strictly separating analysis from upper-layer processing such as document updates, code modifications, and AI-driven reasoning.
+- Ensure deterministic derivation of analysis results strictly from source code and project configurations without incorporating AI-based inference or semantic analysis.
+- Maintain a strict architectural separation between analysis processes and upper-layer operations such as documentation generation, docstring management, and application-specific decision logic.
+- Provide analysis results solely as read-only structured models, guaranteeing that analysis execution never modifies source code.
+- Consolidate Python-specific parsing mechanisms into a shared foundational layer to prevent upper layers from depending directly on external parsing implementation details.
+- Manage project boundaries, source roots, and path resolution consistently across projects and workspaces using unified context and snapshot persistence mechanisms.
 
 ## Important Constraints
 
 - Do not rewrite source code.
-- Do not generate, update, or apply documentation such as READMEs, design documents, or docstrings.
+- Do not generate or update documentation, including READMEs and design documents.
+- Do not generate, update, or apply docstrings.
 - Do not implement AI-based inference or semantic analysis.
 - Do not introduce project-specific analysis logic into the common analysis infrastructure.
-- Do not expose implementation details of Python analysis libraries as part of the upper layer's public API.
+- Do not expose implementation details of Python analysis libraries as public APIs of upper layers.
 - Do not implement application-specific decision logic using analysis results.
-- Do not couple analysis processing with documentation update processing.
+- Do not combine analysis processing with documentation update processing.
 
 ## Editing Rules
 
-- Explicitly specify argument and return types for public APIs and primary application logic.
+- Explicitly specify argument and return types for public APIs and core application logic.
 - Maintain type-safe implementations compatible with strict mypy settings.
-- Avoid Any or suppressing type checkers, limiting their scope and justification when necessary.
-- Define and validate JSON, YAML, persisted data, and boundary-crossing structured data using explicit Pydantic models.
-- Use dataclasses or appropriate data structures for internal state representation.
-- Do not duplicate data structures or constraints representing the same concept in multiple places.
+- Avoid Any and type-checking suppression, restricting their scope and justification when necessary.
+- Define and validate structured data at external boundaries using explicit Pydantic models.
+- Use appropriate data structures such as dataclasses for internal state representation.
+- Do not duplicate identical concept data structures or constraints across multiple locations.
 - Express expected application failures explicitly using returns.Result, Success, and Failure.
-- Avoid using exceptions for expected failures, and handle exceptions appropriately at boundaries.
-- Design package dependencies to flow from higher-level workflows to lower-level features without circular dependencies.
-- Depend only on public APIs of other packages rather than internal implementation details.
-- Use Protocols and constructor injection to specify contracts for external dependencies and interchangeable logic.
+- Handle expected failures with Result types instead of relying heavily on exceptions, processing exceptions appropriately at boundaries.
+- Design package responsibilities clearly, ensuring dependencies flow from higher-level workflows to lower-level features.
+- Do not introduce circular dependencies between packages.
+- Interact with other packages solely through their public APIs rather than internal implementation details.
+- Leverage Protocol and constructor injection to specify contracts for external dependencies and interchangeable processing.
 - Design based on current responsibilities and changes rather than speculative future abstractions.
-- Implement stateless logic as pure functions whenever possible.
-- Separate I/O operations involving the file system, external services, or LLMs from business logic.
-- Validate AI outputs with Pydantic models before using them as untrusted inputs.
-- Encapsulate AI provider-specific APIs and types within adapters or infrastructure boundaries.
-- Design AI interfaces to isolate execution, routing, fallback, and retry responsibilities from callers.
-- Use structured data like Concepts and analysis results as inputs for document generation.
+- Implement side-effect-free logic as pure functions wherever possible.
+- Separate input/output operations involving the file system, external services, or LLMs from business logic.
+- Treat AI output as untrusted input and validate it with Pydantic models before use.
+- Confine dependencies on AI-provider-specific APIs and types to appropriate adapters and infrastructure boundaries.
+- Design AI interfaces to separate execution, routing, fallback, and retry responsibilities from callers.
+- Use structured data like concepts and analysis results as inputs for document generation.
 - Treat document composition, content, translation, and rendering as independent responsibilities.
-- Use structured intermediate representations like Document instead of directly assembling Markdown strings.
-- Treat code-derived Concepts and human-managed Knowledge as independent information sources.
-- Update tests when observable behavior changes.
+- Route document generation through structured intermediate representations like Document rather than assembling Markdown strings directly.
+- Treat source-derived concepts and human-managed knowledge as independent information sources.
+- Update or add corresponding tests when observable behavior changes.
 - Keep unit tests deterministic by isolating dependencies on LLMs and external services.
-- Use actual temporary directories or fixtures for file system tests, mocking only external service dependencies.
-- Base mocks on public interfaces rather than internal implementation details or call counts.
-- Consolidate shared logic into existing packages without duplicating implementations.
+- Use actual temporary directories or fixtures for file system and project structure tests, mocking only necessary external services.
+- Base mock dependencies on actual public interfaces without over-relying on internal implementation call counts or details.
+- Consolidate shared logic into existing packages rather than duplicating implementations.
 - Evaluate standard libraries and existing dependencies before adding new dependency packages.
-- Follow existing naming conventions, package structures, and code styles while minimizing change scopes.
-- Maintain code that passes all project-defined checks and tests such as ruff, mypy, and pytest.
+- Follow existing naming conventions, package structures, and code styles while keeping change scopes minimal.
+- Maintain a state that passes repository checks and tests including ruff, mypy, and pytest.
 
 ## Navigation
 

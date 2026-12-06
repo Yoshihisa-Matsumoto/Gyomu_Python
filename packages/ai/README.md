@@ -4,17 +4,17 @@ US English | [JP 日本語](README.ja.md)
 
 ## Overview
 
-The package serves as the AI execution foundation for the Gyomu project, delivering a robust framework for managing and executing AI operations built on Pydantic AI. Its primary purpose is to absorb differences between AI providers and SDKs, offering a unified mechanism for model routing, execution policies, and error handling. 
+Gyomu AI is a Python library that serves as an abstraction and integration layer over Pydantic AI. Its primary mission is to provide a unified AI execution foundation within the Gyomu project. 
 
-By providing standardized text, object, and embedding generation capabilities, the framework ensures that consuming packages remain decoupled from specific provider implementations. This design creates a cohesive environment where AI features can be integrated seamlessly without direct dependencies on underlying vendor interfaces.
+The library absorbs differences among AI providers and SDKs. By offering a standardized framework for execution, model routing, retries, fallbacks, and error handling, it prevents dependent packages from coupling directly to specific underlying providers.
 
 ## Architecture
 
-The `gyomu-ai` package is organized into a set of collaborating components that divide responsibilities across model referencing, execution management, tool integration, and error handling. 
+Gyomu AI is structured into collaborating components that divide responsibilities across provider integration, runtime management, tool definition, foundational modeling, and error handling.
 
-Foundational model definitions and enumerations reside in the core model module, supplying identifiers for AI models and buckets. The execution component manages runtime parameters, execution contexts, policies, and streaming events, while capturing metadata, results, and token usage statistics for text, object, and embedding generations.
+The provider integration component links standard AI abstractions to Pydantic AI by managing model registries, dynamic routing, fallback logic, prompt construction, and result mapping. Supporting this execution layer, the runtime management component handles execution contexts, configuration policies, observers, and result structures for text, object generation, streaming, and embeddings.
 
-The package delegates provider-agnostic execution logic and model routing to the Pydantic AI provider integration. This component interfaces with Pydantic AI to handle agent creation, prompt building, stream processing, and tool mapping. Concurrently, the tool module provides core domain logic, configurations, and result handling for AI tool executions. Finally, dedicated error and routing modules define application-specific exception types and standardized mapping across all operations.
+The tool definition component houses core domain logic, configurations, and result structures for executing tools within workflows, complemented by public error handling. Finally, foundational model components supply essential type aliases and enumeration keys for identifying models and buckets, while dedicated error components define custom exception classes for model routing and route table operations.
 
 ## Installation
 
@@ -26,23 +26,22 @@ uv add gyomu-ai
 
 ## Dependencies
 
-This package is designed for Pydantic AI Version 2. 
+This package requires Pydantic AI version 2.x, as it is designed assuming version 2.
 
-The runtime dependencies include pydantic ai for general LLM processing, returns for explicit success and failure expression using Success, Failure, and Result, gyomu-schema as a repository for schemas and common types, and gyomu-infra for general infrastructure processing such as I/O.
+For runtime dependencies, the package relies on pydantic ai for general LLM processing. Additionally, it uses returns for explicit success and failure representation via Success, Failure, and Result, while gyomu-schema serves as a repository for schemas and common types, and gyomu-infra handles general infrastructure processing such as I/O.
 
 ## Development
 
-Contributors must enforce strict abstraction boundaries by ensuring that AI provider-specific SDKs are never exposed directly to consumers, mandating that all interactions occur solely through Gyomu's defined abstraction layers. Architectural decisions must rely on centralized model registries and execution policies, routing every AI request exclusively through configured routing mechanisms rather than hardcoded endpoints. To maintain system resilience, contributors are required to implement structured error handling that captures diagnostic information such as the execution phase and underlying cause, while systematically mapping provider-specific outputs into standard result formats.
+Contributors must strictly enforce the abstraction boundary between Gyomu and underlying AI services, ensuring that provider-specific SDKs are never exposed directly to consumers. All AI operations must flow exclusively through the defined routing mechanism rather than bypassing registries or invoking providers ad-hoc. When transient failures occur during execution, code changes must preserve and adhere to the established retry strategies. Furthermore, implementations must leverage available fallbacks to seamlessly shift execution to alternative AI routes when primary paths fail.
 
-Execution logic must incorporate defined retry strategies to handle transient failures, alongside fallback mechanisms that seamlessly redirect operations to alternative execution paths when available. When integrating Pydantic AI for agent creation, tool mapping, prompt building, and stream processing, contributors must preserve these unified execution workflows for text, object, and embedding generation. Code contributions that bypass the standardized routing, retry policies, or error-mapping structures will violate the core architecture of the execution platform and will not be accepted.
+Error handling must maintain a structured approach by encapsulating failures with detailed diagnostic context, including the root cause and the specific execution phase. Contributions must also ensure that any provider-specific outputs are rigorously translated into Gyomu's standard result formats before returning them to callers. Any extensions to models, prompts, agents, or tools must integrate cleanly into these standardized abstractions and policies without introducing direct provider dependencies.
 
 ## Public API
 
-- Pydantic AI Integration - Integrates with Pydantic AI for model execution, prompt construction, agent creation, and streaming capabilities.
-- Execution Management - Manages execution contexts, runtime policies, streaming events, token usage statistics, and result structures for AI interactions.
-- AI Tool Execution - Provides core domain logic, definitions, configurations, and result handling for AI tool execution.
-- Model Routing and Registry - Offers model registries, routing tables, and initialization routines for configuring AI model interactions.
-- Error Handling and Mapping - Defines application-specific error types, exception mapping, and robust error handling for AI operations.
+- Model Routing and Provider Integration - Provides model registry management, dynamic routing, and fallback logic for AI operations using Pydantic AI integration.
+- AI Execution and Runtime Management - Manages runtime parameters, execution context, policies, and streaming results for AI text generation, structured object generation, and embeddings.
+- AI Tool Definition and Execution - Defines abstractions, configurations, and error handling for executing tools within AI workflows.
+- Core Models and Error Handling - Defines core identifiers, type aliases, and custom exception structures for model references and route operations.
 
 ## License
 

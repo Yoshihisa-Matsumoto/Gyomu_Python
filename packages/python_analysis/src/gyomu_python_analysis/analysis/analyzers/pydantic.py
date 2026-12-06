@@ -25,9 +25,16 @@ from gyomu_python_analysis.resolve.path import normalize_reference_name
 
 
 class PydanticModelStatus(Enum):
+    """Represents the status of a Pydantic model analysis."""
+
     CONFIRMED = "confirmed"
+    """Confirmed Pydantic model status."""
+
     POSSIBLE = "possible"
+    """Possible Pydantic model status."""
+
     NOT_PYDANTIC = "not_pydantic"
+    """Not a Pydantic model status."""
 
 
 def _is_field_required(field_type: StructureAnalysis | None) -> bool:
@@ -89,6 +96,16 @@ def _analyze_pydantic(
     expression: ExpressionAnalysis,
     imported: tuple[ImportAnalysis, ...],
 ) -> PydanticFieldAnalysis | None:
+    """Analyze a Pydantic field from expression and import analyses.
+
+    Args:
+        is_required (bool): Indicates whether the field is required.
+        expression (ExpressionAnalysis): The expression analysis to inspect.
+        imported (tuple[ImportAnalysis, ...]): Tuple of import analyses.
+
+    Returns:
+        PydanticFieldAnalysis | None: The Pydantic field analysis result, or None.
+    """
     if (
         isinstance(expression, CallExpressionAnalysis)
         and isinstance(expression.func, NameExpressionAnalysis)
@@ -175,6 +192,14 @@ def get_pydantic_from_value_only(
 
 
 def _is_field_required_from_assumed_type(assumed_type: ExpressionAnalysis) -> bool:
+    """Determine whether a field is required from its assumed type expression.
+
+    Args:
+        assumed_type (ExpressionAnalysis): The assumed type expression.
+
+    Returns:
+        bool: True if the field is required, False otherwise.
+    """
     if isinstance(assumed_type, NameExpressionAnalysis):
         return assumed_type.name != "None"
 
@@ -186,6 +211,14 @@ def _is_field_required_from_assumed_type(assumed_type: ExpressionAnalysis) -> bo
 
 
 def _is_binop_include_none(binop: BinOpExpressionAnalysis) -> bool:
+    """Check whether a binary operation expression includes None.
+
+    Args:
+        binop (BinOpExpressionAnalysis): The binary operation expression analysis.
+
+    Returns:
+        bool: True if None is included in the binary operation, False otherwise.
+    """
     if binop.op != BinaryOperator.BIT_OR:
         return False
 
@@ -200,6 +233,14 @@ def _is_binop_include_none(binop: BinOpExpressionAnalysis) -> bool:
 
 
 def _is_expression_none(expression: ExpressionAnalysis) -> bool:
+    """Determine whether an expression represents None.
+
+    Args:
+        expression (ExpressionAnalysis): The expression analysis to check.
+
+    Returns:
+        bool: True if the expression represents None, False otherwise.
+    """
     if isinstance(expression, NameExpressionAnalysis):
         return expression.name == "None"
 

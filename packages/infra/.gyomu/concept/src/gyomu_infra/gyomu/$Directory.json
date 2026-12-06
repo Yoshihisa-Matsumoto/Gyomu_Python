@@ -1,25 +1,18 @@
 {
-  "summary": "Provides core domain logic and services including business calendar calculations, parameter access operations, and variable translation and placeholder resolution.",
+  "summary": "Contains core infrastructure and domain support services for business calendar calculations, parameter access, and variable translation.",
   "responsibilities": [
-    "Perform business calendar calculations and provide holiday services.",
-    "Provide parameter access operations utilizing repositories and database sessions.",
-    "Translate and resolve date and parameter placeholders."
+    "Provide business calendar calculations and holiday services., Provide parameter access functionality via repositories and session factories., Provide variable translation and placeholder resolution functionality."
   ],
   "concepts": [
-    "Business calendar calculation",
-    "Holiday services",
-    "Parameter access",
-    "Variable translation",
-    "Placeholder resolution"
+    "Business Calendar",
+    "Parameter Access",
+    "Variable Translation"
   ],
   "relationships": [
-    "VariableTranslatorImpl resolves date and parameter placeholders using VariableType, VariableDateParameter, and VARIABLE_DATE_PARAMETERS.",
-    "BusinessCalendarService retrieves business calendar instances from a market holiday repository.",
-    "ParameterAccessImpl depends on a parameter master repository for parameter access operations."
+    "Business calendar calculations, parameter access, and variable translation serve as core domain infrastructure services."
   ],
   "design_decisions": [
-    "Implements domain services for business calendars, parameter access, and variable resolution.",
-    "Provides factory functions and cached instances for domain components."
+    "Implements core domain services and infrastructure utilities organized into distinct functional subdomains."
   ],
   "importance": "Core"
 }

@@ -1,3 +1,12 @@
+Roadmapをレビューする
+現在は、
+Phase 2: Helper Standards and Generation
+まで完了している。
+
+予定では、
+Phase 3: Test Target Inventory and Design
+が次だがこのまま進んでいいだろうか考えたい
+
 # Gyomu Test — Roadmap
 
 ## 1. Overview
@@ -749,40 +758,40 @@ Test-first では、テストが失敗すること自体が初期段階では正
 
 ## 13. Immediate Next Steps
 
-まず Phase 1 の Helper Inventory から着手する。
+Phase 3A: Test Target Inventory
+最初に実装する範囲
+- テスト対象の識別と抽出規則を決める
+- 関数・メソッド・クラスの情報を整理する
+- 既存テストとの対応候補を作成する
+- 解析不能・未解決の対象を記録する
+- 対象の Inventory を生成し、レポートする
 
-### Step 1 — Existing analysis capabilities
 
-- dataclass の識別方法を確認する。
-- Pydantic モデルの直接・間接継承を判定する方法を確認する。
-- 関数の引数・戻り値・デフォルト値を取得できることを確認する。
-- `test_support` 配下のソースコードを解析対象にできるか確認する。
-- 既存キャッシュから必要な情報を取得できるか確認する。
+Phase 3B: Test Design Foundation
+Inventory の設計が固まった後
+- Test Design の最小モデルを設計する
+- Code Facts と Specification を区別する
+- テストケースと期待結果を表現する
+- 期待動作の根拠と未解決事項を管理する
+- 人が承認した設計情報を保持できるようにする
 
-不足する情報があれば、`gyomu-test` に解析処理を重複実装せず、`gyomu-python-analysis` の拡張を検討する。
 
-### Step 2 — Inventory design
+Phase 3C: Implementation-first による検証
+Phase 4 のコード生成に進むための確認
+- 実際の関数を対象にテスト設計を作成する
+- 既存テストとの対応関係を確認する
+- 仕様が不明な場合に推測で確定しないことを確認する
+- 実装が存在しない場合も設計情報を表現できることを確認する
 
-まず、次の情報を照合できるモデルを設計する。
-
-- 対象モデル
-- 既存ヘルパー
-- モデルとヘルパーの対応関係
-- 不足・重複・不一致
-- 解析不能・未解決の項目
-
-初期段階では、ファイルの生成や修正は行わない。
-
-### Step 3 — Real package verification
-
-複数パッケージを対象に実際の `test_support` を解析し、命名規則の例外や、モデルファクトリー以外のヘルパーも適切に扱えることを確認する。
-
-### Step 4 — Future workflow compatibility
-
-Phase 1 では既存モデルと既存ヘルパーを対象にする。ただし、Inventory や Test Design の内部モデルを、必ず実装コードから取得しなければ作れない構造にしない。
-
-この段階では TDD の入力形式やワークフローを実装しない。将来、仕様や Signature からテストを先に作れることを妨げない点を確認する。
-
+### Phase 3A の完了条件
+Phase 3A は、次の条件を満たせば完了とするのがよいと思います。
+- [ ] テスト対象として列挙する関数・メソッド・クラスの規則が明確である。
+- [ ] 対象ごとに安定した識別子を持つ。
+- [ ] Signature、型情報、関連するモデルを取得できる。
+- [ ] 既存テストとの対応候補を作成できる。
+- [ ] 対応関係の確実性と、解析不能な対象を区別できる。
+- [ ] Inventory の作成が既存ファイルを変更しない。
+- [ ] 複数の実際のパッケージで検証できる。
 ---
 
 ## 14. Design Principles Summary

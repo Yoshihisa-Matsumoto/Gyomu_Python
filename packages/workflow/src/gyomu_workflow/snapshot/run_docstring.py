@@ -29,12 +29,6 @@ def is_source_docstring_target(
     Determines whether a source file is a target for docstring generation based on
     project exclusion configurations.
 
-    Args:
-        project_context (ProjectContext): The project context containing configuration
-            settings.
-        source_project_relative_path (ProjectRelativePath): The relative path of the
-            source file within the project.
-
     Returns:
         bool: True if the source file is a docstring target, otherwise False.
     """
@@ -57,14 +51,6 @@ async def run_docstring_action(
     """Run the docstring update action for a specified source file.
 
     Executes the docstring update action for a given source file within the project.
-
-    Args:
-        project_context (ProjectContext): The project context containing configuration
-            and analysis settings.
-        source_project_relative_path (ProjectRelativePath): The relative path of the
-            source file to process.
-        option (UpdateOption): The update options controlling analysis and modification
-            behavior.
 
     Returns:
         Result[None, GyomuError]: A Result indicating success with None or a GyomuError
@@ -112,10 +98,6 @@ def is_source_file(
 ) -> bool:
     """Check whether a file path is a source file.
 
-    Args:
-        file_path (ProjectRelativePath): Path of the file to check.
-        source_root (ProjectRelativePath): Root directory path of the source files.
-
     Returns:
         bool: True if the file is a source file, False otherwise.
     """
@@ -126,9 +108,6 @@ def build_docstring_update_option(
     log_keyword: str | None,
 ) -> UpdateOption:
     """Construct the docstring update option configuration.
-
-    Args:
-        log_keyword (str | None): Optional keyword for logging.
 
     Returns:
         UpdateOption: The constructed UpdateOption configuration.
@@ -154,13 +133,6 @@ async def run_docstring_actions(
     """Run docstring actions for snapshot workflow.
 
     Executes docstring actions for project files as part of the snapshot workflow.
-
-    Args:
-        current_checkpoint (Checkpoint): The current pipeline checkpoint.
-        request (SnapshotRequest): The snapshot request containing configuration and
-            action options.
-        target (SnapshotTarget): The snapshot target specifying files and changes to
-            process.
 
     Returns:
         Result[SnapshotActionResult, GyomuError]: A Result containing the updated

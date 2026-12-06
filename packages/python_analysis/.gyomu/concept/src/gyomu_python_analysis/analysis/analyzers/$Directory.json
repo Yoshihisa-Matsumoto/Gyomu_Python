@@ -1,26 +1,28 @@
 {
-  "summary": "Provides core analyzers for extracting structure and metadata from Python code elements, including classes, functions, variables, types, decorators, imports, docstrings, and dependencies.",
+  "summary": "Provides core analysis modules for examining Python code elements, including classes, functions, variables, dependencies, docstrings, imports, types, and Pydantic models.",
   "responsibilities": [
-    "Analyze Python code constructs including classes, functions, variables, type aliases, imports, decorators, docstrings, dependencies, and Pydantic definitions.",
-    "Maintain symbol context and dependency resolution information during analysis."
+    "Analyze Python classes, functions, variables, decorators, type aliases, and type annotations",
+    "Analyze imports and resolve code dependencies",
+    "Analyze docstrings and parse text sections",
+    "Analyze Pydantic models and field definitions"
   ],
   "concepts": [
     "Class analysis",
-    "Function analysis",
-    "Dependency resolution",
+    "Dependency analysis",
     "Docstring parsing",
-    "Symbol context",
-    "Pydantic analysis",
-    "Type analysis",
-    "Variable analysis",
+    "Function and variable analysis",
     "Import analysis",
-    "Decorator analysis"
+    "Pydantic model analysis",
+    "Type analysis",
+    "AST analysis",
+    "Expression analysis"
   ],
   "relationships": [
-    "Analyzers utilize symbol context, dependency resolution, and specialized modules for classes, functions, variables, types, pydantic definitions, imports, decorators, and docstrings to perform code analysis."
+    "Internal analysis modules provide shared calculation utilities for location, visibility, and common metadata attributes."
   ],
   "design_decisions": [
-    "Modularized analyzers for different Python language constructs and structures."
+    "Modular analysis functions for specific Python constructs",
+    "Internal helper utilities supporting core analysis logic"
   ],
   "importance": "Core"
 }

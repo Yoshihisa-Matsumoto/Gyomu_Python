@@ -42,12 +42,14 @@ def build_architecture_messages(
     """Builds architecture conversation messages from document context.
 
     Args:
-        context (LlmContextBuildContext): Document base context containing project
-            analysis\nand concept information.
+            context (LlmContextBuildContext): Document base context containing project
+                analysis
+    and concept information.
 
-    Returns:
-        Result[ConversationSchema, GyomuIOError]: A result containing the conversation
-            schema or an IO error.
+        Returns:
+            Result[ConversationSchema, GyomuIOError]: A result containing the
+    conversation
+                schema or an IO error.
     """
     prompt_result = load_prompt(name="llm_context/architecture-generate.md")
     if isinstance(prompt_result, Failure):

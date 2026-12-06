@@ -4,6 +4,8 @@ from gyomu_schema.error.base import BaseError, caller_context
 
 
 class ToolConfigError(BaseError):
+    """Raised when a tool configuration error occurs."""
+
     def __init__(
         self,
         message: str,
@@ -17,6 +19,8 @@ class ToolConfigError(BaseError):
 
 
 class MypyCheckExecutionError(BaseError):
+    """Raised when a Mypy check execution error occurs."""
+
     command: list[str]
     env: dict[str, str] | None
 
@@ -37,6 +41,8 @@ class MypyCheckExecutionError(BaseError):
 
 
 class RuffCheckExecutionError(BaseError):
+    """Raised when a Ruff check execution error occurs."""
+
     command: list[str]
 
     def __init__(

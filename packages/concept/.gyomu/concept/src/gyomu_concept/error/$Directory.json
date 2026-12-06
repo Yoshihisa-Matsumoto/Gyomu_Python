@@ -1,17 +1,21 @@
 {
-  "summary": "Defines domain-specific errors and phase classifications for handling concept-related exceptions within the application.",
+  "summary": "Defines custom exception classes, execution phases, and error handling structures for concept processing and document building operations within the package.",
   "responsibilities": [
-    "Defining domain-specific error classes and concept phases for error handling."
+    "Defines custom exception classes and error handling structures for concept processing and document building failures.",
+    "Provides phase definitions corresponding to execution stages within error contexts."
   ],
   "concepts": [
-    "ConceptError",
-    "ConceptPhase"
+    "Concept Processing Errors",
+    "Document Build Errors",
+    "Execution Phases"
   ],
   "relationships": [
-    "ConceptError relates to ConceptPhase to classify errors during conceptual execution."
+    "DocumentBuilderError represents exceptions raised during document building operations.",
+    "ConceptError serves as the base error class for concept processing failures."
   ],
   "design_decisions": [
-    "Defines custom error types and phase classifications related to conceptual operations."
+    "Defines a base error class providing contextual information such as package, file, phase, and identity.",
+    "Provides specialized error types for concept processing and document building operations."
   ],
   "importance": "Core"
 }

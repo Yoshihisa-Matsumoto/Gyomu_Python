@@ -2,76 +2,74 @@
 
 ## Repository Overview
 
-Gyomu Infrastructure (`gyomu-infra`) is a core infrastructure package responsible for providing shared infrastructure capabilities across the Gyomu ecosystem. Its primary role is to centralize processing related to external environment connections, such as file operations, configuration loading, CSV processing, archiving, and database access via SQLAlchemy. 
-
-By encapsulating external library and execution environment dependencies, the package prevents upper-level packages from directly depending on infrastructure implementation details. Additionally, it handles domain-specific infrastructure concerns, including business calendar calculations, market holiday repositories, and parameter translation services.
+`gyomu-infra` serves as the core infrastructure and utility package for the Gyomu ecosystem, providing foundational services for interacting with the external environment. Its primary responsibility is to centralize processing dependent on external libraries and execution environments—such as file operations, configuration loading, CSV and archive handling, subprocess execution, and relational database management via SQLAlchemy. By encapsulating these operations alongside domain-specific services like business calendars and parameter management, the package decouples upper-level packages from infrastructure implementation details.
 
 ## Package Responsibilities
 
-- Provide core infrastructure and utility components for data parsing, file handling, and stream processing.
-- Implement persistence operations, database connections, and transaction management using SQLAlchemy.
-- Support domain-specific calculations and translations including business calendars, holidays, and variable resolution.
-- Provide system integration helpers such as logging, process execution, configuration loading, and hashing.
+- Provide foundational infrastructure and utility modules supporting the Gyomu ecosystem.
+- Manage structured data exchange through file serialization, CSV processing, and database persistence.
+- Execute system-level operations such as subprocesses, file searching, and archive handling.
+- Expose domain-specific infrastructure services including business calendars, parameter access, and variable translation.
 
 ## Architecture
 
-The package is structured around several modular infrastructure areas rooted under `src/gyomu_infra`:
+The package is structured into distinct infrastructure and domain-specific directories under `src/gyomu_infra/`:
 
-*   **`src/gyomu_infra/csv`**: Handles CSV data parsing, serialization, and configuration. The CSV reader utilizes parsing, encoding, and IO options to map data into validated Pydantic models, while the writer serializes Pydantic records using CSV writing configurations.
-*   **`src/gyomu_infra/filesystem`**: Provides file system utilities, including text and JSON file I/O operations, file enumeration using search filter conditions, and operation helpers for access checking and exclusive access handling.
-*   **`src/gyomu_infra/stream`**: Manages stream processing and I/O utilities, featuring lazy single-use streams of `Result` values via `RecordStream` and byte stream file writing functions (`stream_to_file`).
-*   **`src/gyomu_infra/gyomu/date`**: Implements date-related domain logic, where the `BusinessCalendarService` performs business calendar calculations and retrieves cached calendar instances from a market holiday repository.
-*   **`src/gyomu_infra/db/repository`**: Defines database abstraction layers, providing repository protocols and their corresponding SQLAlchemy implementations, such as `SqlAlchemyMarketHolidayRepository` and `SqlAlchemyParameterMasterRepository`.
+- **`src/gyomu_infra/csv`**: Handles CSV parsing, reading, writing, and serialization with Pydantic model integration. CSV reading and writing operations depend directly on configuration options provided within this module.
+- **`src/gyomu_infra/filesystem`**: Manages filesystem interactions, providing file I/O, file search, and file manipulation helpers. File operations utilize its utilities for access checking and state management, while file search relies on its internal enumeration and filtering capabilities.
+- **`src/gyomu_infra/stream`**: Supplies stream processing and I/O utilities, featuring lazy single-use streams of `Result` values processed via `RecordStream` and byte stream file writing via `stream_to_file`.
+- **`src/gyomu_infra/process`**: Implements subprocess execution capabilities, producing execution results and process handles while managing and raising dedicated subprocess errors on failure.
+- **`src/gyomu_infra/gyomu/variable`**: Provides variable translation mechanics. `VariableTranslatorImpl` utilizes defined variable types and date parameter keywords to resolve placeholders.
 
 ## Design Principles
 
-- Centralize external I/O and side effects into common infrastructure features to prevent upper packages from directly depending on external execution details.
-- Isolate specific external library APIs and persistence implementation details behind standardized interfaces to decouple consumers from implementation specifics.
-- Strictly separate the responsibilities of distinct infrastructure domains—such as file systems, databases, configurations, and data transformations—to avoid duplicated code across packages.
-- Validate external data at system boundaries using schemas before treating it as internal models to prevent invalid data from propagating inward.
-- Translate errors into a unified error model that retains traceability information, ensuring consistent error handling regardless of underlying infrastructure implementations.
-- Prohibit the inclusion of application-specific business logic or domain knowledge within the infrastructure layer to maintain strict architectural separation.
+- Centralize input/output and side-effect processing into common infrastructure features to prevent upper packages from depending directly on external library or execution environment details.
+- Isolate concrete external library APIs and database persistence implementation details behind standardized interfaces and separation patterns (such as Repository and Mapper) to decouple the application layer from infrastructure specifics.
+- Strictly separate responsibilities across disparate concerns—such as file systems, databases, configurations, and data transformations—while prohibiting application-specific business logic and domain knowledge within the infrastructure layer.
+- Enforce boundary validation using schemas for all externally acquired data to ensure invalid or unexpected data never infiltrates internal application models.
+- Standardize error handling by translating errors into a common model that preserves tracing information regarding the point of failure and operation content for consistent error management across disparate infrastructure implementations.
 
 ## Important Constraints
 
 - Do not implement business logic.
 - Do not depend on application-specific domain logic.
-- Do not expose external library-specific types or APIs as part of the common interface without careful abstraction.
+- Do not expose external library-specific types or APIs as part of the public common interfaces.
 - Do not leak infrastructure implementation details into upper application layers.
-- Do not handle external data as internal application models without validation.
-- Do not implement business processes that depend on specific database products or external services.
+- Do not treat external data as internal application models without validation.
+- Do not implement business processing that depends on specific database products or external services.
 
 ## Editing Rules
 
-- Explicitly specify parameter and return types for public APIs and primary application logic.
-- Maintain type-safe implementations compatible with strict mypy settings.
-- Avoid Any and suppression of type checkers, limiting their scope and justification when necessary.
-- Define and validate structured data at external boundaries using Pydantic models.
-- Use appropriate data structures such as dataclasses for internal state representation.
-- Do not duplicate data structures or constraints representing the same concept in multiple places.
+- Specify explicit parameter and return types for public APIs and core application logic.
+- Maintain type-safe implementations conforming to strict mypy settings.
+- Limit Any and type-checking suppressions to strictly necessary scopes with documented reasons.
+- Define and validate structured data at system boundaries using Pydantic models.
+- Use dataclasses for internal state representation.
+- Avoid duplicating data structures or constraints across multiple locations.
 - Express expected application failures explicitly using returns.Result, Success, and Failure.
-- Avoid relying heavily on exceptions for expected failures, and handle exceptions appropriately at boundaries.
-- Design package dependencies to flow from higher-level workflows to lower-level functions without circular dependencies.
-- Depend only on public APIs of other packages rather than internal implementation details.
-- Use Protocols and constructor injection to declare contracts for external dependencies and interchangeable logic.
-- Base designs on current responsibilities and changes rather than speculative future abstractions.
-- Implement side-effect-free logic as pure functions whenever possible.
-- Separate I/O operations involving the file system, external services, or LLMs from business logic.
+- Handle exceptions at boundaries rather than using them for normal control flow.
+- Design packages with clear responsibilities and unidirectional dependencies from workflows to features.
+- Do not introduce circular dependencies between packages.
+- Interact with other packages exclusively through their public APIs.
+- Use Protocols and constructor injection for external dependencies and interchangeable contracts.
+- Design based on current requirements rather than speculative future abstractions.
+- Implement stateless operations as pure functions.
+- Isolate side-effects such as file system, external services, and LLM interactions from business logic.
 - Validate AI outputs using Pydantic models before use.
-- Encapsulate AI provider-specific APIs and types within adapters or infrastructure boundaries.
-- Design interfaces that abstract AI execution, routing, fallback, and retry from the caller.
+- Encapsulate AI-provider-specific APIs and types behind adapter and infrastructure boundaries.
+- Separate AI execution, routing, fallback, and retry logic behind clean interfaces.
 - Use structured data such as concepts and analysis results as inputs for document generation.
-- Maintain independent responsibilities for document composition, content, translation, and rendering.
-- Use structured intermediate representations such as Document models instead of assembling Markdown strings directly.
-- Keep source-derived concepts and human-managed knowledge as independent information sources.
-- Update or add corresponding tests when observable behavior changes.
-- Keep unit tests deterministic by isolating dependencies on LLMs and external services.
-- Use temporary directories and fixtures for file system tests while mocking only necessary external services.
-- Align mock dependencies with public interfaces rather than internal implementation details.
+- Treat document composition, content, translation, and rendering as independent responsibilities.
+- Generate Markdown via structured intermediate representations rather than direct string concatenation.
+- Treat code-derived concepts and human-managed knowledge as independent information sources.
+- Update tests when observable behavior changes.
+- Keep unit tests deterministic by isolating LLM and external service dependencies.
+- Use temporary directories or fixtures for file system tests while mocking external services.
+- Base mocks on public interfaces rather than internal implementation details.
 - Consolidate shareable logic into existing packages without duplication.
 - Evaluate standard libraries and existing dependencies before adding new packages.
-- Follow existing naming conventions, package structures, and code styles while keeping change scopes minimal.
-- Maintain code that passes established linters, type checkers, and test suites including ruff, mypy, and pytest.
+- Follow existing naming conventions, package structures, and code styles.
+- Pass all repository checks including ruff, mypy, and pytest.
 
 ## Navigation
 

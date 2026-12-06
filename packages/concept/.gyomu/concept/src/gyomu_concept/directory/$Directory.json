@@ -1,18 +1,19 @@
 {
-  "summary": "Manages directory concept construction and defines result data structures for building operations.",
+  "summary": "Provides data types and builder functions for generating and representing directory concepts and root directory concept results within a project.",
   "responsibilities": [
-    "Build directory concepts from paths",
-    "Define build result types and structures"
+    "Building directory concepts from paths and input data",
+    "Representing the results of directory concept build operations"
   ],
   "concepts": [
-    "Directory Concept Building",
-    "Build Results"
+    "Directory Concept",
+    "Build Result",
+    "Build Root Result"
   ],
   "relationships": [
-    "The build module uses types defined in the types module to represent build outcomes."
+    "Directory concept building produces build results and root build results."
   ],
   "design_decisions": [
-    "Houses modules responsible for building directory concepts and defining build result types."
+    "Asynchronous directory concept building and processing"
   ],
   "importance": "Core"
 }

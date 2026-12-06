@@ -1,22 +1,18 @@
 {
-  "summary": "Provides package analysis and directory ranking capabilities, including score calculation, directory selection options, and package facts compilation.",
+  "summary": "Provides fact analysis, directory ranking calculations, and selection options for evaluating packages using top-score and importance-based strategies.",
   "responsibilities": [
-    "Analyze package data through directory selection and fact compilation.",
-    "Calculate scores and rank directories based on specific criteria."
+    "Provide fact analysis and directory ranking capabilities for package analysis using top-score or importance-based directory selection strategies."
   ],
   "concepts": [
-    "Package Analysis",
-    "Directory Ranking",
-    "Score Calculation",
-    "Directory Selection Options",
-    "Package Facts"
+    "Directory Selection Option",
+    "Package Facts",
+    "Directory Ranking"
   ],
   "relationships": [
-    "Rank and score calculations are utilized within package analysis routines."
+    "PackageFacts uses directory selection options and scoring/ranking logic to perform fact analysis and directory ranking."
   ],
   "design_decisions": [
-    "Uses type aliases and classes to model directory selection options and package facts.",
-    "Provides scoring and ranking mechanisms for directories."
+    "Top-score and importance-based strategies are used for directory selection options."
   ],
   "importance": "Core"
 }

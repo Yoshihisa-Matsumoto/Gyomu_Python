@@ -1,26 +1,25 @@
 {
-  "summary": "Provides general-purpose utility functions and helper classes supporting caller inspection, execution timing, object formatting, action polling, result wrapping, and JSON serialization.",
+  "summary": "Provides a set of general-purpose utility functions and helper classes covering data serialization, validation, execution timing, formatting, polling, and result handling.",
   "responsibilities": [
-    "Retrieve caller context using frame inspection.",
-    "Measure execution duration and completion timestamps.",
-    "Format objects into pretty-printed strings.",
-    "Poll actions until success or timeout.",
-    "Wrap synchronous and asynchronous function outcomes in results.",
-    "Serialize values to JSON strings and validate JSON against model types."
+    "Provide helper functions for data serialization and validation including JSON and YAML formats.",
+    "Measure execution durations and timestamps.",
+    "Format objects into readable strings and convert models to JSON schema.",
+    "Execute synchronous and asynchronous actions with result wrapping and poll actions until success or timeout."
   ],
   "concepts": [
-    "Caller Context",
-    "Execution Timer",
+    "Utility",
+    "JSON Schema Conversion",
+    "Execution Timing",
     "Object Formatting",
-    "Polling Action",
+    "Polling",
     "Result Wrapping",
-    "JSON Serialization"
+    "Serialization and Validation"
   ],
   "relationships": [
-    "The utility package provides helper mechanisms used across general application tasks such as timing, serialization, polling, result wrapping, and caller inspection."
+    "Serialization and validation utilize Pydantic for data handling and JSON schema conversion."
   ],
   "design_decisions": [
-    "Provides modular utility functions and helper classes for common cross-cutting tasks such as formatting, timing, serialization, and flow control."
+    "Provides a collection of general-purpose utility functions and helpers for data serialization, execution measurement, and formatting."
   ],
   "importance": "Utility"
 }

@@ -1,0 +1,20 @@
+{
+  "summary": "Houses integrations for external code analysis and quality tools, specifically Mypy for static analysis and Ruff for formatting and linting across files, projects, and workspaces.",
+  "responsibilities": [
+    "Provide integration with external static analysis and code quality tools such as Mypy and Ruff.",
+    "Support configuration management, execution, and result reporting for code analysis tools across files, projects, and workspaces."
+  ],
+  "concepts": [
+    "Static analysis tools",
+    "Mypy integration",
+    "Ruff integration",
+    "Code formatting and linting"
+  ],
+  "relationships": [
+    "The tools directory contains integrations for Mypy static analysis and Ruff code quality tools."
+  ],
+  "design_decisions": [
+    "Modular separation of static analysis and code quality tool integrations into distinct subdirectories."
+  ],
+  "importance": "Supporting"
+}

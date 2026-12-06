@@ -1,19 +1,20 @@
 {
-  "summary": "Provides an application-wide logging infrastructure, including a pre-configured logger instance, a logger factory, and a standard logging module implementation.",
+  "summary": "Provides logging capabilities for the application, including a factory for creating logger instances and a concrete implementation built on Python's standard logging module.",
   "responsibilities": [
-    "Provide an application-wide logger instance and its factory and implementation."
+    "Provides a pre-configured application-wide logger instance via a factory mechanism.",
+    "Implements concrete logging behavior utilizing Python's standard logging module."
   ],
   "concepts": [
-    "Application Logger",
-    "Logger Factory",
-    "Standard Logging Implementation"
+    "Logger",
+    "LoggerFactory",
+    "LoggerImpl"
   ],
   "relationships": [
-    "LoggerFactory creates the pre-configured logger instance."
+    "LoggerFactory creates and returns pre-configured Logger instances."
   ],
   "design_decisions": [
-    "Uses Python standard logging module for concrete logging implementation",
-    "Provides a pre-configured logger instance via a logger factory"
+    "Uses factory pattern to create and configure the application-wide logger instance.",
+    "Provides a concrete implementation wrapping Python's standard logging module."
   ],
-  "importance": "Supporting"
+  "importance": "Core"
 }

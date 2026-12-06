@@ -32,8 +32,8 @@ def load_module_analysis(
         option (AnalysisOption | None): Optional analysis configuration option
 
     Returns:
-        Result[ModuleAnalysis, AnalysisError]: Result containing the ModuleAnalysis on
-            success or AnalysisError on failure
+        Result[tuple[ModuleAnalysis, tuple[str, ...]], AnalysisError]: Result containing
+            the ModuleAnalysis on\nsuccess or AnalysisError on failure
     """
     source_file_result = load_module(context, module_path)
 

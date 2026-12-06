@@ -1,22 +1,21 @@
 {
-  "summary": "Houses provider integrations for AI model execution, featuring registry management, agent creation, prompt building, and error mapping through the Pydantic AI framework.",
+  "summary": "Implements provider-specific integrations and execution utilities for AI models, centering around Pydantic AI provider support, routing, agent creation, and result mapping.",
   "responsibilities": [
-    "Implements the Pydantic AI provider integration for AI model execution, routing, and registry management.",
-    "Handles prompt building, agent creation, tool mapping, and stream processing for Pydantic AI models.",
-    "Maps Pydantic AI errors, results, and finish reasons to standard formats."
+    "Provides Pydantic AI integration including model definition, registry management, routing, and execution.",
+    "Handles prompt construction, agent creation, and streaming for Pydantic AI models.",
+    "Maps errors, results, finish reasons, and tools between Pydantic AI and standard AI abstractions.",
+    "Configures Google API access, model settings, and AI initialization routes."
   ],
   "concepts": [
-    "AI Provider Integration",
-    "Pydantic AI Provider",
+    "Pydantic AI Integration",
     "Model Registry",
-    "AI Model Execution"
+    "Prompt Building",
+    "Model Execution",
+    "Routing Utilities"
   ],
-  "relationships": [
-    "Pydantic AI provider interacts with Google API configuration to create models, embeddings, and model registries."
-  ],
+  "relationships": [],
   "design_decisions": [
-    "Integrates with external libraries for agent creation and model execution.",
-    "Provides configuration and routing mechanisms for model access."
+    "Integrates Pydantic AI with provider-specific abstractions, model route management, execution handling, and mapping utilities for errors, results, and tools."
   ],
   "importance": "Core"
 }

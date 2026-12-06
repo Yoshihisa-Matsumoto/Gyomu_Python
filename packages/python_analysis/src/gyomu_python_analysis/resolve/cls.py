@@ -32,6 +32,8 @@ def _register_identity(
     resolved_classes: list[ClassResolution],
     registered_identity: set[DeclarationIdentity],
 ) -> None:
+    """Registers a resolved class identity if not already present."""
+
     if resolved_class.symbol.identity not in registered_identity:
         resolved_classes.append(resolved_class)
         registered_identity.add(resolved_class.symbol.identity)
@@ -43,6 +45,8 @@ def collect_class_hierarchy(
     workspace: WorkspaceContext,
     is_base_first: bool = True,
 ) -> Result[ClassResolutionCollection, ResolveError]:
+    """Collects the complete class hierarchy for a given class analysis."""
+
     resolved_classes: list[ClassResolution] = []
     registered_identity: set[DeclarationIdentity] = set()
     visited_identity: set[DeclarationIdentity] = set()
@@ -178,6 +182,8 @@ def collect_class_hierarchy(
 
 
 def is_dataclass_class(cls: ClassAnalysis, module: ModuleAnalysis) -> bool:
+    """Checks whether a class is decorated as a dataclass."""
+
     for decorator in cls.decorators:
         normalized_name = normalize_reference_name(
             module.imports,
@@ -194,6 +200,8 @@ def inherits_from_gyomu_base_error(
     module: ModuleAnalysis,
     workspace: WorkspaceContext,
 ) -> Result[bool, ResolveError]:
+    """Checks whether a class inherits from Gyomu's BaseError."""
+
     resolve_result = collect_class_hierarchy(
         cls=cls, module=module, workspace=workspace
     )
@@ -218,6 +226,8 @@ def inherits_from_pydantic_basemodel(
     module: ModuleAnalysis,
     workspace: WorkspaceContext,
 ) -> Result[bool, ResolveError]:
+    """Checks whether a class inherits from Pydantic's BaseModel."""
+
     resolve_result = collect_class_hierarchy(
         cls=cls, module=module, workspace=workspace
     )
@@ -233,6 +243,8 @@ def inherits_from_pydantic_basemodel(
 def resolve_class_analysis(
     declaration_identity: DeclarationIdentity, workspace_context: WorkspaceContext
 ) -> Result[tuple[FileAnalysisContext, ClassAnalysis], ResolveError]:
+    """Resolves a class analysis from a declaration identity and workspace context."""
+
     symbol_result = resolve_workspace_symbol_analysis(
         declaration_identity, workspace_context=workspace_context
     )

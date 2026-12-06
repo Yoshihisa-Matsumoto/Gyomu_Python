@@ -36,9 +36,24 @@ class ImportAnalysis(BaseModel):
     """The kind of import (module or symbol)."""
 
     start_line: int
+    """The starting line number of the import statement.
+
+    The starting line number of the import statement.
+    """
     end_line: int
+    """The ending line number of the import statement.
+
+    The ending line number of the import statement.
+    """
 
     def get_module_path(self) -> PythonPath:
+        """Extracts and returns the module path for the import.
+
+        Extracts and returns the module path for the import.
+
+        Returns:
+            PythonPath: The corresponding PythonPath for the import.
+        """
         if self.kind == ImportKind.MODULE:
             return PythonPath(self.imported_name)
 
@@ -49,6 +64,13 @@ class ImportAnalysis(BaseModel):
         return PythonPath(module_name)
 
     def get_symbol_id(self) -> SymbolId | None:
+        """Extracts and returns the symbol ID if the import represents a symbol.
+
+        Extracts and returns the symbol ID if the import represents a symbol.
+
+        Returns:
+            SymbolId | None: The SymbolId if applicable, otherwise None.
+        """
         if self.kind != ImportKind.SYMBOL:
             return None
 

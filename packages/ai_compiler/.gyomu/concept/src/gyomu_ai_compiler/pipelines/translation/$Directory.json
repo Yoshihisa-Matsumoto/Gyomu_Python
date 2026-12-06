@@ -1,17 +1,22 @@
 {
-  "summary": "Houses the translation pipeline architecture, providing the core structure for coordinating document content translation workflows and execution.",
+  "summary": "Executes the translation pipeline by managing document content translation with retry support, state handling, prompt building, and validation issue formatting.",
   "responsibilities": [
-    "Orchestrates the document translation pipeline and houses the execution engine for content translation."
+    "Execute document content translation with retry support and attempt limits.",
+    "Build translation prompts and format validation issues for document sections.",
+    "Manage temporary translation state and merge retry contexts for document section translations."
   ],
   "concepts": [
-    "Translation Pipeline",
-    "Translation Execution Engine"
+    "translation pipeline",
+    "document translation",
+    "translation execution",
+    "prompt building",
+    "translation state management"
   ],
   "relationships": [
-    "The translation pipeline delegates document content translation and execution to its execution engine."
+    "Translation execution coordinates document content translation using AI routing execution, prompt formatting, temporary translation state management, and retry merging logic."
   ],
   "design_decisions": [
-    "Implements the translation pipeline architecture using a modular execution engine."
+    "Modularized execution pipeline separated into content translation, prompt building, state management, and retry merging logic."
   ],
   "importance": "Core"
 }

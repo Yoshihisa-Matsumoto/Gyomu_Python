@@ -1,17 +1,14 @@
 {
-  "summary": "Defines application-specific error types and exception handling for routing operations within the gyomu_ai package.",
+  "summary": "Contains error definitions and custom exception classes specifically related to model routing and route table operations within the application.",
   "responsibilities": [
-    "Define and handle application-specific routing errors."
+    "Define custom exception classes related to model routing and route table operations."
   ],
   "concepts": [
-    "RoutingError",
-    "error handling"
+    "Routing Error"
   ],
-  "relationships": [
-    "RoutingError is defined as a custom error class within the error module."
-  ],
+  "relationships": [],
   "design_decisions": [
-    "Defines custom error classes for routing exceptions within the application package."
+    "Defines custom exception classes for error handling during routing or route table operations."
   ],
   "importance": "Core"
 }

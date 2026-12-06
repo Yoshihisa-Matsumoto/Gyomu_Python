@@ -1,32 +1,29 @@
 {
-  "summary": "The gyomu-facts package provides core analysis and directory ranking capabilities for software projects. It compiles package facts, calculates structural scores, and offers flexible directory selection options to evaluate codebase importance.",
+  "summary": "The gyomu-facts package provides core fact analysis and directory ranking capabilities for evaluating software packages. It implements flexible directory selection strategies—including top-score and importance-based options—to analyze and prioritize package structures.",
   "responsibilities": [
-    "Provide core analysis capabilities to extract and compile package facts.",
-    "Implement scoring and ranking algorithms to order project directories by importance.",
-    "Offer configurable selection options for targeting specific package areas."
+    "Provide core fact analysis and directory ranking capabilities for package evaluation.",
+    "Support flexible directory selection strategies using top-score and importance metrics."
   ],
   "capabilities": [
     {
       "name": "Package Analysis",
-      "description": "Compile comprehensive factual summaries and data models representing package structures."
+      "description": "Analyze package facts and structure to evaluate repository contents."
     },
     {
       "name": "Directory Ranking",
-      "description": "Evaluate and score directories based on structural importance and configurable criteria."
+      "description": "Rank and score directories based on specific strategies and importance levels."
     },
     {
       "name": "Directory Selection",
-      "description": "Configure flexible strategies for filtering and selecting relevant target directories."
+      "description": "Configure top-score or importance-based selection options for analysis."
     }
   ],
   "design_decisions": [
-    "Delegates core language-specific parsing and structural analysis to underlying analysis layers.",
-    "Employs functional error handling and result containers via external dependency integration.",
-    "Separates scoring logic from selection option configurations to maintain modularity."
+    "Leverages functional programming patterns via the 'returns' library for robust computation and error handling.",
+    "Integrates with core supporting packages ('gyomu-schema', 'gyomu-infra', 'gyomu-python-analysis') for structured analysis workflows."
   ],
   "usage_guidance": [
-    "Utilize the package analysis module to extract and compile factual data about target codebases.",
-    "Apply directory ranking functions with custom scoring criteria to prioritize structural components.",
-    "Combine directory selection options to tailor the scope of package evaluations."
+    "Use PackageFacts to perform fact analysis and retrieve directory rankings for a package.",
+    "Configure directory selection using TopScoreDirectorySelection or ImportanceDirectorySelection strategies to tailor the analysis scope."
   ]
 }

@@ -5,6 +5,8 @@ from gyomu_schema.error.base import BaseError, caller_context
 
 
 class ResolveError(BaseError):
+    """Represents an error encountered during reference resolution."""
+
     reference: str | Path
 
     def __init__(

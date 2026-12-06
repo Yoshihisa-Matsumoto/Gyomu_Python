@@ -36,11 +36,28 @@ BUILTIN_DECLARATION_IDENTITIES: dict[str, DeclarationIdentity] = {
         symbol_id=SymbolId("str"), declaration_id=DeclarationId(".")
     ),
 }
+"""A mapping of built-in type names to their declaration identities.
+
+A mapping of built-in type names to their declaration identities.
+"""
 
 
 def resolve_declaration_identity(
     reference_name: str, module: ModuleAnalysis, internal_attribute: str | None = None
 ) -> DeclarationIdentity | None:
+    """Resolve a reference name to a declaration identity within a module.
+
+    Resolve a reference name to a declaration identity within a module.
+
+    Args:
+        reference_name (str): The reference name to resolve.
+        module (ModuleAnalysis): The module containing the reference.
+        internal_attribute (str | None): Optional internal attribute name.
+
+    Returns:
+        DeclarationIdentity | None: The resolved declaration identity, or None if not
+            found.
+    """
     target_reference = resolve_reference(reference_name, module)
     if target_reference is None:
         return BUILTIN_DECLARATION_IDENTITIES.get(reference_name)
@@ -68,12 +85,11 @@ def resolve_reference(
     """Resolve a reference using imports and symbols in a module.
 
     Args:
-        reference_name: A simple or dotted name from source code.
-        module: The module containing the reference.
+        reference_name (str): A simple or dotted name from source code.
+        module (ModuleAnalysis): The module containing the reference.
 
     Returns:
-        The resolved reference. if not found, return None
-
+        ResolvedReference | None: The resolved reference. if not found, return None
     """
     if not _is_dotted_name(reference_name):
         return None

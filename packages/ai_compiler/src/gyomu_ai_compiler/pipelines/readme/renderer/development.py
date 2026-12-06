@@ -17,7 +17,7 @@ def build_development_messages(
             knowledge and concept details.
 
     Returns:
-        Result[ConversationSchema, GyomuIOError]: A Result containing the assembled
+        Result[ConversationSchema, GyomuIoError]: A Result containing the assembled
             ConversationSchema or a GyomuIOError on failure.
     """
     prompt_result = load_prompt(name="readme/development-assemble.md")

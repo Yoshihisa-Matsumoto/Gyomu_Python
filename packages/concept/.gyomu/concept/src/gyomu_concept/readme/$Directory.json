@@ -1,19 +1,20 @@
 {
-  "summary": "Coordinates the generation of project README files by defining document structures, managing build contexts, and organizing builder and renderer submodules.",
+  "summary": "Manages the generation of project README files by combining document definitions, build contexts, ordered section builders, and markdown rendering components.",
   "responsibilities": [
-    "Initializes the README build context, defines README document structures and rendering options, and coordinates file generation."
+    "Orchestrate the creation and generation of project README files by combining document definitions, build contexts, section builders, and markdown rendering."
   ],
   "concepts": [
     "README generation",
+    "documentation context",
     "document definition",
     "markdown rendering",
-    "build context"
+    "section builders"
   ],
   "relationships": [
-    "The readme generation module coordinates the build context, document definitions, and child packages for building and rendering README files."
+    "The readme generation module coordinates context initialization, document definition, section builders, and markdown rendering to produce project README files."
   ],
   "design_decisions": [
-    "Uses modular section builders and submodules for building, rendering, and internal file handling to generate project README files."
+    "Modular architecture utilizing separate sub-packages for building, rendering, internal utilities, context initialization, and file generation."
   ],
   "importance": "Core"
 }

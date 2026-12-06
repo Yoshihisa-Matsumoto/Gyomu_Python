@@ -29,6 +29,15 @@ from gyomu_python_analysis.resolve.type_reference import _resolve_self_from_name
 def _convert_literal_to_code(
     value: str | bytes | bool | int | float | complex | None,
 ) -> str:
+    """Convert a literal value to its Python code representation.
+
+    Args:
+        value (str | bytes | bool | int | float | complex | None): Literal value to
+            convert
+
+    Returns:
+        str: Code representation of the literal value
+    """
     if isinstance(value, str):
         return json.dumps(value, ensure_ascii=False)
 
@@ -36,6 +45,15 @@ def _convert_literal_to_code(
 
 
 def _convert_type_expression(expression: TypeExpression, class_name: str | None) -> str:
+    """Convert a type expression into its Python code representation.
+
+    Args:
+        expression (TypeExpression): Type expression to convert
+        class_name (str | None): Optional class name context
+
+    Returns:
+        str: Code representation of the type expression
+    """
     if isinstance(expression, LiteralValue):
         return _convert_literal_to_code(expression.value)
     else:
@@ -43,6 +61,18 @@ def _convert_type_expression(expression: TypeExpression, class_name: str | None)
 
 
 def _convert_structure(structure: StructureAnalysis, class_name: str | None) -> str:
+    """Convert a structure analysis object into its Python code representation.
+
+    Args:
+        structure (StructureAnalysis): Structure analysis object to convert
+        class_name (str | None): Optional class name context
+
+    Returns:
+        str: Code representation of the structure
+
+    Raises:
+        ValueError: If the structure analysis type is not supported
+    """
     if isinstance(structure, NameStructureAnalysis):
         return _resolve_self_from_name(structure, class_name)
     if isinstance(structure, NoneStructureAnalysis):
@@ -136,6 +166,15 @@ def _convert_structure(structure: StructureAnalysis, class_name: str | None) -> 
 
 
 def dump_type(type_analysis: TypeAnalysis, class_name: str | None = None) -> str:
+    """Dump a type analysis object into its Python code string representation.
+
+    Args:
+        type_analysis (TypeAnalysis): Type analysis object to dump
+        class_name (str | None): Optional class name context
+
+    Returns:
+        str: Python code string representing the type
+    """
     if type_analysis.structure is None:
         return type_analysis.text
     structure = type_analysis.structure

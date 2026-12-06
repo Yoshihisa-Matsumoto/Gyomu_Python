@@ -1,0 +1,20 @@
+{
+  "summary": "Provides Mypy static analysis integration, including checking routines for files, projects, and workspaces, configuration generation, and data models for analysis results.",
+  "responsibilities": [
+    "Execute Mypy checks across files, projects, and workspaces.",
+    "Provide configuration creation functions for files, projects, and workspaces.",
+    "Define data structures and models representing Mypy targets, configurations, results, and reports."
+  ],
+  "concepts": [
+    "Mypy analysis",
+    "Mypy configuration",
+    "Mypy check results"
+  ],
+  "relationships": [
+    "Mypy checking logic uses Mypy configuration and data models."
+  ],
+  "design_decisions": [
+    "Modular organization separating target checking logic, configuration creation, and data models for Mypy integration."
+  ],
+  "importance": "Supporting"
+}

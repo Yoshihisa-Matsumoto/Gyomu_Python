@@ -1,16 +1,15 @@
 {
-  "summary": "Provides individual section builders for constructing specific parts of README documentation, covering topics like architecture, dependencies, installation, and public API.",
+  "summary": "Provides section builders responsible for constructing individual parts of a README document, including architecture, dependencies, development, installation, license, overview, and public API.",
   "responsibilities": [
-    "Generate individual sections for README documentation, such as architecture, dependencies, development, installation, license, overview, and public API."
+    "Build and generate specific sections for README documentation, such as architecture, dependencies, development, installation, license, overview, and public API."
   ],
   "concepts": [
-    "Section builder",
-    "README section",
-    "Documentation generation"
+    "Section Builder",
+    "README Section"
   ],
   "relationships": [],
   "design_decisions": [
-    "Uses modular section builders to construct specific parts of the README documentation."
+    "Modular section builders are implemented as individual modules to construct specific parts of a README document."
   ],
-  "importance": "Supporting"
+  "importance": "Core"
 }

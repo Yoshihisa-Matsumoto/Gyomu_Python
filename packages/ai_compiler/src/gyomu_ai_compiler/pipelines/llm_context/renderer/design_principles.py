@@ -32,7 +32,7 @@ def build_design_principles_messages(
             package knowledge.
 
     Returns:
-        Result[ConversationSchema, GyomuIOError]: A Result containing the
+        Result[ConversationSchema, GyomuIoError]: A Result containing the
             ConversationSchema on success or GyomuIOError on failure.
     """
     prompt_result = load_prompt(name="llm_context/design-principles.md")

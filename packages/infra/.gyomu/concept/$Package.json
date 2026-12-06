@@ -1,46 +1,47 @@
 {
-  "summary": "Gyomu Infrastructure (gyomu-infra) is a core infrastructure package providing robust utilities and services for file and stream I/O, structured CSV processing, filesystem manipulation, and database persistence via SQLAlchemy. It also encapsulates domain-specific infrastructure concerns such as business calendar calculations, market holiday repositories, and parameter translation services.",
+  "summary": "`gyomu-infra` is an infrastructure and utility package that provides core foundational services for the Gyomu ecosystem. It encompasses robust data processing capabilities (including CSV parsing and Pydantic model integration), relational database management via SQLAlchemy, comprehensive filesystem and archive utilities, subprocess execution, and domain-specific services like business calendars and parameter management.",
   "responsibilities": [
-    "Provide core infrastructure and utility components for data parsing, file handling, and stream processing.",
-    "Implement persistence operations, database connections, and transaction management using SQLAlchemy.",
-    "Support domain-specific calculations and translations including business calendars, holidays, and variable resolution.",
-    "Provide system integration helpers such as logging, process execution, configuration loading, and hashing."
+    "Provide foundational infrastructure and utility modules supporting the Gyomu ecosystem.",
+    "Manage structured data exchange through file serialization, CSV processing, and database persistence.",
+    "Execute system-level operations such as subprocesses, file searching, and archive handling.",
+    "Expose domain-specific infrastructure services including business calendars, parameter access, and variable translation."
   ],
   "capabilities": [
     {
       "name": "CSV Data Processing",
-      "description": "Read, write, and parse structured CSV data and configuration models using Pydantic validation."
+      "description": "Robust CSV parsing and serialization supporting header-based or index-based column mappings, character encoding management, and Pydantic data validation."
     },
     {
-      "name": "Filesystem Operations",
-      "description": "Provide robust file system operations including file I/O, searching, enumeration, and exclusive access handling."
+      "name": "Database Persistence and Integration",
+      "description": "Database persistence layer featuring SQLAlchemy integration, connection management, transaction handling, schema mapping, and repository patterns for domain entities."
     },
     {
-      "name": "Stream Processing",
-      "description": "Support lazy stream processing and byte stream I/O utilities for handling pipeline data."
+      "name": "Filesystem and Archive Utilities",
+      "description": "Comprehensive filesystem interactions including file I/O, directory management, recursive file searching, text/JSON/YAML handling, and archive manipulation."
     },
     {
-      "name": "Variable and Parameter Resolution",
-      "description": "Resolve and translate date and parameter placeholders to support dynamic execution context."
+      "name": "Subprocess Execution",
+      "description": "Subprocess command execution supporting synchronous and background operations with structured results and error handling."
     },
     {
-      "name": "Business Calendar Services",
-      "description": "Perform business calendar calculations and market holiday services using cached repository instances."
+      "name": "Domain Infrastructure Services",
+      "description": "Business context management encompassing business calendars, market holidays, variable translation, and parameter master data access."
     },
     {
-      "name": "Database Infrastructure",
-      "description": "Manage relational database connections, transactions, and SQLAlchemy-backed repository models."
+      "name": "Core Application Utilities",
+      "description": "Application-wide utilities for configuration loading, structured logging, lazy stream processing, and cryptographic hashing."
     }
   ],
   "design_decisions": [
-    "Leverages SQLAlchemy as the persistence layer with explicit transaction management and repository patterns.",
-    "Integrates Pydantic for robust data validation across configuration and structured file parsing.",
-    "Utilizes functional error handling and lazy evaluation patterns via the returns library and record streams.",
-    "Encapsulates domain-specific logic such as business calendars, parameter masters, and market holidays within structured infrastructure modules."
+    "Leverages Pydantic models extensively for structured data validation and type safety across CSV operations and database schema mapping.",
+    "Adopts SQLAlchemy as the standard ORM and transaction manager for relational database interactions.",
+    "Employs repository and protocol patterns to decouple business logic from underlying database and persistence implementations.",
+    "Integrates functional programming patterns (via the 'returns' library) for lazy stream processing and error handling."
   ],
   "usage_guidance": [
-    "Import file I/O, CSV parsing, and stream processing utilities from their respective submodules for data ingestion and export pipelines.",
-    "Utilize SQLAlchemy repositories, transaction managers, and connection factories for interacting with relational databases safely and consistently.",
-    "Leverage the business calendar and variable translation modules when implementing date-sensitive domain operations and parameter resolution."
+    "Use the `gyomu_infra.csv` modules to read and write structured CSV data into validated Pydantic models using flexible header or index mapping options.",
+    "Utilize the `gyomu_infra.db` modules for database connection management, session transactions, and repository-based data access.",
+    "Rely on `gyomu_infra.filesystem` for safe file I/O operations, directory checks, and recursive searching.",
+    "Integrate `gyomu_infra.gyomu` services for domain-specific requirements such as business calendar calculations, market holiday lookups, and parameter/variable translation."
   ]
 }

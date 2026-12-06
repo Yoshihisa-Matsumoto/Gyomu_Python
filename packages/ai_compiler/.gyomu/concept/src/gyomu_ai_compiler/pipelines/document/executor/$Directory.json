@@ -1,0 +1,20 @@
+{
+  "summary": "Executes document pipeline tasks by building section items and section objects through prompt rendering and AI generation.",
+  "responsibilities": [
+    "Execute document section compilation tasks by building section items and section objects using prompt rendering and AI generation."
+  ],
+  "concepts": [
+    "Section Item",
+    "Section Object",
+    "AI Generation",
+    "Prompt Execution"
+  ],
+  "relationships": [
+    "Section item execution renders and executes section prompts.",
+    "Section object execution utilizes AI generation to build section objects."
+  ],
+  "design_decisions": [
+    "Modular execution functions for building document sections via prompt rendering and AI generation."
+  ],
+  "importance": "Core"
+}

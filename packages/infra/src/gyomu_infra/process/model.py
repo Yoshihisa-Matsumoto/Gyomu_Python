@@ -20,4 +20,7 @@ class ProcessResult:
 
 @dataclass(frozen=True)
 class ProcessHandle:
+    """Represents a handle to a running process."""
+
     process: Popen[str]
+    """The underlying process instance."""

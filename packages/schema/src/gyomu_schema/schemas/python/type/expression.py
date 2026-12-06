@@ -1316,6 +1316,7 @@ class StatementKind(StrEnum):
     NONLOCAL = "nonlocal"
     """The NONLOCAL member."""
     DELETE = "delete"
+    """The DELETE member."""
 
 
 class GlobalStatementAnalysis(BaseModel):
@@ -1442,8 +1443,13 @@ class AugAssignStatementAnalysis(BaseModel):
 
 
 class DeleteStatementAnalysis(BaseModel):
+    """Represents an analysis of a delete statement."""
+
     kind: StatementKind = StatementKind.DELETE
+    """The kind field."""
+
     targets: tuple[ExpressionAnalysis, ...]
+    """The targets field."""
 
 
 class AssignStatementAnalysis(BaseModel):

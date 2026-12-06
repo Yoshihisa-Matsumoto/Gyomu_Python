@@ -1,18 +1,21 @@
 {
-  "summary": "Provides core symbol extraction capabilities and context management for analyzing Python source code.",
+  "summary": "Provides capabilities for extracting symbols and imports from source files and managing the associated analysis context during code inspection.",
   "responsibilities": [
-    "Extract symbols from Python code analysis.",
-    "Manage context used during symbol extraction."
+    "Extract symbols and imports from source code files",
+    "Hold analysis and extraction context for symbols and imports"
   ],
   "concepts": [
-    "Symbol Extraction",
-    "Symbol Extract Context"
+    "Symbol extraction",
+    "Import analysis",
+    "Source code analysis"
   ],
   "relationships": [
-    "SymbolExtractContext provides configuration and context for extract_symbols."
+    "SymbolExtractContext holds extracted symbol and import analysis context used during extraction.",
+    "extract_symbols extracts symbols and imports from a source file utilizing the extraction context."
   ],
   "design_decisions": [
-    "Provides functional extraction logic operating within a specific context."
+    "Context object pattern for holding extraction state",
+    "Functional extraction interface for source files"
   ],
   "importance": "Core"
 }

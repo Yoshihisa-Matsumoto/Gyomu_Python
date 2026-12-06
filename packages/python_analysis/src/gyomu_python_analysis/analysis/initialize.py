@@ -100,6 +100,12 @@ def initialize_project_context(
 def _initialize_project_root_source_root(
     workspace_path: FullPath, project: WorkspaceProject
 ) -> tuple[FullPath, ProjectRelativePath]:
+    """Initialize project root and source root from workspace path and project
+    configuration.
+
+    Initialize project root and source root from workspace path and project
+    configuration.
+    """
     project_root = FullPath(workspace_path / project.path)
     source_root = resolve_source_root(project_root)
     return (project_root, source_root)
@@ -108,6 +114,10 @@ def _initialize_project_root_source_root(
 def find_package_roots_from_workspace_project(
     workspace_path: FullPath, project: WorkspaceProject
 ) -> tuple[PackageRoot, ...]:
+    """Find package root directories from workspace project configuration.
+
+    Find package root directories from workspace project configuration.
+    """
     project_root, source_root = _initialize_project_root_source_root(
         workspace_path=workspace_path, project=project
     )

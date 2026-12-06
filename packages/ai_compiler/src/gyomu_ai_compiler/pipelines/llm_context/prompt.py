@@ -23,7 +23,7 @@ def _render(
         context (LlmContextBuildContext): The build context for the LLM context section.
 
     Returns:
-        Result[ConversationSchema, GyomuIOError]: A Result containing the
+        Result[ConversationSchema, GyomuIoError]: A Result containing the
             ConversationSchema upon success or GyomuIOError upon failure.
     """
 

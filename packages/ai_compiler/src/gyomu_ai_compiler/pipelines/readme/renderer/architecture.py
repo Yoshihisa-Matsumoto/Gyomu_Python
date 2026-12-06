@@ -58,7 +58,7 @@ def build_architecture_messages(
             and concept information.
 
     Returns:
-        Result[ConversationSchema, GyomuIOError]: A result containing the conversation
+        Result[ConversationSchema, GyomuIoError]: A result containing the conversation
             schema or an IO error.
     """
     prompt_result = load_prompt(name="readme/architecture-generate.md")

@@ -46,6 +46,9 @@ def _should_save_existing_parameter_as_type_default(
     | ResolvedParameterDefault
     | MissingParameterDefault,
 ) -> bool:
+    """Determine whether an existing parameter default should be saved as a type
+    default.
+    """
     if existing_parameter_default is None:
         return False
     if isinstance(parameter, ConfiguredParameterDefault):
@@ -66,6 +69,8 @@ def _define_helper_inventory_parameter(
     interaction: InteractionExecutor[str, Path],
     existing_parameter_info: ParameterInfo | None,
 ) -> Result[tuple[ParameterDefault, tuple[ReferencedType, ...]], GyomuError]:
+    """Define a helper inventory parameter by resolving its default value and types."""
+
     parameter_result = resolve_function_parameter_default(
         inventory=inventory,
         parameter_info=parameter_info,
@@ -198,6 +203,9 @@ def resolve_helper_inventory_item(
     interaction: InteractionExecutor[str, Path],
     existing_item: HelperInventoryItem | None,
 ) -> Result[tuple[ModelDefault, tuple[ReferencedType, ...]], GyomuError]:
+    """Resolve a helper inventory item by analyzing its parameters and updating model
+    defaults.
+    """
     cache_result = workspace_context.find_file_analysis_context(
         target_identity=expected_item.target_identity
     )
