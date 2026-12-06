@@ -26,7 +26,7 @@ from gyomu_test.helper.defaults.save import (
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.config_helpers import (
     create_literal_parameter,
     create_primitive_default,
     create_symbol_default,

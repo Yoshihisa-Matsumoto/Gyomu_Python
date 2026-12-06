@@ -29,15 +29,17 @@ from packages.python_analysis.test_support.helpers import (
     create_resolve_error,
     create_symbol_type,
 )
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.config_helpers import (
     create_call_parameter,
-    create_class_analysis,
-    create_file_analysis_context,
     create_list_parameter,
     create_literal_parameter,
-    create_module_analysis,
     create_none_parameter,
     create_tuple_parameter,
+)
+from packages.schema.test_support.helpers import (
+    create_class_analysis,
+    create_file_analysis_context,
+    create_module_analysis,
     create_type_analysis,
     simple_create_declaration_identity,
 )

@@ -15,8 +15,8 @@ from gyomu_test.helper.inventory.reconcile import _normalize_python_tokens
 from pytest_mock import MockerFixture
 from returns.result import Success
 
+from packages.schema.test_support.config_helpers import create_literal_parameter
 from packages.schema.test_support.helpers import (
-    create_literal_parameter,
     create_type_analysis,
 )
 from packages.schema.test_support.testing_helpers import (

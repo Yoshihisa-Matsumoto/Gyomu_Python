@@ -24,9 +24,9 @@ from packages.python_analysis.test_support.helpers import (
     create_workspace_project,
     create_workspace_root,
 )
+from packages.schema.test_support.config_helpers import create_model_default
 from packages.schema.test_support.helpers import (
     create_gyomu_error,
-    create_model_default,
 )
 from packages.schema.test_support.testing_helpers import (
     create_existing_helper_inventory_item,

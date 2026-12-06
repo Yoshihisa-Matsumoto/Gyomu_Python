@@ -29,10 +29,12 @@ from packages.python_analysis.test_support.helpers import (
     create_primitive_type,
     create_symbol_type,
 )
-from packages.schema.test_support.helpers import (
-    create_gyomu_error,
+from packages.schema.test_support.config_helpers import (
     create_literal_parameter,
     create_model_default,
+)
+from packages.schema.test_support.helpers import (
+    create_gyomu_error,
     create_module_analysis,
     create_type_analysis,
     simple_create_declaration_identity,

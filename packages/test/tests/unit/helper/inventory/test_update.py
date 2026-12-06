@@ -12,9 +12,9 @@ from pytest import MonkeyPatch
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import create_analysis_error
+from packages.schema.test_support.config_helpers import create_model_default
 from packages.schema.test_support.helpers import (
     create_gyomu_io_error,
-    create_model_default,
 )
 from packages.schema.test_support.testing_helpers import (
     create_helper_inventory_item,

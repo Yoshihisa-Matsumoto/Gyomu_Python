@@ -18,7 +18,7 @@ from gyomu_schema.schemas.config.test.model_defaults import (
 )
 from gyomu_schema.utility.serialization import _assert_json_round_trip
 
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.config_helpers import (
     create_attribute_parameter,
     create_call_parameter,
     create_dict_entry,

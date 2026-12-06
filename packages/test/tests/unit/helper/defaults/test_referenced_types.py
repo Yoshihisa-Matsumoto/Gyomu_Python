@@ -13,7 +13,7 @@ from packages.python_analysis.test_support.helpers import (
     create_resolve_error,
     create_symbol_type,
 )
-from packages.schema.test_support.helpers import (
+from packages.schema.test_support.config_helpers import (
     create_argument,
     create_arguments,
     create_attribute_parameter,

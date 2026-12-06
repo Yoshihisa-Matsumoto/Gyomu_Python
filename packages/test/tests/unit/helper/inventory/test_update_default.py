@@ -8,11 +8,11 @@ from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import build_project_context
+from packages.schema.test_support.config_helpers import create_model_default
 from packages.schema.test_support.helpers import (
     create_declaration_identity,
     create_file_analysis_context,
     create_gyomu_error,
-    create_model_default,
 )
 
 
