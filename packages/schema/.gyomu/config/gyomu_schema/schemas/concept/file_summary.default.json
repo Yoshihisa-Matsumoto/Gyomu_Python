@@ -1,0 +1,54 @@
+{
+  "models": [
+    {
+      "symbol_name": "FileDependencySummary",
+      "parameters": [
+        {
+          "name": "target",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "external",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PublicDeclarationSummary",
+      "parameters": [
+        {
+          "name": "symbol",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DeclarationKind",
+              "symbol_id": "gyomu_schema.schemas.python.symbol_base::DeclarationKind"
+            },
+            "attribute": "VARIABLE"
+          }
+        },
+        {
+          "name": "summary",
+          "value": {
+            "kind": "literal",
+            "value": "summary"
+          }
+        }
+      ]
+    }
+  ]
+}

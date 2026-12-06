@@ -17,10 +17,10 @@ class TestClassAnalysis:
         _assert_json_round_trip(
             ClassAnalysis,
             create_class_analysis(
-                0,
-                create_source_location(),
-                "test1",
-                simple_create_declaration_identity("id1"),
+                indent=0,
+                location=create_source_location(),
+                name="test1",
+                identity=simple_create_declaration_identity("id1"),
                 methods=(
                     create_method_analysis(
                         indent=4,

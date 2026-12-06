@@ -1,0 +1,43 @@
+{
+  "models": [
+    {
+      "symbol_name": "DeclarationIdentity",
+      "parameters": [
+        {
+          "name": "symbol_id",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::SymbolId",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test::Test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "declaration_id",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::DeclarationId",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "."
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    }
+  ]
+}

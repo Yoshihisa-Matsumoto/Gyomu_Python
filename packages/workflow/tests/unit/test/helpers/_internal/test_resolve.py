@@ -840,7 +840,7 @@ class TestResolveHelperInventoryItem:
             project_context=project_context,
             target_identity=target_identity,
             model_default=create_model_default(
-                class_name="Model",
+                symbol_name="Model",
                 parameters=(parameter_default,),
             ),
         )
@@ -1053,7 +1053,7 @@ class TestResolveHelperInventoryItem:
             project_context=project_context,
             target_identity=inventory.target_identity,
             model_default=create_model_default(
-                class_name=inventory.target_identity.get_symbol_name(),
+                symbol_name=inventory.target_identity.get_symbol_name(),
                 parameters=(parameter_default,),
             ),
         )

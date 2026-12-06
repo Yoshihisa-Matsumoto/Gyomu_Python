@@ -1,0 +1,127 @@
+{
+  "models": [
+    {
+      "symbol_name": "AiRetryImmediate",
+      "parameters": []
+    },
+    {
+      "symbol_name": "AiRetryExponential",
+      "parameters": []
+    },
+    {
+      "symbol_name": "AiRetryAfter",
+      "parameters": [
+        {
+          "name": "delay_second",
+          "value": {
+            "kind": "literal",
+            "value": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AiRetryResolution",
+      "parameters": [
+        {
+          "name": "strategy",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.error.ai::AiRetryImmediate",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AiFallbackResolution",
+      "parameters": []
+    },
+    {
+      "symbol_name": "AiFailResolution",
+      "parameters": []
+    },
+    {
+      "symbol_name": "AiError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "operation",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "AiOperation",
+              "symbol_id": "gyomu_schema.error.ai::AiOperation"
+            },
+            "attribute": "GENERATE"
+          }
+        },
+        {
+          "name": "model_key",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "model",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "phase",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "AiErrorPhase",
+              "symbol_id": "gyomu_schema.error.ai::AiErrorPhase"
+            },
+            "attribute": "REQUEST"
+          }
+        },
+        {
+          "name": "resolution",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.error.ai::AiFailResolution",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "status_code",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "context",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

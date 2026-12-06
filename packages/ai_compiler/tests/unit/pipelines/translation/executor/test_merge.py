@@ -27,7 +27,7 @@ class TestMergeRetryContext:
         translated_context = paragraph_from_text("translated")
 
         strategy = paragraph_translation_strategy
-        current_validation = create_validation_result()
+        current_validation = create_validation_result(is_valid=True)
 
         result = merge_retry_context(
             section_id="description",
@@ -61,7 +61,7 @@ class TestMergeRetryContext:
                 ),
             )
         )
-        previous_validation = create_validation_result()
+        previous_validation = create_validation_result(is_valid=True)
 
         result = merge_retry_context(
             section_id="description",

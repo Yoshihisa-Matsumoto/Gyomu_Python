@@ -1,0 +1,2645 @@
+{
+  "models": [
+    {
+      "symbol_name": "UnknownExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "NoneExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "NameExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "EllipsisExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "NamedExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "target",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_name_expression_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "StarredExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "KeywordAnalysis",
+      "parameters": [
+        {
+          "name": "arg",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ComparehensionAnalysis",
+      "parameters": [
+        {
+          "name": "target",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "iter",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "ifs",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "is_async",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ListCompareExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "element",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "generators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DictionaryCompareExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "key",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "generators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SetCompareExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "elt",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "generators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CompareExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "left",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "ops",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "comparators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "FormattedValueExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "conversion",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "FormattedConversion",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::FormattedConversion"
+            },
+            "attribute": "ASCII"
+          }
+        },
+        {
+          "name": "format_spec",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SubscriptExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "slice",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AwaitExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "UnaryOpExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "op",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "UnaryOperator",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::UnaryOperator"
+            },
+            "attribute": "U_ADD"
+          }
+        },
+        {
+          "name": "operand",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "BoolOpExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "op",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "BoolOperator",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::BoolOperator"
+            },
+            "attribute": "AND"
+          }
+        },
+        {
+          "name": "values",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "BinOpExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "left",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "op",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "BinaryOperator",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::BinaryOperator"
+            },
+            "attribute": "ADD"
+          }
+        },
+        {
+          "name": "right",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "JoinedStrExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "values",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AttributeExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "attribute",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TupleExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "elements",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ListExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "elements",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DictionaryEntryAnalysis",
+      "parameters": [
+        {
+          "name": "key",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DictionaryExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "entries",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SetExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "elts",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "CallExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "func",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "args",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "keywords",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ArgumentAnalysis",
+      "parameters": [
+        {
+          "name": "arg",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "annotation",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "type_comment",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ArgumentsAnalysis",
+      "parameters": [
+        {
+          "name": "posonlyargs",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "args",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "vararg",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "kwonlyargs",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "kw_defaults",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "kwarg",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "defaults",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "LambdaExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "args",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_arguments_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "IfExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "test",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "orelse",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "YieldFromExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "YieldExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ComprehensionAnalysis",
+      "parameters": [
+        {
+          "name": "target",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "iter",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "ifs",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "is_async",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "GeneratorExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "elt",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "generators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SliceExpressionAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "name": "lower",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "upper",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "step",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "GlobalStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "names",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "NonLocalStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "names",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AnnotationAssignStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "target",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "annotation",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "simple",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "RaiseStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "exc",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "cause",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AugAssignStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "target",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "op",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "BinaryOperator",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::BinaryOperator"
+            },
+            "attribute": "ADD"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DeleteStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "targets",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AssignStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "targets",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ReturnStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ExpressionStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "UnknownStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PassStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ContinueStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "BreakStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AssertStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "test",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "message",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TypeVarAnalysis",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "bound",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "default_value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ParamSpecAnalysis",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "default_value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TypeVarTupleAnalysis",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "default_value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "FunctionDefStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "args",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_arguments_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "decorator_list",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "returns",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "type_comment",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "type_params",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "is_async",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MatchValue",
+      "parameters": [
+        {
+          "name": "value",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MatchSingleton",
+      "parameters": [
+        {
+          "name": "value",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MatchSequence",
+      "parameters": [
+        {
+          "name": "patterns",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MatchMapping",
+      "parameters": [
+        {
+          "name": "keys",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "patterns",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "rest",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MatchClass",
+      "parameters": [
+        {
+          "name": "cls",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "patterns",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "kwd_attrs",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "kwd_patterns",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MatchStar",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MatchAs",
+      "parameters": [
+        {
+          "name": "pattern",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MatchOr",
+      "parameters": [
+        {
+          "name": "patterns",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MatchCaseAnalysis",
+      "parameters": [
+        {
+          "name": "pattern",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::MatchSingleton",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": [
+              {
+                "name": "value",
+                "value": {
+                  "kind": "none"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "guard",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MatchStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "subject",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "cases",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ForStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "target",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "iter",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "orelse",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "type_comment",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "WithItemAnalysis",
+      "parameters": [
+        {
+          "name": "context_expr",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "optional_vars",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "WithStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "items",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "type_comment",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "IfStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "test",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "orelse",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "WhileStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "test",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "orelse",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ExceptionStatementAnalysis",
+      "parameters": [
+        {
+          "name": "exception_type",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TryStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "orelse",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "finalbody",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "handlers",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

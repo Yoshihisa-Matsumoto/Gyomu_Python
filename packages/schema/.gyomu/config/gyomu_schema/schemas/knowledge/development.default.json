@@ -1,0 +1,116 @@
+{
+  "models": [
+    {
+      "symbol_name": "DevelopmentFaq",
+      "parameters": [
+        {
+          "name": "question",
+          "value": {
+            "kind": "literal",
+            "value": "What is this?"
+          }
+        },
+        {
+          "name": "answer",
+          "value": {
+            "kind": "literal",
+            "value": "This is a test."
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DevelopmentKnownIssue",
+      "parameters": [
+        {
+          "name": "issue",
+          "value": {
+            "kind": "literal",
+            "value": "Issue 1"
+          }
+        },
+        {
+          "name": "workaround",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DevelopmentTip",
+      "parameters": [
+        {
+          "name": "title",
+          "value": {
+            "kind": "literal",
+            "value": "Tip 1"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "This is a test tip."
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Development",
+      "parameters": [
+        {
+          "name": "faq",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_development_faq",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "known_issues",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_development_known_issue",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "tips",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_development_tip",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

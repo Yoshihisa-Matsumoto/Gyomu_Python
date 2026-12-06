@@ -8,13 +8,13 @@ from packages.schema.test_support.concept_helpers import (
 
 def test_returns_valid_when_bullet_list_is_unchanged() -> None:
     source = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(translation_id=1, text="one"),
             create_bullet_list_item(translation_id=2, text="two"),
         )
     )
     destination = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(translation_id=1, text="一"),
             create_bullet_list_item(translation_id=2, text="二"),
         )
@@ -28,13 +28,13 @@ def test_returns_valid_when_bullet_list_is_unchanged() -> None:
 
 def test_returns_issue_when_top_level_item_count_changes() -> None:
     source = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(translation_id=1, text="one"),
             create_bullet_list_item(translation_id=2, text="two"),
         )
     )
     destination = create_bullet_list(
-        (create_bullet_list_item(translation_id=1, text="一"),)
+        items=(create_bullet_list_item(translation_id=1, text="一"),)
     )
 
     result = _validate_bullet_list(source, destination)
@@ -53,13 +53,13 @@ def test_returns_issue_when_top_level_item_count_changes() -> None:
 
 def test_returns_issue_when_top_level_translation_id_changes() -> None:
     source = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(translation_id=1, text="one"),
             create_bullet_list_item(translation_id=2, text="two"),
         )
     )
     destination = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(translation_id=1, text="一"),
             create_bullet_list_item(translation_id=3, text="二"),
         )
@@ -77,7 +77,7 @@ def test_returns_issue_when_top_level_translation_id_changes() -> None:
 
 def test_returns_valid_when_children_are_unchanged() -> None:
     source = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(
                 translation_id=1,
                 text="parent",
@@ -89,7 +89,7 @@ def test_returns_valid_when_children_are_unchanged() -> None:
         )
     )
     destination = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(
                 translation_id=1,
                 text="親",
@@ -109,7 +109,7 @@ def test_returns_valid_when_children_are_unchanged() -> None:
 
 def test_returns_issue_when_child_item_count_changes() -> None:
     source = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(
                 translation_id=1,
                 text="parent",
@@ -121,7 +121,7 @@ def test_returns_issue_when_child_item_count_changes() -> None:
         )
     )
     destination = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(
                 translation_id=1,
                 text="親",
@@ -146,7 +146,7 @@ def test_returns_issue_when_child_item_count_changes() -> None:
 
 def test_returns_issue_when_child_translation_id_changes() -> None:
     source = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(
                 translation_id=1,
                 text="parent",
@@ -155,7 +155,7 @@ def test_returns_issue_when_child_translation_id_changes() -> None:
         )
     )
     destination = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(
                 translation_id=1,
                 text="親",
@@ -176,7 +176,7 @@ def test_returns_issue_when_child_translation_id_changes() -> None:
 
 def test_returns_issue_when_nested_child_translation_id_changes() -> None:
     source = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(
                 translation_id=1,
                 text="parent",
@@ -196,7 +196,7 @@ def test_returns_issue_when_nested_child_translation_id_changes() -> None:
         )
     )
     destination = create_bullet_list(
-        (
+        items=(
             create_bullet_list_item(
                 translation_id=1,
                 text="親",

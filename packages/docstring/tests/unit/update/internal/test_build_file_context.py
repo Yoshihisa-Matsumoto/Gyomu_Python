@@ -634,7 +634,8 @@ def test_is_documentable_child_entry(
         bases = tuple(
             [
                 create_type_analysis(
-                    "BaseModel", structure=create_name_structure_analysis("BaseModel")
+                    "BaseModel",
+                    structure=create_name_structure_analysis(name="BaseModel"),
                 )
             ]
         )

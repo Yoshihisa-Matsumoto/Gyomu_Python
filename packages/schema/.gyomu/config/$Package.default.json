@@ -23,7 +23,7 @@
           "parameter": {
             "kind": "call",
             "callable_identity": {
-              "symbol_id": "gyomu_schema.schemas.types::ProjectRelativePath",
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
               "declaration_id": "."
             },
             "args": [
@@ -57,6 +57,50 @@
               {
                 "kind": "literal",
                 "value": "test::Test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "symbol_name": "SymbolId",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::SymbolId",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test::Test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "symbol_name": "DirectoryRelativePath",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::DirectoryRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "subdir"
+                  }
+                ],
+                "kwargs": []
               }
             ],
             "kwargs": []
@@ -107,6 +151,319 @@
             },
             "args": [],
             "kwargs": []
+          }
+        }
+      ]
+    },
+    "gyomu_schema.schemas.python.type.type_analysis": {
+      "symbols": [
+        {
+          "symbol_name": "TypeExpression",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": [
+              {
+                "name": "value",
+                "value": {
+                  "kind": "literal",
+                  "value": "test"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "gyomu_schema.schemas.python.visibility": {
+      "symbols": [
+        {
+          "symbol_name": "Visibility",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "Visibility",
+              "symbol_id": "gyomu_schema.schemas.python.visibility::Visibility"
+            },
+            "attribute": "PUBLIC"
+          }
+        }
+      ]
+    },
+    "gyomu_schema.schemas.concept.package.analysis": {
+      "symbols": [
+        {
+          "symbol_name": "PackageDependencyKind",
+          "parameter": {
+            "kind": "literal",
+            "value": "version"
+          }
+        },
+        {
+          "symbol_name": "PackageDependencySource",
+          "parameter": {
+            "kind": "literal",
+            "value": "dependency"
+          }
+        }
+      ]
+    },
+    "gyomu_schema.schemas.python.parameter": {
+      "symbols": [
+        {
+          "symbol_name": "ParameterKind",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ParameterKind",
+              "symbol_id": "gyomu_schema.schemas.python.parameter::ParameterKind"
+            },
+            "attribute": "KEYWORD_ONLY"
+          }
+        }
+      ]
+    },
+    "gyomu_schema.logger.config": {
+      "symbols": [
+        {
+          "symbol_name": "LogLevel",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "LogLevel",
+              "symbol_id": "gyomu_schema.logger.config::LogLevel"
+            },
+            "attribute": "INFO"
+          }
+        }
+      ]
+    },
+    "gyomu_schema.error.translation": {
+      "symbols": [
+        {
+          "symbol_name": "TranslationPhase",
+          "parameter": {
+            "kind": "literal",
+            "value": "translate"
+          }
+        }
+      ]
+    },
+    "gyomu_schema.error.ai": {
+      "symbols": [
+        {
+          "symbol_name": "AiRetryStrategy",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.error.ai::AiRetryImmediate",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "symbol_name": "AiOperation",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "AiOperation",
+              "symbol_id": "gyomu_schema.error.ai::AiOperation"
+            },
+            "attribute": "GENERATE"
+          }
+        },
+        {
+          "symbol_name": "AiErrorPhase",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "AiErrorPhase",
+              "symbol_id": "gyomu_schema.error.ai::AiErrorPhase"
+            },
+            "attribute": "REQUEST"
+          }
+        },
+        {
+          "symbol_name": "AiErrorResolution",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.error.ai::AiFailResolution",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    "gyomu_schema.conversation.message": {
+      "symbols": [
+        {
+          "symbol_name": "MessageRole",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "MessageRole",
+              "symbol_id": "gyomu_schema.conversation.message::MessageRole"
+            },
+            "attribute": "system"
+          }
+        }
+      ]
+    },
+    "gyomu_schema.schemas.python.type.expression": {
+      "symbols": [
+        {
+          "symbol_name": "ExpressionKind",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ExpressionKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::ExpressionKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        },
+        {
+          "symbol_name": "ExpressionAnalysis",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "symbol_name": "FormattedConversion",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "FormattedConversion",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::FormattedConversion"
+            },
+            "attribute": "ASCII"
+          }
+        },
+        {
+          "symbol_name": "UnaryOperator",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "UnaryOperator",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::UnaryOperator"
+            },
+            "attribute": "U_ADD"
+          }
+        },
+        {
+          "symbol_name": "BoolOperator",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "BoolOperator",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::BoolOperator"
+            },
+            "attribute": "AND"
+          }
+        },
+        {
+          "symbol_name": "BinaryOperator",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "BinaryOperator",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::BinaryOperator"
+            },
+            "attribute": "ADD"
+          }
+        },
+        {
+          "symbol_name": "StatementKind",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "symbol_name": "PatternAnalysis",
+          "parameter": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::MatchSingleton",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": [
+              {
+                "name": "value",
+                "value": {
+                  "kind": "none"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "gyomu_schema.schemas.python.type.structure": {
+      "symbols": [
+        {
+          "symbol_name": "TypeStructureKind",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "TypeStructureKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
+            },
+            "attribute": "ATTRIBUTE"
+          }
+        }
+      ]
+    },
+    "gyomu_schema.schemas.python.docstring": {
+      "symbols": [
+        {
+          "symbol_name": "DocstringStyle",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DocstringStyle",
+              "symbol_id": "gyomu_schema.schemas.python.docstring::DocstringStyle"
+            },
+            "attribute": "GOOGLE"
           }
         }
       ]

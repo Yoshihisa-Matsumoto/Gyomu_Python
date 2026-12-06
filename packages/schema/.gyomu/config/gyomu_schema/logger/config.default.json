@@ -1,0 +1,47 @@
+{
+  "models": [
+    {
+      "symbol_name": "LoggerConfig",
+      "parameters": [
+        {
+          "name": "level",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "LogLevel",
+              "symbol_id": "gyomu_schema.logger.config::LogLevel"
+            },
+            "attribute": "INFO"
+          }
+        },
+        {
+          "name": "console_enabled",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "log_directory",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "log_filename",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "timestamped_filename",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    }
+  ]
+}

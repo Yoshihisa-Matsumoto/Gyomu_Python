@@ -1,0 +1,48 @@
+{
+  "models": [
+    {
+      "symbol_name": "ConfigError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "config error"
+          }
+        },
+        {
+          "name": "phase",
+          "value": {
+            "kind": "literal",
+            "value": "load"
+          }
+        },
+        {
+          "name": "source",
+          "value": {
+            "kind": "literal",
+            "value": "json"
+          }
+        },
+        {
+          "name": "schema",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "context",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

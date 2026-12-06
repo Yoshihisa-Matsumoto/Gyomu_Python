@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "symbol_name": "DbConfig",
+      "parameters": [
+        {
+          "name": "connection_string",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    }
+  ]
+}

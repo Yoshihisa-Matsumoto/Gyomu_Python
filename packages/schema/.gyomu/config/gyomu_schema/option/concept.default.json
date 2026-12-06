@@ -1,0 +1,131 @@
+{
+  "models": [
+    {
+      "symbol_name": "ConceptDebugInfoOption",
+      "parameters": [
+        {
+          "name": "dump_to_file",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "keyword",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "trace",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "directory_concept",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "package_concept",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "package_analysis",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "readme_sections",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "llm_context_sections",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ConceptActionOption",
+      "parameters": [
+        {
+          "name": "no_llm_request",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "write_to_temp_folder",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ConceptOption",
+      "parameters": [
+        {
+          "name": "debug_info",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_concept_debug_info_option",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "no_check_cache",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "action",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_concept_action_option",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "target_folder",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "changed_files",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

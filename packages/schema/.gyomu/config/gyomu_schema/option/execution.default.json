@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "symbol_name": "ExecutionOption",
+      "parameters": [
+        {
+          "name": "no_llm_request",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    }
+  ]
+}

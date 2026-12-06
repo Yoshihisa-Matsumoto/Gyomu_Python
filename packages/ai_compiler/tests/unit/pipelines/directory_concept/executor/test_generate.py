@@ -24,7 +24,7 @@ from gyomu_schema.schemas.concept.file_summary import (
     FileDependencySummary,
 )
 from gyomu_schema.schemas.python.symbol_base import DeclarationKind
-from gyomu_schema.schemas.python.types import ProjectRelativePath
+from gyomu_schema.schemas.python.types import DirectoryRelativePath, ProjectRelativePath
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
@@ -58,7 +58,7 @@ class TestGenerateDirectoryConcept:
         )
 
         sub_directory = create_sub_directory_input(
-            path=Path("internal"),
+            path=DirectoryRelativePath(Path("internal")),
             concept=create_directory_concept(
                 summary="Internal implementation.",
                 responsibilities=["Provide internal implementation."],

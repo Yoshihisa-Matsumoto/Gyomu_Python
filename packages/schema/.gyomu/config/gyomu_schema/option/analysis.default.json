@@ -1,0 +1,53 @@
+{
+  "models": [
+    {
+      "symbol_name": "AnalysisDebugInfoOption",
+      "parameters": [
+        {
+          "name": "dump_to_file",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "keyword",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "trace",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "AnalysisOption",
+      "parameters": [
+        {
+          "name": "debug_info",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_analysis_debug_info_option",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "no_check_cache",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    }
+  ]
+}

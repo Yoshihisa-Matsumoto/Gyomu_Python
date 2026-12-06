@@ -1,0 +1,172 @@
+{
+  "models": [
+    {
+      "symbol_name": "SectionNoTranslation",
+      "parameters": [
+        {
+          "name": "strategy",
+          "value": {
+            "kind": "literal",
+            "value": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SectionTranslationInstruction",
+      "parameters": [
+        {
+          "name": "translation_strategies",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "name",
+                "name": "paragraph_translation_strategy",
+                "symbol_id": "gyomu_schema.schemas.document.translation.paragraph::paragraph_translation_strategy"
+              },
+              {
+                "kind": "name",
+                "name": "code_block_translation_strategy",
+                "symbol_id": "gyomu_schema.schemas.document.translation.code::code_block_translation_strategy"
+              }
+            ]
+          }
+        },
+        {
+          "name": "strategy",
+          "value": {
+            "kind": "literal",
+            "value": "translate"
+          }
+        },
+        {
+          "name": "translation_instruction",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SectionLocation",
+      "parameters": [
+        {
+          "name": "section_id",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "path",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "literal",
+                "value": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TranslationTarget",
+      "parameters": [
+        {
+          "name": "id",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "source",
+          "value": {
+            "kind": "literal",
+            "value": "source_content"
+          }
+        },
+        {
+          "name": "location",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.concept_helpers::create_section_location",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": [
+              {
+                "name": "section_id",
+                "value": {
+                  "kind": "literal",
+                  "value": "section_id"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TranslationResult",
+      "parameters": [
+        {
+          "name": "id",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "translation",
+          "value": {
+            "kind": "literal",
+            "value": "translated_content"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TranslationRequestItem",
+      "parameters": [
+        {
+          "name": "id",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "source",
+          "value": {
+            "kind": "literal",
+            "value": "source_content"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TranslationRequest",
+      "parameters": [
+        {
+          "name": "target_language",
+          "value": {
+            "kind": "literal",
+            "value": "en"
+          }
+        },
+        {
+          "name": "translations",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -210,7 +210,20 @@ def _build_model_helper_inventory_item(
                 if isinstance(parameter_result, Failure):
                     type_errors.append(parameter_result.failure())
                 else:
-                    parameters.append(parameter_result.unwrap())
+                    parameter = parameter_result.unwrap()
+                    existing_index = next(
+                        (
+                            index
+                            for index, registered in enumerate(parameters)
+                            if registered.name == param.name
+                        ),
+                        None,
+                    )
+
+                    if existing_index is None:
+                        parameters.append(parameter)
+                    else:
+                        parameters[existing_index] = parameter
     else:
         # for param in symbol.variables:
         #     target_parameter_default = _find_parameter(
@@ -241,16 +254,20 @@ def _build_model_helper_inventory_item(
                 if isinstance(parameter_result, Failure):
                     type_errors.append(parameter_result.failure())
                 else:
-                    existing_parameter = next(
+                    parameter = parameter_result.unwrap()
+                    existing_index = next(
                         (
-                            registered
-                            for registered in parameters
+                            index
+                            for index, registered in enumerate(parameters)
                             if registered.name == parameter_analysis.name
                         ),
                         None,
                     )
-                    if existing_parameter is None:
-                        parameters.append(parameter_result.unwrap())
+
+                    if existing_index is None:
+                        parameters.append(parameter)
+                    else:
+                        parameters[existing_index] = parameter
 
     if len(type_errors) > 0:
         return Failure(tuple(type_errors))

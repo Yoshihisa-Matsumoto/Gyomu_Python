@@ -1,0 +1,66 @@
+{
+  "models": [
+    {
+      "symbol_name": "ValidationResult",
+      "parameters": [
+        {
+          "name": "issues",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "tuple",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "is_valid",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ValidationIssue",
+      "parameters": [
+        {
+          "name": "code",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "invalid test"
+          }
+        },
+        {
+          "name": "repair_instruction",
+          "value": {
+            "kind": "literal",
+            "value": "sample instruction"
+          }
+        },
+        {
+          "name": "translation_id",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

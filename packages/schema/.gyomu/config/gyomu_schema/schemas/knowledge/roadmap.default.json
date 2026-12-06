@@ -1,0 +1,135 @@
+{
+  "models": [
+    {
+      "symbol_name": "RoadmapItem",
+      "parameters": [
+        {
+          "name": "title",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "Description of the roadmap item"
+          }
+        },
+        {
+          "name": "priority",
+          "value": {
+            "kind": "literal",
+            "value": "medium"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Roadmap",
+      "parameters": [
+        {
+          "name": "planned",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_roadmap_item",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": [
+                  {
+                    "name": "title",
+                    "value": {
+                      "kind": "literal",
+                      "value": "Planned Item 1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "in_progress",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_roadmap_item",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": [
+                  {
+                    "name": "title",
+                    "value": {
+                      "kind": "literal",
+                      "value": "In Progress Item 1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "completed",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_roadmap_item",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": [
+                  {
+                    "name": "title",
+                    "value": {
+                      "kind": "literal",
+                      "value": "Completed Item 1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "backlog",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_roadmap_item",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": [
+                  {
+                    "name": "title",
+                    "value": {
+                      "kind": "literal",
+                      "value": "Backlog Item 1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

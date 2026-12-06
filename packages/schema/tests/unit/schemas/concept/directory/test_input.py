@@ -3,7 +3,7 @@ from pathlib import Path
 from gyomu_schema.schemas.concept.directory.concept import DirectoryImportance
 from gyomu_schema.schemas.concept.directory.input import DirectoryConceptInput
 from gyomu_schema.schemas.python.symbol_base import DeclarationKind
-from gyomu_schema.schemas.python.types import ProjectRelativePath
+from gyomu_schema.schemas.python.types import DirectoryRelativePath, ProjectRelativePath
 from gyomu_schema.utility.serialization import _assert_json_round_trip
 
 from packages.schema.test_support.concept_helpers import (
@@ -54,7 +54,7 @@ class TestDirectoryConceptInput:
                 sub_directories=tuple(
                     [
                         create_sub_directory_input(
-                            path=Path("sub"),
+                            path=DirectoryRelativePath(Path("sub")),
                             concept=create_directory_concept(
                                 summary="test",
                                 responsibilities=(["test"]),

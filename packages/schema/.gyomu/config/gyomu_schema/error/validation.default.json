@@ -1,0 +1,40 @@
+{
+  "models": [
+    {
+      "symbol_name": "ValidationError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "location",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "input",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "context",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

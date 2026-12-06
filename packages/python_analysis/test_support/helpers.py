@@ -302,7 +302,9 @@ type SimpleResolvedType = (
 )
 
 
-def create_package_type(symbol_id: SymbolId = SymbolId("test::Test")) -> PackageType:
+def create_package_type(
+    symbol_id: SymbolId = SymbolId("package:Package"),
+) -> PackageType:
     return PackageType(symbol_id=symbol_id)
 
 

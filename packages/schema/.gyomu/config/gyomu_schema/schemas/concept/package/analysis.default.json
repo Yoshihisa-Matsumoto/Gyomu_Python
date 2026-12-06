@@ -1,0 +1,132 @@
+{
+  "models": [
+    {
+      "symbol_name": "PackageDependencyAnalysis",
+      "parameters": [
+        {
+          "name": "package_name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "kind",
+          "value": {
+            "kind": "literal",
+            "value": "version"
+          }
+        },
+        {
+          "name": "source",
+          "value": {
+            "kind": "literal",
+            "value": "dependency"
+          }
+        },
+        {
+          "name": "required_version",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PyProjectAnalysis",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "version",
+          "value": {
+            "kind": "literal",
+            "value": "1.0.0"
+          }
+        },
+        {
+          "name": "license",
+          "value": {
+            "kind": "literal",
+            "value": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "PackageAnalysis",
+      "parameters": [
+        {
+          "name": "package",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.concept_helpers::create_py_project_analysis",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "dependencies",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "directories",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "public_files",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DirectoryAnalysisFact",
+      "parameters": [
+        {
+          "name": "public_symbol_count",
+          "value": {
+            "kind": "literal",
+            "value": 3
+          }
+        },
+        {
+          "name": "file_count",
+          "value": {
+            "kind": "literal",
+            "value": 3
+          }
+        },
+        {
+          "name": "total_symbol_count",
+          "value": {
+            "kind": "literal",
+            "value": 5
+          }
+        }
+      ]
+    }
+  ]
+}

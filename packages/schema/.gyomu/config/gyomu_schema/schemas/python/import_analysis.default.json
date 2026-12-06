@@ -1,0 +1,49 @@
+{
+  "models": [
+    {
+      "symbol_name": "ImportAnalysis",
+      "parameters": [
+        {
+          "name": "local_name",
+          "value": {
+            "kind": "literal",
+            "value": "BaseModel"
+          }
+        },
+        {
+          "name": "imported_name",
+          "value": {
+            "kind": "literal",
+            "value": "pydantic.BaseModel"
+          }
+        },
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "ImportKind",
+              "symbol_id": "gyomu_schema.schemas.python.import_analysis::ImportKind"
+            },
+            "attribute": "SYMBOL"
+          }
+        },
+        {
+          "name": "start_line",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "end_line",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    }
+  ]
+}

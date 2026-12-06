@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "symbol_name": "User",
+      "parameters": [
+        {
+          "name": "user_id",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        }
+      ]
+    }
+  ]
+}

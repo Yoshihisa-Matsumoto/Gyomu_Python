@@ -1,0 +1,56 @@
+{
+  "models": [
+    {
+      "symbol_name": "GyomuError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "error"
+          }
+        },
+        {
+          "name": "operation",
+          "value": {
+            "kind": "literal",
+            "value": "test operation"
+          }
+        },
+        {
+          "name": "domain",
+          "value": {
+            "kind": "literal",
+            "value": "test domain"
+          }
+        },
+        {
+          "name": "reason",
+          "value": {
+            "kind": "literal",
+            "value": "external_failure"
+          }
+        },
+        {
+          "name": "retryable",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "context",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

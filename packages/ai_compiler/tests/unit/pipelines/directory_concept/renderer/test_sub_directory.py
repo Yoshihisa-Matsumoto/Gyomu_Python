@@ -16,7 +16,7 @@ from packages.schema.test_support.concept_helpers import (
 class TestRenderSubDirectory:
     def test_returns_formatted_sub_directory(self) -> None:
         directory = create_sub_directory_input(
-            path=Path("internal"),
+            path=DirectoryRelativePath(Path("internal")),
             concept=create_directory_concept(
                 summary="Internal implementation.",
                 responsibilities=[

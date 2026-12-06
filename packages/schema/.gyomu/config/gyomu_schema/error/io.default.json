@@ -1,0 +1,71 @@
+{
+  "models": [
+    {
+      "symbol_name": "GyomuIoError",
+      "parameters": [
+        {
+          "name": "message",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "layer",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "IOLayer",
+              "symbol_id": "gyomu_schema.error.io::IOLayer"
+            },
+            "attribute": "FILESYSTEM"
+          }
+        },
+        {
+          "name": "operation",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "IOOperation",
+              "symbol_id": "gyomu_schema.error.io::IOOperation"
+            },
+            "attribute": "WRITE"
+          }
+        },
+        {
+          "name": "target",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "retryable",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        {
+          "name": "reason",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "context",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "details",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

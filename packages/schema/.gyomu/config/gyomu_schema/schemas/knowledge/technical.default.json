@@ -1,0 +1,201 @@
+{
+  "models": [
+    {
+      "symbol_name": "Installation",
+      "parameters": [
+        {
+          "name": "command",
+          "value": {
+            "kind": "literal",
+            "value": "default_command"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "default_description"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TechnicalConfiguration",
+      "parameters": [
+        {
+          "name": "key",
+          "value": {
+            "kind": "literal",
+            "value": "default_key"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "default_description"
+          }
+        },
+        {
+          "name": "default_value",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Dependency",
+      "parameters": [
+        {
+          "name": "package",
+          "value": {
+            "kind": "literal",
+            "value": "default_package"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "default_description"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Compatibility",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "default_name"
+          }
+        },
+        {
+          "name": "supported",
+          "value": {
+            "kind": "literal",
+            "value": "default_supported"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TechnicalMigration",
+      "parameters": [
+        {
+          "name": "version",
+          "value": {
+            "kind": "literal",
+            "value": "1.0.0"
+          }
+        },
+        {
+          "name": "description",
+          "value": {
+            "kind": "literal",
+            "value": "This is a migration note."
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "Technical",
+      "parameters": [
+        {
+          "name": "installation",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_installation",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "configuration",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_technical_configuration",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "dependencies",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_dependency",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "compatibility",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_compatibility",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "migration",
+          "value": {
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.concept_helpers::create_technical_migration",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

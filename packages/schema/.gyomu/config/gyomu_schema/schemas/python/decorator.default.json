@@ -1,0 +1,60 @@
+{
+  "models": [
+    {
+      "symbol_name": "DecoratorArgument",
+      "parameters": [
+        {
+          "name": "expression",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": [
+              {
+                "name": "value",
+                "value": {
+                  "kind": "literal",
+                  "value": "test"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "DecoratorAnalysis",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "arguments",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "location",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

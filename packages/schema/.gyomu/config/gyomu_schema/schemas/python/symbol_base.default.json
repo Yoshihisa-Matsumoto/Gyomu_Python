@@ -1,0 +1,189 @@
+{
+  "models": [
+    {
+      "symbol_name": "DeclarationAnalysisBase",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "visibility",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "Visibility",
+              "symbol_id": "gyomu_schema.schemas.python.visibility::Visibility"
+            },
+            "attribute": "PUBLIC"
+          }
+        },
+        {
+          "name": "docstring",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "decorators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SymbolAnalysisBase",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "visibility",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "Visibility",
+              "symbol_id": "gyomu_schema.schemas.python.visibility::Visibility"
+            },
+            "attribute": "PUBLIC"
+          }
+        },
+        {
+          "name": "docstring",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "decorators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "location",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_source_location",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "dependencies",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "indent",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "MemberAnalysisBase",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "visibility",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "Visibility",
+              "symbol_id": "gyomu_schema.schemas.python.visibility::Visibility"
+            },
+            "attribute": "PUBLIC"
+          }
+        },
+        {
+          "name": "docstring",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "decorators",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "location",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "indent",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

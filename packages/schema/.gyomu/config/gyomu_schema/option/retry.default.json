@@ -1,0 +1,46 @@
+{
+  "models": [
+    {
+      "symbol_name": "RetryParameter",
+      "parameters": [
+        {
+          "name": "error",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.helpers::create_ai_error",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "attempt",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "delay_milliseconds",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "RetryOption",
+      "parameters": [
+        {
+          "name": "max_attempts",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ]
+}
