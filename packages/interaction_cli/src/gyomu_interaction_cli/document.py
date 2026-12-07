@@ -29,6 +29,8 @@ from gyomu_interaction_cli.editor.protocol import (
 
 
 def _wrap_gyomu_error(error: BaseException, message: str) -> GyomuError:
+    """Wrap an exception into a GyomuError with document interaction details."""
+
     return GyomuError(
         message=message,
         operation="document interaction",
@@ -76,6 +78,8 @@ def create_initial_document(
 
 
 def open_document(command: str, file_path: Path) -> Result[None, GyomuError]:
+    """Open a document file in an external editor using the specified command."""
+
     try:
         arguments = shlex.split(command)
     except ValueError as error:
@@ -105,6 +109,9 @@ def open_document(command: str, file_path: Path) -> Result[None, GyomuError]:
 def execute_document_interaction[ContextT, ValueT](
     request: InteractionDocumentRequest[Path, ContextT, ValueT],
 ) -> Result[InteractionResult[ValueT], GyomuError]:
+    """Execute an interactive document editing session and parse the resulting
+    content.
+    """
     config_result = load_gyomu_config_section(
         section_name="test.interaction-cli.text-editor",
         model_type=TextEditorConfig,

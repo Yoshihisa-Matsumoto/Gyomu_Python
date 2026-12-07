@@ -16,6 +16,22 @@ def update_model_default(
     target_identity: DeclarationIdentity,
     model_default: ModelDefault,
 ) -> Result[None, GyomuTestError]:
+    """Update model default configuration for a target identity.
+
+    Updates or adds a default model configuration for a target identity within the
+    project context.
+
+    Args:
+        project_context (ProjectContext): The project context containing configuration
+            and file paths.
+        target_identity (DeclarationIdentity): The identity of the target declaration
+            being updated.
+        model_default (ModelDefault): The model default configuration to apply.
+
+    Returns:
+        Result[None, GyomuTestError]: A Result containing None on success, or a
+            GyomuTestError if loading, retrieving, or saving the configuration fails.
+    """
 
     file_result = load_file_analysis_context(
         context=project_context,

@@ -1,0 +1,23 @@
+{
+  "summary": "Provides core configuration management for gyomu_config, including request handling, path resolution, merging strategies, file operations, and caching mechanisms.",
+  "responsibilities": [
+    "Manage configuration retrieval, caching, and merging operations",
+    "Define requests and strategies for loading, merging, and extracting configurations",
+    "Handle file-based configuration retrieval and persistence"
+  ],
+  "concepts": [
+    "Configuration Management",
+    "Configuration Request Handling",
+    "Caching Mechanisms",
+    "File Operations",
+    "Merge Strategies"
+  ],
+  "relationships": [
+    "ConfigManager manages configuration retrieval, caching, and merging operations."
+  ],
+  "design_decisions": [
+    "Uses protocols and strategies for merging and extraction operations",
+    "Supports complex multi-path configurations and file-based caching"
+  ],
+  "importance": "Core"
+}

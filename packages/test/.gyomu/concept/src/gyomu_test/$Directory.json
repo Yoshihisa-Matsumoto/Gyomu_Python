@@ -1,0 +1,22 @@
+{
+  "summary": "The gyomu_test package provides core utilities and error handling for project inventory analysis, parameter default configurations, and helper function management through specialized modules and subdirectories.",
+  "responsibilities": [
+    "Define custom exception classes and error-related data structures for handling inventory errors, missing annotations, invalid references, and parameter resolution issues.",
+    "Manage parameter default configurations including loading, saving, resolution, aggregation, and validation.",
+    "Manage helper function inventories including path resolution, configuration handling, code generation, collection, migration, reconciliation, and file updates."
+  ],
+  "concepts": [
+    "custom exceptions",
+    "error data structures",
+    "parameter default configurations",
+    "helper function inventories"
+  ],
+  "relationships": [
+    "Error classes represent specific failures encountered during project analysis, inventory validation, and parameter processing.",
+    "Helper parameter default configurations and helper inventories are managed as core modular components of the application."
+  ],
+  "design_decisions": [
+    "Modular organization separating exception handling, error structures, parameter defaults management, and helper inventory operations into dedicated subdirectories."
+  ],
+  "importance": "Core"
+}

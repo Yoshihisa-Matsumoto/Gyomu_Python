@@ -9,11 +9,18 @@ from returns.result import Failure, Result, Success
 
 @dataclass(frozen=True)
 class CacheEntry[T, S]:
+    """Represents a cache entry containing a cached value and its associated state."""
+
     value: T
+    """The cached value."""
+
     state: S
+    """The state associated with the cached value."""
 
 
 class CacheValidator[K: Hashable, S](Protocol):
+    """Protocol for validating cache entries and retrieving states."""
+
     def get_state(self, key: K) -> Result[S | None, ConfigError]: ...
 
     def is_valid(self, cached_state: S, current_state: S) -> bool: ...
@@ -24,6 +31,8 @@ class _ConfigCache[
     K: Hashable,
     S,
 ]:
+    """Internal configuration cache managed with state validation."""
+
     _cache: dict[K, CacheEntry[T, S]]
     _validator: CacheValidator[K, S]
 
@@ -36,6 +45,9 @@ class _ConfigCache[
         key: K,
         value: T,
     ) -> Result[None, ConfigError]:
+        """Adds a value to the cache using the current state retrieved from the
+        validator.
+        """
         state_result = self._validator.get_state(key)
         if isinstance(state_result, Failure):
             return state_result
@@ -48,6 +60,8 @@ class _ConfigCache[
         return Success(None)
 
     def _add(self, key: K, value: T, state: S) -> None:
+        """Internal helper to add a deep copy of a value and its state to the cache."""
+
         self._cache[key] = CacheEntry(
             value=value.model_copy(deep=True),
             state=state,
@@ -57,6 +71,9 @@ class _ConfigCache[
         self,
         key: K,
     ) -> Result[T | None, ConfigError]:
+        """Retrieves a cached value if the entry is valid according to the current
+        state.
+        """
         state_result = self._validator.get_state(key)
         if isinstance(state_result, Failure):
             return state_result

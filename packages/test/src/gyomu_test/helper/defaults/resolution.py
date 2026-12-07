@@ -35,6 +35,8 @@ from gyomu_test.helper.inventory.expected import get_model_kind
 def find_missing_function_parameter_defaults(
     inventory: HelperInventoryItem,
 ) -> tuple[MissingFunctionParameterDefault, ...] | None:
+    """Finds parameters in a helper inventory item that are missing default values."""
+
     missing_function_default_parameters: list[MissingFunctionParameterDefault] = []
     for parameter in inventory.parameters:
         if parameter.default is None:
@@ -50,10 +52,14 @@ def find_missing_function_parameter_defaults(
 
 
 def _get_config_path(root_path: FullPath) -> FullPath:
+    """Retrieves the configuration path for a given root path."""
+
     return root_path / ".gyomu" / "config"
 
 
 def _get_workspace_config_path(workspace_context: WorkspaceContext) -> FullPath:
+    """Retrieves the workspace default configuration file path."""
+
     return (
         _get_config_path(workspace_context.workspace_root.path)
         / "$Workspace.default.json"
@@ -61,12 +67,17 @@ def _get_workspace_config_path(workspace_context: WorkspaceContext) -> FullPath:
 
 
 def _get_project_config_path(project_context: ProjectContext) -> FullPath:
+    """Retrieves the project default configuration file path."""
+
     return _get_config_path(project_context.project_root) / "$Package.default.json"
 
 
 def _get_project_config_path_from_workspace(
     workspace_context: WorkspaceContext, workspace_project: WorkspaceProject
 ) -> FullPath:
+    """Retrieves the project default configuration file path from a workspace context
+    and project.
+    """
     return (
         _get_config_path(workspace_context.workspace_root.path / workspace_project.path)
         / "$Package.default.json"
@@ -74,10 +85,14 @@ def _get_project_config_path_from_workspace(
 
 
 class SymbolDefaultResolver:
+    """Resolves and extracts configuration paths and defaults for symbols."""
+
     def get_paths(
         self,
         context: SymbolDefaultConfigContext,
     ) -> Result[tuple[FullPath, ...], ConfigError]:
+        """Resolves configuration file paths for a symbol default context."""
+
         paths: list[FullPath] = []
         type_default = context.type_default
         workspace_context = context.workspace_context
@@ -138,6 +153,8 @@ class SymbolDefaultResolver:
     def extract(
         self, config: PackageModelDefaults, context: SymbolDefaultConfigContext
     ) -> Result[SymbolDefault | None, ConfigError]:
+        """Extracts symbol default configuration from package model defaults."""
+
         type_default = context.type_default
         identity = (
             type_default.symbol.identity
@@ -162,10 +179,14 @@ class SymbolDefaultResolver:
 
 
 class WorkspaceSymbolDefaultResolver(SymbolDefaultResolver):
+    """Resolves workspace-level configuration paths for symbols."""
+
     def get_paths(
         self,
         context: SymbolDefaultConfigContext,
     ) -> Result[tuple[FullPath, ...], ConfigError]:
+        """Resolves workspace configuration paths for a symbol default context."""
+
         paths: list[FullPath] = []
         workspace_context = context.workspace_context
 
@@ -175,10 +196,14 @@ class WorkspaceSymbolDefaultResolver(SymbolDefaultResolver):
 
 
 class ProjectSymbolDefaultResolver(SymbolDefaultResolver):
+    """Resolves project-level configuration paths for symbols."""
+
     def get_paths(
         self,
         context: SymbolDefaultConfigContext,
     ) -> Result[tuple[FullPath, ...], ConfigError]:
+        """Resolves project configuration paths for a symbol default context."""
+
         paths: list[FullPath] = []
 
         paths.append(_get_project_config_path(context.project_context))
@@ -187,10 +212,14 @@ class ProjectSymbolDefaultResolver(SymbolDefaultResolver):
 
 
 class PrimitiveDefaultResolver:
+    """Resolves and extracts configuration paths and defaults for primitive types."""
+
     def get_paths(
         self,
         context: PrimitiveDefaultConfigContext,
     ) -> Result[tuple[FullPath, ...], ConfigError]:
+        """Resolves configuration file paths for a primitive default context."""
+
         paths: list[FullPath] = []
         paths.append(_get_project_config_path(context.project_context))
         workspace_context = context.workspace_context
@@ -204,6 +233,8 @@ class PrimitiveDefaultResolver:
     def extract(
         self, config: PackageModelDefaults, context: PrimitiveDefaultConfigContext
     ) -> Result[PrimitiveDefault | None, ConfigError]:
+        """Extracts primitive default configuration from package model defaults."""
+
         type_default = context.type_default
         # parameter_name = type_default.parameter_name
         type_name = (
@@ -219,10 +250,14 @@ class PrimitiveDefaultResolver:
 
 
 class WorkspacePrimitiveDefaultResolver(PrimitiveDefaultResolver):
+    """Resolves workspace-level configuration paths for primitive types."""
+
     def get_paths(
         self,
         context: PrimitiveDefaultConfigContext,
     ) -> Result[tuple[FullPath, ...], ConfigError]:
+        """Resolves workspace configuration paths for a primitive default context."""
+
         paths: list[FullPath] = []
 
         paths.append(
@@ -233,10 +268,14 @@ class WorkspacePrimitiveDefaultResolver(PrimitiveDefaultResolver):
 
 
 class ProjectPrimitiveDefaultResolver(PrimitiveDefaultResolver):
+    """Resolves project-level configuration paths for primitive types."""
+
     def get_paths(
         self,
         context: PrimitiveDefaultConfigContext,
     ) -> Result[tuple[FullPath, ...], ConfigError]:
+        """Resolves project configuration paths for a primitive default context."""
+
         paths: list[FullPath] = []
 
         paths.append(_get_project_config_path(context.project_context))

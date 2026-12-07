@@ -26,6 +26,8 @@ from gyomu_test.error.test import GyomuTestError
 def deduplicate_referenced_types(
     referenced_types: list[ReferencedType],
 ) -> tuple[ReferencedType, ...]:
+    """Deduplicates a list of referenced types by their unique symbol identifier."""
+
     unique_types: dict[SymbolId, ReferencedType] = {}
 
     for referenced_type in referenced_types:
@@ -44,6 +46,7 @@ def _compute_referenced_types(
     referenced_types: list[ReferencedType],
     workspace_context: WorkspaceContext,
 ) -> Result[None, ResolveError]:
+    """Recursively computes referenced types for a given parameter structure."""
 
     if isinstance(parameter, AttributeParameter):
         return _compute_referenced_types(
@@ -118,6 +121,8 @@ def _compute_lambda_referenced_types(
     referenced_types: list[ReferencedType],
     workspace_context: WorkspaceContext,
 ) -> Result[None, ResolveError]:
+    """Computes referenced types within a lambda parameter body and its arguments."""
+
     result = _compute_referenced_types(
         parameter=parameter.body,
         referenced_types=referenced_types,
@@ -189,6 +194,8 @@ def aggregate_referenced_types(
     referenced_types: list[ReferencedType],
     workspace_context: WorkspaceContext,
 ) -> Result[tuple[ReferencedType, ...], GyomuTestError]:
+    """Aggregates and deduplicates referenced types for a parameter default value."""
+
     computed_references: list[ReferencedType] = []
     compute_result = _compute_referenced_types(
         parameter=parameter,

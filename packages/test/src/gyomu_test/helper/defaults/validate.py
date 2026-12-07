@@ -17,6 +17,16 @@ from gyomu_test.helper.inventory.parameter.expression import (
 
 
 def prepare_directory(project_context: ProjectContext) -> Result[Path, GyomuTestError]:
+    """Prepares the validation workspace directory for the test project.
+
+    Args:
+        project_context (ProjectContext): Project context containing the project root
+            path.
+
+    Returns:
+        Result[Path, GyomuTestError]: A Result containing the Path to the prepared
+            directory on success, or a GyomuTestError on failure.
+    """
     full_path = project_context.project_root / "test_support" / "validation_workspace"
     result = ensure_directory(full_path)
     if isinstance(result, Failure):
@@ -41,6 +51,20 @@ def validate_file_parameter(
     workspace_context: WorkspaceContext,
     parameter_name: str,
 ) -> Result[Parameter, GyomuTestError]:
+    """Validates a file parameter by running type checks and analyzing its content.
+
+    Args:
+        file_path (Path): Path to the file to validate.
+        project_context (ProjectContext): Project context containing project
+            configuration.
+        workspace_context (WorkspaceContext): Workspace context for resolving relative
+            paths.
+        parameter_name (str): Expected name of the parameter symbol.
+
+    Returns:
+        Result[Parameter, GyomuTestError]: A Result containing the parsed Parameter on
+            success, or a GyomuTestError on failure.
+    """
     prepare_result = prepare_directory(project_context)
     if isinstance(prepare_result, Failure):
         return prepare_result

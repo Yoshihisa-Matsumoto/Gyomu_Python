@@ -155,6 +155,17 @@ def test(
     reconcile_helpers: bool = False,
     update_helpers: bool = False,
 ) -> None:
+    """Executes tests and helper updates for the specified package.
+
+    Executes testing and helper updates for the specified package.
+
+    Args:
+        package (str): Target package to test and update helpers for.
+        migrate_model_defaults (bool): Whether to migrate model defaults from existing
+            helpers.
+        reconcile_helpers (bool): Whether to reconcile helper inventories.
+        update_helpers (bool): Whether to update helper inventories.
+    """
     print(
         f"package:{package} migrate_model_defaults:{migrate_model_defaults} "
         f"reconcile_helpers:{reconcile_helpers}"

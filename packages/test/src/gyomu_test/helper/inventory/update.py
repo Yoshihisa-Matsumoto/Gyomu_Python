@@ -38,6 +38,11 @@ def update_helper_file(
     existing_item: HelperInventoryItem | None,
     exclude_python_paths: tuple[PythonPath, ...],
 ) -> Result[None, GyomuTestError]:
+    """Updates or creates a helper file with inventory items and import statements.
+
+    Returns:
+        Result[None, GyomuTestError]: Success with None or a GyomuTestError on failure.
+    """
     # decide which helpers file to be updated/created
 
     # helper_file_python_path = source_relative_path_to_python_path(

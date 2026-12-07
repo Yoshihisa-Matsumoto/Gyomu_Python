@@ -11,6 +11,20 @@ from gyomu_config.request import ComplexConfigRequest, _ResolvedPathRequest
 def retrieve_complex_config[T: BaseModel, C](
     request: ComplexConfigRequest[T, C],
 ) -> Result[T | None, ConfigError]:
+    """Retrieve and merge complex configuration from multiple paths.
+
+    Retrieves and merges multiple configuration sources based on the provided complex
+    configuration request.
+
+    Args:
+        request (ComplexConfigRequest[T, C]): The complex configuration request
+            containing paths resolver, context, config type, merge policy, and default
+            value.
+
+    Returns:
+        Result[T | None, ConfigError]: A Result containing the merged configuration of
+            type T or None on success, or a ConfigError on failure.
+    """
     paths_result = request.paths_resolver.get_paths(request.context)
 
     if isinstance(paths_result, Failure):

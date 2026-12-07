@@ -24,6 +24,22 @@ def assemble_model_defaults(
     project_context: ProjectContext,
     workspace: WorkspaceContext,
 ) -> None:
+    """Assemble model default values from file inventory.
+
+    Assembles model default values from file inventory and populates the provided
+    dictionary.
+
+    Args:
+        file_inventory (HelperFileInventory): File inventory containing helper
+            configurations.
+        model_defaults_by_module (dict[PythonPath, list[ModelDefault]]): Dictionary
+            mapping Python paths to lists of model defaults.
+        project_context (ProjectContext): Project context information.
+        workspace (WorkspaceContext): Workspace context information.
+
+    Returns:
+        None: None
+    """
     for inventory in file_inventory.items:
         model_class_name = inventory.target_identity.get_symbol_name()
         model_path = inventory.target_identity.get_module_name()
@@ -73,6 +89,18 @@ def migrate(
     workspace_context: WorkspaceContext,
     project_context: ProjectContext,
 ) -> None:
+    """Migrate existing helper inventory.
+
+    Migrates existing helper inventory by collecting existing inventories and assembling
+    model defaults.
+
+    Args:
+        workspace_context (WorkspaceContext): Workspace context information.
+        project_context (ProjectContext): Project context information.
+
+    Returns:
+        None: None
+    """
 
     existing_result = collect_existing_helper_inventory(
         workspace_context=workspace_context,

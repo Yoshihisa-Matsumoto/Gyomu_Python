@@ -9,6 +9,19 @@ from gyomu_config.request import ConfigRequest
 def save_config[T: BaseModel, C](
     request: ConfigRequest[T, C], value: T
 ) -> Result[None, ConfigError]:
+    """Save a configuration model instance to a file.
+
+    Saves the configuration value to the path resolved by the request.
+
+    Args:
+        request (ConfigRequest[T, C]): The configuration request containing the path
+            resolver and context.
+        value (T): The configuration model instance to save.
+
+    Returns:
+        Result[None, ConfigError]: A Result indicating success with None or a
+            ConfigError on failure.
+    """
     file_path_result = request.path_resolver.get_path(request.context)
     if isinstance(file_path_result, Failure):
         return file_path_result

@@ -19,6 +19,11 @@ from gyomu_test.helper.inventory.function import (
 def _find_exising_inventory(
     existing: tuple[HelperFileInventory, ...], target_inventory: HelperInventoryItem
 ) -> HelperInventoryItem | None:
+    """Finds an existing inventory item matching the target inventory's identity.
+
+    Returns:
+        HelperInventoryItem | None: The matching inventory item, or None if not found.
+    """
     for file in existing:
         inventory_candidate = next(
             (
@@ -34,6 +39,11 @@ def _find_exising_inventory(
 
 
 def _normalize_python_tokens(source: str) -> tuple[tuple[int, str], ...]:
+    """Normalizes Python source code into a filtered sequence of tokens.
+
+    Returns:
+        tuple[tuple[int, str], ...]: A tuple of normalized token types and strings.
+    """
     tokens = tuple(
         token
         for token in tokenize.generate_tokens(io.StringIO(source).readline)
@@ -67,6 +77,12 @@ def _is_equal(
     existing: ExistingHelperInventoryItem,
     expected: HelperInventoryItem,
 ) -> bool:
+    """Compares an existing inventory item with an expected inventory item for equality.
+
+    Returns:
+        bool: True if the existing and expected inventory items are equivalent, False
+            otherwise.
+    """
     if existing.function_name != expected.function_name:
         return False
 
@@ -102,6 +118,12 @@ def _is_equal(
 def reconcile(
     existing: tuple[HelperFileInventory, ...], expected: tuple[HelperInventoryItem, ...]
 ) -> HelperReconcileResult:
+    """Reconciles existing file inventories with expected inventory items.
+
+    Returns:
+        HelperReconcileResult: A reconciliation result containing items to create,
+            update, keep unchanged, and delete candidates.
+    """
     create: list[HelperInventoryItem] = []
     update: list[HelperUpdate] = []
     unchanged: list[ExistingHelperInventoryItem] = []

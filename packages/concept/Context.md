@@ -2,7 +2,7 @@
 
 ## Repository Overview
 
-`gyomu-concept` is a core project documentation and concept management package within Gyomu. Its primary responsibility is to construct structured project models known as Concepts—which combine source code analysis with human-managed knowledge to serve as a shared knowledge representation for humans and AI. The package is responsible for building Directory Concepts and Package Concepts, and utilizing these concepts along with managed knowledge to automatically generate structured README files and LLM context documentation, including multi-language project documentation renderings via robust document building workflows, section builders, and data models.
+`gyomu-concept` is a core project documentation and concept management package within Gyomu. Its primary responsibility is to build structured project models known as `Concept`s, which combine source code analysis with human-managed knowledge to serve as a shared knowledge representation for humans and AI. The package is responsible for constructing Directory and Package Concepts and utilizing this structured knowledge to execute document building workflows, manage section builders, and render multi-language project documentation, including README files and LLM context documents.
 
 ## Package Responsibilities
 
@@ -13,61 +13,62 @@
 
 ## Architecture
 
-The package is organized around several core functional areas rooted under `src/gyomu_concept`:
+The package architecture is organized around core conceptual domains located within `src/gyomu_concept/`:
 
-- **Document Generation (`src/gyomu_concept/document`)**: Manages document generation, definitions, and rendering workflows. It initializes document base contexts by loading knowledge files, defines document structures and output configurations, and resolves output file paths using project contexts and document definitions.
-- **Documentation Builders (`src/gyomu_concept/readme/builder/section` and `src/gyomu_concept/llm_context/builder/section`)**: Provide section builders and configurations for constructing specific parts of README documents (architecture, dependencies, development, installation, license, overview, and public API) and LLM context documentation (architecture, design principles, editing rules, important constraints, navigation, overview, and package responsibilities).
-- **Core Concepts and Storage (`src/gyomu_concept/directory/internal` and `src/gyomu_concept/package/internal`)**: Provide internal implementation modules for managing directory and package concepts. The directory module builds directory concepts asynchronously using path resolution and file summary records, while the package module handles dependency collection, path resolution, and internal loading, saving, and processing operations for package concepts.
+- **Document Generation (`src/gyomu_concept/document`)**: Manages document definitions, output configurations, and rendering workflows. It initializes base contexts—loading package knowledge files—and utilizes project contexts and output configurations to produce text and binary rendered documents while resolving output paths.
+- **LLM Context Building (`src/gyomu_concept/llm_context/builder/section`)**: Supplies section builders and configurations dedicated to specific documentation areas, such as architecture, design principles, editing rules, constraints, navigation, overview, and package responsibilities.
+- **README Construction (`src/gyomu_concept/readme/builder/section`)**: Contains section builders responsible for generating individual segments of a README document, covering architecture, dependencies, development, installation, license, overview, and public API.
+- **Directory Management (`src/gyomu_concept/directory/internal`)**: Handles internal implementations for building, processing, loading, saving, and managing directory concepts and file summary records. It relies on path resolution and file summary records, persisting built concepts to project storage via save operations.
+- **Package Operations (`src/gyomu_concept/package/internal`)**: Provides internal mechanisms for handling package concepts through coordinated dependency collection, path resolution, loading, saving, and processing operations.
 
 ## Design Principles
 
-- Treat Concepts as structured knowledge models representing project structure and responsibilities, combining source code analysis and human-managed knowledge to reflect design intent without tying to specific output formats.
-- Maintain strict separation of concerns among source code analysis, Concept construction, and document generation, ensuring pipeline components remain independent and reusable across multiple outputs.
-- Abstract all AI execution through gyomu-ai-compiler to prevent direct dependencies on specific AI providers, models, or SDKs, while keeping document-specific definitions within the Concept layer.
-- Manage different granularities of Concepts, such as packages and directories, according to their respective responsibilities to accurately capture multi-level project structures.
+- Treat Concepts as structured knowledge models representing project structures and responsibilities, combining source code analysis and human-managed knowledge to ensure design intent is preserved across multiple reuse scenarios.
+- Maintain strict architectural separation between Concepts, source code analysis, and document generation, prohibiting rendering logic from leaking into core models or output constraints from affecting Concept structures.
+- Isolate AI execution dependencies by routing all AI-driven processing exclusively through gyomu-ai-compiler, preventing direct coupling to specific AI providers, SDKs, or models while keeping document-specific translation definitions within the Concept layer.
+- Manage different granularity levels, such as Packages and Directories, according to their respective responsibilities to accurately reflect varying structural layers without editor or IDE dependencies.
 
 ## Important Constraints
 
 - Do not tightly couple Concept generation with Markdown rendering.
-- Do not expose APIs that depend directly on specific AI models or providers.
-- Do not depend on editor-specific or IDE-specific features.
+- Do not expose public APIs that depend directly on specific AI models or Providers.
+- Do not depend on editor- or IDE-specific features.
 - Do not mix source code analysis logic into document generation processing.
-- Do not introduce Markdown or other output format constraints into the Concept model itself.
-- Do not introduce AI provider-specific SDKs or implementation details.
+- Do not introduce output-format constraints (such as Markdown) into Concepts themselves.
+- Do not introduce AI Provider-specific SDKs or implementation details.
 
 ## Editing Rules
 
 - Explicitly specify argument and return types for public APIs and primary application logic.
 - Maintain type-safe implementations compatible with strict mypy settings.
 - Avoid Any and type-checking suppression, limiting their scope and justification when necessary.
-- Define and validate structured data at external boundaries using explicit schemas like Pydantic models.
-- Use appropriate data structures such as dataclasses for internal state representations.
-- Avoid duplicating data structures or constraints representing the same concept in multiple places.
-- Express expected application failures explicitly using returns.Result, Success, and Failure.
-- Handle exceptions at appropriate boundaries rather than using them to communicate expected failures.
-- Design packages with clear responsibilities, directing dependencies from upper workflows to lower functions.
+- Define and validate JSON, YAML, persisted data, and external structured data using Pydantic models.
+- Use appropriate data structures like dataclasses for internal state representation.
+- Do not define the same data structure or constraint in multiple places.
+- Represent expected application failures explicitly using returns.Result, Success, and Failure.
+- Use exceptions sparingly for expected failures, and handle them appropriately at system boundaries.
+- Design packages with clear responsibilities and direct dependencies from upper workflows to lower functions.
 - Do not introduce circular dependencies between packages.
-- Interact with other packages exclusively through their public APIs rather than implementation details.
-- Use Protocols and constructor injection to declare contracts for external dependencies and interchangeable logic.
-- Design based on current responsibilities and changes rather than anticipating future use cases with extra abstractions.
-- Implement side-effect-free logic as pure functions whenever possible.
-- Separate I/O operations involving the filesystem, external services, or LLMs from business logic.
-- Treat AI outputs as untrusted input and validate them with Pydantic models before use.
-- Enclose dependencies on AI provider-specific APIs and types within adapters or infrastructure boundaries.
-- Design interfaces that separate AI execution, routing, fallback, and retry from the caller's responsibilities.
+- Depend only on public APIs of other packages rather than implementation details.
+- Use Protocol and constructor injection to declare contracts for external dependencies and interchangeable logic.
+- Design based on current responsibilities and changes rather than speculative future abstractions.
+- Implement stateless logic as pure functions whenever possible.
+- Separate input/output operations involving the filesystem, external services, and LLMs from business logic.
+- Validate AI outputs with Pydantic models before use.
+- Encapsulate AI provider-specific APIs and types behind adapters and infrastructure boundaries.
+- Design interfaces that abstract AI execution, routing, fallback, and retry logic from callers.
 - Use structured data like concepts and analysis results as inputs for documentation generation.
-- Treat document structure, content, translation, and rendering as independent responsibilities.
-- Use structured intermediate representations such as Document rather than assembling raw Markdown strings directly.
-- Treat code-derived concepts and human-managed knowledge as independent information sources.
-- Reference appropriate authoritative sources instead of duplicating design knowledge across multiple places.
-- Update or add corresponding tests when observable behavior changes.
-- Keep unit tests deterministic by isolating dependencies on LLMs and external services.
-- Use actual temporary directories or fixtures for filesystem and project structure tests, mocking only external service dependencies.
-- Align mock dependencies with actual public interfaces rather than relying excessively on internal call counts or details.
-- Consolidate shareable logic into existing appropriate packages instead of duplicating it.
+- Treat document composition, content, translation, and rendering as independent responsibilities.
+- Use structured intermediate representations like Document instead of directly assembling Markdown strings.
+- Treat concepts derived from source code and human-managed knowledge as independent information sources.
+- Add or update corresponding tests when observable behavior changes.
+- Keep unit tests deterministic and isolate dependencies on LLMs and external services.
+- Use temporary directories and fixtures for filesystem and project structure tests, mocking only external service dependencies.
+- Mock dependencies based on public interfaces rather than internal implementation details or call counts.
+- Consolidate shareable logic into existing packages without duplication.
 - Evaluate standard libraries and existing dependencies before adding new dependency packages.
-- Follow existing naming conventions, package structures, and code styles while keeping change scopes minimal.
-- Maintain a state that passes repository-defined inspections and tests such as ruff, mypy, and pytest.
+- Follow existing naming conventions, package structures, and code styles while minimizing change scopes.
+- Maintain code that passes ruff, mypy, and pytest checks.
 
 ## Navigation
 

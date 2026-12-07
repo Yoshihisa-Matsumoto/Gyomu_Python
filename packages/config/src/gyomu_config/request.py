@@ -8,10 +8,14 @@ from returns.result import Result, Success
 
 
 class ConfigPathResolver[C](Protocol):
+    """Protocol for resolving a single configuration file path."""
+
     def get_path(self, context: C) -> Result[Path, ConfigError]: ...
 
 
 class ConfigRequest[T: BaseModel, C]:
+    """Represents a request to load a single configuration."""
+
     def __init__(
         self,
         config_type: type[T],
@@ -24,6 +28,8 @@ class ConfigRequest[T: BaseModel, C]:
 
 
 class _ResolvedPathRequest[T: BaseModel]:
+    """Represents a request for a configuration with an already resolved path."""
+
     def __init__(
         self,
         config_type: type[T],
@@ -48,6 +54,8 @@ class ConfigPathsResolver[C](Protocol):
 
 
 class MergeStrategy[T](Protocol):
+    """Protocol for merging multiple configuration instances."""
+
     def apply(
         self,
         configs: tuple[T, ...],
@@ -57,11 +65,15 @@ class MergeStrategy[T](Protocol):
 
 @dataclass(frozen=True)
 class FirstAvailableStrategy[T]:
+    """Merge strategy that selects the first available configuration."""
+
     def apply(
         self,
         configs: tuple[T, ...],
         default: T | None,
     ) -> Result[T | None, ConfigError]:
+        """Apply the first available merge strategy to configurations."""
+
         if configs:
             return Success(configs[0])
 
@@ -70,17 +82,24 @@ class FirstAvailableStrategy[T]:
 
 @dataclass(frozen=True)
 class MergePolicy[T]:
+    """Defines a policy for merging multiple configurations using a strategy."""
+
     strategy: MergeStrategy[T]
+    """The merge strategy implementation."""
 
     def merge(
         self,
         configs: tuple[T, ...],
         default: T | None = None,
     ) -> Result[T | None, ConfigError]:
+        """Merge multiple configurations using the configured strategy."""
+
         return self.strategy.apply(configs, default)
 
 
 class BaseComplexConfigRequest[T: BaseModel, C]:
+    """Base class for complex configuration requests requiring multiple paths."""
+
     def __init__(
         self,
         config_type: type[T],
@@ -93,6 +112,10 @@ class BaseComplexConfigRequest[T: BaseModel, C]:
 
 
 class ComplexConfigRequest[T: BaseModel, C](BaseComplexConfigRequest[T, C]):
+    """Represents a complex configuration request with multiple paths and a merge
+    policy.
+    """
+
     def __init__(
         self,
         config_type: type[T],
@@ -109,12 +132,16 @@ class ComplexConfigRequest[T: BaseModel, C](BaseComplexConfigRequest[T, C]):
 
 
 class ConfigExtractor[T: BaseModel, R: BaseModel, C](Protocol):
+    """Protocol for extracting sub-configurations from a loaded configuration."""
+
     def extract(self, config: T, context: C) -> Result[R | None, ConfigError]: ...
 
 
 class ComplexConfigExtractorRequest[T: BaseModel, R: BaseModel, C](
     BaseComplexConfigRequest[T, C]
 ):
+    """Represents a complex configuration request involving extraction and merging."""
+
     def __init__(
         self,
         config_type: type[T],

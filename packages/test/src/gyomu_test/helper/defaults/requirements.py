@@ -83,53 +83,108 @@ from gyomu_test.helper.inventory.naming import _build_helper_name_from_class_nam
 
 @dataclass(frozen=True)
 class ResolvedHelperSymbolDefault:
+    """Represents a resolved helper symbol default configuration with its type and
+    model kind.
+    """
+
     resolved_type: SymbolType
+    """The resolved type of the symbol default."""
+
     model_kind: TargetClassKind
+    """The target class kind for the model."""
 
 
 @dataclass(frozen=True)
 class ResolvedNonHelperDefault:
+    """Represents a resolved non-helper default configuration with its type and model
+    configuration.
+    """
+
     resolved_type: SymbolType
+    """The resolved type of the non-helper default."""
+
     config: ModelDefault
+    """The model default configuration."""
 
 
 type ResolvedSymbolDefault = ResolvedHelperSymbolDefault | ResolvedNonHelperDefault
+"""Type alias representing either a resolved helper symbol default or a resolved
+non-helper default.
+"""
 
 
 @dataclass(frozen=True)
 class ResolvedPrimitiveDefault:
+    """Represents a resolved primitive default configuration with its resolved type
+    and primitive default config.
+    """
+
     resolved_type: PrimitiveType | LiteralValueType
+    """The resolved primitive or literal value type."""
+
     config: PrimitiveDefault
+    """The primitive default configuration."""
 
 
 @dataclass(frozen=True)
 class ResolvedParameter:
+    """Represents a resolved parameter along with its referenced types."""
+
     parameter: Parameter
+    """The underlying parameter."""
+
     referenced_types: list[ReferencedType]
+    """List of referenced types associated with the parameter."""
 
 
 @dataclass(frozen=True)
 class ResolvedParameterDefault:
+    """Represents a resolved parameter default configuration including parameter
+    info, default parameter, and referenced types.
+    """
+
     parameter: ParameterInfo
+    """Information about the parameter."""
+
     default: Parameter
+    """The default parameter value."""
+
     referenced_types: tuple[ReferencedType, ...]
+    """Tuple of referenced types."""
 
 
 @dataclass(frozen=True)
 class ConfiguredParameterDefault:
+    """Represents a configured parameter default containing parameter information."""
+
     parameter: ParameterInfo
+    """Information about the configured parameter."""
 
 
 @dataclass(frozen=True)
 class MissingParameterDefault:
+    """Represents a missing parameter default with associated parameter info and
+    missing types.
+    """
+
     parameter: ParameterInfo
+    """Information about the parameter with missing defaults."""
+
     missing_types: tuple[ResolvedType, ...]
+    """Tuple of missing resolved types."""
+
     # resolved_types: tuple[ResolvedSymbolDefault | ResolvedPrimitiveDefault, ...]
 
 
 def resolve_primitive_parameter_type(
     parameter: MissingParameterDefault,
 ) -> tuple[str, PrimitiveType | LiteralValueType] | None:
+    """Resolves a primitive parameter type from a missing parameter default.
+
+    Returns:
+        tuple[str, PrimitiveType | LiteralValueType] | None: A tuple of the primitive
+            type name and value type, or None if it cannot be resolved.
+    """
     if len(parameter.missing_types) != 1:
         return None
 
@@ -163,9 +218,15 @@ SUPPORTED_DIRECT_PARAMETER_TYPES = frozenset(
         "float",
     }
 )
+"""Set of directly supported primitive parameter type names."""
 
 
 def is_supported_primitive_parameter_type(parameter_type_name: str) -> bool:
+    """Checks whether a primitive parameter type name is supported.
+
+    Returns:
+        bool: True if supported, False otherwise.
+    """
     return parameter_type_name in SUPPORTED_DIRECT_PARAMETER_TYPES
 
 
@@ -173,6 +234,12 @@ def _find_helper_function_declaration_identity(
     workspace_context: WorkspaceContext,
     resolved_symbol: SymbolType,
 ) -> Result[DeclarationIdentity, GyomuTestError]:
+    """Finds the helper function declaration identity for a resolved symbol.
+
+    Returns:
+        Result[DeclarationIdentity, GyomuTestError]: A Result containing the declaration
+            identity or a GyomuTestError on failure.
+    """
     workspace_project_result = find_workspace_project(
         file_context=resolved_symbol.context,
         workspace_context=workspace_context,
@@ -226,6 +293,12 @@ def _create_parameter(
     config_manager: ConfigManager,
     referenced_types: list[ReferencedType],
 ) -> Result[Parameter | None, GyomuTestError]:
+    """Creates a parameter from a resolved type.
+
+    Returns:
+        Result[Parameter | None, GyomuTestError]: A Result containing the parameter or
+            None, or a GyomuTestError on failure.
+    """
     if isinstance(resolved_type, PrimitiveType | LiteralValueType):
         context = PrimitiveDefaultConfigContext(
             type_default=resolved_type,
@@ -299,6 +372,13 @@ def _resolve_parameter_default(
     tuple[ResolvedParameter | MissingParameterDefault, tuple[ReferencedType, ...]],
     GyomuTestError,
 ]:
+    """Resolves parameter default requirements.
+
+    Returns:
+        Result[tuple[ResolvedParameter | MissingParameterDefault, tuple[ReferencedType,
+            ...]], GyomuTestError]: A Result containing the resolved parameter/missing
+            default and referenced types tuple, or a GyomuTestError on failure.
+    """
     referenced_types: list[ReferencedType] = []
     # print(f"{context.parameter.name}:{context.parameter.parameter_type.text}")
     if context.parameter.parameter_type.structure is not None:
@@ -378,6 +458,13 @@ def _resolve_name_structure(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
+    """Resolves a name structure analysis expression.
+
+    Returns:
+        Result[ResolvedParameter | MissingParameterDefault, GyomuTestError]: A Result
+            containing the resolved parameter or missing parameter default, or a
+            GyomuTestError on failure.
+    """
     name_structure_result = resolve_name_structure(
         structure=expression,
         parameter_name=context.parameter.name,
@@ -426,6 +513,13 @@ def _resolve_union_structure(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
+    """Resolves a union structure analysis expression.
+
+    Returns:
+        Result[ResolvedParameter | MissingParameterDefault, GyomuTestError]: A Result
+            containing the resolved parameter or missing parameter default, or a
+            GyomuTestError on failure.
+    """
     missing_types: list[ResolvedType] = []
     # union_resolved_types: list[ResolvedSymbolDefault | ResolvedPrimitiveDefault] = []
     final_member_default: ResolvedParameter | None = None
@@ -472,6 +566,13 @@ def _resolve_attribute_structure(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
+    """Resolves an attribute structure analysis expression.
+
+    Returns:
+        Result[ResolvedParameter | MissingParameterDefault, GyomuTestError]: A Result
+            containing the resolved parameter or missing parameter default, or a
+            GyomuTestError on failure.
+    """
     parameter_value: ResolvedParameter | MissingParameterDefault | None = None
     attributes: list[str] = []
     for index, child in enumerate(expression.values):
@@ -519,6 +620,13 @@ def _resolve_literal_structure(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
+    """Resolves a literal structure analysis expression.
+
+    Returns:
+        Result[ResolvedParameter | MissingParameterDefault, GyomuTestError]: A Result
+            containing the resolved parameter or missing parameter default, or a
+            GyomuTestError on failure.
+    """
     inner_result = _resolve_type_expression(
         expression.value, context, referenced_types=referenced_types
     )
@@ -546,6 +654,13 @@ def _resolve_tuple_structure(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
+    """Resolves a tuple structure analysis expression.
+
+    Returns:
+        Result[ResolvedParameter | MissingParameterDefault, GyomuTestError]: A Result
+            containing the resolved parameter or missing parameter default, or a
+            GyomuTestError on failure.
+    """
     # is_elipsis_included: bool = False
     missing_types: list[ResolvedType] = []
     # resolved_types: list[ResolvedSymbolDefault | ResolvedPrimitiveDefault] = []
@@ -596,6 +711,13 @@ def _resolve_set_structure(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
+    """Resolves a set structure analysis expression.
+
+    Returns:
+        Result[ResolvedParameter | MissingParameterDefault, GyomuTestError]: A Result
+            containing the resolved parameter or missing parameter default, or a
+            GyomuTestError on failure.
+    """
     element_result = _resolve_type_expression(
         expression=expression.element_type,
         context=context,
@@ -623,6 +745,13 @@ def _resolve_array_structure(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
+    """Resolves an array structure analysis expression.
+
+    Returns:
+        Result[ResolvedParameter | MissingParameterDefault, GyomuTestError]: A Result
+            containing the resolved parameter or missing parameter default, or a
+            GyomuTestError on failure.
+    """
     element_result = _resolve_type_expression(
         expression=expression.element,
         context=context,
@@ -650,6 +779,13 @@ def _resolve_dictionary_structure(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
+    """Resolves a dictionary structure analysis expression.
+
+    Returns:
+        Result[ResolvedParameter | MissingParameterDefault, GyomuTestError]: A Result
+            containing the resolved parameter or missing parameter default, or a
+            GyomuTestError on failure.
+    """
     if expression.keys is None or expression.values is None:
         return Success(
             MissingParameterDefault(
@@ -709,6 +845,13 @@ def _resolve_generics_structure(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
+    """Resolves a generics structure analysis expression.
+
+    Returns:
+        Result[ResolvedParameter | MissingParameterDefault, GyomuTestError]: A Result
+            containing the resolved parameter or missing parameter default, or a
+            GyomuTestError on failure.
+    """
     missing_types: list[ResolvedType] = []
     generics_element_parameters: list[Parameter] = []
     key_result = _resolve_type_expression(
@@ -762,6 +905,13 @@ def _resolve_callable_structure(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
+    """Resolves a callable structure analysis expression.
+
+    Returns:
+        Result[ResolvedParameter | MissingParameterDefault, GyomuTestError]: A Result
+            containing the resolved parameter or missing parameter default, or a
+            GyomuTestError on failure.
+    """
     missing_types: list[ResolvedType] = []
     callable_element_parameters: list[Parameter] = []
 
@@ -823,6 +973,13 @@ def _resolve_type_expression(
     ResolvedParameter | MissingParameterDefault,
     GyomuTestError,
 ]:
+    """Resolves a type expression into a parameter default requirement.
+
+    Returns:
+        Result[ResolvedParameter | MissingParameterDefault, GyomuTestError]: A Result
+            containing the resolved parameter or missing parameter default, or a
+            GyomuTestError on failure.
+    """
     if isinstance(expression, LiteralValue):
         referenced_types.append(PackageType(symbol_id=SymbolId("typing::Literal")))
         return Success(
@@ -906,6 +1063,14 @@ def resolve_function_parameter_default(
     ],
     GyomuTestError,
 ]:
+    """Resolves a function parameter default requirement.
+
+    Returns:
+        Result[tuple[ConfiguredParameterDefault | ResolvedParameterDefault |
+            MissingParameterDefault, tuple[ReferencedType, ...]], GyomuTestError]: A
+            Result containing the parameter default variant and tuple of referenced
+            types, or a GyomuTestError on failure.
+    """
 
     context = ParameterConfigurationContext(
         parameter=parameter_info,
@@ -960,6 +1125,13 @@ def _resolve_function_parameter_defaults(
     ],
     GyomuTestError,
 ]:
+    """Resolves all function parameter defaults for a given helper inventory item.
+
+    Returns:
+        Result[tuple[ConfiguredParameterDefault | ResolvedParameterDefault |
+            MissingParameterDefault, ...], GyomuTestError]: A Result containing a tuple
+            of resolved parameter defaults, or a GyomuTestError on failure.
+    """
     result: list[
         ConfiguredParameterDefault | ResolvedParameterDefault | MissingParameterDefault
     ] = []

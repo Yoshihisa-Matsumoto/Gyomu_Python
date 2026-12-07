@@ -16,6 +16,17 @@ from gyomu_interaction_cli.confirm import confirm_or_cancel
 def execute_direct_interaction[ContextT, ValueT](
     request: InteractionDirectRequest[str, ContextT, ValueT],
 ) -> Result[InteractionResult[ValueT], GyomuError]:
+    """Executes a direct interaction loop with the user.
+
+    Args:
+        request (InteractionDirectRequest[str, ContextT, ValueT]): The direct
+            interaction request configuration containing instructions, codec, and
+            context.
+
+    Returns:
+        Result[InteractionResult[ValueT], GyomuError]: A Result containing the
+            InteractionResult upon success or a GyomuError upon failure.
+    """
     while True:
         try:
             raw_input = text(

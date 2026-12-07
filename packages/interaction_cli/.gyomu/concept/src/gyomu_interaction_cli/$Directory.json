@@ -1,0 +1,22 @@
+{
+  "summary": "Provides command-line interface interaction capabilities, including user confirmation, direct interaction loops, document editing sessions, selection requests, and execution coordination.",
+  "responsibilities": [
+    "Execute CLI interactions and handle user input modes including confirmation, direct interaction, document editing, and selection.",
+    "Manage text editor configuration models and settings for document interactions."
+  ],
+  "concepts": [
+    "CLI interaction execution",
+    "user confirmation",
+    "direct interaction",
+    "document interaction",
+    "selection interaction",
+    "text editor configuration"
+  ],
+  "relationships": [
+    "The CLI interaction executor coordinates user interactions such as confirmation, direct input, document editing, and selection."
+  ],
+  "design_decisions": [
+    "Executes CLI interactions based on request input modes using modular interaction handlers."
+  ],
+  "importance": "Core"
+}

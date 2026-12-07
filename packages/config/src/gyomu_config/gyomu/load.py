@@ -13,6 +13,19 @@ from gyomu_config.gyomu.path import resolve_gyomu_config_path
 def load_gyomu_config_section[R: BaseModel](
     section_name: str, model_type: type[R], default: R
 ) -> Result[R, ConfigError]:
+    """Loads and validates a specific section from the Gyomu configuration file into a
+    Pydantic model.
+
+    Args:
+        section_name (str): Name of the configuration section to load.
+        model_type (type[R]): Pydantic model type to parse the section data into.
+        default (R): Default value to return if the section is missing or the config
+            file does not exist.
+
+    Returns:
+        Result[R, ConfigError]: A Result containing the parsed model instance on
+            success, or a ConfigError on failure.
+    """
     file_path: Path = resolve_gyomu_config_path()
     if not file_path.exists():
         return Success(default)

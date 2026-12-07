@@ -1,0 +1,17 @@
+{
+  "summary": "Defines text editor configuration models and predefined editor settings for user interactions.",
+  "responsibilities": [
+    "Define text editor configuration options and default editor settings."
+  ],
+  "concepts": [
+    "Text Editor Config",
+    "VSCODE SETTING"
+  ],
+  "relationships": [
+    "TextEditorConfig defines the configuration structure used by text editor settings like VSCODE_SETTING."
+  ],
+  "design_decisions": [
+    "Provides configuration structures and predefined settings for text editors."
+  ],
+  "importance": "Core"
+}

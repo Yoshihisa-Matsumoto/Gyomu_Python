@@ -2,9 +2,9 @@
 
 ## Repository Overview
 
-The `gyomu-schema` package acts as the foundational data contract provider for the Gyomu ecosystem. Its primary responsibility is to supply canonical data schemas, validation models, type definitions, error hierarchies, protocols, and generic utilities across the project. 
+The `gyomu-schema` package acts as the foundational data contract layer for the Gyomu ecosystem. Its primary responsibility is to provide canonical schemas, type definitions, error hierarchies, protocols, and generic utilities that are shared across all Gyomu functional packages—including Python Analysis, Concept, Document, Knowledge, and Snapshot. 
 
-By defining standardized data representations for Python AST analysis, structured document elements, and knowledge management domains using Pydantic, the package ensures type safety and data consistency. This enables seamless data exchange between Gyomu features—such as Python Analysis, Concept, Document, Knowledge, and Snapshot—while maintaining loose coupling among dependent packages.
+By defining these structured representations using Pydantic, the package ensures type safety and data consistency across system boundaries while maintaining loose coupling between dependent packages.
 
 ## Package Responsibilities
 
@@ -15,61 +15,63 @@ By defining standardized data representations for Python AST analysis, structure
 
 ## Architecture
 
-The package is structurally organized under `src/gyomu_schema` into three primary architectural domains: schemas, error handling, and knowledge representation.
+The package architecture is organized under the root namespace `src/gyomu_schema`, separating structural models and error handling into distinct domains:
 
-- **`src/gyomu_schema/schemas/document`**: Defines core data schemas for structured documents, logical sections, and content elements. Document sections contain these elements alongside translation instructions, strategies, states, and validation rules.
+- **`src/gyomu_schema/schemas/document`**: Defines core data schemas, logical sections, content elements, translation instructions, and validation rules for structured documents. Document sections directly contain structured document content elements and translation instructions.
 - **`src/gyomu_schema/schemas/python`** (including **`src/gyomu_schema/schemas/python/type`**): Defines schema models and representations for Python AST analysis, covering expressions, statements, types, and type structures.
-- **`src/gyomu_schema/schemas/knowledge`**: Groups schemas for structuring various knowledge domains, such as coding guidelines, development operational knowledge, package metadata and usage, project roadmaps, and technical integration references.
-- **`src/gyomu_schema/error`**: Implements the error handling architecture, providing a base error foundation alongside domain-specific error classifications (AI, configuration, database, IO, timeout, translation, and validation errors) that inherit from or relate to the base error infrastructure.
+- **`src/gyomu_schema/schemas/knowledge`**: Defines schemas for structuring various knowledge domains, including coding guidelines, development operational knowledge, package usage and terminology, project roadmaps, and technical integration references.
+- **`src/gyomu_schema/error`**: Establishes the application's error handling architecture. It provides a base error foundation from which application-level errors and domain-specific classifications—such as AI, configuration, database, IO, timeout, translation, and validation errors—inherit or relate, incorporating associated error resolutions and retry strategies.
 
 ## Design Principles
 
-- Centralize shared data contracts for multiple packages to maintain consistent inter-package data exchange, while keeping internal-only data structures unexposed.
-- Enforce strict external dependency boundaries by restricting dependencies to Pydantic, Returns, and the Python standard library, preventing reliance on other Gyomu packages, infrastructure details, or LLM processing.
-- Utilize Pydantic Schemas for external boundaries to ensure consistent validation and serialization, and mandate comprehensive annotations to support runtime validation, AI code generation, documentation, and knowledge generation.
-- Encode semantic meaning into types—such as IDs and paths—to prevent parameter and value mixing, and design APIs to be immutable and declarative.
-- Separate interface contracts via Protocols from concrete implementations to control dependency directions, preventing excessive aggregation in common packages and minimizing inter-package coupling.
+- Enforce a centralized data contract model by defining shared data structures and boundary schemas as Pydantic models, utilizing rich annotations for runtime validation, documentation, and AI code generation.
+- Maintain strict architectural independence by prohibiting dependencies on other Gyomu packages, infrastructure concerns, or external libraries beyond Pydantic, Returns, and the Python standard library.
+- Model domain semantics explicitly using distinct types for identifiers, paths, and value objects to prevent data interchange errors at compile time.
+- Decouple interface contracts from concrete implementations using Protocols to control dependency directions and prevent excessive centralization of package responsibilities.
+- Preserve generic utility boundaries by excluding specific business logic, application use cases, and LLM execution processes from the shared core.
 
 ## Important Constraints
 
 - Do not depend on external libraries other than Pydantic, Returns, and the Python standard library.
 - Do not depend on other packages under `gyomu`.
 - Do not implement Gyomu-specific business logic.
-- Do not place processing specific to particular applications or packages.
+- Do not place application- or package-specific processing within this package.
 - Do not provide infrastructure-specific implementations.
 - Do not implement AI model execution or LLM-specific processing.
 
 ## Editing Rules
 
-- Explicitly specify argument and return types for public APIs and primary application logic.
-- Maintain type-safe implementations conforming to strict mypy settings.
-- Avoid Any and type-checking suppression, and limit their scope and rationale when necessary.
-- Define and validate structured data at system boundaries using Pydantic models.
-- Use dataclasses or appropriate data structures for internal state representation.
-- Avoid duplicating concept data structures or constraints across multiple locations.
-- Express expected failures explicitly using returns.Result, Success, and Failure.
-- Handle exceptions at boundaries rather than using them to communicate expected business failures.
-- Design dependencies to flow from higher-level workflows to lower-level features without circular dependencies.
-- Depend only on public APIs of other packages.
-- Use Protocol and constructor injection to define contracts for external dependencies and interchangeable logic.
+- Explicitly type arguments and return values for public APIs and primary application logic.
+- Maintain type-safe implementations that comply with strict mypy settings.
+- Avoid Any and type-checking suppressions, limiting their scope and justification when necessary.
+- Use explicit schemas like Pydantic models to define and validate structured data at external boundaries.
+- Use appropriate data structures like dataclasses for internal state representation.
+- Do not duplicate data structures or constraints for the same concept across multiple places.
+- Represent expected failures explicitly using returns.Result, Success, and Failure.
+- Handle exceptions appropriately at boundaries rather than using them to communicate expected failures.
+- Design package dependencies to flow from higher-level workflows to lower-level features.
+- Do not introduce circular dependencies between packages.
+- Interact with other packages through their public APIs rather than internal implementation details.
+- Use Protocols and constructor injection to specify contracts for external dependencies and interchangeable logic.
 - Design based on current responsibilities and changes rather than speculative future abstractions.
-- Implement operations without side effects as pure functions where possible.
-- Separate I/O with filesystems, external services, and LLMs from business logic.
-- Treat AI output as untrusted and validate it with Pydantic models before use.
-- Enclose AI provider-specific APIs and types within appropriate adapters or infrastructure boundaries.
-- Design interfaces that isolate AI execution, routing, fallback, and retry from callers.
-- Use structured data such as concepts and analysis results as input for documentation generation.
-- Treat document composition, content, translation, and rendering as independent responsibilities.
+- Implement side-effect-free logic as pure functions whenever possible.
+- Separate input and output operations involving files, external services, and LLMs from business logic.
+- Validate AI outputs with Pydantic models or similar schemas before use.
+- Enclose dependencies on AI provider-specific APIs and types within adapters or infrastructure boundaries.
+- Design interfaces that hide AI execution details such as routing, fallback, and retry from callers.
+- Use structured data like Concepts and analysis results as inputs for document generation.
+- Treat document structure, content, translation, and rendering as independent responsibilities.
 - Use structured intermediate representations like Document instead of building Markdown strings directly.
-- Treat source-code-derived concepts and human-managed knowledge as independent information sources.
+- Treat source-code-derived Concepts and human-managed Knowledge as independent sources of information.
+- Reference appropriate single sources of truth instead of duplicating design knowledge.
 - Update tests when observable behavior changes.
-- Keep unit tests deterministic and isolate dependencies on LLMs and external services.
-- Use actual temporary directories or fixtures for filesystem and project structure tests, mocking only necessary external dependencies.
-- Match mock dependencies to actual public interfaces without over-relying on internal call details.
-- Consolidate shared logic into existing appropriate packages without duplication.
+- Keep unit tests deterministic by isolating LLMs and external services.
+- Use temporary directories or fixtures for filesystem tests, mocking only controlled external dependencies.
+- Match mocks to actual public interfaces rather than depending heavily on internal call counts.
+- Consolidate shared logic into existing packages without duplicating implementations.
 - Evaluate standard libraries and existing dependencies before adding new packages.
-- Follow existing naming conventions, package structures, and code styles while keeping changes minimal.
-- Pass all defined ruff, mypy, and pytest checks.
+- Follow existing naming conventions, package structures, and code styles while keeping change scopes minimal.
+- Maintain a state that passes repository checks and tests using ruff, mypy, and pytest.
 
 ## Navigation
 

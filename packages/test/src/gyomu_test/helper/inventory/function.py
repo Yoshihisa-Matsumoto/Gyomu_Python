@@ -32,12 +32,16 @@ def read_function_code(
     file_inventory: HelperFileInventory,
     location: SourceLocation,
 ) -> str:
+    """Read source code lines for a function based on its location."""
+
     return "".join(
         file_inventory.source_lines[location.start_line - 1 : location.end_line]
     )
 
 
 def _callable_identity_to_function_code(identity: DeclarationIdentity) -> str:
+    """Convert a callable identity into its function code representation."""
+
     if identity.declaration_id == DeclarationId("."):
         return identity.get_symbol_name()
     else:
@@ -46,6 +50,8 @@ def _callable_identity_to_function_code(identity: DeclarationIdentity) -> str:
 
 
 def _convert_to_code(parameter: Parameter, parameter_type: TypeAnalysis | None) -> str:
+    """Convert a parameter model into its Python code representation."""
+
     if isinstance(parameter, LiteralParameter):
         return _convert_literal_to_code(parameter.value, parameter_type)
 
@@ -107,6 +113,8 @@ def _convert_to_code(parameter: Parameter, parameter_type: TypeAnalysis | None) 
 
 
 def _convert_lambda_arguments(arguments: Arguments) -> str:
+    """Convert lambda arguments into their Python code string representation."""
+
     parts: list[str] = []
 
     # Positional-only arguments
@@ -159,6 +167,8 @@ def _convert_lambda_arguments(arguments: Arguments) -> str:
 
 
 def _convert_argument(argument: Argument) -> str:
+    """Convert an argument model into a string representation."""
+
     return argument.arg
 
 
@@ -167,6 +177,8 @@ def _convert_literal_to_code(
     value: str | bytes | bool | int | float | complex | None,
     parameter_type: TypeAnalysis | None,
 ) -> str:
+    """Convert a literal value into its Python code representation."""
+
     if parameter_type and parameter_type.text == "bytes":
         return "b" + json.dumps(value, ensure_ascii=False)
     if isinstance(value, str):
@@ -178,6 +190,8 @@ def _convert_literal_to_code(
 def _generate_function_parameter_default_code(
     default: Parameter | None, parameter_type: TypeAnalysis
 ) -> str:
+    """Generate Python code for a function parameter default value."""
+
     if default is None:
         return ""
     else:
@@ -185,6 +199,8 @@ def _generate_function_parameter_default_code(
 
 
 def generate_function_code(item: HelperInventoryItem) -> str:
+    """Generate Python source code for a helper inventory item."""
+
     return_type = _build_class_name_from_helper_name(function_name=item.function_name)
 
     if not item.parameters:
@@ -219,6 +235,8 @@ def generate_function_code(item: HelperInventoryItem) -> str:
 
 
 def generate_function_code_lines(item: HelperInventoryItem) -> list[str]:
+    """Generate a list of Python source code lines for a helper inventory item."""
+
     return generate_function_code(item).splitlines(keepends=True)
 
 
@@ -227,6 +245,9 @@ def generate_import_code_lines(
     ref_types: tuple[ReferencedType, ...],
     self_paths: tuple[PythonPath, ...],
 ) -> list[str]:
+    """Generate import statement lines for a helper inventory item and referenced
+    types.
+    """
     lines: list[str] = []
     identity = item.target_identity
     module_path = identity.get_module_name()

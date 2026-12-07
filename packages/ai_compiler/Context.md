@@ -4,7 +4,7 @@
 
 The `gyomu-ai-compiler` package serves as the compilation and execution infrastructure for AI processing within the Gyomu project. Its primary responsibility is to transform AI processing definitions and contexts provided by upper-level packages into structured components such as routes, prompts, execution strategies, and validation mechanisms. 
 
-The package fulfills this architectural role by executing AI processing consistently through `gyomu-ai`. It utilizes specialized compilation pipelines and rendering engines supported by structured schemas, context models, and execution workflows to handle tasks including automated docstring updates, LLM context generation, README building, document translation, and concept analysis.
+The package operates through specialized AI-driven compilation pipelines and rendering engines, utilizing structured schemas, context models, and execution workflows to execute consistent AI processing via `gyomu-ai`.
 
 ## Package Responsibilities
 
@@ -15,63 +15,62 @@ The package fulfills this architectural role by executing AI processing consiste
 
 ## Architecture
 
-The package is organized into specialized pipeline domains under `src/gyomu_ai_compiler/pipelines/`, each encapsulating distinct structural boundaries for code generation, documentation, and translation tasks.
+The package is organized into independent pipeline directories under `src/gyomu_ai_compiler/pipelines/`, each separating concerns into distinct execution, context, schema, and rendering areas.
 
-- **Docstring Update Pipeline (`src/gyomu_ai_compiler/pipelines/docstring_update/`)**: Divided into `schema` and `context`. The context component models declaration and file contexts, while the schema component defines deterministic data structures, update plans, and actions for summaries, parameters, raises, and returns.
-- **LLM Context Pipeline (`src/gyomu_ai_compiler/pipelines/llm_context/renderer`)**: Houses the renderer component, which maps section IDs to prompt builders to generate conversation messages and user data structures across architecture, design principles, editing rules, constraints, and overview sections.
-- **README Pipeline (`src/gyomu_ai_compiler/pipelines/readme/renderer`)**: Provides rendering modules that coordinate section mappings to build conversation messages and user data structures across architectural, dependency, development, and overview modules.
-- **Translation Pipeline (`src/gyomu_ai_compiler/pipelines/translation/executor`)**: Contains the executor component, which coordinates document content translation, manages retry logic, formats validation issues, and handles temporary translation states.
+- **`src/gyomu_ai_compiler/pipelines/docstring_update/`**: Contains the `schema` and `context` directories. The schema components define data structures for deterministic update plans and actions covering summaries, descriptions, parameters, raises, and returns. The context components model declaration and file contexts used during Python docstring generation and updates.
+- **`src/gyomu_ai_compiler/pipelines/translation/executor/`**: Manages the execution phase of the translation pipeline. It coordinates document content translation through AI routing, prompt building, temporary state handling, retry mechanisms, and validation issue formatting.
+- **`src/gyomu_ai_compiler/pipelines/llm_context/renderer/`**: Responsible for building conversation messages and user data structures across sections like architecture, design principles, editing rules, constraints, and overview by mapping section IDs to prompt builder functions.
+- **`src/gyomu_ai_compiler/pipelines/readme/renderer/`**: Handles the rendering of README pipeline sections using modular mappings to coordinate conversation message and user data generation across architectural, dependency, development, and overview modules.
 
 ## Design Principles
 
-- Decouple AI processing logic from AI providers by routing all requests through execution mechanisms and isolating model configurations to prevent provider lock-in and implementation dependencies.
-- Separate AI tasks from underlying model topologies using explicit routes to minimize the impact of model changes on core processing implementations.
-- Centralize prompt construction and context assembly within compilation layers while strictly prohibiting the introduction of provider-specific code or application-specific business logic.
-- Mandate schema validation for all AI outputs to prevent unverified and uncertain data from propagating into downstream processing layers.
-- Standardize execution control, retry strategies, and structured error handling with rich diagnostic metadata to avoid fragmented failure-handling implementations.
-- Construct reusable pipeline components to facilitate the modular addition of new AI workflows without leaking SDK details to upper layers.
+- Enforce strict separation of concerns by routing all interactions through execution mechanisms rather than accessing AI models or providers directly, preventing provider-specific dependencies and implementation details from leaking upward.
+- Isolate AI task logic from model configurations using logical routes, enabling infrastructure adjustments without impacting core processing implementations or embedding application-specific business logic into routing layers.
+- Consolidate prompt compilation and context assembly within dedicated compiler components to manage instructions consistently and prevent provider-specific logic from entering the pipeline.
+- Mandate the validation of all AI outputs through defined schemas and validators before consumption, mitigating risks associated with unverified data propagation.
+- Standardize execution reliability and diagnostics by utilizing centralized retry strategies and structuring errors with explicit execution phase telemetry.
 
 ## Important Constraints
 
 - Do not directly call AI models or providers; use `gyomu-ai`.
 - Do not expose provider-specific SDKs or implementation details.
-- Do not pass AI outputs to subsequent processing without validation.
-- Do not introduce application-specific business logic into route or prompt construction logic.
-- Do not save AI execution results to compiler-specific persistence formats.
-- Do not create configurations where upper packages are aware of AI provider or SDK details.
+- Do not pass unverified AI outputs to downstream processes.
+- Do not introduce application-specific business logic into route or prompt construction processes.
+- Do not persist AI execution results into compiler-specific persistence formats.
+- Do not create architectures where upper packages are aware of AI provider or SDK details.
 
 ## Editing Rules
 
 - Explicitly specify argument and return types for public APIs and primary application logic.
-- Maintain type-safe implementations conforming to strict mypy settings.
-- Avoid Any and type-checking suppression, restricting their scope and justification when necessary.
-- Define and validate JSON, YAML, persisted data, and external boundary data using explicit Pydantic models.
-- Use appropriate data structures like dataclasses for internal state representation.
-- Do not duplicate the same conceptual data structures or constraints across multiple locations.
-- Express expected failures explicitly using returns.Result, Success, and Failure.
-- Do not use exceptions to implicitly communicate expected application failures; handle exceptions at boundaries.
-- Design packages with clear responsibilities and direct dependencies from upper workflows to lower functions.
+- Maintain type-safe implementations compatible with strict mypy settings.
+- Avoid Any and type-checking suppression, limiting their scope and justification when necessary.
+- Define and validate external boundary data, configuration, and persisted records using explicit Pydantic models.
+- Use appropriate data structures such as dataclasses for internal states.
+- Do not duplicate data structures or constraints for the same concept across multiple locations.
+- Represent expected application failures explicitly using returns.Result, Success, and Failure.
+- Handle exceptions at boundaries rather than using them to signal expected failures.
+- Design packages with clear responsibilities and unidirectional dependencies from workflows to lower-level features.
 - Do not introduce circular dependencies between packages.
-- Interact with other packages exclusively through their public APIs rather than internal implementation details.
-- Use Protocol and constructor injection to specify contracts for external dependencies and interchangeable processing.
+- Depend only on public APIs of other packages rather than internal implementation details.
+- Use Protocol and constructor injection to declare contracts for external dependencies and replaceable operations.
 - Design based on current responsibilities and changes rather than speculative future abstractions.
-- Implement stateless operations as pure functions whenever possible.
-- Separate I/O with the file system, external services, and LLMs from business logic.
+- Implement side-effect-free logic as pure functions whenever possible.
+- Separate input and output operations involving the file system, external services, and LLMs from business logic.
 - Treat AI outputs as untrusted data and validate them with Pydantic models before use.
-- Encapsulate AI provider-specific APIs and types within appropriate adapters or infrastructure boundaries.
-- Design interfaces that separate AI execution, routing, fallback, and retry responsibilities from callers.
+- Encapsulate AI provider-specific APIs and types behind adapters at infrastructure boundaries.
+- Design interfaces that decouple AI execution, routing, fallback, and retry concerns from callers.
 - Use structured data such as concepts and analysis results as inputs for documentation generation.
 - Treat document structure, content, translation, and rendering as independent responsibilities.
-- Use structured intermediate representations like Document instead of building Markdown strings directly.
-- Treat auto-derived code concepts and human-managed knowledge as independent sources of information.
+- Generate documents through structured intermediate representations like Document rather than assembling Markdown strings directly.
+- Treat source-derived concepts and human-managed knowledge as independent information sources.
 - Update tests when observable behavior changes.
-- Keep unit tests deterministic and isolate dependencies on LLMs or external services.
-- Use temporary directories and fixtures for file system and project structure tests, mocking only controlled dependencies.
-- Align mock dependencies with public interfaces rather than depending heavily on internal call counts or details.
+- Keep unit tests deterministic by isolating dependencies on LLMs and external services.
+- Use actual temporary directories and fixtures for file system tests, mocking only external service dependencies.
+- Mock dependencies based on public interfaces rather than internal implementation details.
 - Consolidate shareable logic into existing packages without duplicating implementations.
-- Evaluate standard libraries and existing dependencies before adding new dependency packages.
-- Follow existing naming conventions, package structures, and code styles, keeping change scopes minimal.
-- Maintain a state that passes repository checks and tests including ruff, mypy, and pytest.
+- Evaluate standard libraries and existing dependencies before adding new packages.
+- Maintain existing naming conventions, package structures, and minimal change scopes.
+- Pass all repository checks including ruff, mypy, and pytest.
 
 ## Navigation
 

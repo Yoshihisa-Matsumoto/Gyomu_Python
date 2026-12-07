@@ -17,6 +17,8 @@ from gyomu_config.request import (
 
 
 class ConfigManager:
+    """Manages configuration retrieval, caching, and merging operations."""
+
     def __init__(self) -> None:
         self._cache: FileConfigCache[BaseModel] = FileConfigCache()
 
@@ -24,6 +26,17 @@ class ConfigManager:
         self,
         request: BaseComplexConfigRequest[T, C],
     ) -> Result[tuple[T, ...], ConfigError]:
+        """Retrieves and caches multiple configurations based on a complex configuration
+        request.
+
+        Args:
+            request (BaseComplexConfigRequest[T, C]): The complex configuration request
+                specifying paths, config type, and context.
+
+        Returns:
+            Result[tuple[T, ...], ConfigError]: A result containing a tuple of retrieved
+                configurations or a config error.
+        """
         paths_result = request.paths_resolver.get_paths(request.context)
         if isinstance(paths_result, Failure):
             return paths_result
@@ -68,6 +81,16 @@ class ConfigManager:
         self,
         request: ComplexConfigRequest[T, C],
     ) -> Result[T | None, ConfigError]:
+        """Retrieves, merges, and returns a complex configuration.
+
+        Args:
+            request (ComplexConfigRequest[T, C]): The complex configuration request
+                specifying merge policies and default values.
+
+        Returns:
+            Result[T | None, ConfigError]: A result containing the merged configuration
+                or None, or a config error.
+        """
         return self._retrieve_configs(request).bind(
             lambda configs: request.merge_policy.merge(
                 configs=configs,
@@ -79,6 +102,17 @@ class ConfigManager:
         self,
         request: ComplexConfigExtractorRequest[T, R, C],
     ) -> Result[R | None, ConfigError]:
+        """Retrieves, extracts, merges, and returns configurations using an extractor
+        request.
+
+        Args:
+            request (ComplexConfigExtractorRequest[T, R, C]): The complex configuration
+                extractor request specifying extractors and merge policies.
+
+        Returns:
+            Result[R | None, ConfigError]: A result containing the merged extracted
+                configuration or None, or a config error.
+        """
         configs_result = self._retrieve_configs(request)
         if isinstance(configs_result, Failure):
             return configs_result

@@ -24,13 +24,25 @@ from gyomu_test.helper.defaults.resolution import (
 
 
 class DefaultConfigPathPass:
+    """Default configuration path pass resolver."""
+
     def get_path(self, context: FullPath) -> Result[Path, ConfigError]:
+        """Get the configuration path.
+
+        Args:
+            context (FullPath):
+        """
         return Success(context)
 
 
 def build_config_request(
     config_path: FullPath,
 ) -> ConfigRequest[PackageModelDefaults, FullPath]:
+    """Build a configuration request for package model defaults.
+
+    Args:
+        config_path (FullPath):
+    """
     return ConfigRequest(
         config_type=PackageModelDefaults,
         context=config_path,
@@ -41,6 +53,15 @@ def build_config_request(
 def _retrieve_existing_config(
     config_path: FullPath,
 ) -> Result[PackageModelDefaults, GyomuTestError]:
+    """Retrieves existing configuration from the specified path.
+
+    Args:
+        config_path (FullPath):
+
+    Returns:
+        Result[PackageModelDefaults, GyomuTestError]: Result containing the retrieved
+            package model defaults or a test error.
+    """
     request = build_config_request(config_path=config_path)
     config_retrieve_result = retrieve_config(request=request)
     if isinstance(config_retrieve_result, Failure):
@@ -59,6 +80,15 @@ def _update_primitive(
     existing_config: PackageModelDefaults,
     primitive_default: PrimitiveDefault,
 ) -> PackageModelDefaults:
+    """Updates primitive defaults within the existing configuration.
+
+    Args:
+        existing_config (PackageModelDefaults):
+        primitive_default (PrimitiveDefault):
+
+    Returns:
+        PackageModelDefaults: The updated package model defaults.
+    """
     primitives_per_type = dict(existing_config.primitives_per_type)
     primitives_per_type[primitive_default.type_name] = primitive_default
 
@@ -73,6 +103,17 @@ def _update_symbol(
     module_path: PythonPath,
     symbol_default: SymbolDefault,
 ) -> PackageModelDefaults:
+    """Updates symbol defaults within the existing configuration for a given module
+    path.
+
+    Args:
+        existing_config (PackageModelDefaults):
+        module_path (PythonPath):
+        symbol_default (SymbolDefault):
+
+    Returns:
+        PackageModelDefaults: The updated package model defaults.
+    """
     models_per_module_path = dict(existing_config.models_per_module_path)
 
     module_defaults = models_per_module_path.get(module_path)
@@ -103,6 +144,15 @@ def _update_symbol(
 def _save_config(
     config_path: FullPath, updated_config: PackageModelDefaults
 ) -> Result[None, GyomuTestError]:
+    """Saves the updated configuration to the specified path.
+
+    Args:
+        config_path (FullPath):
+        updated_config (PackageModelDefaults):
+
+    Returns:
+        Result[None, GyomuTestError]: Result indicating success or a test error.
+    """
     request = build_config_request(config_path=config_path)
     return save_config(request=request, value=updated_config).alt(
         lambda error: GyomuTestError("fail to save default config").chain(error)
@@ -114,6 +164,13 @@ def save_primitive_parameter_default_config(
     project_context: ProjectContext | None,
     primitive_default: PrimitiveDefault,
 ) -> Result[None, GyomuTestError]:
+    """Save primitive parameter default configuration.
+
+    Args:
+        workspace_context (WorkspaceContext):
+        project_context (ProjectContext | None):
+        primitive_default (PrimitiveDefault):
+    """
     config_path = (
         _get_project_config_path(project_context=project_context)
         if project_context is not None
@@ -135,6 +192,14 @@ def save_symbol_parameter_default_config(
     module_path: PythonPath,
     symbol_default: SymbolDefault,
 ) -> Result[None, GyomuTestError]:
+    """Save symbol parameter default configuration.
+
+    Args:
+        workspace_context (WorkspaceContext):
+        project_context (ProjectContext | None):
+        module_path (PythonPath):
+        symbol_default (SymbolDefault):
+    """
     config_path = (
         _get_project_config_path(project_context=project_context)
         if project_context is not None

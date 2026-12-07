@@ -1,0 +1,32 @@
+{
+  "summary": "The gyomu-test package provides core utilities for managing parameter default configurations and helper function inventories, supporting code generation, reconciliation, and robust error handling for project analysis.",
+  "responsibilities": [
+    "Manage parameter default configurations for primitives and symbols.",
+    "Handle helper function inventories, code generation, and file reconciliation.",
+    "Provide specialized error handling and diagnostics for project inventory and parameter analysis."
+  ],
+  "capabilities": [
+    {
+      "name": "Parameter Default Management",
+      "description": "Load, save, resolve, and validate parameter default configurations for primitive types and symbols across standard, workspace, and project levels."
+    },
+    {
+      "name": "Helper Function Inventory",
+      "description": "Collect, reconcile, migrate, and update helper function inventories and generate corresponding Python source code."
+    },
+    {
+      "name": "Error Handling and Diagnostics",
+      "description": "Define custom exception classes and error structures for handling project inventory errors, missing type annotations, and parameter resolution issues."
+    }
+  ],
+  "design_decisions": [
+    "Separates parameter default configuration resolution from helper function inventory management for modularity and clarity.",
+    "Supports hierarchical configuration levels (standard, workspace, project) for parameter defaults.",
+    "Employs code generation and reconciliation utilities to keep helper files synchronized with project models."
+  ],
+  "usage_guidance": [
+    "Use the helper defaults module to load, save, and resolve parameter default configurations for primitive types and symbols.",
+    "Use the helper inventory module to collect, reconcile, and update helper function files and generate source code from model identities.",
+    "Handle domain-specific exceptions provided by the error module during inventory analysis and parameter resolution."
+  ]
+}
