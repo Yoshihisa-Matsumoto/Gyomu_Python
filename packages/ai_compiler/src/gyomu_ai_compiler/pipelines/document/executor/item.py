@@ -27,7 +27,7 @@ async def build_section_item[TSectionId: str, TContext: BaseModel](
             for rendering the section prompt.
 
     Returns:
-        Result[str, GyomuIOError | AiError]: A Result containing the generated section
+        Result[str, GyomuIoError | AiError]: A Result containing the generated section
             text string on success, or an I/O or AI error on failure.
     """
     execution = PydanticAiRoutingExecution(route_id=DocumentRouteId)

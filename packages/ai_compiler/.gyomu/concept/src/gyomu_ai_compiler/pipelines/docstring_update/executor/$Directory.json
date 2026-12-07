@@ -1,17 +1,17 @@
 {
-  "summary": "Contains execution logic for generating docstring update plans within the docstring update pipeline.",
+  "summary": "Provides execution planning capabilities for updating docstrings within file contexts for the docstring update pipeline.",
   "responsibilities": [
-    "Generates docstring update plans to execute docstring updates within the pipeline."
+    "Generate execution plans for updating docstrings based on file context."
   ],
   "concepts": [
-    "docstring update plan",
-    "update plan execution"
+    "Docstring Update Plan",
+    "File Context"
   ],
   "relationships": [
-    "The update plan execution component generates docstring update plans for the docstring update pipeline."
+    "The update plan generator depends on the file context to produce a docstring update plan."
   ],
   "design_decisions": [
-    "Provides a function to generate docstring update plans within the pipeline executor."
+    "The module provides a functional interface for generating update plans based on file context."
   ],
   "importance": "Core"
 }

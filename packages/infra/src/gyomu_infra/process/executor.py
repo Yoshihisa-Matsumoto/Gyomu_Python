@@ -23,6 +23,8 @@ def execute(
     Args:
         command (Sequence[str]): The command and its arguments to execute.
         cwd (Path | None): The working directory in which to execute the command.
+        env (Mapping[str, str] | None): The environment variables to set for the
+            command.
 
     Returns:
         Result[ProcessResult, ProcessError]: A Result containing a ProcessResult on
@@ -70,6 +72,21 @@ def execute_background(
     cwd: Path | None = None,
     env: Mapping[str, str] | None = None,
 ) -> Result[ProcessHandle, ProcessError]:
+    """Execute a command in the background and return its handle.
+
+    Executes a command in the background and returns a Result containing either a
+    ProcessHandle on success or a ProcessError on failure.
+
+    Args:
+        command (Sequence[str]): The command and its arguments to execute.
+        cwd (Path | None): The working directory in which to execute the command.
+        env (Mapping[str, str] | None): The environment variables to set for the
+            command.
+
+    Returns:
+        Result[ProcessHandle, ProcessError]: A Result containing a ProcessHandle on
+            success or a ProcessError on failure.
+    """
     command_tuple = tuple(command)
 
     process_env = os.environ.copy()

@@ -1,41 +1,37 @@
 {
-  "summary": "The `gyomu-ai` package provides a robust framework for managing and executing AI operations, built on top of Pydantic AI. It handles model routing, execution policies, tool integration, and result/error mapping to deliver standardized text, object, and embedding generation capabilities.",
+  "summary": "Gyomu AI is a Python library that provides an abstraction and integration layer over Pydantic AI. It facilitates AI model execution, advanced routing with fallback support, structured prompt building, tool management, and runtime execution control for text, object generation, and embeddings.",
   "responsibilities": [
-    "Implement provider-agnostic execution logic and models for AI text, object, and embedding generation.",
-    "Integrate with Pydantic AI to handle agent creation, tool mapping, prompt building, and stream processing.",
-    "Manage model registries, routing configurations, and execution policies.",
-    "Provide standardized error handling, mapping, and result formatting across AI operations."
+    "Integrate Pydantic AI models, prompts, agents, and tool mappings into standardized AI abstractions.",
+    "Manage execution environments, parameters, policies, and result structures for AI operations.",
+    "Define and execute AI tools with support for success and failure result handling.",
+    "Provide model identification keys, routing registries, and custom routing error exceptions."
   ],
   "capabilities": [
     {
-      "name": "Pydantic AI Integration",
-      "description": "Integrates with Pydantic AI for model execution, prompt construction, agent creation, and streaming capabilities."
+      "name": "Model Routing and Provider Integration",
+      "description": "Provides model registry management, dynamic routing, and fallback logic for AI operations using Pydantic AI integration."
     },
     {
-      "name": "Execution Management",
-      "description": "Manages execution contexts, runtime policies, streaming events, token usage statistics, and result structures for AI interactions."
+      "name": "AI Execution and Runtime Management",
+      "description": "Manages runtime parameters, execution context, policies, and streaming results for AI text generation, structured object generation, and embeddings."
     },
     {
-      "name": "AI Tool Execution",
-      "description": "Provides core domain logic, definitions, configurations, and result handling for AI tool execution."
+      "name": "AI Tool Definition and Execution",
+      "description": "Defines abstractions, configurations, and error handling for executing tools within AI workflows."
     },
     {
-      "name": "Model Routing and Registry",
-      "description": "Offers model registries, routing tables, and initialization routines for configuring AI model interactions."
-    },
-    {
-      "name": "Error Handling and Mapping",
-      "description": "Defines application-specific error types, exception mapping, and robust error handling for AI operations."
+      "name": "Core Models and Error Handling",
+      "description": "Defines core identifiers, type aliases, and custom exception structures for model references and route operations."
     }
   ],
   "design_decisions": [
-    "Leverages Pydantic AI as the foundational provider framework for model execution and validation.",
-    "Separates core execution parameters and result models from provider-specific implementations.",
-    "Uses dedicated routing and registry mechanisms to manage model selections and configurations."
+    "Integrates with Pydantic AI as the underlying engine while exposing standardized AI abstractions and results.",
+    "Employs configurable model route tables and execution nodes to manage model sequences and fallback behavior.",
+    "Utilizes structured execution parameters and policies to control tool loops, generation behavior, and embeddings."
   ],
   "usage_guidance": [
-    "Configure AI models and routes using the initialization routines and registry providers supplied in the package.",
-    "Use the execution parameter and result types to interact with text, object, and streaming generation features consistently.",
-    "Define and register tools using the package's tool execution structures for interoperability with AI agents."
+    "Use the execution parameter and result abstractions to configure and invoke AI text generation, streaming, object generation, and embeddings.",
+    "Leverage the routing registry and configuration utilities to set up model routes, fallback logic, and retry observers.",
+    "Define AI tools using the tool module abstractions to enable function calling and error handling during model execution."
   ]
 }

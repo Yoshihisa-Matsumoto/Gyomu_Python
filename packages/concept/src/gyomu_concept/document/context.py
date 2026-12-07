@@ -41,12 +41,13 @@ class DocumentBaseContextResult[TKnowledge: Knowledge](BaseModel):
 def _wrap_error(error: BaseError, context: ProjectContext) -> DocumentBuilderError:
     """Wraps initialization errors into a DocumentBuilderError.
 
+    Wraps initialization errors into a DocumentBuilderError.
+
     Wraps an error encountered during document base context initialization into a
     DocumentBuilderError.
 
     Args:
         error (BaseError): The original error that occurred.
-        caller (str): The caller context string.
         context (ProjectContext): The project context containing configuration.
 
     Returns:
@@ -67,15 +68,6 @@ def initialize_document_base_context(
 
     Initializes the document base context by loading package analysis, concept data, and
     various knowledge YAML files (Package, Development, Technical, Roadmap).
-
-    Args:
-        context (ProjectContext): The project context to initialize.
-        option (ConceptOption | None): Optional concept configuration options.
-
-    Returns:
-        Result[DocumentBaseContextResult[Knowledge], DocumentBuilderError]: A Result
-            containing the
-            DocumentBaseContextResult on success, or a DocumentBuilderError on failure.
     """
     package_analysis_result = build_package_analysis(context, option)
     if isinstance(package_analysis_result, Failure):

@@ -41,6 +41,7 @@ class IOOperation(StrEnum):
     DELETE = "delete"
     """Delete operation."""
     CHECK = "check"
+    """Check operation."""
 
 
 class GyomuIoError(BaseError):

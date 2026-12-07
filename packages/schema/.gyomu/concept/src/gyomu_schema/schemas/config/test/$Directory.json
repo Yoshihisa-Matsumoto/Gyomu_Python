@@ -1,0 +1,18 @@
+{
+  "summary": "Defines configuration schema models and parameter expression types specifically for testing model defaults and package configurations within the schema system.",
+  "responsibilities": [
+    "Defines data models and schema classes representing parameter expressions, model defaults, and package-level configurations for testing purposes."
+  ],
+  "concepts": [
+    "model defaults",
+    "parameter expression types",
+    "configuration schema"
+  ],
+  "relationships": [
+    "Parameter classes and expression types define structures for ModelDefaults and PackageModelDefaults."
+  ],
+  "design_decisions": [
+    "Defines parameter and model default structures for testing configuration schemas using class definitions and type aliases."
+  ],
+  "importance": "Supporting"
+}

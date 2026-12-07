@@ -28,7 +28,7 @@ async def generate_package_concept(
             concept.
 
     Returns:
-        Result[PackageConcept, GyomuIOError | AiError]: A Result containing the
+        Result[PackageConcept, GyomuIoError | AiError]: A Result containing the
             generated PackageConcept on success, or a GyomuIOError or AiError on
             failure.
     """

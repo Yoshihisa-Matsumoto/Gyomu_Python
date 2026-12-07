@@ -14,6 +14,8 @@ from returns.result import Failure, Result, Success
 
 
 def get_file_stat(path: Path) -> Result[stat_result | None, GyomuIoError]:
+    """Retrieve the file status or return None if not found."""
+
     try:
         stat_result = path.stat()
     except FileNotFoundError:
@@ -147,6 +149,8 @@ def read_json[T](
 def read_json_data(
     path: Path,
 ) -> Result[dict[str, Any], GyomuIoError | ValidationError]:
+    """Read and parse JSON data from a file into a dictionary."""
+
     text_result = read_text(path)
 
     if isinstance(text_result, Failure):
@@ -269,6 +273,8 @@ def create_temp_file(
 
 
 def copy_file(source_file: Path, destination_file: Path) -> Result[None, GyomuIoError]:
+    """Copy a file from the source path to the destination path."""
+
     try:
         shutil.copy(src=source_file, dst=destination_file)
         return Success(None)
@@ -284,6 +290,8 @@ def copy_file(source_file: Path, destination_file: Path) -> Result[None, GyomuIo
 
 
 def move_file(source_file: Path, destination_file: Path) -> Result[None, GyomuIoError]:
+    """Move or rename a file from the source path to the destination path."""
+
     try:
         source_file.replace(destination_file)
         return Success(None)

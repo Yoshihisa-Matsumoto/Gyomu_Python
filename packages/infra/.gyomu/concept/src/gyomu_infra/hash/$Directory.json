@@ -1,21 +1,19 @@
 {
-  "summary": "Provides hashing utilities including SHA-256 computation for strings, bytes, files, and objects, as well as truncated hash generation.",
+  "summary": "Provides utility functions for computing SHA-256 hashes of strings, bytes, arbitrary objects, and files, including support for truncated hash outputs.",
   "responsibilities": [
-    "Compute SHA-256 hashes for strings, bytes, files, and arbitrary objects, including truncated hash representations."
+    "Provide utility functions for computing SHA-256 hashes of strings, bytes, objects, files, and truncated identifier strings."
   ],
   "concepts": [
     "SHA-256 hash",
-    "string hashing",
-    "bytes hashing",
-    "object hashing",
-    "file hashing",
-    "truncated hash"
+    "Object hashing",
+    "File hashing",
+    "Truncated hash"
   ],
   "relationships": [
-    "Computes cryptographic and non-cryptographic hashes for files, objects, bytes, and strings."
+    "The hashing utilities compute SHA-256 digests for strings, bytes, objects, and files."
   ],
   "design_decisions": [
-    "Provides utility functions for hashing strings, bytes, objects, and files using SHA-256 algorithms."
+    "Uses standard cryptographic hashing algorithms like SHA-256 for data and objects."
   ],
   "importance": "Utility"
 }

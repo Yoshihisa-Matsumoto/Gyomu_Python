@@ -1,0 +1,24 @@
+{
+  "summary": "Manages parameter default configurations for primitives and symbols, providing functionality for loading, saving, resolution, requirements handling, aggregation of referenced types, and validation.",
+  "responsibilities": [
+    "Loading and saving primitive and symbol parameter default configurations at standard, workspace, and project levels.",
+    "Resolving default values and configuration paths for primitive types and symbols.",
+    "Aggregating and deduplicating referenced types for parameter defaults.",
+    "Resolving function parameter default requirements and validating file parameters."
+  ],
+  "concepts": [
+    "parameter default configuration",
+    "default configuration loading and saving",
+    "symbol and primitive default resolution",
+    "referenced types aggregation",
+    "parameter validation"
+  ],
+  "relationships": [
+    "The loading and saving modules utilize resolvers defined in the resolution module and models from the models module.",
+    "The requirements and resolution modules interact to find and resolve missing parameter defaults and referenced types."
+  ],
+  "design_decisions": [
+    "Modular organization separating loading, saving, resolution, models, requirements, and validation logic into dedicated modules."
+  ],
+  "importance": "Core"
+}

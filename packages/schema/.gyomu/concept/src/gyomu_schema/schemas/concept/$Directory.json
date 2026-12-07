@@ -1,20 +1,23 @@
 {
-  "summary": "Provides base context schemas, knowledge models, and file summary structures supporting concept definitions within the schema package.",
+  "summary": "Defines core schemas and data models for concepts, knowledge information, file summaries, and public declarations used across documentation generation.",
   "responsibilities": [
-    "Define base context structures and schema models for knowledge and file summaries."
+    "Define knowledge information structures including package, technical, development, and roadmap details.",
+    "Define base context schemas for documentation containing analysis, concept, and knowledge.",
+    "Define summaries for public declarations, file dependencies, and file paths."
   ],
   "concepts": [
+    "Concept Information",
     "Knowledge Information",
-    "Document Base Context",
+    "File Summary",
     "Public Declaration Summary",
-    "Dependency Summary",
-    "File Summary"
+    "File Dependency Summary"
   ],
   "relationships": [
-    "DocumentBaseContext includes knowledge information."
+    "DocumentBaseContext contains knowledge and concept information.",
+    "FileSummary contains public declarations and file dependencies."
   ],
   "design_decisions": [
-    "Schema definitions and data models are organized into sub-packages and base modules to represent conceptual and context-driven data structures."
+    "Schemas and models are structured around base contexts, knowledge details, and file summary representations."
   ],
   "importance": "Core"
 }

@@ -1,20 +1,21 @@
 {
-  "summary": "Manages LLM context generation by providing prompt providers and coordination logic for constructing conversation messages and document structures across multiple system sections.",
+  "summary": "Manages prompt providers and rendering logic for generating LLM context sections like architecture, design principles, editing rules, constraints, and overview.",
   "responsibilities": [
-    "Provide LLM context prompts and integration points for building conversation structures from document context."
+    "Provide prompts and coordinate rendering logic for generating LLM context sections such as architecture, design principles, editing rules, constraints, and overview."
   ],
   "concepts": [
     "LLM context",
-    "Prompt provider",
-    "Document context",
-    "Conversation messages"
+    "prompt provider",
+    "context sections",
+    "conversation messages",
+    "user data structures"
   ],
   "relationships": [
-    "LLM context prompt provider utilizes rendering components to build conversation messages and structures from document context."
+    "The LLM context prompt provider utilizes the renderer directory to build conversation messages and user data structures for various context sections."
   ],
   "design_decisions": [
-    "Provides prompt provider variables for LLM context configuration.",
-    "Delegates message and structure rendering to child rendering components."
+    "Provides prompt providers for LLM context sections",
+    "Integrates rendering logic to build conversation messages and user data structures"
   ],
   "importance": "Core"
 }

@@ -1,26 +1,25 @@
 {
-  "summary": "Provides core capabilities for initializing project and workspace contexts, discovering configuration files, loading and caching Python modules, and managing file analysis metadata.",
+  "summary": "Provides core analysis coordination, module loading, project/workspace initialization, and metadata creation for Python source code analysis.",
   "responsibilities": [
-    "Initialize project and workspace context for Python analysis.",
-    "Discover workspace roots and parse project configuration files.",
-    "Load and analyze Python modules and source files.",
-    "Manage module caches and file analysis context.",
-    "Create and register file and class metadata."
+    "Get module analysis for given file paths",
+    "Initialize project and workspace contexts from configuration files",
+    "Load Python modules and file analysis contexts",
+    "Create file analysis metadata from module analysis",
+    "Find symbols by name within a module"
   ],
   "concepts": [
-    "Python code analysis",
+    "Module analysis",
     "Project initialization",
-    "Workspace management",
-    "Module loading",
-    "Cache management",
-    "File context loading",
-    "Metadata registration"
+    "Workspace configuration",
+    "Symbol querying",
+    "Metadata creation"
   ],
   "relationships": [
-    "Initialization, workspace management, module loading, cache management, and metadata registration work together to support Python project analysis."
+    "Workspace configuration management provides project and workspace context for initialization and module loading."
   ],
   "design_decisions": [
-    "Modularized functionality for project initialization, workspace discovery, module loading, and metadata handling."
+    "Functional interface for module loading and file analysis",
+    "Project configuration and workspace context initialization utilities"
   ],
   "importance": "Core"
 }

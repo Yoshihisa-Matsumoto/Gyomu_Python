@@ -2,75 +2,75 @@
 
 ## Repository Overview
 
-The `gyomu-ai-compiler` package functions as an AI processing compilation and execution infrastructure for the Gyomu project. Its primary responsibility is to transform AI processing definitions and contexts received from upper-level packages into structured components such as routes, prompts, execution strategies, and validation schemas, executing them consistently via `gyomu-ai`. 
+The `gyomu-ai-compiler` package serves as the compilation and execution infrastructure for AI processing within the Gyomu project. Its primary responsibility is to transform AI processing definitions and contexts provided by upper-level packages into structured components such as routes, prompts, execution strategies, and validation mechanisms. 
 
-The package operates through a modular pipeline architecture that encompasses context modeling, prompt rendering, execution engines, and deterministic schema definitions to support code intelligence operations.
+The package operates through specialized AI-driven compilation pipelines and rendering engines, utilizing structured schemas, context models, and execution workflows to execute consistent AI processing via `gyomu-ai`.
 
 ## Package Responsibilities
 
-- Define data structures and schemas for deterministic docstring update plans, actions, and values.
-- Build LLM conversation messages from document context for various sections including architecture, design principles, editing rules, important constraints, and overview.
-- Model declaration contexts and file contexts for updating docstrings within the docstring update pipeline.
-- Execute document content translation with retry support and temporary state tracking.
+- Provide AI-powered pipelines for compiling and transforming source code documentation, context, and project metadata.
+- Define data schemas and context models for deterministic AI code analysis and generation plans.
+- Render conversation messages and structured prompts for various documentation and context sections.
+- Execute translation and update operations with built-in retry support, state handling, and validation formatting.
 
 ## Architecture
 
-The package is organized into modular pipelines under `src/gyomu_ai_compiler/pipelines/`, separating document updates, context generation, documentation rendering, and translation execution.
+The package is organized into independent pipeline directories under `src/gyomu_ai_compiler/pipelines/`, each separating concerns into distinct execution, context, schema, and rendering areas.
 
-* **Docstring Updates (`src/gyomu_ai_compiler/pipelines/docstring_update/`)**: Divided into `schema` for defining data structures and plans for deterministic update actions, and `context` for modeling declaration and file contexts during docstring generation.
-* **Context Rendering (`src/gyomu_ai_compiler/pipelines/llm_context/renderer`)**: Builds LLM conversation messages and structures from document contexts across sections such as architecture, design principles, editing rules, and overviews.
-* **README Generation (`src/gyomu_ai_compiler/pipelines/readme/renderer`)**: Renders conversation messages and structures user data via section modules mapped to prompt builders for generating README sections like architecture, dependencies, development, and overviews.
-* **Translation (`src/gyomu_ai_compiler/pipelines/translation/executor`)**: Implements the execution engine for document content translation, handling prompt construction, validation formatting, state management, retry support, and AI routing integration.
+- **`src/gyomu_ai_compiler/pipelines/docstring_update/`**: Contains the `schema` and `context` directories. The schema components define data structures for deterministic update plans and actions covering summaries, descriptions, parameters, raises, and returns. The context components model declaration and file contexts used during Python docstring generation and updates.
+- **`src/gyomu_ai_compiler/pipelines/translation/executor/`**: Manages the execution phase of the translation pipeline. It coordinates document content translation through AI routing, prompt building, temporary state handling, retry mechanisms, and validation issue formatting.
+- **`src/gyomu_ai_compiler/pipelines/llm_context/renderer/`**: Responsible for building conversation messages and user data structures across sections like architecture, design principles, editing rules, constraints, and overview by mapping section IDs to prompt builder functions.
+- **`src/gyomu_ai_compiler/pipelines/readme/renderer/`**: Handles the rendering of README pipeline sections using modular mappings to coordinate conversation message and user data generation across architectural, dependency, development, and overview modules.
 
 ## Design Principles
 
-- Decouple AI processing definitions from provider implementations by routing all execution through internal mechanisms, preventing upstream dependencies on specific AI vendors or SDKs.
-- Isolate task semantics from model configurations using routes to ensure that modifications to underlying models do not impact core processing logic.
-- Consolidate context construction and prompt compilation to maintain consistent instruction management while preventing application-specific business logic from leaking into routing layers.
-- Enforce strict schema validation on all AI outputs prior to downstream consumption to mitigate uncertainties inherent in generative data.
-- Handle execution failures through structured errors retaining diagnostic context and govern retries using centralized strategies rather than fragmented implementations.
+- Enforce strict separation of concerns by routing all interactions through execution mechanisms rather than accessing AI models or providers directly, preventing provider-specific dependencies and implementation details from leaking upward.
+- Isolate AI task logic from model configurations using logical routes, enabling infrastructure adjustments without impacting core processing implementations or embedding application-specific business logic into routing layers.
+- Consolidate prompt compilation and context assembly within dedicated compiler components to manage instructions consistently and prevent provider-specific logic from entering the pipeline.
+- Mandate the validation of all AI outputs through defined schemas and validators before consumption, mitigating risks associated with unverified data propagation.
+- Standardize execution reliability and diagnostics by utilizing centralized retry strategies and structuring errors with explicit execution phase telemetry.
 
 ## Important Constraints
 
-- Do not call AI models or providers directly; always use `gyomu-ai`.
-- Do not expose provider-specific SDKs or implementation details in the public API.
-- Do not pass AI outputs to subsequent processing without validation.
-- Do not introduce application-specific business logic into route or prompt construction logic.
+- Do not directly call AI models or providers; use `gyomu-ai`.
+- Do not expose provider-specific SDKs or implementation details.
+- Do not pass unverified AI outputs to downstream processes.
+- Do not introduce application-specific business logic into route or prompt construction processes.
 - Do not persist AI execution results into compiler-specific persistence formats.
-- Do not create architectures that expose AI provider or SDK details to upper-level packages.
+- Do not create architectures where upper packages are aware of AI provider or SDK details.
 
 ## Editing Rules
 
-- Explicitly define parameter and return types for public APIs and primary application logic.
+- Explicitly specify argument and return types for public APIs and primary application logic.
 - Maintain type-safe implementations compatible with strict mypy settings.
-- Avoid Any and type-checking suppression, limiting scope and rationale when necessary.
-- Use Pydantic models to define and validate structured data at external boundaries.
-- Use dataclasses for internal state representations based on requirements.
-- Do not duplicate concept data structures or constraints across multiple places.
-- Represent expected failures explicitly using returns.Result, Success, and Failure.
-- Handle exceptions at boundaries rather than using them for expected failures.
-- Design dependencies to flow from higher-level workflows to lower-level features.
+- Avoid Any and type-checking suppression, limiting their scope and justification when necessary.
+- Define and validate external boundary data, configuration, and persisted records using explicit Pydantic models.
+- Use appropriate data structures such as dataclasses for internal states.
+- Do not duplicate data structures or constraints for the same concept across multiple locations.
+- Represent expected application failures explicitly using returns.Result, Success, and Failure.
+- Handle exceptions at boundaries rather than using them to signal expected failures.
+- Design packages with clear responsibilities and unidirectional dependencies from workflows to lower-level features.
 - Do not introduce circular dependencies between packages.
-- Interact with other packages exclusively through public APIs.
-- Use Protocol and constructor injection to specify contracts for external dependencies.
-- Design based on current responsibilities and changes rather than speculative abstractions.
-- Implement side-effect-free logic as pure functions wherever possible.
-- Separate file system, external service, and LLM input/output from business logic.
-- Validate AI outputs with Pydantic models before use.
-- Confine AI provider-specific APIs and types to adapters and infrastructure boundaries.
-- Design AI interfaces that isolate execution, routing, fallback, and retry logic from callers.
+- Depend only on public APIs of other packages rather than internal implementation details.
+- Use Protocol and constructor injection to declare contracts for external dependencies and replaceable operations.
+- Design based on current responsibilities and changes rather than speculative future abstractions.
+- Implement side-effect-free logic as pure functions whenever possible.
+- Separate input and output operations involving the file system, external services, and LLMs from business logic.
+- Treat AI outputs as untrusted data and validate them with Pydantic models before use.
+- Encapsulate AI provider-specific APIs and types behind adapters at infrastructure boundaries.
+- Design interfaces that decouple AI execution, routing, fallback, and retry concerns from callers.
 - Use structured data such as concepts and analysis results as inputs for documentation generation.
-- Treat document composition, content, translation, and rendering as independent responsibilities.
-- Use structured intermediate representations like Document instead of directly assembling Markdown strings.
-- Treat code-derived concepts and human-managed knowledge as independent information sources.
+- Treat document structure, content, translation, and rendering as independent responsibilities.
+- Generate documents through structured intermediate representations like Document rather than assembling Markdown strings directly.
+- Treat source-derived concepts and human-managed knowledge as independent information sources.
 - Update tests when observable behavior changes.
 - Keep unit tests deterministic by isolating dependencies on LLMs and external services.
-- Use temporary directories and fixtures for file system and project structure tests.
-- Base mock implementations on public interfaces rather than internal implementation details.
-- Consolidate shareable logic into existing packages without duplication.
+- Use actual temporary directories and fixtures for file system tests, mocking only external service dependencies.
+- Mock dependencies based on public interfaces rather than internal implementation details.
+- Consolidate shareable logic into existing packages without duplicating implementations.
 - Evaluate standard libraries and existing dependencies before adding new packages.
-- Follow existing naming conventions, package structures, and code styles.
-- Maintain a state that passes ruff, mypy, and pytest checks.
+- Maintain existing naming conventions, package structures, and minimal change scopes.
+- Pass all repository checks including ruff, mypy, and pytest.
 
 ## Navigation
 

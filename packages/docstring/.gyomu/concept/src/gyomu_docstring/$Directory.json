@@ -1,19 +1,20 @@
 {
-  "summary": "Serves as the core package for managing docstring updates, encompassing file update execution, rendering, validation, and specialized error handling.",
+  "summary": "Serves as the core package for the gyomu_docstring tool, organizing domain-specific error handling and docstring update planning, validation, and execution functionality.",
   "responsibilities": [
-    "Handle docstring update operations including file updates, merges, rendering, and validation.",
-    "Define custom exceptions and error types specific to docstring update failures."
+    "Provide error handling and exception definitions for docstring update failures.",
+    "Handle the generation, validation, merging, rendering, and application of docstring update plans to source code files."
   ],
   "concepts": [
-    "docstring updates",
-    "error handling"
+    "docstring update process",
+    "error handling",
+    "update plans",
+    "source validation"
   ],
   "relationships": [
-    "Docstring update planning depends on building update plans and merge plans, rendering docstrings, and validating sources.",
-    "Error handling defines custom exceptions related to docstring update failures."
+    "The package integrates error handling and exception definitions with the docstring update process."
   ],
   "design_decisions": [
-    "Encapsulates modules for building, merging, applying, and validating file and docstring updates, alongside custom error handling for update operations."
+    "Groups core modules for docstring updates and domain-specific error handling into a cohesive package."
   ],
   "importance": "Core"
 }

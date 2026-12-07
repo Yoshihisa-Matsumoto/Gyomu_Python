@@ -89,7 +89,7 @@ def build_important_constraints_messages(
         context (LlmContextBuildContext): Context used to build the LLM context.
 
     Returns:
-        Result[ConversationSchema, GyomuIOError]: Result containing the conversation
+        Result[ConversationSchema, GyomuIoError]: Result containing the conversation
             schema or a Gyomu IO error.
     """
     prompt_result = load_prompt(name="llm_context/important-constraints.md")
@@ -152,7 +152,7 @@ def _render_constraint_input_markdown(
         input (ConstraintsInput): Constraints input data structure.
 
     Returns:
-        Result[str, GyomuIOError]: Result containing the rendered markdown string or a
+        Result[str, GyomuIoError]: Result containing the rendered markdown string or a
             Gyomu IO error.
     """
     prompt_result = load_prompt(name="llm_context/important-constraints-input.md")

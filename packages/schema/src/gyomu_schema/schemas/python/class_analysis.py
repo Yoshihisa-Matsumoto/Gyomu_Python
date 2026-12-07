@@ -33,6 +33,7 @@ class ClassVariableAnalysis(MemberAnalysisBase):
     """Pydantic-specific field analysis information."""
 
     is_property: bool
+    """Whether the variable is a property."""
 
 
 class ClassTypeAliasAnalysis(MemberAnalysisBase):

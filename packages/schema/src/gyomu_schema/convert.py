@@ -52,7 +52,7 @@ def convert_json[T: BaseModel](
         content (str): The JSON string content to parse and validate.
 
     Returns:
-        Result[T, GyomuIOError | ValidationError]: A Success containing the validated
+        Result[T, GyomuIoError | ValidationError]: A Success containing the validated
             model instance, or a Failure containing a GyomuIOError or ValidationError if
             parsing or validation fails.
     """

@@ -1,21 +1,23 @@
 {
-  "summary": "Manages the core snapshot workflow execution, including checkpoints, request validation, target resolution, package structure verification, and specialized pipeline actions.",
+  "summary": "Core package root housing the gyomu workflow logic, including project structure validation, snapshot pipeline execution, user interaction prompts, and test utilities.",
   "responsibilities": [
-    "Manage snapshot workflow execution, targets, checkpoints, and action configurations.",
-    "Validate and repair Python package structures and snapshot requests.",
-    "Execute specific workflow actions such as directory generation, docstring updates, LLM context generation, package processing, and README generation."
+    "Manages the core workflow pipeline including snapshot execution, project structure validation, and automated repairs.",
+    "Handles user interaction prompts and selection options.",
+    "Provides testing helper inventories and configuration migration utilities."
   ],
   "concepts": [
-    "snapshot workflow",
-    "workflow execution",
-    "checkpoint management",
-    "pipeline actions"
+    "workflow management",
+    "project structure validation",
+    "snapshot pipeline",
+    "user interaction",
+    "testing utilities"
   ],
   "relationships": [
-    "The workflow runner coordinates snapshot execution, action execution, and checkpoint management."
+    "The workflow pipeline coordinates project structure validation, snapshot execution, and user interactions."
   ],
   "design_decisions": [
-    "Modular action runners handle specific tasks like directories, docstrings, LLM context, packages, and READMEs within the snapshot pipeline."
+    "Modular organization across distinct functional packages including project validation, snapshot execution, user interaction, and testing helpers.",
+    "Domain-specific error handling and structured workflow checkpoints."
   ],
   "importance": "Core"
 }

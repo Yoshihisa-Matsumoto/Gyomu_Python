@@ -31,7 +31,8 @@ def find_root(
         start_directory (FullPath): The directory to start searching from.
 
     Returns:
-        Result[WorkspaceRoot, AnalysisError]: A Result containing the WorkspaceRoot on
+        Result[WorkspaceContext, AnalysisError]: A Result containing the WorkspaceRoot
+            on
             success, or an AnalysisError on failure.
     """
     current = start_directory

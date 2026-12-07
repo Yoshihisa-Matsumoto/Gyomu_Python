@@ -1,19 +1,19 @@
 {
-  "summary": "Implements the docstring update pipeline, organizing execution logic, context representations, update modes, and schemas for deterministic docstring generation and update plans.",
+  "summary": "Implements the docstring update pipeline, providing route identification and organizing modular sub-packages for context management, execution planning, operational modes, and data schemas.",
   "responsibilities": [
-    "Implements pipelines and supporting components for updating and generating docstrings using deterministic plans, execution logic, context models, and schemas."
+    "Provide the pipeline route ID and organize sub-components for updating docstrings across files and declarations."
   ],
   "concepts": [
     "docstring update pipeline",
     "docstring generation",
-    "update plans",
-    "replacement actions"
+    "update plan execution",
+    "pipeline route ID"
   ],
   "relationships": [
-    "The context, executor, mode, and schema directories organize components that support the docstring update pipeline."
+    "The docstring update pipeline coordinates context models, execution planning, operational modes, and update schemas."
   ],
   "design_decisions": [
-    "Organizes modules responsible for updating docstrings through pipelines, execution logic, context representation, modes, and structured schemas."
+    "Organizes modular components for routing, execution, context management, mode configuration, and data schema for updating docstrings."
   ],
   "importance": "Core"
 }

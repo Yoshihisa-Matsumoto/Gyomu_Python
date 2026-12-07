@@ -2,76 +2,67 @@
 
 ## Repository Overview
 
-The `gyomu-cli` package serves as the primary command-line interface for the application, built using Typer. It acts as an execution interface that receives user commands, arguments, and options, constructs the necessary input data for core workflows, and invokes underlying application functions. 
+The `gyomu-cli` package serves as the primary command-line interface for the Gyomu ecosystem, functioning as an execution interface that bridges user inputs and core application logic. It is responsible for receiving commands, arguments, and options, constructing the necessary input data, and invoking application features such as workflows. 
 
-By separating command-line input processing from application business logic, the package orchestrates user commands, coordinates code snapshot execution, and integrates configuration settings for AI and routing services by leveraging core domain and infrastructure packages, thereby providing a consistent interface to the application's capabilities.
+By separating command-line input processing from the underlying application logic, the package ensures that Gyomu's capabilities are accessible through a consistent interface. It utilizes Typer to expose core commands for user interaction, configuration, and execution tasks.
 
 ## Package Responsibilities
 
-- Provide the main user-facing command-line interface and application entry point.
-- Coordinate code snapshot requests and execution flow.
-- Initialize and register AI configurations and routing mechanisms.
+- Expose a command-line interface for interacting with the Gyomu ecosystem.
+- Orchestrate core user workflows including code snapshot execution and test runners.
+- Configure environment and AI settings for underlying services.
 
 ## Architecture
 
-The package is structured around a single core directory, `src/gyomu_cli`, which acts as the primary architectural boundary for the application. 
+The package is structurally organized around a single core command-line interface application located at `src/gyomu_cli`. 
 
-- **`src/gyomu_cli`**: Serves as the core command-line interface package. It houses the main application entry point and encapsulates all application logic related to user command handling, code snapshot execution, and the registration of Google routing and AI configuration.
+The `src/gyomu_cli` directory serves as the primary architectural area, responsible for defining command entry points and registering configuration settings. Its key operational boundaries include handling user greetings, configuring Google routing and AI settings, executing package code snapshots, and running tests. 
+
+Within this structure, the main CLI application directly invokes snapshot requests for projects.
 
 ## Design Principles
 
-- Separates command-line interface concerns from application logic to prevent interface-specific changes from propagating to lower-level packages and to enable alternative execution interfaces such as MCP to reuse existing processing logic.
-- Enforces strict input boundary validation, transforming command-line arguments and options into type-safe execution requests through consistent naming and predictable, explicit behavior.
-- Delegates all workflow control, execution sequencing, error recovery, and AI model interactions exclusively to downstream packages through defined public interfaces rather than implementing them within the CLI.
-- Establishes dependencies centrally using a Composition Root pattern, passing required dependencies explicitly via constructor injection to maintain clear component boundaries.
-- Distinguishes cleanly between processing results and errors, returning appropriate exit statuses to support both interactive usage and automated scripting.
+- Strict Separation of Concerns: The CLI layer is strictly limited to handling command-line input, parsing arguments, constructing execution requests, and presenting results, while delegating all application processing, domain logic, and workflow control to lower-level packages via public interfaces.
+- Input Boundary Validation: All input values are validated and transformed into type-safe execution requests at the CLI boundary, ensuring downstream components receive reliable data without carrying CLI-specific concerns.
+- Explicit Configuration and Dependency Management: Execution targets and options are handled explicitly through a Composition Root pattern using dependency injection, avoiding implicit configurations, unpredictable behaviors, and direct dependencies on internal implementation details.
+- Interface-Driven Architecture: Core functionalities such as workflow orchestration, AI model routing, and retry logic are decoupled from the CLI to maintain independent, reusable application logic that can support alternative execution interfaces in the future.
+- Precise Error and Status Handling: Execution results and errors are strictly distinguished to provide clear user feedback and appropriate termination statuses, facilitating reliable integration with shell scripts and automation pipelines.
 
 ## Important Constraints
 
-- Do not implement domain logic for individual features within the CLI.
-- Do not implement Python source code parsing, snapshot generation/comparison, or generation logic for concepts, READMEs, or LLM context.
-- Do not implement docstring parsing, generation, updating, or application logic.
-- Do not duplicate workflow processing order, checkpoint, or resumption control logic.
+- Do not implement domain logic for individual features within the CLI package.
+- Do not implement Python source code analysis, snapshot generation/comparison, or documentation generation/update logic directly in the CLI.
+- Do not implement Directory Concept, Package Concept, README, or LLM Context generation logic.
+- Do not duplicate workflow execution order, checkpoint, or resumption control logic.
 - Do not call AI providers or LLM APIs directly from the CLI.
-- Do not depend on internal implementations of AI execution, routing, fallback, or retry mechanisms.
-- Invoke downstream processing exclusively through public interfaces rather than internal implementations.
-- Do not delegate CLI-specific argument parsing or display formatting to downstream packages.
-- Do not manage CLI execution state with a custom persistence mechanism without clear necessity.
-- Do not introduce unnecessary dependencies on specific shells, terminals, or IDE execution environments.
-- Ensure command execution results and errors are explicitly handled so success and failure can be distinguished by the caller.
+- Do not depend on internal implementations of lower-level packages; invoke processing exclusively through public interfaces.
+- Do not delegate CLI-specific argument parsing or display formatting to lower-level packages.
+- Do not manage CLI execution state with a custom persistence mechanism unless strictly necessary.
+- Do not introduce unnecessary dependencies on specific shells, terminals, or IDE environments.
+- Ensure command execution results and errors are explicitly handled so success and failure can be determined by callers.
 
 ## Editing Rules
 
-- Explicitly specify argument and return types for public APIs and primary application logic.
-- Maintain type-safe implementations compatible with strict mypy settings.
-- Avoid Any and type-checking suppression, limiting scope and rationale when necessary.
-- Define and validate structured data at external boundaries, persistent storage, and serialization using Pydantic models or equivalent schemas.
-- Use dataclasses or appropriate data structures for internal state representation.
-- Do not duplicate data structures or constraints for the same concept across multiple locations.
-- Express expected application failures explicitly using returns.Result, Success, and Failure.
-- Do not rely on implicit exceptions for expected failures, and handle exceptions at boundaries.
-- Design packages with clear responsibilities and unidirectional dependencies from upper workflows to lower functions.
-- Do not introduce circular dependencies between packages.
-- Interact with other packages strictly through their public APIs rather than implementation details.
-- Leverage Protocol and constructor injection to declare contracts for external dependencies and interchangeable logic.
-- Design based on current responsibilities and changes rather than speculative future abstractions.
-- Implement side-effect-free logic as pure functions whenever possible.
-- Isolate I/O operations with the file system, external services, and LLMs from business logic.
+- Explicitly type parameters and return values for public APIs and primary application logic.
+- Maintain strict mypy-compliant type safety and avoid unnecessary Any or type-checking suppressions.
+- Define and validate JSON, YAML, persisted, and boundary-crossing structured data using Pydantic models.
+- Use appropriate data structures such as dataclasses for internal states to avoid unnecessary validation overhead.
+- Do not duplicate data structures or constraints across multiple locations.
+- Represent expected application failures explicitly using returns.Result, Success, and Failure.
+- Keep side effects isolated and implement side-effect-free logic as pure functions.
+- Separate I/O operations involving the file system, external services, and LLMs from business logic.
 - Treat AI outputs as untrusted input and validate them with Pydantic models before use.
-- Confine AI-provider-specific APIs and types within adapters or infrastructure boundaries.
-- Separate AI execution, routing, fallback, and retry responsibilities behind clean interfaces.
-- Use structured data such as concepts and analysis results as inputs for document generation.
-- Treat document composition, content, translation, and rendering as independent responsibilities.
-- Use structured intermediate representations like Document rather than building Markdown strings directly.
-- Treat source-code-derived concepts and human-managed knowledge as independent information sources.
-- Update tests when observable behavior changes.
-- Keep unit tests deterministic and isolate dependencies on LLMs and external services.
-- Use temporary directories or fixtures for file system tests while mocking only uncontrollable external dependencies.
-- Mock dependencies based on public interfaces rather than internal implementation details or call counts.
-- Consolidate shareable logic into existing packages without duplication.
-- Evaluate standard libraries and existing dependencies before adding new packages.
-- Maintain existing naming conventions, package structures, and minimal change scopes.
+- Isolate AI provider-specific APIs and types behind adapters and infrastructure boundaries.
+- Use structured intermediate representations like Document models instead of directly generating raw Markdown strings.
+- Update tests whenever observable behavior changes.
+- Keep unit tests deterministic by isolating LLM and external service dependencies.
+- Use actual temporary directories and fixtures for file system tests while mocking only necessary external dependencies.
+- Rely on public interfaces when mocking dependencies rather than coupling tests to internal implementation details.
+- Follow existing naming conventions, package structures, and code styles while keeping change scopes minimal.
 - Pass all repository checks and tests including ruff, mypy, and pytest.
+- Do not introduce circular dependencies between packages.
+- Do not depend directly on internal implementations of other packages.
+- Do not introduce unnecessary abstractions or over-engineering for hypothetical future requirements.
 
 ## Navigation
 

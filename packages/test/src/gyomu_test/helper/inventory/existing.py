@@ -46,14 +46,24 @@ from gyomu_test.helper.inventory.parameter.expression import (
 
 @dataclass(frozen=True)
 class HelperFunctionCandidate:
+    """Represents a candidate helper function with its analysis and target
+    declaration identity.
+    """
+
     function: FunctionAnalysis
+    """The function analysis associated with the helper candidate."""
+
     target_identity: DeclarationIdentity
+    """The declaration identity of the target type."""
 
 
 def _get_helper_function_candidate(
     symbol: SymbolAnalysis,
     module: ModuleAnalysis,
 ) -> Result[HelperFunctionCandidate | None, MissingTypeAnnotation | InvalidReference]:
+    """Extracts a helper function candidate from a symbol analysis if it meets helper
+    conventions.
+    """
     if not isinstance(symbol, FunctionAnalysis):
         return Success(None)
     func = symbol
@@ -83,6 +93,8 @@ def _get_helper_function_candidate(
 def _build_helper_function_parameter_from_function(
     function_symbol_id: SymbolId, param: ParameterAnalysis, module: ModuleAnalysis
 ) -> Result[ParameterInfo, MissingTypeAnnotation]:
+    """Builds a ParameterInfo object from a function parameter analysis."""
+
     if param.type is None:
         return Failure(
             MissingTypeAnnotation(
@@ -103,6 +115,8 @@ def _build_helper_function_parameter_from_function(
 def _get_function_declaration_identity(
     func: FunctionAnalysis, return_type: TypeAnalysis, module: ModuleAnalysis
 ) -> Result[DeclarationIdentity, InvalidReference]:
+    """Resolves the declaration identity for a function's return type."""
+
     # normalized_name = normalize_reference_name(
     #     module.imports,
     #     return_type.text,
@@ -125,6 +139,8 @@ def _build_helper_inventory_item_from_function(
     ExistingHelperInventoryItem,
     tuple[MissingTypeAnnotation, ...],
 ]:
+    """Builds an ExistingHelperInventoryItem from a helper function candidate."""
+
     parameters: list[ParameterInfo] = []
     type_errors: list[MissingTypeAnnotation] = []
     assert helper_function_candidate.function.return_type is not None
@@ -158,6 +174,8 @@ def _add_inventory_summary(
     helper_candidate: HelperFunctionCandidate,
     inventory_summaries: dict[DeclarationIdentity, list[FunctionInformation]],
 ) -> None:
+    """Adds a function information summary to the inventory summaries dictionary."""
+
     if helper_candidate.target_identity not in inventory_summaries:
         inventory_summaries[helper_candidate.target_identity] = []
 
@@ -175,6 +193,7 @@ def collect_existing_helper_inventory(
     tuple[HelperFileInventory, ...],
     GyomuTestError | ProjectInventoryError,
 ]:
+    """Collects existing helper function inventories across target project files."""
 
     error_files: list[FileInventoryError] = []
     file_inventories: list[HelperFileInventory] = []

@@ -1,0 +1,17 @@
+{
+  "summary": "Provides core functionality for resolving Gyomu configuration file paths and loading specific configuration sections into validated Pydantic models.",
+  "responsibilities": [
+    "Resolve configuration file paths and load specific configuration sections into validated Pydantic models."
+  ],
+  "concepts": [
+    "Gyomu configuration file",
+    "Pydantic model"
+  ],
+  "relationships": [
+    "Configuration section loading depends on path resolution and Pydantic validation."
+  ],
+  "design_decisions": [
+    "Configuration section validation via Pydantic"
+  ],
+  "importance": "Core"
+}

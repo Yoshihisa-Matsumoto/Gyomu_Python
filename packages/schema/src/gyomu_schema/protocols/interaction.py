@@ -16,6 +16,11 @@ if TYPE_CHECKING:
 
 
 class ValueCodec[RawInputT, ContextT, ValueT](Protocol):
+    """Protocol for decoding raw input into a typed value.
+
+    Parses raw input into a value using a context.
+    """
+
     def parse(
         self,
         raw_input: RawInputT,
@@ -24,6 +29,11 @@ class ValueCodec[RawInputT, ContextT, ValueT](Protocol):
 
 
 class DocumentCodec[DocumentT, ContextT, ValueT](Protocol):
+    """Protocol for decoding a document into a typed value.
+
+    Parses a document into a value using a context.
+    """
+
     def parse(
         self,
         document: DocumentT,
@@ -32,6 +42,11 @@ class DocumentCodec[DocumentT, ContextT, ValueT](Protocol):
 
 
 class DocumentTextProvider[ContextT](Protocol):
+    """Protocol for providing initial document text.
+
+    Creates the initial text for a document using a context.
+    """
+
     def create_initial_text(
         self,
         context: ContextT,
@@ -39,12 +54,22 @@ class DocumentTextProvider[ContextT](Protocol):
 
 
 class SelectionProvider[ContextT, ValueT](Protocol):
+    """Protocol for providing selection options.
+
+    Creates selection options using a context.
+    """
+
     def create_selections(
         self, context: ContextT
     ) -> Result[tuple[SelectionOption[ValueT], ...], GyomuError]: ...
 
 
 class InteractionExecutor[DirectRawInputT, DocumentT](Protocol):
+    """Protocol for executing interactions.
+
+    Executes an interaction request and returns the result.
+    """
+
     def execute[ContextT, ValueT](
         self,
         request: InteractionRequest[

@@ -8,35 +8,66 @@ from gyomu_schema.schemas.types import FullPath
 
 @dataclass
 class FunctionInformation:
+    """Represents information about a function including its name and file path."""
+
     function_name: str
+    """The name of the function."""
+
     file_path: ProjectRelativePath
+    """The project-relative path to the file containing the function."""
 
 
 @dataclass(frozen=True)
 class DuplicateHelper:
+    """Represents helper information for duplicate declarations."""
+
     target_identity: DeclarationIdentity
+    """The declaration identity of the duplicate."""
+
     functions: tuple[FunctionInformation, ...]
+    """Tuple of function information associated with the duplicate."""
 
 
 @dataclass(frozen=True)
 class MissingTypeAnnotation(Exception):
+    """Exception raised when a type annotation is missing."""
+
     identity: DeclarationIdentity
+    """The declaration identity missing a type annotation."""
 
 
 @dataclass(frozen=True)
 class InvalidReference(Exception):
+    """Exception raised when an invalid reference is encountered."""
+
     identity: DeclarationIdentity
+    """The declaration identity with the invalid reference."""
+
     reference: str
+    """The invalid reference string."""
 
 
 @dataclass(frozen=True)
 class FileInventoryError(Exception):
+    """Exception raised when file inventory errors occur, containing path, missing
+    annotations, and reference errors.
+    """
+
     project_relative_path: ProjectRelativePath
+    """The project-relative path associated with the file inventory error."""
+
     missing_annotations: tuple[MissingTypeAnnotation, ...]
+    """Tuple of missing type annotation errors."""
+
     reference_errors: tuple[InvalidReference, ...]
+    """Tuple of invalid reference errors."""
 
 
 class ProjectInventoryError(BaseError):
+    """Exception raised when project inventory validation fails, containing project
+    details, error files, and duplicates.
+    """
+
     project_name: str
     project_root: FullPath
     error_files: tuple[FileInventoryError, ...]

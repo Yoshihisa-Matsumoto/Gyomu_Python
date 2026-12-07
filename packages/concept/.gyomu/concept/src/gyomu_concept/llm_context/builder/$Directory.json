@@ -1,17 +1,18 @@
 {
-  "summary": "Provides the builder logic and coordination for composing specific sections of an LLM context, bringing together individual section builders and configurations.",
+  "summary": "Provides the core logic and registry of section builders to assemble comprehensive LLM contexts from individual documentation sections.",
   "responsibilities": [
-    "Builds and composes specific sections of an LLM context from various configuration and builder components."
+    "Construct the LLM context using modular section builders for various documentation sections."
   ],
   "concepts": [
     "LLM context builder",
+    "documentation sections",
     "section builders"
   ],
   "relationships": [
-    "The builder coordinates section builders to compose specific parts of the LLM context."
+    "Section builders construct individual documentation sections to build the LLM context."
   ],
   "design_decisions": [
-    "Composes LLM context sections using dedicated section builders."
+    "Modular section builder configuration for constructing the LLM context"
   ],
   "importance": "Core"
 }

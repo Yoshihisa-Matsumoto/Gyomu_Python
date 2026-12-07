@@ -1,20 +1,20 @@
 {
-  "summary": "Renders and builds conversation messages, user data structures, and prompt mappings for generating different sections of a README file within the pipeline.",
+  "summary": "Provides modules for building conversation messages, user data structures, and prompt mappings for different sections of the README pipeline renderer.",
   "responsibilities": [
-    "Builds conversation messages and structures user data for generating various sections of a README file, including architecture, technical dependencies, development information, and overviews."
+    "Build conversation messages and user data structures for various sections of the README pipeline renderer."
   ],
   "concepts": [
-    "architecture generation",
-    "dependencies documentation",
-    "development messages",
-    "overview generation",
-    "section prompt map"
+    "Readme architecture",
+    "Readme dependencies",
+    "Readme development",
+    "Readme overview",
+    "README section prompt map"
   ],
   "relationships": [
-    "The section module maps README section identifiers to specific prompt builders such as architecture, dependencies, development, and overview generation."
+    "Section mapping coordinates the building of conversation messages across architectural, dependency, development, and overview modules."
   ],
   "design_decisions": [
-    "Uses message builders and user data structures to construct conversation prompts for different README sections."
+    "Uses module-specific prompt builders and user data structures to construct conversation messages for different README sections."
   ],
   "importance": "Core"
 }

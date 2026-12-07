@@ -99,6 +99,18 @@ def validate_python_package_structure(
 def validate_and_fix_python_package_structure(
     project_context: ProjectContext,
 ) -> Result[None, GyomuError]:
+    """Validate and fix Python package structure.
+
+    Validates and repairs the Python package structure within a project context.
+
+    Args:
+        project_context (ProjectContext): The project context containing source root and
+            project root paths.
+
+    Returns:
+        Result[None, GyomuError]: Success with None if valid or repaired, or Failure
+            with GyomuError otherwise.
+    """
     validation_result = validate_python_package_structure(project_context)
 
     if isinstance(validation_result, Failure):
@@ -127,6 +139,19 @@ def validate_and_fix_python_package_structure(
 
 
 def validate_symbols(project_context: ProjectContext) -> Result[None, GyomuError]:
+    """Validate project symbols.
+
+    Validates symbols within the project context, checking for file load errors and
+    duplicate class names.
+
+    Args:
+        project_context (ProjectContext): The project context containing source root and
+            project root paths.
+
+    Returns:
+        Result[None, GyomuError]: Success with None if symbols are valid, or Failure
+            with GyomuError otherwise.
+    """
 
     source_root_full_path = project_context.project_root / project_context.source_root
     error_files: list[Path] = []

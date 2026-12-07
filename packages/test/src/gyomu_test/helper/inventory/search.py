@@ -27,6 +27,8 @@ def _get_helper_file_paths(
     model_project_context: ProjectContext | None,
     is_generated_only: bool,
 ) -> Result[tuple[tuple[ProjectContext, ProjectRelativePath], ...], GyomuTestError]:
+    """Get helper file paths for the given model and contexts."""
+
     result: list[tuple[ProjectContext, ProjectRelativePath]] = []
 
     if not is_generated_only:
@@ -76,6 +78,9 @@ def _get_helper_function_candidate(
     module: ModuleAnalysis,
     workspace_context: WorkspaceContext,
 ) -> Result[DeclarationIdentity | None, GyomuTestError]:
+    """Check if a given symbol is a valid helper function candidate for the model
+    identity.
+    """
     if not isinstance(symbol, FunctionAnalysis):
         return Success(None)
     func = symbol
@@ -115,6 +120,9 @@ def _get_generated_helper_function_candidate(
     module: ModuleAnalysis,
     workspace_context: WorkspaceContext,
 ) -> Result[DeclarationIdentity | None, GyomuTestError]:
+    """Check if a given symbol is a valid generated helper function candidate
+    matching the model identity.
+    """
     if not isinstance(symbol, FunctionAnalysis):
         return Success(None)
     func = symbol
@@ -138,6 +146,9 @@ def _get_helper_candidates(
     model_project_context: ProjectContext | None,
     is_generated_only: bool,
 ) -> Result[tuple[tuple[DeclarationIdentity, ProjectContext], ...], GyomuTestError]:
+    """Retrieve helper candidates for the specified model identity and project
+    contexts.
+    """
     result: list[tuple[DeclarationIdentity, ProjectContext]] = []
     helper_file_paths_result = _get_helper_file_paths(
         model_identity=model_identity,
@@ -193,6 +204,8 @@ def get_generated_helper_candidates(
     workspace_context: WorkspaceContext,
     model_project_context: ProjectContext | None = None,
 ) -> Result[tuple[tuple[DeclarationIdentity, ProjectContext], ...], GyomuTestError]:
+    """Retrieve generated helper candidates for the specified model identity."""
+
     return _get_helper_candidates(
         model_identity=model_identity,
         test_project_context=test_project_context,
@@ -208,6 +221,9 @@ def get_all_helper_candidates(
     workspace_context: WorkspaceContext,
     model_project_context: ProjectContext | None = None,
 ) -> Result[tuple[tuple[DeclarationIdentity, ProjectContext], ...], GyomuTestError]:
+    """Retrieve all (generated and non-generated) helper candidates for the specified
+    model identity.
+    """
     return _get_helper_candidates(
         model_identity=model_identity,
         test_project_context=test_project_context,

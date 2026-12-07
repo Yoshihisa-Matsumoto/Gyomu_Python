@@ -1,21 +1,22 @@
 {
-  "summary": "Defines schemas, data structures, validation rules, and translation strategies for structured documents, sections, and content elements like paragraphs, lists, code blocks, and tables.",
+  "summary": "Defines the core data schemas, document content elements, logical sections, translation instructions, and validation rules for structured documents.",
   "responsibilities": [
-    "Define data models and schemas for structured documents, sections, and content elements such as paragraphs, lists, code blocks, and tables.",
-    "Define translation instructions, strategies, states, requests, and validation results for document sections."
+    "Define data schemas for structured documents, logical sections, and content elements such as paragraphs, bullet lists, code blocks, and tables.",
+    "Define translation instructions, strategies, states, and request structures for document elements.",
+    "Provide validation rules and results for document content and reconciliation."
   ],
   "concepts": [
     "Document Schemas",
-    "Document Content",
-    "Section Translation",
+    "Document Content Elements",
+    "Section Translation Instruction",
     "Validation Rules"
   ],
   "relationships": [
-    "Document schema structures organize sections and content elements, while supporting validation rules and translation instructions."
+    "Document sections contain structured document content elements and translation instructions."
   ],
   "design_decisions": [
-    "Defines structured representations for documents, sections, and content elements.",
-    "Encapsulates translation strategies, instructions, and target extraction for documents."
+    "Modular document structure representation spanning content elements, logical sections, and top-level documents.",
+    "Integration of translation instructions, strategies, and validation rules directly alongside document definitions."
   ],
   "importance": "Core"
 }

@@ -17,10 +17,22 @@ from gyomu_interaction_cli.select import execute_selection_interaction
 
 
 class CliInteractionExecutor(InteractionExecutor[str, Path]):
+    """Executes CLI interactions based on request input modes."""
+
     def execute[ContextT, ValueT](
         self,
         request: InteractionRequest[str, Path, ContextT, ValueT],
     ) -> Result[InteractionResult[ValueT], GyomuError]:
+        """Executes a given interaction request.
+
+        Args:
+            request (InteractionRequest[str, Path, ContextT, ValueT]): The interaction
+                request to execute.
+
+        Returns:
+            Result[InteractionResult[ValueT], GyomuError]: The result of the interaction
+                or a GyomuError.
+        """
         if request.input_mode == InputMode.DIRECT:
             return execute_direct_interaction(request=request)
         if request.input_mode == InputMode.DOCUMENT:

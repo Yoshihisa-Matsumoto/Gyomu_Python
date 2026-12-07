@@ -14,6 +14,7 @@ from gyomu_python_analysis.tools.ruff.models import RuffCheckConfig, RuffCheckRe
 def _run_ruff(
     command: list[str], config: RuffCheckConfig
 ) -> Result[RuffCheckResult, RuffCheckExecutionError]:
+    """Execute a Ruff command with the given configuration."""
 
     run_result = execute(command=command, cwd=config.working_directory)
     if isinstance(run_result, Failure):
@@ -58,6 +59,7 @@ def _run_ruff(
 def _check_format(
     config: RuffCheckConfig,
 ) -> Result[RuffCheckResult, RuffCheckExecutionError]:
+    """Check code formatting using Ruff."""
 
     command = [
         sys.executable,
@@ -73,6 +75,8 @@ def _check_format(
 def _format(
     config: RuffCheckConfig,
 ) -> Result[RuffCheckResult, RuffCheckExecutionError]:
+    """Format code and fix imports using Ruff."""
+
     format_command = [
         sys.executable,
         "-m",
@@ -100,6 +104,7 @@ def _format(
 def _check_lint(
     config: RuffCheckConfig,
 ) -> Result[RuffCheckResult, RuffCheckExecutionError]:
+    """Run Ruff lint checks."""
 
     command = [
         sys.executable,
@@ -115,6 +120,8 @@ def format_file(
     workspace_relative_file_path: WorkspaceRelativePath,
     workspace_context: WorkspaceContext,
 ) -> Result[RuffCheckResult, RuffCheckExecutionError]:
+    """Format a specific file using Ruff."""
+
     config = for_file(
         workspace_relative_file_path=workspace_relative_file_path,
         workspace_context=workspace_context,
@@ -126,6 +133,8 @@ def check_file_format(
     workspace_relative_file_path: WorkspaceRelativePath,
     workspace_context: WorkspaceContext,
 ) -> Result[RuffCheckResult, RuffCheckExecutionError]:
+    """Check formatting for a specific file using Ruff."""
+
     config = for_file(
         workspace_relative_file_path=workspace_relative_file_path,
         workspace_context=workspace_context,
@@ -137,6 +146,8 @@ def check_project_format(
     target_project_context: ProjectContext,
     workspace_context: WorkspaceContext,
 ) -> Result[RuffCheckResult, RuffCheckExecutionError]:
+    """Check formatting for a project using Ruff."""
+
     config = for_project(
         target_project_context=target_project_context,
         workspace_context=workspace_context,
@@ -147,6 +158,8 @@ def check_project_format(
 def check_workspace_format(
     workspace_context: WorkspaceContext,
 ) -> Result[RuffCheckResult, RuffCheckExecutionError]:
+    """Check formatting for the entire workspace using Ruff."""
+
     config = for_workspace(
         workspace_context=workspace_context,
     )
@@ -157,6 +170,8 @@ def check_file_lint(
     workspace_relative_file_path: WorkspaceRelativePath,
     workspace_context: WorkspaceContext,
 ) -> Result[RuffCheckResult, RuffCheckExecutionError]:
+    """Run lint checks for a specific file using Ruff."""
+
     config = for_file(
         workspace_relative_file_path=workspace_relative_file_path,
         workspace_context=workspace_context,
@@ -168,6 +183,8 @@ def check_project_lint(
     target_project_context: ProjectContext,
     workspace_context: WorkspaceContext,
 ) -> Result[RuffCheckResult, RuffCheckExecutionError]:
+    """Run lint checks for a project using Ruff."""
+
     config = for_project(
         target_project_context=target_project_context,
         workspace_context=workspace_context,
@@ -178,6 +195,8 @@ def check_project_lint(
 def check_workspace_lint(
     workspace_context: WorkspaceContext,
 ) -> Result[RuffCheckResult, RuffCheckExecutionError]:
+    """Run lint checks for the entire workspace using Ruff."""
+
     config = for_workspace(
         workspace_context=workspace_context,
     )

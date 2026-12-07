@@ -13,7 +13,7 @@ def load_prompt(name: str) -> Result[str, GyomuIoError]:
         name (str): Name of the prompt file to load.
 
     Returns:
-        Result[str, GyomuIOError]: A Result containing the prompt content as a string on
+        Result[str, GyomuIoError]: A Result containing the prompt content as a string on
             success, or a GyomuIOError on failure.
     """
     try:
@@ -39,7 +39,7 @@ def load_docstring_update_base_prompt() -> Result[str, GyomuIoError]:
     Loads the base prompt used for docstring updates.
 
     Returns:
-        Result[str, GyomuIOError]: A Result containing the docstring update base prompt
+        Result[str, GyomuIoError]: A Result containing the docstring update base prompt
             content on success, or a GyomuIOError on failure.
     """
     return load_prompt("docstring-update-base.md")

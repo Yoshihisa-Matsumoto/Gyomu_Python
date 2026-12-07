@@ -13,6 +13,10 @@ from gyomu_schema.schemas.testing.helper import (
 
 
 class ParameterConfigurationContext:
+    """Context object containing configuration details for parameter default value
+    generation.
+    """
+
     parameter: ParameterInfo
     module_analysis: ModuleAnalysis
     workspace_context: WorkspaceContext
@@ -38,6 +42,8 @@ class ParameterConfigurationContext:
 
 
 class PrimitiveDefaultConfigContext:
+    """Context object for handling primitive and literal type default configurations."""
+
     type_default: PrimitiveType | LiteralValueType
     workspace_context: WorkspaceContext
     project_context: ProjectContext
@@ -54,6 +60,8 @@ class PrimitiveDefaultConfigContext:
 
 
 class SymbolDefaultConfigContext:
+    """Context object for handling referenced symbol type default configurations."""
+
     type_default: ReferencedType
     workspace_context: WorkspaceContext
     project_context: ProjectContext

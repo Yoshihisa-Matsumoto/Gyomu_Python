@@ -60,6 +60,8 @@ def _is_scope_of_helper(
     project_context: ProjectContext,
     workspace: WorkspaceContext,
 ) -> Result[bool, ResolveError]:
+    """Determine whether a class is within the scope of helper generation."""
+
     # for variable in cls.variables:
     #     variable.type
     if cls.has_type_parameters:
@@ -104,6 +106,8 @@ def get_model_kind(
     project_context: ProjectContext,
     workspace: WorkspaceContext,
 ) -> Result[TargetClassKind | None, ResolveError]:
+    """Determine the model kind for a symbol analysis."""
+
     if not isinstance(symbol, ClassAnalysis):
         return Success(None)
     cls = symbol
@@ -144,6 +148,8 @@ def get_model_kind(
 def _build_helper_function_parameter(
     variable: ClassVariableAnalysis, default: Parameter | None
 ) -> Result[ParameterInfo, MissingTypeAnnotation]:
+    """Build a helper function parameter information object from a class variable."""
+
     if variable.type is None:
         return Failure(MissingTypeAnnotation(identity=variable.identity))
     return Success(
@@ -156,6 +162,9 @@ def _build_helper_function_parameter_analysis(
     identity: DeclarationIdentity,
     default: Parameter | None,
 ) -> Result[ParameterInfo, MissingTypeAnnotation]:
+    """Build a helper function parameter information object from a parameter
+    analysis.
+    """
     if parameter_analysis.type is None:
         return Failure(MissingTypeAnnotation(identity=identity))
     return Success(
@@ -170,6 +179,8 @@ def _build_helper_function_parameter_analysis(
 def _find_parameter(
     variable_name: str, default: ModelDefault | None
 ) -> Parameter | None:
+    """Find a parameter matching the specified variable name in a model default."""
+
     if default is None:
         return None
     return next(
@@ -187,6 +198,7 @@ def _build_model_helper_inventory_item(
     HelperInventoryItem,
     tuple[MissingTypeAnnotation, ...],
 ]:
+    """Build a model helper inventory item for the given class analysis."""
 
     parameters: list[ParameterInfo] = []
     type_errors: list[MissingTypeAnnotation] = []
@@ -284,6 +296,8 @@ def _build_model_helper_inventory_item(
 def _find_model_default(
     symbol: ClassAnalysis, defaults: ModelDefaults | None
 ) -> ModelDefault | None:
+    """Find the model default configuration for the specified class analysis."""
+
     if defaults is None:
         return None
     return next(
@@ -296,6 +310,9 @@ def collect_model_helper_inventory(
     project: ProjectContext,
     workspace: WorkspaceContext,
 ) -> Result[tuple[HelperInventoryItem, ...], GyomuTestError | ProjectInventoryError]:
+    """Collect model helper inventories for all included files in the project
+    context.
+    """
     inventories: list[HelperInventoryItem] = []
     error_files: list[FileInventoryError] = []
     for file in project.included_files:
@@ -390,6 +407,8 @@ def collect_model_helper_inventory(
 def reflect_updated_inventory(
     inventory: HelperInventoryItem, model_default: ModelDefault
 ) -> HelperInventoryItem:
+    """Reflect updated model defaults into a helper inventory item's parameters."""
+
     parameters: list[ParameterInfo] = []
 
     for parameter in inventory.parameters:

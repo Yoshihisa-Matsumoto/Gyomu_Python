@@ -1,18 +1,22 @@
 {
-  "summary": "Manages the creation, definition, and generation of LLM context files and data structures, serving as the core package for LLM context operations.",
+  "summary": "Manages the generation of LLM context documentation by initializing context data, defining document structures, and coordinating modular building and rendering processes.",
   "responsibilities": [
-    "Defines document definitions, initializes and builds LLM contexts, and generates LLM context files."
+    "Initialize LLM context build context with project information and coding guidelines",
+    "Define documents for generating LLM context documentation",
+    "Generate LLM context files for projects"
   ],
   "concepts": [
-    "LLM Context",
-    "Context Generation",
-    "Document Definition"
+    "LLM context",
+    "documentation generation",
+    "project information",
+    "coding guidelines",
+    "document definition"
   ],
   "relationships": [
-    "The LLM context module coordinates context generation using document definitions and builder components."
+    "The LLM context module coordinates document definition, initialization, generation, and delegates building and rendering tasks to its child components."
   ],
   "design_decisions": [
-    "Modular organization separating generation, definition, context initialization, and rendering components."
+    "Modular organization of context building and rendering into dedicated subdirectories"
   ],
   "importance": "Core"
 }

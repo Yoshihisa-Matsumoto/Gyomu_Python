@@ -1,16 +1,24 @@
 {
-  "summary": "Defines the core error handling schemas, including base errors, domain-specific error classes for AI, configuration, database, I/O, validation, and timeouts, along with associated retry and resolution strategies.",
+  "summary": "Defines the application's error handling architecture, providing a base error foundation and domain-specific error classifications such as AI, configuration, database, IO, timeout, translation, and validation errors.",
   "responsibilities": [
-    "Defines error classes, types, phases, operations, and resolution strategies for AI, configuration, database, I/O, timeout, validation, and general application operations."
+    "Define application-level error hierarchies and domain-specific error types including AI, configuration, database, IO, timeout, translation, and validation errors, alongside associated error resolutions and retry strategies."
   ],
   "concepts": [
     "Application Errors",
-    "Error Handling Strategies",
-    "Error Resolution and Retry"
+    "AI Errors",
+    "Configuration Errors",
+    "Database Errors",
+    "IO Errors",
+    "Timeout Errors",
+    "Translation Errors",
+    "Validation Errors"
   ],
-  "relationships": [],
+  "relationships": [
+    "AI error definitions extend or utilize base error utilities and structures.",
+    "Configuration errors, database errors, IO errors, timeout errors, translation errors, validation errors, and application-level errors inherit from or relate to the base error infrastructure."
+  ],
   "design_decisions": [
-    "Object-oriented error hierarchies with domain-specific subclasses and resolution strategies"
+    "Organizes error handling into specialized domain-specific modules with a shared base error foundation."
   ],
   "importance": "Core"
 }

@@ -1,18 +1,18 @@
 {
-  "summary": "Provides utilities for determining and retrieving file system paths associated with knowledge documents within the system.",
+  "summary": "Provides utility functions for determining and resolving knowledge path locations within a project context and repository workspace.",
   "responsibilities": [
-    "Resolving and providing file system paths specifically related to knowledge documents."
+    "Resolve and compute knowledge-related file system paths for projects and repository workspaces."
   ],
   "concepts": [
-    "Knowledge Path",
-    "Root Knowledge Path",
-    "Document Path"
+    "knowledge path",
+    "project context",
+    "repository workspace"
   ],
   "relationships": [
-    "Knowledge path retrieval functions depend on path utilities."
+    "Knowledge path functions rely on project context and repository workspace options to determine specific and root locations."
   ],
   "design_decisions": [
-    "Functions are provided for retrieving document and knowledge paths."
+    "Functions compute path locations based on project context and repository workspace options."
   ],
-  "importance": "Supporting"
+  "importance": "Core"
 }

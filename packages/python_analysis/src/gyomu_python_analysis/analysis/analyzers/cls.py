@@ -377,6 +377,10 @@ def _build_inner_classes(
 def classify_pydantic_model(
     bases: list[TypeAnalysis], imported: tuple[ImportAnalysis, ...]
 ) -> PydanticModelStatus:
+    """Classify whether a class represents a Pydantic model.
+
+    Classify whether a class represents a Pydantic model.
+    """
     if len(bases) == 0:
         return PydanticModelStatus.NOT_PYDANTIC
 

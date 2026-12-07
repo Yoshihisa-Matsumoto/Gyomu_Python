@@ -15,6 +15,16 @@ from returns.result import Failure, Result, Success
 def _selection_to_choice[ValueT](
     selection: SelectionOption[ValueT], initial_value: ValueT | None
 ) -> Choice:
+    """Convert a selection option into a questionary Choice object.
+
+    Args:
+        selection (SelectionOption[ValueT]): The selection option to convert.
+        initial_value (ValueT | None): The initial value to check against for default
+            selection state.
+
+    Returns:
+        Choice: A Choice object configured with title, value, and checked state.
+    """
     return Choice(
         title=selection.label,
         value=selection.value,
@@ -25,6 +35,16 @@ def _selection_to_choice[ValueT](
 def execute_selection_interaction[ContextT, ValueT](
     request: InteractionSelectRequest[ContextT, ValueT],
 ) -> Result[InteractionResult[ValueT], GyomuError]:
+    """Execute a selection interaction request and return the result.
+
+    Args:
+        request (InteractionSelectRequest[ContextT, ValueT]): The interaction selection
+            request containing context, options provider, and initial values.
+
+    Returns:
+        Result[InteractionResult[ValueT], GyomuError]: A Result containing either the
+            interaction outcome or a GyomuError.
+    """
     selection_result = request.selection_provider.create_selections(
         context=request.context
     )

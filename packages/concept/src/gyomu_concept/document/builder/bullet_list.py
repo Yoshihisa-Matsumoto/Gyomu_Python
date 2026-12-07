@@ -135,7 +135,7 @@ async def build_bullet_list[TSectionId: str, TContext: BaseModel](
             the section.
 
     Returns:
-        Result[BulletList, GyomuIOError | AiError]: A Result containing the built
+        Result[BulletList, GyomuIoError | AiError]: A Result containing the built
             BulletList or a GyomuIOError or AiError on failure.
     """
     generate_result = await build_section_object(

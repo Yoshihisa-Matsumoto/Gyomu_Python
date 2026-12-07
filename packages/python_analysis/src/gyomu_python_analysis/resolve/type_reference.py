@@ -43,6 +43,8 @@ from gyomu_python_analysis.resolve.symbol import (
 def _resolve_self_from_name(
     structure: NameStructureAnalysis, class_name: str | None
 ) -> str:
+    """Resolves Self references from a name structure analysis."""
+
     if structure.name == "Self":
         return class_name if class_name is not None else structure.name
     return structure.name
@@ -55,6 +57,7 @@ def resolve_name_structure(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[ResolvedType, ResolveError]:
+    """Resolves a name structure analysis into a resolved type within the workspace."""
 
     resolved_name = _resolve_self_from_name(structure, class_name)
     normalized_name = normalize_reference_name(
@@ -84,6 +87,8 @@ def resolve_name_structure(
 def resolve_identity(
     identity: DeclarationIdentity, workspace_context: WorkspaceContext
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a declaration identity into a tuple of resolved types."""
+
     symbol_result = resolve_workspace_symbol_analysis(
         declaration_identity=identity,
         workspace_context=workspace_context,
@@ -105,6 +110,8 @@ def _resolve_name(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a name structure analysis into a tuple of resolved types."""
+
     resolved_name = _resolve_self_from_name(structure, class_name)
     normalized_name = normalize_reference_name(
         imported=module.imports, reference_name=resolved_name
@@ -130,6 +137,8 @@ def _resolve_name(
 def _resolve_none(
     structure: NoneStructureAnalysis,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a none structure analysis into an empty tuple of resolved types."""
+
     return Success(())
 
 
@@ -140,6 +149,8 @@ def _resolve_union(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a union structure analysis into a tuple of resolved types."""
+
     result: list[ResolvedType] = []
     for expression in structure.types:
         expression_result = resolve_type_expression(
@@ -162,6 +173,8 @@ def _resolve_attribute(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves an attribute structure analysis into a tuple of resolved types."""
+
     # TODO: Validate whether attribute references need resolution
     # using real-project cases such as Literal[Color.RED].
     # return Success(tuple())
@@ -186,6 +199,8 @@ def _resolve_tuple(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a tuple structure analysis into a tuple of resolved types."""
+
     result: list[ResolvedType] = []
     for expression in structure.elements:
         expression_result = resolve_type_expression(
@@ -208,6 +223,8 @@ def _resolve_generics(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a generics structure analysis into a tuple of resolved types."""
+
     result: list[ResolvedType] = []
     expression_result = resolve_type_expression(
         parameter_name=parameter_name,
@@ -241,6 +258,8 @@ def _resolve_literal(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a literal structure analysis into a tuple of resolved types."""
+
     return resolve_type_expression(
         parameter_name=parameter_name,
         expression=structure.value,
@@ -257,6 +276,8 @@ def _resolve_array(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves an array structure analysis into a tuple of resolved types."""
+
     return resolve_type_expression(
         parameter_name=parameter_name,
         expression=structure.element,
@@ -273,6 +294,8 @@ def _resolve_dictionary(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a dictionary structure analysis into a tuple of resolved types."""
+
     result: list[ResolvedType] = []
     if structure.keys is not None:
         expression_result = resolve_type_expression(
@@ -306,6 +329,8 @@ def _resolve_callable(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a callable structure analysis into a tuple of resolved types."""
+
     result: list[ResolvedType] = []
     expression_result = resolve_type_expression(
         parameter_name=parameter_name,
@@ -353,6 +378,8 @@ def _resolve_set(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a set structure analysis into a tuple of resolved types."""
+
     return resolve_type_expression(
         expression=structure.element_type,
         parameter_name=parameter_name,
@@ -369,6 +396,7 @@ def _resolve_keyword(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a keyword structure analysis into a tuple of resolved types."""
 
     return resolve_type_expression(
         expression=structure.value,
@@ -387,6 +415,8 @@ def _resolve_call(
     workspace_context: WorkspaceContext,
     class_name: str | None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a call structure analysis into a tuple of resolved types."""
+
     result: list[ResolvedType] = []
     expression_result = _resolve_structure(
         parameter_name=parameter_name,
@@ -415,6 +445,8 @@ def _resolve_call(
 def _resolve_ellipsis(
     structure: EllipsisStructureAnalysis,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves an ellipsis structure analysis into an empty tuple of resolved types."""
+
     return Success(())
 
 
@@ -425,6 +457,7 @@ def _resolve_structure(
     workspace_context: WorkspaceContext,
     class_name: str | None = None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Dispatches and resolves a structure analysis into a tuple of resolved types."""
 
     if isinstance(structure, NameStructureAnalysis):
         return _resolve_name(
@@ -542,6 +575,8 @@ def resolve_type_expression(
     workspace_context: WorkspaceContext,
     class_name: str | None = None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a type expression into a tuple of resolved types."""
+
     if isinstance(expression, LiteralValue):
         return Success(
             (LiteralValueType(value=expression.value, parameter_name=parameter_name),)
@@ -556,6 +591,8 @@ def resolve_type_expression(
 
 
 def _get_deduplication_key(item: ResolvedType) -> tuple[object, ...]:
+    """Generates a deduplication key for a resolved type."""
+
     if isinstance(item, PrimitiveType | LiteralValueType):
         return (item,)
     if isinstance(item, SymbolType):
@@ -565,6 +602,8 @@ def _get_deduplication_key(item: ResolvedType) -> tuple[object, ...]:
 
 
 def _deduplicate(resolved_types: tuple[ResolvedType, ...]) -> tuple[ResolvedType, ...]:
+    """Deduplicates a tuple of resolved types."""
+
     seen: set[tuple[object, ...]] = set()
     result: list[ResolvedType] = []
 
@@ -587,6 +626,8 @@ def resolve_type_analysis(
     workspace_context: WorkspaceContext,
     class_name: str | None = None,
 ) -> Result[tuple[ResolvedType, ...], ResolveError]:
+    """Resolves a type analysis object into a deduplicated tuple of resolved types."""
+
     if type_analysis.structure is None:
         return Success(
             (

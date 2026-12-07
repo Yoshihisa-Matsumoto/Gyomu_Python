@@ -24,6 +24,19 @@ def check_project_target(
     target_project_context: ProjectContext,
     workspace_context: WorkspaceContext,
 ) -> Result[MypyCheckResult, MypyCheckExecutionError]:
+    """Check a project target using Mypy.
+
+    Check a specific project target using Mypy.
+
+    Args:
+        target (MypyTarget): The Mypy target to check.
+        target_project_context (ProjectContext): The context of the target project.
+        workspace_context (WorkspaceContext): The workspace context.
+
+    Returns:
+        Result[MypyCheckResult, MypyCheckExecutionError]: A Result containing the Mypy
+            check result or an execution error.
+    """
 
     target_config = for_project(
         target=target,
@@ -37,6 +50,18 @@ def check_project(
     target_project_context: ProjectContext,
     workspace_context: WorkspaceContext,
 ) -> Result[MypyCheckReport, MypyCheckExecutionError]:
+    """Check an entire project across all Mypy targets.
+
+    Check an entire project across all Mypy targets.
+
+    Args:
+        target_project_context (ProjectContext): The context of the project to check.
+        workspace_context (WorkspaceContext): The workspace context.
+
+    Returns:
+        Result[MypyCheckReport, MypyCheckExecutionError]: A Result containing the Mypy
+            check report or an execution error.
+    """
 
     source_result = check_project_target(
         target=MypyTarget.SOURCE,
@@ -77,6 +102,18 @@ def check_workspace_target(
     target: MypyTarget,
     workspace_context: WorkspaceContext,
 ) -> Result[MypyCheckResult, MypyCheckExecutionError]:
+    """Check a workspace target using Mypy.
+
+    Check a specific workspace target using Mypy.
+
+    Args:
+        target (MypyTarget): The Mypy target to check.
+        workspace_context (WorkspaceContext): The workspace context.
+
+    Returns:
+        Result[MypyCheckResult, MypyCheckExecutionError]: A Result containing the Mypy
+            check result or an execution error.
+    """
 
     target_config = for_workspace(
         target=target,
@@ -88,6 +125,17 @@ def check_workspace_target(
 def check_workspace(
     workspace_context: WorkspaceContext,
 ) -> Result[MypyCheckReport, MypyCheckExecutionError]:
+    """Check an entire workspace across all Mypy targets.
+
+    Check an entire workspace across all Mypy targets.
+
+    Args:
+        workspace_context (WorkspaceContext): The workspace context.
+
+    Returns:
+        Result[MypyCheckReport, MypyCheckExecutionError]: A Result containing the Mypy
+            check report or an execution error.
+    """
 
     source_result = check_workspace_target(
         target=MypyTarget.SOURCE,
@@ -126,6 +174,20 @@ def check_file(
     target_project_context: ProjectContext,
     workspace_context: WorkspaceContext,
 ) -> Result[MypyCheckResult, MypyCheckExecutionError]:
+    """Check a specific file using Mypy.
+
+    Check a specific file using Mypy within the workspace and project context.
+
+    Args:
+        workspace_relative_file_path (WorkspaceRelativePath): The workspace-relative
+            path of the file to check.
+        target_project_context (ProjectContext): The context of the target project.
+        workspace_context (WorkspaceContext): The workspace context.
+
+    Returns:
+        Result[MypyCheckResult, MypyCheckExecutionError]: A Result containing the Mypy
+            check result or an execution error.
+    """
     config = for_file(
         workspace_relative_file_path=workspace_relative_file_path,
         target_project_context=target_project_context,
@@ -137,6 +199,17 @@ def check_file(
 def _execute_mypy(
     config: MypyCheckConfig,
 ) -> Result[MypyCheckResult, MypyCheckExecutionError]:
+    """Execute Mypy using the provided configuration.
+
+    Execute Mypy using the provided configuration.
+
+    Args:
+        config (MypyCheckConfig): The Mypy check configuration.
+
+    Returns:
+        Result[MypyCheckResult, MypyCheckExecutionError]: A Result containing the Mypy
+            check result or an execution error.
+    """
     if not config.targets:
         logger.warning("No targets configured. skip mypy")
         return Success(

@@ -2,72 +2,75 @@
 
 ## Repository Overview
 
-The `gyomu-facts` package serves as a foundational infrastructure for structuring, retrieving, and referencing facts related to Gyomu projects and packages in a type-safe and consistent manner. Its primary responsibility is to compile project and package information into unified facts, enabling higher-level processes to utilize a consistent development context. Additionally, it provides the structural foundation for performing package analysis to structure package facts and utilizing directory ranking to evaluate the relative importance of code repository directories.
+The `gyomu-facts` package provides a foundational infrastructure for structuring, retrieving, and referencing facts related to Gyomu projects and packages in a type-safe and consistent manner. Its primary responsibility is to treat package structures and configurations as shared facts, enabling upper-level processing to uniformly utilize development contexts. 
+
+To achieve this, the package implements core fact analysis through Package Analysis and evaluates directory importance through Directory Ranking. It incorporates flexible directory selection strategies, such as top-score and importance-based options, to analyze and prioritize software package structures.
 
 ## Package Responsibilities
 
-- Provide core analysis capabilities to extract and compile package facts.
-- Implement scoring and ranking algorithms to order project directories by importance.
-- Offer configurable selection options for targeting specific package areas.
+- Provide core fact analysis and directory ranking capabilities for package evaluation.
+- Support flexible directory selection strategies using top-score and importance metrics.
 
 ## Architecture
 
-The package is structured around the `src/gyomu_facts` root directory, which houses the primary package analysis and directory ranking capabilities. 
+The package is structurally organized around the `src/gyomu_facts` root directory, which houses the primary fact analysis and directory ranking capabilities. Within this structure, the `src/gyomu_facts/package` directory serves as a specialized architectural component responsible for handling package-specific fact analysis, directory ranking calculations, and selection options. 
 
-Within this root, the `src/gyomu_facts/package` subdirectory serves as a specialized architectural area responsible for package facts compilation, directory selection options, and score calculations. Rank and score calculations defined in this component are directly utilized within the broader package analysis routines.
+The `PackageFacts` component located within the package area depends on directory selection options and scoring/ranking logic to execute its evaluation workflows, utilizing both top-score and importance-based strategies for directory selection.
 
 ## Design Principles
 
-- Represent project and package facts as declarative, type-safe models to ensure consistent data handling without implicit type conversions.
-- Decouple fact definitions from their retrieval mechanisms to isolate consumers from implementation details and storage dependencies.
-- Group related facts into type-safe collections to maintain structural stability and prevent consumer disruption when introducing new fact types.
-- Separate foundational fact acquisition from higher-level analysis, ranking, and decision-making logic to enable the reuse of facts across multiple processing workflows.
-- Enforce strict architectural boundaries by excluding state management, persistence, code modification, and AI-driven inference from fact acquisition processes.
+- Model project and package facts as shared, type-safe, and declarative structures to ensure uniform handling without implicit type conversions.
+- Decouple fact definitions and acquisition mechanisms from upper-level analysis, preventing consumers from depending directly on retrieval details or storage implementations.
+- Group related facts into type-safe collections to maintain stable consumer structures and support seamless extensions with new fact types.
+- Isolate fact acquisition from state management, persistence, AI inference, and application-specific decision logic to preserve foundational purity.
 
 ## Important Constraints
 
-- Do not allow consumers to directly implement individual Fact retrieval logic.
-- Do not mix Fact definitions with analysis and decision-making logic that uses Facts.
-- Do not grant responsibility for modifying source code or project settings.
-- Do not implement application-specific decision logic that utilizes Facts.
-- Do not incorporate AI-based analysis or inference into Fact retrieval processing.
-- Do not handle Fact visualization or document generation.
-- Do not allow consumers to directly depend on Fact persistence methods or storage implementations.
+- Do not allow consumers of facts to directly implement individual fact-fetching logic.
+- Do not mix fact definitions with analysis and decision logic that utilize facts.
+- Do not assign the responsibility of modifying source code or project configurations.
+- Do not implement application-specific decision logic that utilizes facts.
+- Do not incorporate AI-based analysis or inference into fact-fetching processes.
+- Do not handle fact presentation or document generation.
+- Do not allow consumers to directly depend on fact persistence methods or storage implementations.
 - Do not directly depend on specific AI providers or models.
-- Do not incorporate state management processes such as Snapshots or Change Detection into Fact retrieval processing.
+- Do not incorporate state management processes such as snapshots or change detection into fact-fetching processes.
+- Restrict runtime dependencies to `gyomu-schema`, `gyomu-infra`, `gyomu-python-analysis`, and `returns`.
+- Preserve the existing public export structure of exactly 6 exported symbols.
 
 ## Editing Rules
 
 - Explicitly specify argument and return types for public APIs and primary application logic.
 - Maintain type-safe implementations compatible with strict mypy settings.
-- Avoid Any and suppressions for type checking unless scopes and reasons are strictly limited.
-- Define and validate structured data at external boundaries using explicit schemas such as Pydantic models.
+- Avoid Any and type-checking suppression, limiting their scope and justification when necessary.
+- Define and validate structured data at external boundaries and persistence layers using explicit schemas like Pydantic models.
 - Use appropriate data structures like dataclasses for internal state representation.
-- Avoid duplicating data structures or constraints for the same concept across multiple locations.
+- Do not duplicate the same conceptual data structures or constraints across multiple locations.
 - Express expected application failures explicitly using returns.Result, Success, and Failure.
-- Handle exceptions appropriately at boundaries rather than using them to communicate expected failures.
-- Keep package responsibilities clear and direct dependencies from upper workflows to lower functions.
+- Use exceptions only for unexpected errors rather than business logic failures, and handle them appropriately at boundaries.
+- Design packages with clear responsibilities and unidirectional dependencies from upper workflows to lower functions.
 - Do not introduce circular dependencies between packages.
-- Interact with other packages exclusively through their public APIs rather than internal implementation details.
-- Use Protocols and constructor injection to specify contracts for external dependencies and interchangeable logic.
+- Depend only on public APIs of other packages rather than their implementation details.
+- Use Protocols and constructor injection to declare contracts for external dependencies and interchangeable logic.
 - Design based on current responsibilities and changes rather than speculative future abstractions.
 - Implement side-effect-free logic as pure functions whenever possible.
-- Separate I/O operations involving the file system, external services, or LLMs from business logic.
-- Validate AI outputs with schemas before use.
-- Encapsulate AI provider-specific APIs and types behind appropriate adapters and infrastructure boundaries.
-- Design interfaces that separate AI execution, routing, fallback, and retry from callers.
-- Use structured data such as concepts and analysis results as inputs for document generation.
-- Keep document composition, content, translation, and rendering as independent responsibilities.
+- Separate I/O operations involving the file system, external services, and LLMs from business logic.
+- Treat AI outputs as untrusted data and validate them with Pydantic models before use.
+- Isolate dependencies on AI-provider-specific APIs and types within adapters and infrastructure boundaries.
+- Design interfaces that decouple AI execution, routing, fallback, and retry logic from callers.
+- Use structured data like concepts and analysis results as inputs for documentation generation.
+- Treat document structure, content, translation, and rendering as independent responsibilities.
 - Use structured intermediate representations like Document rather than building Markdown strings directly.
-- Treat concepts derived from source code and human-managed knowledge as independent information sources.
-- Update tests when observable behavior changes.
+- Treat code-derived concepts and human-managed knowledge as independent information sources.
+- Avoid duplicating design knowledge across multiple management locations by referencing the appropriate source.
+- Update or add corresponding tests when observable behavior changes.
 - Keep unit tests deterministic by isolating dependencies on LLMs and external services.
-- Use temporary directories and fixtures for file system tests while mocking only external service dependencies.
-- Mock dependencies based on public interfaces without depending excessively on internal implementation details.
-- Consolidate shareable logic into existing packages without duplicating implementations.
-- Evaluate standard libraries and existing dependencies before adding new packages.
+- Use actual temporary directories or fixtures for file system and project structure tests, mocking only controlled dependencies.
+- Mock dependencies based on actual public interfaces rather than internal implementation details and call counts.
+- Consolidate shareable logic into existing packages without duplication.
+- Evaluate standard libraries and existing dependencies before adding new dependency packages.
 - Follow existing naming conventions, package structures, and code styles while keeping change scopes minimal.
-- Pass all repository checks and tests including ruff, mypy, and pytest.
+- Maintain a state that passes repository checks and tests including ruff, mypy, and pytest.
 
 ## Navigation
 

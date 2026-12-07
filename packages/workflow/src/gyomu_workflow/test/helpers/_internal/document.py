@@ -40,6 +40,11 @@ from gyomu_workflow.test.helpers._internal.type_parameter_config import (
 def _build_necessary_import_lines(
     context: DefaultTypeParameterContext,
 ) -> tuple[str, ...]:
+    """Builds necessary import lines for missing types in the parameter context.
+
+    Returns:
+        tuple[str, ...]: Tuple of necessary import lines for missing types.
+    """
     imports: list[str] = []
     for resolved_type in context.parameter.missing_types:
         if isinstance(resolved_type, SymbolType):
@@ -58,6 +63,11 @@ def _build_necessary_import_lines(
 
 
 def _build_variable_line(context: DefaultTypeParameterContext) -> str:
+    """Builds a variable definition line for the parameter.
+
+    Returns:
+        str: Formatted variable definition line.
+    """
     return (
         f"{context.parameter.parameter.name}: "
         f"{context.parameter.parameter.parameter_type.text} = "
@@ -65,10 +75,20 @@ def _build_variable_line(context: DefaultTypeParameterContext) -> str:
 
 
 class ComplexValueProvider:
+    """Provider for complex parameter values via document editing.
+
+    Provider for complex parameter values using document-based interaction.
+    """
+
     def create_initial_text(
         self,
         context: DefaultTypeParameterContext,
     ) -> Result[str, GyomuError]:
+        """Creates the initial text content for the document.
+
+        Returns:
+            Result[str, GyomuError]: Result containing the initial text or a GyomuError.
+        """
         lines: list[str] = []
         lines.extend(_build_necessary_import_lines(context=context))
         lines.append(_build_variable_line(context=context))
@@ -79,6 +99,12 @@ class ComplexValueProvider:
         document: Path,
         context: DefaultTypeParameterContext,
     ) -> Result[Parameter, ValidationError]:
+        """Parses the edited document to produce a parameter value.
+
+        Returns:
+            Result[Parameter, ValidationError]: Result containing the parsed Parameter
+                or a ValidationError.
+        """
 
         return validate_file_parameter(
             file_path=document,
@@ -97,6 +123,12 @@ def _build_document_interaction_request(
 ) -> Result[
     InteractionRequest[str, Path, DefaultTypeParameterContext, Parameter], GyomuError
 ]:
+    """Builds an interaction request for document-based parameter definition.
+
+    Returns:
+        Result[InteractionRequest[str, Path, DefaultTypeParameterContext, Parameter],
+            GyomuError]: Result containing the interaction request or a GyomuError.
+    """
 
     complex_provider = ComplexValueProvider()
     prepare_result = prepare_directory(
@@ -126,6 +158,12 @@ def define_document_parameter(
     parameter_context: DefaultTypeParameterContext,
     interaction: InteractionExecutor[str, Path],
 ) -> Result[ResolvedParameterDefault, GyomuError]:
+    """Defines a parameter value using a document interaction.
+
+    Returns:
+        Result[ResolvedParameterDefault, GyomuError]: Result containing the resolved
+            parameter default or a GyomuError.
+    """
     request_result = _build_document_interaction_request(
         parameter_context=parameter_context
     )

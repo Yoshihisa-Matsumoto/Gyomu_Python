@@ -1,17 +1,17 @@
 {
-  "summary": "Provides variable translation capabilities for parsing and converting variable expressions embedded within strings.",
+  "summary": "Provides functionality for translating variable expressions embedded within strings using a dedicated translator component.",
   "responsibilities": [
     "Translating variable expressions embedded in strings"
   ],
   "concepts": [
-    "variable expressions",
-    "variable translator"
+    "Variable Translation",
+    "Variable Expressions"
   ],
   "relationships": [
     "VariableTranslator translates variable expressions embedded in strings."
   ],
   "design_decisions": [
-    "Translates variable expressions embedded in strings via a dedicated translator component."
+    "Provides a translator component for processing variable expressions within strings."
   ],
-  "importance": "Core"
+  "importance": "Supporting"
 }

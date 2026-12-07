@@ -17,7 +17,7 @@ def analyze_import(
         source_lines (list[str]): Source code lines
 
     Returns:
-        ImportAnalysis: Resulting import analysis details
+        ImportAnalysis | None: Resulting import analysis details
     """
     target_path = alias.target_path
     attr = alias.as_dict()
@@ -44,6 +44,16 @@ def analyze_import(
 
 
 def analyze_ast_import(ast: ast.Import) -> list[ImportAnalysis]:
+    """Analyzes an AST import node and returns a list of import analysis details.
+
+    Analyzes an AST import node and returns a list of import analysis details.
+
+    Args:
+        ast (ast.Import): AST import node
+
+    Returns:
+        list[ImportAnalysis]: List of import analysis details
+    """
     analysis_list: list[ImportAnalysis] = []
     for name_attr in ast.names:
         imported_name = name_attr.name

@@ -1,15 +1,18 @@
 {
-  "summary": "Provides execution logic for generating directory concepts within the gyomu_ai_compiler pipelines.",
+  "summary": "Executes the generation of directory concepts from input files and subdirectories within the pipeline.",
   "responsibilities": [
-    "Generates directory concepts within the pipeline"
+    "Executes the generation of directory concepts from input files and subdirectories."
   ],
   "concepts": [
-    "Directory Concept Generation",
-    "Executor"
+    "directory concept",
+    "execution pipeline"
   ],
-  "relationships": [],
+  "relationships": [
+    "Directory concept generation depends on input files and subdirectories."
+  ],
   "design_decisions": [
-    "Uses functions to encapsulate generation logic"
+    "modular pipeline component",
+    "functional generation interface"
   ],
   "importance": "Core"
 }

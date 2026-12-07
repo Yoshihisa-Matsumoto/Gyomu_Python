@@ -103,11 +103,28 @@ class PyProjectConfig:
 
 @dataclass(frozen=True)
 class PackageRoot:
+    """Represents a package root directory within the project.
+
+    Represents a package root directory within the project.
+    """
+
     path: ProjectRelativePath
+    """The project-relative path to the package root.
+
+    The project-relative path to the package root.
+    """
     module_name: str
+    """The Python module name associated with the package root.
+
+    The Python module name associated with the package root.
+    """
 
 
 DEFAULT_TEST_PATH = ProjectRelativePath(Path("tests"))
+"""Default project-relative path for tests.
+
+Default project-relative path for tests.
+"""
 
 
 class ProjectContext:
@@ -138,6 +155,18 @@ class ProjectContext:
         self.test_root = test_root
 
     def includes(self, module_path: PythonPath) -> bool:
+        """Determines whether the given module path is included in the project context
+        package roots.
+
+        Determines whether the given module path is included in the project context
+        package roots.
+
+        Args:
+            module_path (PythonPath): The Python module path to check
+
+        Returns:
+            bool: True if the module is included, otherwise False
+        """
         root_module_name = module_path.split(".")[0]
         return any(root.module_name == root_module_name for root in self.package_roots)
 

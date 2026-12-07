@@ -37,7 +37,7 @@ def build_overview_messages(
             project knowledge and concept summary.
 
     Returns:
-        Result[ConversationSchema, GyomuIOError]: A Result containing the
+        Result[ConversationSchema, GyomuIoError]: A Result containing the
             ConversationSchema upon success or GyomuIOError upon failure.
     """
     prompt_result = load_prompt(name="llm_context/overview-generate.md")

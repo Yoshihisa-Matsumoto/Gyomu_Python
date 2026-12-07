@@ -1,18 +1,19 @@
 {
-  "summary": "Provides core data schemas, type definitions, and confidence routing models that support the schema package.",
+  "summary": "Provides core base schema types, such as confidence scores and file system path representations, supporting the schema package.",
   "responsibilities": [
-    "Define core data schemas, type definitions, and AI decision confidence routing models."
+    "Define confidence score values between 0.0 and 1.0., Define new types for full file system paths."
   ],
   "concepts": [
-    "AI confidence",
-    "file system path",
-    "schema definitions"
+    "schemas",
+    "data models",
+    "confidence scores",
+    "file system paths"
   ],
   "relationships": [
-    "Confidence schemas route merge strategies using AI decision confidence."
+    "Full file system path and confidence score types provide foundational data structures for the schema package."
   ],
   "design_decisions": [
-    "Organizes core data schemas, types, and routing models for the package."
+    "Provides low-level foundational types, type aliases, and confidence scoring models used across the schema package."
   ],
   "importance": "Core"
 }

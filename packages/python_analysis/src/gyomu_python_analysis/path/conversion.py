@@ -48,6 +48,9 @@ def python_path_to_source_project_relative_path(
     path: PythonPath,
     context: ProjectContext,
 ) -> ProjectRelativePath:
+    """Converts a Python dotted module path to a project-relative source file or
+    package path.
+    """
     normal_source_path = source_relative_path_to_project_relative_path(
         SourceRelativePath(Path(path.replace(".", "/") + ".py")), context
     )
@@ -72,5 +75,7 @@ def source_relative_path_to_full_path(
 def get_project_relative_path(
     project_context: ProjectContext, identity: DeclarationIdentity
 ) -> ProjectRelativePath:
+    """Gets the project-relative path for a given declaration identity."""
+
     module_path = identity.get_module_name()
     return python_path_to_source_project_relative_path(module_path, project_context)

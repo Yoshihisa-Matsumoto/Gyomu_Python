@@ -14,8 +14,9 @@ def normalize_reference_name(
 
     Examples:
         Base.BaseModel -> pydantic.BaseModel
-        Alpha -> pydantic.BaseModel
-        list[str] -> list[str]
+    Alpha -> pydantic.BaseModel
+    list[str] -> list[str]
+
     """
     if not _is_dotted_name(reference_name):
         return reference_name

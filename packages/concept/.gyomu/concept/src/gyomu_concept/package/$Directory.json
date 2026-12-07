@@ -1,20 +1,21 @@
 {
-  "summary": "Provides core logic and internal utilities for package analysis, concept generation, dependency collection, and path processing within the package.",
+  "summary": "Provides core functionality for building package analyses and package concepts for project contexts, representing aggregated file summaries and directory analyses.",
   "responsibilities": [
-    "Perform package analysis and aggregate files and directories",
-    "Build package concepts",
-    "Support internal package concept processing, path resolution, and dependency collection"
+    "Build package analysis for project contexts",
+    "Build package concepts for projects",
+    "Represent aggregated file summaries and directory analyses for packages"
   ],
   "concepts": [
-    "Package Analysis",
-    "Package Concept Generation",
-    "Internal Package Utilities"
+    "package analysis",
+    "package concept",
+    "aggregated file summaries",
+    "directory analyses"
   ],
   "relationships": [
-    "Package analysis and package concept generation utilize internal package utilities to support operations."
+    "Package analysis and concept construction operate on project contexts and aggregated file summaries and directory analyses."
   ],
   "design_decisions": [
-    "Organizes package analysis and concept building logic into modular components supported by internal utility mechanisms."
+    "Module organization supporting package analysis and concept construction for project contexts."
   ],
   "importance": "Core"
 }

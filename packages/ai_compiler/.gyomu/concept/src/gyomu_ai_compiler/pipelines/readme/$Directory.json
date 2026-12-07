@@ -1,18 +1,19 @@
 {
-  "summary": "Provides prompt definitions and pipeline integration for generating and rendering README documentation sections.",
+  "summary": "Provides prompt providers and rendering modules for building conversation messages and user data structures across different sections of the README generation pipeline.",
   "responsibilities": [
-    "Provides prompts and handles section-based rendering for generating README files within the compiler pipeline."
+    "Provide prompt providers and rendering logic for generating README files.",
+    "Build conversation messages and user data structures for various sections of the README pipeline renderer."
   ],
   "concepts": [
-    "README generation",
-    "prompt provider",
-    "section prompt"
+    "README pipeline",
+    "Section prompt provider",
+    "Pipeline renderer"
   ],
   "relationships": [
-    "The README pipeline coordinates prompt provision and section rendering to generate documentation files."
+    "Section mapping coordinates the building of conversation messages across architectural, dependency, development, and overview modules."
   ],
   "design_decisions": [
-    "Uses prompt providers and message builders to structure conversation prompts for README file generation."
+    "Uses module-specific prompt builders and user data structures to construct conversation messages for different README sections."
   ],
   "importance": "Core"
 }

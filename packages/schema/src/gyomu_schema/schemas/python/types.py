@@ -78,14 +78,38 @@ class DeclarationIdentity(BaseModel, Hashable):
         return hash((self.symbol_id, self.declaration_id))
 
     def get_symbol_name(self) -> str:
+        """Gets the symbol name from the declaration identity.
+
+        Gets the symbol name from the declaration identity.
+
+        Returns:
+            str: Symbol name extracted from the symbol ID.
+        """
         return str(self.symbol_id).rsplit("::", maxsplit=1)[-1]
 
     def get_module_name(self) -> PythonPath:
+        """Gets the module name from the declaration identity.
+
+        Gets the module name from the declaration identity.
+
+        Returns:
+            PythonPath: Module name extracted from the symbol ID.
+        """
         parts = str(self.symbol_id).rsplit("::", maxsplit=1)
         return PythonPath(parts[0] if len(parts) > 1 else "")
 
     @classmethod
     def create_from_symbol_id(cls, symbol_id: SymbolId) -> Self:
+        """Creates a declaration identity from a symbol ID.
+
+        Creates a declaration identity from a symbol ID.
+
+        Args:
+            symbol_id (SymbolId): Symbol ID to create the declaration identity from.
+
+        Returns:
+            Self: Created declaration identity instance.
+        """
         return cls(symbol_id=symbol_id, declaration_id=DeclarationId("."))
 
 

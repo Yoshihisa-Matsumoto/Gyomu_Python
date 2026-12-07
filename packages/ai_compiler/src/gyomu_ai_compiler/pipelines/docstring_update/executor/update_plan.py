@@ -33,7 +33,7 @@ async def generate_docstring_update_plan(
             to update.
 
     Returns:
-        Result[DocstringUpdatePlan, GyomuIOError | AiError]: A Result containing the
+        Result[DocstringUpdatePlan, GyomuIoError | AiError]: A Result containing the
             generated DocstringUpdatePlan on success, or a GyomuIOError or AiError on
             failure.
     """

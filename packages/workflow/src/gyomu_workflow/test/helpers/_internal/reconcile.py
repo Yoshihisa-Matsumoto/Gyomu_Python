@@ -19,6 +19,22 @@ def reconcile_package(
     workspace_context: WorkspaceContext,
     workspace_project_context: WorkspaceProject,
 ) -> Result[tuple[HelperReconcileResult, ProjectContext], GyomuError]:
+    """Reconciles package helper inventory.
+
+    Reconciles the package helper inventory by collecting expected and existing helper
+    inventories and comparing them.
+
+    Args:
+        workspace_context (WorkspaceContext): The workspace context containing workspace
+            configuration and paths.
+        workspace_project_context (WorkspaceProject): The workspace project context to
+            initialize from.
+
+    Returns:
+        Result[tuple[HelperReconcileResult, ProjectContext], GyomuError]: A Result
+            containing a tuple of the reconciliation result and project context upon
+            success, or a GyomuError upon failure.
+    """
     project_context = initialize_project_from_workspace(
         workspace_path=workspace_context.workspace_root.path,
         project=workspace_project_context,

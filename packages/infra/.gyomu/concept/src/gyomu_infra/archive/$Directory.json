@@ -1,19 +1,20 @@
 {
-  "summary": "Provides functionality for managing, extracting, and defining metadata for ZIP archives and their entries.",
+  "summary": "Provides infrastructure capabilities for managing and extracting ZIP archives, along with defining entry metadata structures.",
   "responsibilities": [
-    "Provide functionality for managing and extracting ZIP archives",
-    "Define metadata for entries contained within ZIP archives"
+    "Managing ZIP archives",
+    "Extracting ZIP archives",
+    "Representing metadata for ZIP archive entries"
   ],
   "concepts": [
     "ZIP archive management",
-    "archive extraction",
+    "ZIP archive extraction",
     "ZIP entry metadata"
   ],
   "relationships": [
-    "Zip uses ZipEntry to define metadata for entries within a ZIP archive."
+    "Zip manages and extracts ZIP archives and uses ZipEntry to define entry metadata."
   ],
   "design_decisions": [
-    "Object-oriented modeling of ZIP archives and their entries"
+    "Object-oriented design for ZIP archive handling and metadata representation"
   ],
   "importance": "Core"
 }

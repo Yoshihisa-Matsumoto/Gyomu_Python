@@ -1,18 +1,21 @@
 {
-  "summary": "Implements pipelines for generating directory concepts by combining execution logic with rendering and formatting utilities for file summaries, exported symbols, and sub-directories.",
+  "summary": "Implements the pipeline components for generating and rendering directory concepts, combining execution logic for directory analysis with formatting utilities for file summaries and subdirectories.",
   "responsibilities": [
-    "Provides execution logic for generating directory concepts and renders formatted string representations of file summaries, exported symbols, and sub-directories."
+    "Execute the generation of directory concepts from input files and subdirectories.",
+    "Provide rendering logic and formatting utilities to generate text representations for pipeline contexts."
   ],
   "concepts": [
-    "directory concepts",
-    "execution logic",
-    "rendering logic"
+    "Directory Concept Generation",
+    "Rendering Logic",
+    "Pipeline Components"
   ],
   "relationships": [
-    "The directory coordinates execution and rendering logic to generate directory concepts within the pipeline."
+    "Directory concept execution uses input files and subdirectories.",
+    "Rendering logic processes file summaries, export symbols, and sub-directories into formatted strings."
   ],
   "design_decisions": [
-    "Encapsulates generation and rendering logic using functional approaches."
+    "Modular pipeline design",
+    "Functional generation and rendering interfaces"
   ],
   "importance": "Core"
 }

@@ -1,18 +1,20 @@
 {
-  "summary": "Serves as the core command-line interface package, providing the main application entry point, command handling for code snapshots, and Google routing and AI configuration.",
+  "summary": "Provides the command-line interface core application, defining command entry points for greeting users, configuring Google routing and AI settings, executing code snapshots, and running tests.",
   "responsibilities": [
-    "Provides the command-line interface entry point and application logic for handling user commands, snapshot execution, and configuration routing."
+    "Defines the command-line interface entry points and core commands such as greeting users, registering Google routing and AI settings, executing package code snapshots, and running tests."
   ],
   "concepts": [
-    "Typer application",
+    "CLI application",
+    "Code snapshot",
     "Google routing configuration",
-    "Code snapshot"
+    "AI settings",
+    "Package testing"
   ],
   "relationships": [
-    "The main CLI application executes code snapshots and registers Google routing configuration."
+    "The main CLI application invokes snapshot requests for projects."
   ],
   "design_decisions": [
-    "Uses Typer for building the command line interface framework."
+    "Uses Typer for command-line interface application definition"
   ],
   "importance": "Core"
 }

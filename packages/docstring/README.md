@@ -4,17 +4,17 @@ US English | [JP 日本語](README.ja.md)
 
 ## Overview
 
-This package serves as a core management infrastructure for Python source code docstrings. Its primary mission is to automate the generation, updating, merging, and validation of documentation within source files, ensuring high maintainability and reproducibility.
+This package provides a comprehensive management infrastructure for Python source code docstrings. Its primary mission is to automate the generation, validation, merging, rendering, and safe application of documentation within source files, ensuring reproducible and maintainable code documentation.
 
-The package parses docstrings to treat them as structured document information and represents updates as distinct plans. By cleanly separating the processes of analysis, update planning, and change application, it enables the safe reflection of verified modifications back into the source code.
+The software operates through a robust multi-phase pipeline that parses source declarations, formulates update plans with retry mechanisms, handles structured merges, and verifies modified files using external tools. By cleanly separating docstring analysis, update planning, and change application, it establishes a reliable framework for managing structured document information directly derived from source code.
 
 ## Architecture
 
-The package is organized around a core update module that coordinates the end-to-end lifecycle of docstring generation, merging, and validation. Responsibilities are divided into specialized components that handle context analysis, planning, rendering, and validation. 
+The package is organized around a robust multi-phase pipeline that divides responsibilities across core components dedicated to error handling, context analysis, update planning, merging, rendering, and file application. 
 
-Context analysis constructs declaration and file targets, feeding data into the planning components which manage symbol updates, conflict resolution merges, and retry logic. A dedicated rendering engine formats docstring sections, lines, and tags according to specifications, while execution and validation components apply the updates to source files and verify them using external formatters and linters. 
+At the foundational level, dedicated data structures model the lines, sections, and rendered symbols of docstrings, establishing the representations needed for merging and formatting. Collaborating internal implementation modules build source and declaration contexts, construct and validate update plans with retry capabilities, create merge plans, and handle the rendering of formatted docstrings with custom tags and wrapping. 
 
-Supporting these operational flows, specialized error management components define custom exception types to handle update failures gracefully across the package.
+The update orchestration layer coordinates these components to generate, validate, and apply update and merge plans directly to source code files, concluding the pipeline by verifying and formatting updated files using external tools. Throughout these operations, a specialized error-handling component provides domain-specific exception classes and phase-tracking mechanisms to monitor and report failures across the update process.
 
 ## Installation
 
@@ -26,21 +26,21 @@ uv add gyomu-docstring
 
 ## Dependencies
 
-This package relies on several runtime dependencies to function. The `returns` package is used for explicit success and failure representation via Success, Failure, and Result types. Additionally, `gyomu-schema` serves as a repository for schemas and common types, `gyomu-infra` handles general infrastructure processes such as I/O, and `gyomu-ai-compiler` is utilized for LLM processing during README and concept creation.
+This package relies on several runtime dependencies to function. The `returns` package is used for explicit success and failure representation via Success, Failure, and Result. Additionally, `gyomu-schema` serves as a repository for schemas and common types, `gyomu-infra` handles general foundational processing such as I/O, and `gyomu-ai-compiler` is utilized for LLM processing during README and concept creation.
 
 ## Development
 
-Contributors must enforce a strict architectural separation between documentation planning, AI content generation, and code modification. Docstring parsing and document generation must remain decoupled to ensure that structural analysis of the source code is independent of how documentation sections, lines, and tags are rendered and formatted. Furthermore, AI-driven content generation must be isolated entirely from the core docstring management logic, ensuring that automated generation processes act strictly as upstream inputs rather than embedded routines within the management engine.
+Contributors must strictly preserve the separation between docstring parsing, document generation, AI content generation, update planning, and source code application. Docstring updates must never be applied implicitly; instead, they must be explicitly represented as an Update Plan before any modification occurs. This ensures that changes remain verifiable, reproducible, and decoupled from the generation logic itself. Furthermore, file operations must strictly rely on normalized path models to guarantee consistent document update processing, even within monorepo environments.
 
-All update operations must be governed by an explicit intermediate representation, where requested changes to declarations are expressed as an Update Plan prior to execution. File operations must exclusively utilize normalized path models as a baseline across all environments, guaranteeing consistent document update behavior within monorepo structures. Code modifications must be treated as verifiable artifacts, requiring validation of the updated code source before any changes are safely applied back to the original Python files.
+When evolving the codebase, contributors must maintain domain-specific error handling and phase tracking specifically tailored for docstring update failures. Docstrings are treated as structured artifacts directly corresponding to source code structures, requiring precise modeling of their lines, sections, and rendered formats. AI-driven content generation must remain completely isolated from the core docstring management workflows to ensure that programmatic validation, merging, and rendering operate on deterministic, well-bounded inputs.
 
 ## Public API
 
-- Docstring Context Analysis - Constructs file and declaration contexts to identify documentable code targets and dependencies.
-- Update and Merge Planning - Plans, builds, and retries docstring updates and conflict resolution merges.
-- Docstring Rendering Engine - Formats and renders docstring lines, tags, and strings according to specification.
-- Execution and Validation - Executes file updates and validates resulting code using formatting and linting tools.
-- Error Management - Defines specialized error types and handling for docstring update failures.
+- Docstring Context Analysis - Processes and models source code elements, files, and their documentable members to prepare docstring contexts.
+- Update Planning and Validation - Builds, validates, and refines docstring update plans with retry capabilities and conflict handling.
+- Docstring Merging - Generates and applies merge plans for updating individual parameters, exceptions, and docstring sections.
+- Docstring Rendering and Formatting - Renders, formats, and wraps docstring lines, sections, and custom tags into formatted strings.
+- File Update and Verification - Applies planned updates to source files and validates updated code using external formatters.
 
 ## License
 

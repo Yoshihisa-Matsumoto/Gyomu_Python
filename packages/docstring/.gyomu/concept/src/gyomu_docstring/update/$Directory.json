@@ -1,21 +1,23 @@
 {
-  "summary": "Handles the creation, execution, rendering, and validation of file updates and merges for docstrings.",
+  "summary": "Handles the generation, validation, merging, rendering, and application of docstring update plans to source code files.",
   "responsibilities": [
-    "Build and apply file update plans and merge plans for docstrings.",
-    "Render docstrings for updates.",
-    "Validate updated sources using formatting and linting tools."
+    "Build and validate file update and merge plans for source code docstrings.",
+    "Apply update and merge plans to source files.",
+    "Render updated docstrings.",
+    "Validate and format updated source files using external formatters."
   ],
   "concepts": [
-    "Docstring updates",
-    "Merge plans",
-    "Update validation",
-    "Docstring rendering"
+    "Docstring Updates",
+    "Merge Plans",
+    "File Update Plans",
+    "Docstring Rendering",
+    "Source Validation"
   ],
   "relationships": [
-    "Docstring update planning depends on building update plans and merge plans, rendering docstrings, and validating sources."
+    "The update package contains child directories and modules that handle docstring rendering, merging, planning, and source code validation."
   ],
   "design_decisions": [
-    "Encapsulates modules for building, merging, applying, and validating file and docstring updates using formatting and check tools."
+    "Provides modules to construct, validate, merge, and apply file update plans for docstrings, alongside source validation and formatting."
   ],
   "importance": "Core"
 }

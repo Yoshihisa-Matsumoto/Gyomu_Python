@@ -4,17 +4,17 @@ US English | [JP 日本語](README.ja.md)
 
 ## Overview
 
-This core infrastructure package provides robust utilities and services designed for the Gyomu ecosystem. Its primary purpose is to standardize and handle interactions with external environments, including file and stream I/O, structured CSV processing, filesystem manipulation, and database persistence via SQLAlchemy. 
+`gyomu-infra` is an infrastructure and utility package that provides core foundational services for the Gyomu ecosystem. Its primary purpose is to centralize interactions with external environments and systems, supplying shared capabilities for filesystem operations, configuration loading, CSV processing, archiving, and database access. 
 
-The package encapsulates essential domain-specific infrastructure concerns such as business calendar calculations, market holiday repositories, and parameter translation services. By centralizing operations that depend on external libraries and execution environments, it ensures that upper-level packages remain decoupled from low-level implementation details.
+By consolidating processing logic that depends on external libraries and execution environments, the package decouples upper-level layers from specific infrastructure implementation details. This establishes a standardized foundation for application development, ensuring consistent integration and streamlined resource management across the entire ecosystem.
 
 ## Architecture
 
-The gyomu-infra package is organized into a set of specialized modules that divide core infrastructure responsibilities across data processing, storage, and domain logic. The package structure separates low-level system utilities from domain-specific services, enabling structured collaboration between file handling, database persistence, and business calculations.
+The package is organized around a set of specialized infrastructure and utility modules that divide responsibilities across data processing, system operations, and domain services. The architecture cleanly separates concerns into dedicated components that collaborate to support the broader Gyomu ecosystem.
 
-Data handling and file operations are managed through dedicated components for structured CSV parsing with Pydantic validation, filesystem manipulation, and lazy stream processing. These I/O and stream utilities supply foundational data pipelines that feed into the broader application.
+Structured data exchange and persistence are managed by dedicated processing modules. The CSV component handles reading, writing, and encoding configurations while integrating with Pydantic for data validation. Meanwhile, the database repository component provides SQLAlchemy-based implementations for domain entities such as market holidays and parameter masters, managing database operations and querying.
 
-Persistence and domain-specific operations are encapsulated within database repository implementations and specialized calculation services. Relational database interactions are handled via SQLAlchemy-backed repositories, while domain logic leverages cached market holiday repositories to execute business calendar calculations and dynamic parameter translations. Together, these collaborating components deliver a cohesive infrastructure layer for system integration and data management.
+System-level operations and file handling are distributed across filesystem, stream, and process components. The filesystem module manages file I/O, directory manipulation, and searching, while the stream component handles lazy single-use streams and byte stream writing. Additionally, the process component supports synchronous and background command execution, returning structured results and managing subprocess errors.
 
 ## Installation
 
@@ -26,24 +26,24 @@ uv add gyomu-infra
 
 ## Dependencies
 
-This package requires Pydantic version 2.x, as it is designed specifically for Pydantic Version 2. 
+This package is compatible with Pydantic version 2.x, as it is designed assuming Pydantic Version 2. 
 
-For runtime dependencies, the package utilizes Pydantic for schema definition, data validation, serialization, and deserialization. It also uses returns for explicit success and failure representation via Success, Failure, and Result, and SQLAlchemy for database access.
+For runtime dependencies, the package utilizes Pydantic for schema definition, data validation, and serialization or deserialization. It also uses returns for explicit success and failure expression via Success, Failure, and Result, and SQLAlchemy for database access.
 
 ## Development
 
-Contributors must strictly enforce the separation of concerns by isolating all input-output operations, side effects, and external library APIs within this package. Implementation details of the file system, databases, configuration loading, and data conversion must remain entirely encapsulated to prevent upper packages from forming direct dependencies on external environments or specific third-party libraries. Furthermore, domain-specific business logic must never bleed into this infrastructure layer; all implementations should remain generic utility components rather than housing application-specific rules.
+Contributors must strictly encapsulate third-party APIs and environment-specific implementations within this package to prevent upper layers from directly depending on external libraries and execution details. All input/output operations, side effects, and system-level interactions must be centralized into shared infrastructure features while maintaining a clear separation of concerns across distinct modules such as the file system, database, configurations, and data conversion. Furthermore, database persistence must isolate implementation details from the consuming side through separated responsibilities like repositories and mappers, and externally sourced data should be handled in combination with schema validation whenever necessary.
 
-To maintain architectural integrity, persistence operations must decouple database access details from the consuming code by utilizing strict boundaries such as repositories and mappers. Data acquired from external sources requires validation through schemas, while any raw exceptions thrown by external drivers must be caught and translated into a unified error model that preserves context regarding the operation and failure location. Contributions that introduce hidden tight coupling, expose raw external APIs to upper layers, or mix domain knowledge into these utility components will be rejected to preserve the decoupled nature of the Gyomu ecosystem.
+To preserve the architectural boundary, contributors must never introduce application-specific business logic or domain knowledge into this layer, ensuring that all errors are consistently translated into a common error model that retains traceability for the operation and origin. Implementations must be deliberately structured so that consuming packages remain entirely decoupled from specific external libraries, relying instead on Gyomu's defined interfaces and shared utilities. All contributions must adhere to these structural constraints to maintain a clean, resilient foundation for the entire ecosystem.
 
 ## Public API
 
-- CSV Data Processing - Read, write, and parse structured CSV data and configuration models using Pydantic validation.
-- Filesystem Operations - Provide robust file system operations including file I/O, searching, enumeration, and exclusive access handling.
-- Stream Processing - Support lazy stream processing and byte stream I/O utilities for handling pipeline data.
-- Variable and Parameter Resolution - Resolve and translate date and parameter placeholders to support dynamic execution context.
-- Business Calendar Services - Perform business calendar calculations and market holiday services using cached repository instances.
-- Database Infrastructure - Manage relational database connections, transactions, and SQLAlchemy-backed repository models.
+- CSV Data Processing - Robust CSV parsing and serialization supporting header-based or index-based column mappings, character encoding management, and Pydantic data validation.
+- Database Persistence and Integration - Database persistence layer featuring SQLAlchemy integration, connection management, transaction handling, schema mapping, and repository patterns for domain entities.
+- Filesystem and Archive Utilities - Comprehensive filesystem interactions including file I/O, directory management, recursive file searching, text/JSON/YAML handling, and archive manipulation.
+- Subprocess Execution - Subprocess command execution supporting synchronous and background operations with structured results and error handling.
+- Domain Infrastructure Services - Business context management encompassing business calendars, market holidays, variable translation, and parameter master data access.
+- Core Application Utilities - Application-wide utilities for configuration loading, structured logging, lazy stream processing, and cryptographic hashing.
 
 ## License
 

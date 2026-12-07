@@ -30,7 +30,7 @@ def build_editing_rule_messages(
             knowledge and configuration.
 
     Returns:
-        Result[ConversationSchema, GyomuIOError]: A result containing the conversation
+        Result[ConversationSchema, GyomuIoError]: A result containing the conversation
             schema or an IO error.
     """
     prompt_result = load_prompt(name="llm_context/editing-rule.md")

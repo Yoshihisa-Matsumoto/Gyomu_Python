@@ -1,0 +1,12 @@
+{
+  "summary": "An empty directory with no files or child directories currently present or defined.",
+  "responsibilities": [
+    "Represents an empty or unpopulated directory without defined files or subdirectories."
+  ],
+  "concepts": [
+    "Empty Directory"
+  ],
+  "relationships": [],
+  "design_decisions": [],
+  "importance": "Utility"
+}

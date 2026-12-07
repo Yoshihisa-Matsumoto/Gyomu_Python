@@ -1,0 +1,20 @@
+{
+  "summary": "Manages helper function inventories, including path resolution, configuration handling, code generation, inventory collection, migration, reconciliation, and helper file updates.",
+  "responsibilities": [
+    "Resolves configuration and file paths for helper inventories, collects existing and expected helper inventories, generates helper function source code, and performs migration, reconciliation, and updating of helper files."
+  ],
+  "concepts": [
+    "Helper inventory management",
+    "Configuration path resolution",
+    "Helper function generation",
+    "Inventory migration and reconciliation",
+    "Helper candidate search"
+  ],
+  "relationships": [
+    "Helper inventory collection, migration, and reconciliation coordinate path resolution, configuration, function code generation, and candidate search to manage helper inventories."
+  ],
+  "design_decisions": [
+    "Modular organization of helper inventory collection, generation, migration, and reconciliation across separate modules"
+  ],
+  "importance": "Core"
+}

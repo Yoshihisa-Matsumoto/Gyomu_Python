@@ -1,30 +1,30 @@
 {
-  "summary": "The gyomu-cli package serves as the primary command-line interface for the application, built using Typer. It orchestrates user commands, coordinates code snapshot execution, and integrates configuration settings for AI and routing services by leveraging various core domain and infrastructure packages.",
+  "summary": "The gyomu-cli package serves as the primary command-line interface for the Gyomu ecosystem, leveraging Typer to expose core commands for greeting users, configuring AI and routing settings, executing code snapshots, and running tests.",
   "responsibilities": [
-    "Provide the main user-facing command-line interface and application entry point.",
-    "Coordinate code snapshot requests and execution flow.",
-    "Initialize and register AI configurations and routing mechanisms."
+    "Expose a command-line interface for interacting with the Gyomu ecosystem.",
+    "Orchestrate core user workflows including code snapshot execution and test runners.",
+    "Configure environment and AI settings for underlying services."
   ],
   "capabilities": [
     {
-      "name": "Command-Line Interface",
-      "description": "Defines the command-line interface entry points and top-level command routing for the application."
+      "name": "Command Line Interface",
+      "description": "Provides command-line entry points and interactive commands for users"
     },
     {
-      "name": "Snapshot Execution",
-      "description": "Handles code snapshot execution and processing workflows."
+      "name": "Package Analysis and Testing",
+      "description": "Executes code snapshots and manages package testing workflows"
     },
     {
       "name": "AI and Routing Configuration",
-      "description": "Configures integration with Google routing and AI-related services."
+      "description": "Integrates Google routing and AI configuration settings"
     }
   ],
   "design_decisions": [
-    "Built upon the Typer framework for declarative command-line application structure.",
-    "Integrates core domain functionality with specialized infrastructure, schema, workflow, and AI compiler packages."
+    "Built on top of Typer to provide a declarative and robust command-line application structure.",
+    "Delegates domain-specific execution to specialized underlying packages such as schema, infra, ai, and workflow libraries."
   ],
   "usage_guidance": [
-    "Use the main application instance to extend or invoke CLI commands.",
-    "Rely on the provided snapshot and configuration registration functions to wire up command execution and AI services."
+    "Use the Typer application instance to run and extend CLI commands.",
+    "Rely on the provided command modules to orchestrate underlying schema, AI, and workflow packages."
   ]
 }

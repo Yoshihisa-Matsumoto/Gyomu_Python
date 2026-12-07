@@ -15,6 +15,22 @@ def resolve_workspace_symbol_analysis(
     declaration_identity: DeclarationIdentity,
     workspace_context: WorkspaceContext,
 ) -> Result[tuple[FileAnalysisContext, SymbolAnalysis] | None, ResolveError]:
+    """Resolves workspace symbol analysis for a given declaration identity.
+
+    Resolves the file analysis context and symbol analysis for a given declaration
+    identity within the workspace.
+
+    Args:
+        declaration_identity (DeclarationIdentity): The declaration identity of the
+            target symbol to resolve.
+        workspace_context (WorkspaceContext): The workspace context containing project
+            and file analysis information.
+
+    Returns:
+        Result[tuple[FileAnalysisContext, SymbolAnalysis] | None, ResolveError]: A
+            Result containing a tuple of FileAnalysisContext and SymbolAnalysis, None if
+            not found, or a ResolveError on failure.
+    """
     module_path = declaration_identity.get_module_name()
 
     find_result = workspace_context.find_file_analysis_context(

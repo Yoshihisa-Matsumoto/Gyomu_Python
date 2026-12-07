@@ -34,7 +34,7 @@ async def build_section_object[
             structure.
 
     Returns:
-        Result[TSchema, GyomuIOError | AiError]: A Result containing the parsed schema
+        Result[TSchema, GyomuIoError | AiError]: A Result containing the parsed schema
             instance on success, or a GyomuIOError or AiError on failure.
     """
     execution = PydanticAiRoutingExecution(route_id=DocumentRouteId)

@@ -15,6 +15,11 @@ from gyomu_python_analysis.project.context import ProjectContext
 
 
 def _check_cache_validity(source_path: FullPath, cache_path: FullPath) -> bool:
+    """Check whether the analysis cache file is valid relative to the source file.
+
+    Returns:
+        bool: True if the cache is valid, False otherwise.
+    """
     if source_path.exists() and cache_path.exists():
         source_stat_result = get_file_stat(source_path)
         if isinstance(source_stat_result, Failure):
@@ -47,8 +52,9 @@ def get_module_analysis(
         option (AnalysisOption | None): Optional analysis options.
 
     Returns:
-        Result[ModuleAnalysis, AnalysisError]: A Result containing the ModuleAnalysis on
-            success or AnalysisError on failure.
+        Result[tuple[ModuleAnalysis, tuple[str, ...]], AnalysisError]: A Result
+            containing the ModuleAnalysis and dependencies tuple on success, or
+            AnalysisError on failure.
     """
 
     # cache_path = _get_cache_path(context, file_path)

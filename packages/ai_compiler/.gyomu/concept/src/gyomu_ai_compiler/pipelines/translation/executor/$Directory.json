@@ -1,22 +1,21 @@
 {
-  "summary": "Provides the translation execution engine for the pipeline, handling document content translation with retry mechanisms, state management, prompt construction, and validation formatting.",
+  "summary": "Executes the translation pipeline by managing document content translation with retry support, state handling, prompt building, and validation issue formatting.",
   "responsibilities": [
-    "Executes document content translation with retry support and temporary state tracking.",
-    "Builds translation prompts for document sections and formats validation issues.",
-    "Merges retry contexts during translation execution."
+    "Execute document content translation with retry support and attempt limits.",
+    "Build translation prompts and format validation issues for document sections.",
+    "Manage temporary translation state and merge retry contexts for document section translations."
   ],
   "concepts": [
     "Translation Execution",
-    "Translation Retry Support",
-    "Translation Prompt Building",
+    "Retry Logic",
+    "Prompt Formatting",
     "Document Content Translation"
   ],
   "relationships": [
-    "Translation execution utilizes document content translation, prompt formatting, retry context merging, and AI routing execution."
+    "Translation execution coordinates document content translation using AI routing execution, prompt formatting, temporary translation state management, and retry merging logic."
   ],
   "design_decisions": [
-    "Implements translation execution with retry mechanisms and validation handling.",
-    "Provides modular components for building translation prompts and merging retry contexts."
+    "Modularized execution pipeline separated into content translation, prompt building, state management, and retry merging logic."
   ],
   "importance": "Core"
 }

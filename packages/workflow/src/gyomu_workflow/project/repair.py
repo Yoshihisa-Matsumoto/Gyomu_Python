@@ -17,7 +17,7 @@ def create_file_if_not_exist(path: FullPath) -> Result[None, GyomuIoError]:
         path (FullPath): Path to the file to create.
 
     Returns:
-        Result[None, GyomuIOError]: A Result containing None on success or a
+        Result[None, GyomuIoError]: A Result containing None on success or a
             GyomuIOError on failure.
     """
     if not path.exists():
@@ -39,7 +39,7 @@ def repair_python_package_structure(
             validation errors to repair.
 
     Returns:
-        Result[None, GyomuIOError]: A Result containing None on success or a
+        Result[None, GyomuIoError]: A Result containing None on success or a
             GyomuIOError on failure.
     """
     for error in errors:

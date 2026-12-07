@@ -70,7 +70,7 @@ def _aggregate_dependencies(
     """Aggregates unique dependencies from a file analysis context.
 
     Returns:
-        tuple[DependencySummary, ...]: A tuple of aggregated dependency summaries.
+        tuple[FileDependencySummary, ...]: A tuple of aggregated dependency summaries.
     """
     dependencies = [
         dependency.target
@@ -102,7 +102,7 @@ def _build_dependency_summary(
     """Builds a dependency summary for an imported symbol.
 
     Returns:
-        DependencySummary: The constructed dependency summary.
+        FileDependencySummary: The constructed dependency summary.
     """
     return FileDependencySummary(
         target=import_item.symbol_id,

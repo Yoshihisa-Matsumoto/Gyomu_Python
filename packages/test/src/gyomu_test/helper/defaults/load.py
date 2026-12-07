@@ -31,6 +31,8 @@ def _build_primitive_config_request(
 ) -> ComplexConfigExtractorRequest[
     PackageModelDefaults, PrimitiveDefault, PrimitiveDefaultConfigContext
 ]:
+    """Builds a complex configuration extractor request for primitive defaults."""
+
     return ComplexConfigExtractorRequest[
         PackageModelDefaults, PrimitiveDefault, PrimitiveDefaultConfigContext
     ](
@@ -47,6 +49,9 @@ def load_primitive_parameter_default_config(
     context: PrimitiveDefaultConfigContext,
     config_manager: ConfigManager,
 ) -> Result[PrimitiveDefault | None, GyomuTestError]:
+    """Loads primitive parameter default configuration using the standard primitive
+    default resolver.
+    """
     request = _build_primitive_config_request(
         context=context, resolver=PrimitiveDefaultResolver()
     )
@@ -60,6 +65,9 @@ def load_workspace_primitive_parameter_default_config(
     context: PrimitiveDefaultConfigContext,
     config_manager: ConfigManager,
 ) -> Result[PrimitiveDefault | None, GyomuTestError]:
+    """Loads workspace-level primitive parameter default configuration using the
+    workspace primitive default resolver.
+    """
 
     request = _build_primitive_config_request(
         context=context, resolver=WorkspacePrimitiveDefaultResolver()
@@ -73,6 +81,9 @@ def load_project_primitive_parameter_default_config(
     context: PrimitiveDefaultConfigContext,
     config_manager: ConfigManager,
 ) -> Result[PrimitiveDefault | None, GyomuTestError]:
+    """Loads project-level primitive parameter default configuration using the
+    project primitive default resolver.
+    """
 
     request = _build_primitive_config_request(
         context=context, resolver=ProjectPrimitiveDefaultResolver()
@@ -88,6 +99,8 @@ def _internal_load_primitive_parameter_default_config(
         PackageModelDefaults, PrimitiveDefault, PrimitiveDefaultConfigContext
     ],
 ) -> Result[PrimitiveDefault | None, GyomuTestError]:
+    """Internally executes a primitive parameter default config extraction request."""
+
     return config_manager.retrieve_extracted_config(request).alt(
         lambda e: GyomuTestError(
             "Failed to load primitive parameter default config"
@@ -100,6 +113,7 @@ def _build_symbol_config_request(
 ) -> ComplexConfigExtractorRequest[
     PackageModelDefaults, SymbolDefault, SymbolDefaultConfigContext
 ]:
+    """Builds a complex configuration extractor request for symbol defaults."""
 
     return ComplexConfigExtractorRequest[
         PackageModelDefaults, SymbolDefault, SymbolDefaultConfigContext
@@ -117,6 +131,9 @@ def load_symbol_parameter_default_config(
     context: SymbolDefaultConfigContext,
     config_manager: ConfigManager,
 ) -> Result[SymbolDefault | None, GyomuTestError]:
+    """Loads symbol parameter default configuration using the standard symbol default
+    resolver.
+    """
 
     request = _build_symbol_config_request(
         context=context, resolver=SymbolDefaultResolver()
@@ -130,6 +147,9 @@ def load_workspace_symbol_parameter_default_config(
     context: SymbolDefaultConfigContext,
     config_manager: ConfigManager,
 ) -> Result[SymbolDefault | None, GyomuTestError]:
+    """Loads workspace-level symbol parameter default configuration using the
+    workspace symbol default resolver.
+    """
 
     request = _build_symbol_config_request(
         context=context, resolver=WorkspaceSymbolDefaultResolver()
@@ -143,6 +163,9 @@ def load_project_symbol_parameter_default_config(
     context: SymbolDefaultConfigContext,
     config_manager: ConfigManager,
 ) -> Result[SymbolDefault | None, GyomuTestError]:
+    """Loads project-level symbol parameter default configuration using the project
+    symbol default resolver.
+    """
 
     request = _build_symbol_config_request(
         context=context, resolver=ProjectSymbolDefaultResolver()
@@ -158,6 +181,8 @@ def _internal_load_symbol_parameter_default_config(
         PackageModelDefaults, SymbolDefault, SymbolDefaultConfigContext
     ],
 ) -> Result[SymbolDefault | None, GyomuTestError]:
+    """Internally executes a symbol parameter default config extraction request."""
+
     return config_manager.retrieve_extracted_config(request).alt(
         lambda e: GyomuTestError(
             "Failed to load symbol parameter default config"

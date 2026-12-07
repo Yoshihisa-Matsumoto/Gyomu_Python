@@ -1,23 +1,23 @@
 {
-  "summary": "Provides section builders and configurations for composing specific sections of an LLM context, including architecture, design principles, editing rules, constraints, navigation, overview, and responsibilities.",
+  "summary": "Provides section builders and configurations for individual documentation sections such as architecture, design principles, editing rules, important constraints, navigation, overview, and package responsibilities.",
   "responsibilities": [
-    "Provides section builder configurations and instances for specific document sections like architecture, design principles, editing rules, important constraints, navigation, overview, and package responsibilities."
+    "Provide section builder configurations and instances for various documentation sections including architecture, design principles, editing rules, important constraints, navigation, overview, and package responsibilities."
   ],
   "concepts": [
-    "section builder",
-    "architecture section",
-    "design principles section",
-    "editing rules section",
-    "important constraints section",
-    "navigation section",
-    "overview section",
-    "package responsibilities section"
+    "Section builder",
+    "Architecture section",
+    "Design principles section",
+    "Editing rules section",
+    "Important constraints section",
+    "Navigation section",
+    "Overview section",
+    "Package responsibilities"
   ],
   "relationships": [
-    "Individual section builders define configuration and instances for specific document sections including architecture, design principles, editing rules, important constraints, navigation, overview, and package responsibilities."
+    "Section builders configure individual documentation sections such as architecture, design principles, editing rules, important constraints, navigation, overview, and package responsibilities."
   ],
   "design_decisions": [
-    "Provides individual section builder configurations and instances for composing LLM contexts."
+    "Modular section builder configuration for different documentation sections"
   ],
   "importance": "Core"
 }

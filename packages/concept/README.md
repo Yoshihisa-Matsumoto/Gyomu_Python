@@ -4,15 +4,17 @@ US English | [JP 日本語](README.ja.md)
 
 ## Overview
 
-Gyomu Concept is a Python package that bridges source code analysis with human-managed knowledge to build structured project models. Its primary purpose is to represent a project's architecture, responsibilities, design intentions, and operational insights as a unified model that both humans and AI can utilize. 
+This package functions as a core project documentation and concept management tool designed to bridge source code analysis with human-managed knowledge. Its primary purpose is to build structured project models that represent architecture, responsibilities, design intent, and operational insights, serving as a unified knowledge representation for both humans and AI.
 
-Rather than functioning as a standard documentation tool, the package structures project knowledge to automatically generate comprehensive documentation, including README files and LLM contexts. By combining automated analysis with modular document definitions and section builders, it provides a consistent foundation for understanding and communicating complex project architectures.
+The software automatically constructs directory and package concepts by combining metadata and structural insights. Leveraging these models and associated knowledge, it drives robust documentation workflows to render comprehensive, multi-language README files and contextual documentation suited for modern development environments.
 
 ## Architecture
 
-The package is organized into modular components that divide responsibilities across document generation, LLM context composition, and structural analysis. The document subpackages coordinate output rendering, translation, context initialization, and asynchronous section building using configurable document definitions and file path resolvers. 
+The package is organized around collaborating components that divide responsibilities into document generation, concept management, and specialized content building. A central document generation engine orchestrates workflows, data structures, and rendering pipelines, utilizing project contexts to produce final outputs.
 
-To construct specialized LLM contexts, dedicated section builders assemble specific components such as architecture, design principles, navigation, and package responsibilities. Underlying structural analysis is handled by the directory and package subpackages, which collaborate to build, process, load, persist, and manage hierarchical directory concepts, file summary records, and package dependencies.
+Directory and package analysis components handle the structural foundation of the project. They collect dependencies, resolve paths, and manage file summary records, while internal storage modules handle loading, saving, and processing project concept records.
+
+Content construction is distributed across modular section builders. Dedicated builders construct structured components for README files—such as architecture, dependencies, and APIs—as well as specialized LLM context documentation covering design principles, constraints, and architecture.
 
 ## Installation
 
@@ -24,20 +26,21 @@ uv add gyomu-concept
 
 ## Dependencies
 
-This package relies on several runtime dependencies to function. It uses the `returns` package for explicit success and failure representations using Success, Failure, and Result types. Additionally, it integrates `gyomu-schema` for schemas and common types, `gyomu-infra` for general infrastructure processes such as I/O, and `gyomu-ai-compiler` for LLM processing during README and concept creation.
+This package relies on several runtime dependencies to function. The `returns` package is used for explicit success and failure representation via Success, Failure, and Result. Additionally, `gyomu-schema` serves as a repository for schemas and common types, `gyomu-infra` handles general foundational processes such as I/O, and `gyomu-ai-compiler` is utilized for LLM processing when creating README and concept documents.
 
 ## Development
 
-Contributors must strictly maintain the separation between the structured knowledge model and its final document representations. Because the Concept functions as an abstract knowledge model representing architecture, responsibilities, design intent, and operational knowledge, its internal schema must remain independent of specific document formats, output languages, and presentation styles. Source code analysis, Concept construction, and document generation operate as entirely independent concerns. Document generation must treat the Concept and human-managed Knowledge as input data, transforming them into format-specific structures through dedicated output renderers and file path resolvers rather than embedding formatting logic within the model itself.
+Contributors must maintain a strict separation between the structured knowledge model and its downstream outputs. The Concept model—which integrates source code analysis with human-managed Knowledge—must remain entirely independent of specific document formats or output languages. When implementing document generation workflows, developers must treat Concept and Knowledge as inputs that are transformed into document-specific structures, ensuring that document-specific definitions such as content translation methods are expressed exclusively within the Concept side rather than hardcoded into rendering logic.
 
-All interactions involving artificial intelligence must strictly route through `gyomu-ai-compiler` to prevent direct coupling with external AI providers or specific models. While the execution mechanism is abstracted, document-specific definitions—such as content translation strategies—must be expressed directly within the Concept configuration. Furthermore, contributors need to manage different granularities of Concepts, such as Package Concept and Directory Concept, according to their distinct scopes, ensuring that hierarchical project models accurately synthesize automated source code analysis with human-curated Knowledge.
+All interactions with artificial intelligence must be strictly decoupled from direct dependencies on AI providers or models by routing every AI-driven process through `gyomu-ai-compiler`. Furthermore, contributors must design source code analysis, Concept construction, and document generation as independent, decoupled responsibilities. Within this modular boundary, developers are required to manage Directory Concepts and Package Concepts according to their distinct granularities and respective responsibilities within project storage.
 
 ## Public API
 
-- Document Generation and Rendering - Manages structured document generation, rendering, translation, and context initialization for creating project documentation.
-- LLM Context Composition - Composes specialized sections—such as architecture, design principles, and guidelines—for constructing LLM contexts.
-- Directory Concept Management - Builds, loads, processes, and persists hierarchical directory concepts and file summary records.
-- Package Concept Operations - Handles package-level concepts, dependency collection, path resolution, and persistence operations.
+- Document Generation Engine - Orchestrates document generation workflows, structures, definitions, and rendering engines for text and binary outputs.
+- Directory Concept Management - Builds and manages directory concepts, file summary records, and project file contexts.
+- Package Analysis and Concepts - Collects project dependencies, analyzes package information, and processes package concepts.
+- README Builder - Constructs modular README documentation sections including architecture, dependencies, installation, and public APIs.
+- LLM Context Builder - Generates specialized LLM context documentation covering design principles, constraints, editing rules, and architecture.
 
 ## License
 

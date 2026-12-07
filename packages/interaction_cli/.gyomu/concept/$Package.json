@@ -1,0 +1,34 @@
+{
+  "summary": "The gyomu-interaction-cli package provides command-line interface interaction capabilities, enabling user confirmations, direct interaction loops, selection requests, and document editing sessions. It coordinates various CLI input modes and manages text editor configurations and presets for external editor integrations.",
+  "responsibilities": [
+    "Provide command-line interface interaction capabilities for user input and workflow coordination.",
+    "Manage interactive document editing sessions via external editors.",
+    "Configure and maintain text editor settings for user interactions."
+  ],
+  "capabilities": [
+    {
+      "name": "CLI Interaction Handling",
+      "description": "Execute interactive prompt loops, confirmations, and selection requests for users."
+    },
+    {
+      "name": "Document Editing Sessions",
+      "description": "Manage temporary document creation and external text editor sessions for content editing."
+    },
+    {
+      "name": "Interaction Coordination",
+      "description": "Coordinate different interaction modes and requests through a centralized executor."
+    },
+    {
+      "name": "Editor Configuration",
+      "description": "Provide configuration models and default presets for external text editors."
+    }
+  ],
+  "design_decisions": [
+    "Encapsulates user input flows behind specialized interaction patterns (confirmation, selection, direct input, and document editing).",
+    "Relies on external configuration models to integrate with system text editors like Visual Studio Code."
+  ],
+  "usage_guidance": [
+    "Use the primary CLI interaction executor and specific interaction functions to handle user prompts, confirmations, selections, and document editing workflows.",
+    "Configure text editor settings using the provided editor configuration protocols and presets when launching external editing sessions."
+  ]
+}

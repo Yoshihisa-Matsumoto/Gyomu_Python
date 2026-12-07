@@ -20,8 +20,8 @@ def delete_module_cache(
         file_path (ProjectRelativePath): The relative path of the project file.
 
     Returns:
-        Result[None, AnalysisError]: A Result indicating success with None or an
-            AnalysisError on failure.
+        Result[None, ResolveError]: A Result indicating success with None or a
+            ResolveError on failure.
     """
     cache_path = _get_cache_path(project_context, file_path)
     if cache_path.exists():

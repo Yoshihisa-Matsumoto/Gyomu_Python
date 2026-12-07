@@ -11,6 +11,15 @@ def migrate_default_from_existing_helpers(
     workspace_project_context: WorkspaceProject,
     # additional_filename: str | None = None,
 ) -> None:
+    """Migrates default settings from existing helper files within the workspace.
+
+    Args:
+        workspace_context (WorkspaceContext): The workspace context.
+        workspace_project_context (WorkspaceProject): The workspace project context.
+
+    Returns:
+        None: None
+    """
     project_context = initialize_project_from_workspace(
         workspace_path=workspace_context.workspace_root.path,
         project=workspace_project_context,

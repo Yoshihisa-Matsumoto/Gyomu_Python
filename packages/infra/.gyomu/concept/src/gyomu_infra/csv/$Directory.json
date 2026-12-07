@@ -1,21 +1,22 @@
 {
-  "summary": "Provides infrastructure components for reading, writing, and configuring CSV data parsing and serialization using Pydantic models.",
+  "summary": "Provides infrastructure for reading, writing, and configuring CSV operations, supporting both header-based and index-based column mapping with Pydantic model integration.",
   "responsibilities": [
-    "Define configuration options for CSV parsing, encoding, IO, headers, and columns",
-    "Read and parse CSV data into validated Pydantic models or raw string dictionaries",
-    "Write and convert Pydantic model records to CSV format and files"
+    "Configure CSV parsing, encoding, reading, and writing options.",
+    "Read and parse CSV data into validated Pydantic models or raw dictionaries.",
+    "Serialize Pydantic model records to CSV format, strings, and files."
   ],
   "concepts": [
     "CSV options",
     "CSV reading",
-    "CSV writing"
+    "CSV writing",
+    "CSV column mapping"
   ],
   "relationships": [
-    "CSV reader uses CSV parsing, encoding, and IO options to read and validate data into Pydantic models",
-    "CSV writer uses CSV writing options to serialize Pydantic model records to CSV format"
+    "CSV reading and CSV writing depend on CSV options for configuration."
   ],
   "design_decisions": [
-    "Uses Pydantic models for data validation and representation in CSV operations"
+    "Uses Pydantic models for validated data reading and writing.",
+    "Supports both header-based and index-based column mapping options."
   ],
   "importance": "Core"
 }

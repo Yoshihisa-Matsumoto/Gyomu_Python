@@ -1,28 +1,25 @@
 {
-  "summary": "Serves as the root source directory containing core domain modules that manage directory concepts, document generation, error handling, LLM context operations, package analysis, and README generation.",
+  "summary": "Provides the core source architecture of the package, encompassing directory concepts, document generation workflows, LLM context management, package analysis, error handling, and project README generation.",
   "responsibilities": [
-    "Manage directory concept construction and build result types.",
-    "Manage document generation, context initialization, data models, rendering, translation, and building operations.",
-    "Define domain-specific errors and phase classifications for error handling.",
-    "Manage the creation, definition, and generation of LLM context files and data structures.",
-    "Perform package analysis, concept generation, dependency collection, and path processing.",
-    "Coordinate the generation of project README files by managing build contexts and rendering options."
+    "Provide core data types and builders for directory concepts and project analysis.",
+    "Manage document generation, definitions, and rendering workflows including LLM context and README files.",
+    "Define custom exception classes and error handling structures for concept processing and document building.",
+    "Build package analysis and package concepts for project contexts."
   ],
   "concepts": [
-    "directory concept construction",
-    "document generation",
-    "error handling",
-    "LLM context operations",
-    "package analysis",
-    "README generation"
+    "Directory Concepts",
+    "Document Generation",
+    "Error Handling",
+    "LLM Context",
+    "Package Analysis",
+    "Readme Generation"
   ],
   "relationships": [
-    "The directory coordinates core domain modules including directory building, document generation, error handling, LLM context operations, package analysis, and README generation.",
-    "Document generation coordinates document building, rendering, and translation processes.",
-    "ConceptError relates to ConceptPhase to classify errors during conceptual execution."
+    "Error handling supports concept processing and document building operations across the package.",
+    "Document generation, LLM context, and readme generation share core document definition and rendering patterns."
   ],
   "design_decisions": [
-    "Modular organization grouping domain-specific operations such as directory concept building, document generation, error classification, LLM context handling, package analysis, and README generation."
+    "Modular package organization supporting core domain operations such as directory concepts, document generation, error handling, LLM context, package analysis, and readme generation."
   ],
   "importance": "Core"
 }

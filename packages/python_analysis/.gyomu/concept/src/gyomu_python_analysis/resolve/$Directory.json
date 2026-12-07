@@ -1,0 +1,24 @@
+{
+  "summary": "Resolves references, symbols, classes, and types within a workspace context, handling project membership, class hierarchies, and type analysis data models.",
+  "responsibilities": [
+    "Resolving references, symbols, classes, and types within a workspace context",
+    "Checking project membership and file-to-project associations",
+    "Managing module analysis caches and type serialization"
+  ],
+  "concepts": [
+    "class hierarchy",
+    "reference resolution",
+    "type analysis",
+    "workspace symbol analysis",
+    "project membership"
+  ],
+  "relationships": [
+    "Reference resolution utilizes import analysis and module symbols to resolve code references and symbols.",
+    "Type reference resolution transforms type expressions, name structures, and declaration identities into resolved types."
+  ],
+  "design_decisions": [
+    "Implements module cache deletion for managing analysis caches",
+    "Defines comprehensive union and collection models for class and type resolution outcomes"
+  ],
+  "importance": "Core"
+}

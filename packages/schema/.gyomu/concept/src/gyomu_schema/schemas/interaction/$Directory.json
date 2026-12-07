@@ -1,0 +1,22 @@
+{
+  "summary": "Provides data schemas and type definitions for handling user interaction requests, results, input modes, and selection options within the schema package.",
+  "responsibilities": [
+    "Define schemas, data structures, and types for interaction requests and results.",
+    "Model input modes and selection options for user interactions."
+  ],
+  "concepts": [
+    "Interaction Requests",
+    "Interaction Results",
+    "Input Modes",
+    "Selection Options"
+  ],
+  "relationships": [
+    "Interaction requests define structures for direct, document, and selection inputs alongside base request data.",
+    "Interaction results represent the outcome as either accepted or cancelled."
+  ],
+  "design_decisions": [
+    "Dataclasses are used to model structured request and result schemas.",
+    "Type aliases combine multiple request or result variants into unified types."
+  ],
+  "importance": "Core"
+}

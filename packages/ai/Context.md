@@ -2,34 +2,32 @@
 
 ## Repository Overview
 
-The `gyomu-ai` package serves as the AI execution infrastructure for the Gyomu project, built on top of Pydantic AI. Its primary responsibility is to abstract AI providers and SDKs, providing a unified mechanism for AI execution, model routing, execution policies, tool integration, and result and error mapping. 
-
-By centralizing these operations, the package ensures that dependent packages remain decoupled from specific AI providers and SDKs, while delivering standardized text, object, and embedding generation capabilities.
+Gyomu AI is a Python library that serves as an abstraction and integration layer over Pydantic AI within the Gyomu project. Its primary responsibility is to provide a unified execution foundation that absorbs differences across AI providers and SDKs. By centralizing AI execution, model routing, retries, fallbacks, and error handling, the package ensures that consumer packages do not depend directly on specific AI providers or SDKs.
 
 ## Package Responsibilities
 
-- Implement provider-agnostic execution logic and models for AI text, object, and embedding generation.
-- Integrate with Pydantic AI to handle agent creation, tool mapping, prompt building, and stream processing.
-- Manage model registries, routing configurations, and execution policies.
-- Provide standardized error handling, mapping, and result formatting across AI operations.
+- Integrate Pydantic AI models, prompts, agents, and tool mappings into standardized AI abstractions.
+- Manage execution environments, parameters, policies, and result structures for AI operations.
+- Define and execute AI tools with support for success and failure result handling.
+- Provide model identification keys, routing registries, and custom routing error exceptions.
 
 ## Architecture
 
 The package is structurally organized around several core directories within `src/gyomu_ai/`:
 
-- **`src/gyomu_ai/execution`**: Manages the execution environment, runtime parameters, configuration policies, observers, and result structures for AI operations, supporting model invocation and execution tracking.
-- **`src/gyomu_ai/provider/pydantic_ai`**: Implements the Pydantic AI provider integration for model execution, routing, prompt building, agent creation, tool mapping, and result/error mapping. This component interacts with Google API configuration to create models, embeddings, and model registries.
-- **`src/gyomu_ai/tool`**: Houses core domain logic and definitions for AI tool execution, including configurations, results, and public error handling.
-- **`src/gyomu_ai/model`**: Provides foundational definitions, including type aliases (`BucketId`) and enumeration keys (`AiModelKey`) for identifying AI models and buckets.
-- **`src/gyomu_ai/error`**: Defines application-specific error types and exception handling, including routing errors.
+- **`src/gyomu_ai/model`**: Serves as the foundational layer, defining core type aliases and enumeration keys (such as `AiModelKey` and `BucketId`) used across the application to identify AI models and buckets.
+- **`src/gyomu_ai/execution`**: Manages runtime parameters, execution context, model context, configuration policies, observers, and result structures. Execution parameter configurations and contexts support AI model invocation, while execution results capture outputs, metadata, and token usage from operations.
+- **`src/gyomu_ai/tool`**: Houses core domain logic for AI tool execution, including configurations, results, and public error-handling structures.
+- **`src/gyomu_ai/error`**: Contains custom exception classes specifically for model routing and route table operations.
+- **`src/gyomu_ai/provider/pydantic_ai`**: Implements the Pydantic AI provider integration, handling model registries, agent creation, prompt building, model execution, routing, configuration of Google API access, and mapping utilities for results, errors, and tools.
 
 ## Design Principles
 
-- Enforce strict abstraction of AI providers and SDKs by mediating all interactions through internal interfaces, preventing provider-specific details from leaking to consumers.
-- Centralize execution routing, retry strategies, and fallback mechanisms to handle transient failures and alternative pathways uniformly without consumer duplication.
-- Normalize provider-specific outputs into standard result types to conceal underlying differences from upper layers.
-- Represent execution failures as structured errors containing diagnostic context such as causes and execution phases rather than relying on raw exceptions or strings.
-- Strictly bound the package scope to AI execution orchestration, excluding any application-specific business logic.
+- Abstracts AI provider SDKs behind Gyomu's interfaces to prevent consumers from depending on provider-specific implementation details and APIs.
+- Centralizes AI request execution, routing, retry strategies, and fallback mechanisms to unify execution control and eliminate redundant implementations by consumers.
+- Standardizes provider-specific responses into unified results to conceal underlying provider differences from upper layers.
+- Represents execution failures as structured errors containing diagnostic context such as causes and execution phases rather than relying on raw exceptions or strings.
+- Strictly enforces architectural boundaries by excluding application-specific business logic from the package.
 
 ## Important Constraints
 
@@ -37,42 +35,40 @@ The package is structurally organized around several core directories within `sr
 - Do not expose provider-specific implementation details to consumers.
 - Do not implement application-specific business logic outside of AI execution.
 - Represent AI execution failures as structured errors rather than raw exceptions or strings.
-- Do not require consumers to implement duplicate execution control for retries and fallbacks.
-- Depend only on permitted runtime packages (`gyomu-schema`, `gyomu-infra`, `returns`, `pydantic-ai`, `pydantic-ai-slim`).
-- Preserve the existing public export structure of 68 symbols.
+- Encapsulate retry and fallback execution control to prevent duplicate implementation by consumers.
 
 ## Editing Rules
 
-- Specify explicit argument and return types for public APIs and core application logic.
-- Maintain type-safe implementations conforming to strict mypy settings.
-- Avoid Any and type-checking suppression, restricting their scope and justification when necessary.
-- Define and validate JSON, YAML, persisted data, and external boundary structures using explicit Pydantic schemas.
-- Use dataclasses or appropriate data structures for internal state representation.
-- Do not duplicate identical concept data structures or constraints across multiple locations.
+- Explicitly specify argument and return types for public APIs and main application logic.
+- Maintain type-safe implementations compatible with strict mypy settings.
+- Avoid Any or suppressing type checkers, and limit their scope and reason when necessary.
+- Define and validate structured data at external boundaries, persistent storage, and file formats using Pydantic models.
+- Use appropriate data structures such as dataclasses for internal state representation.
+- Do not duplicate data structures or constraints of the same concept across multiple locations.
 - Express expected application failures explicitly using returns.Result, Success, and Failure.
-- Handle exceptions at boundaries rather than using them to communicate expected failures.
-- Design packages with clear responsibilities and direct dependencies from upper workflows to lower functions.
+- Avoid using exceptions to implicitly communicate expected failures, and handle exceptions appropriately at boundaries.
+- Design packages with clear responsibilities and direct dependencies from higher-level workflows to lower-level functions.
 - Do not introduce circular dependencies between packages.
-- Depend only on public APIs when integrating with other packages.
-- Use Protocols and constructor injection to specify contracts for external dependencies and interchangeable processing.
+- Depend only on public APIs of other packages rather than their internal implementation details.
+- Use Protocols and constructor injection to declare contracts for external dependencies and interchangeable processing.
 - Design based on current responsibilities and changes rather than speculative future abstractions.
-- Implement side-effect-free processing as pure functions whenever possible.
-- Separate I/O operations involving the filesystem, external services, or LLMs from business logic.
-- Treat AI outputs as untrusted data and validate them with Pydantic models before use.
-- Encapsulate AI-provider-specific APIs and types within adapters or infrastructure boundaries.
-- Design interfaces that separate AI execution, routing, fallback, and retry from caller implementation details.
+- Implement operations without side effects as pure functions wherever possible.
+- Separate I/O with the file system, external services, and LLMs from business logic.
+- Validate AI outputs with Pydantic models before use, treating them as untrusted input.
+- Enclose AI provider-specific APIs and types within adapters and infrastructure boundaries.
+- Design interfaces that separate AI execution, routing, fallback, and retry from callers.
 - Use structured data such as concepts and analysis results as inputs for documentation generation.
 - Treat document composition, content, translation, and rendering as independent responsibilities.
-- Use structured intermediate representations like Document instead of assembling Markdown strings directly.
-- Treat code-derived concepts and human-managed knowledge as independent information sources.
-- Update or add corresponding tests when observable behavior changes.
-- Keep unit tests deterministic and isolate dependencies on LLMs or external services.
-- Use actual temporary directories or fixtures for filesystem and project structure tests, mocking only external service dependencies.
-- Align mock dependencies with actual public interfaces without relying excessively on internal call counts or implementation details.
-- Consolidate shared processing into existing appropriate packages without duplicating logic.
+- Use structured intermediate representations like Document rather than assembling Markdown strings directly.
+- Treat source-code-derived concepts and human-managed knowledge as independent information sources.
+- Update tests when observable behavior changes.
+- Keep unit tests deterministic and isolate dependencies on LLMs and external services.
+- Use actual temporary directories or fixtures for file system tests, mocking only uncontrollable external dependencies.
+- Align mock dependencies with public interfaces without over-relying on internal implementation details or call counts.
+- Consolidate shareable logic into existing packages without duplicating implementations.
 - Evaluate standard libraries and existing dependencies before adding new dependency packages.
 - Follow existing naming conventions, package structures, and code styles, keeping change scopes minimal.
-- Maintain a state that passes repository checks and tests including ruff, mypy, and pytest.
+- Maintain code that passes established checks and tests including ruff, mypy, and pytest.
 
 ## Navigation
 
