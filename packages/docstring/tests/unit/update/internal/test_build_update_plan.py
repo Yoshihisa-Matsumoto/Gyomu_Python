@@ -293,7 +293,7 @@ class TestBuildDocstringUpdatePlanWithRetry:
         )
 
     @pytest.mark.asyncio
-    async def test_fails_after_five_attempts(
+    async def test_fails_after_attempts(
         self,
         mocker: MockerFixture,
     ) -> None:
@@ -340,7 +340,7 @@ class TestBuildDocstringUpdatePlanWithRetry:
 
         assert result is not None
         assert isinstance(result, Failure)
-        assert generate_mock.await_count == 5
+        assert generate_mock.await_count == 7
 
     @pytest.mark.asyncio
     async def test_failure_when_generation_fails(
