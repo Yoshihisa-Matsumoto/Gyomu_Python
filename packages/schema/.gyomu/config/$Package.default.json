@@ -467,6 +467,22 @@
           }
         }
       ]
+    },
+    "gyomu_schema.schemas.python.symbol_base": {
+      "symbols": [
+        {
+          "symbol_name": "DeclarationKind",
+          "parameter": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DeclarationKind",
+              "symbol_id": "gyomu_schema.schemas.python.symbol_base::DeclarationKind"
+            },
+            "attribute": "FUNCTION"
+          }
+        }
+      ]
     }
   },
   "primitives_per_type": {}

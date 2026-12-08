@@ -98,6 +98,22 @@ class DeclarationIdentity(BaseModel, Hashable):
         parts = str(self.symbol_id).rsplit("::", maxsplit=1)
         return PythonPath(parts[0] if len(parts) > 1 else "")
 
+    def get_declaration_name(self) -> str | None:
+        """Gets the declaration name from the declaration identity.
+
+        Returns:
+            str | None: The declaration name, or None if the declaration
+                is a special declaration.
+        """
+        parts = str(self.declaration_id).split("::")
+        if parts[0] != "." or len(parts) < 2:
+            return None
+
+        if any(part.startswith("$") for part in parts):
+            return None
+
+        return parts[-1]
+
     @classmethod
     def create_from_symbol_id(cls, symbol_id: SymbolId) -> Self:
         """Creates a declaration identity from a symbol ID.

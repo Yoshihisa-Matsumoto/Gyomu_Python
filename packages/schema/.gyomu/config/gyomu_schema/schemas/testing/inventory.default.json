@@ -1,0 +1,168 @@
+{
+  "models": [
+    {
+      "symbol_name": "TestCase",
+      "parameters": [
+        {
+          "name": "test_case_identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.python_helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TestItem",
+      "parameters": [
+        {
+          "name": "test_file_path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "test_kind",
+          "value": {
+            "kind": "literal",
+            "value": "unit"
+          }
+        },
+        {
+          "name": "test_class_identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.python_helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "test_cases",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SourceInventoryItem",
+      "parameters": [
+        {
+          "name": "target_identity",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.python_helpers::create_declaration_identity",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "target_kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "DeclarationKind",
+              "symbol_id": "gyomu_schema.schemas.python.symbol_base::DeclarationKind"
+            },
+            "attribute": "FUNCTION"
+          }
+        },
+        {
+          "name": "test_items",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "unknown_cases",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SourceInventory",
+      "parameters": [
+        {
+          "name": "source_file_path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "items",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "unknown_cases",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

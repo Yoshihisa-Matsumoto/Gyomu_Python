@@ -1,7 +1,9 @@
 from pathlib import Path
+from typing import Literal
 
 from gyomu_schema.schemas.config.test.model_defaults import Parameter
 from gyomu_schema.schemas.python.location import SourceLocation
+from gyomu_schema.schemas.python.symbol_base import DeclarationKind
 from gyomu_schema.schemas.python.type.type_analysis import TypeAnalysis
 from gyomu_schema.schemas.python.types import (
     DeclarationIdentity,
@@ -18,8 +20,15 @@ from gyomu_schema.schemas.testing.helper import (
     HelperUpdate,
     ParameterInfo,
 )
+from gyomu_schema.schemas.testing.inventory import (
+    SourceInventory,
+    SourceInventoryItem,
+    TestCase,
+    TestItem,
+)
 
 from packages.schema.test_support.python_helpers import (
+    create_declaration_identity,
     create_source_location,
     simple_create_declaration_identity,
 )
@@ -125,4 +134,52 @@ def create_helper_config(
     return HelperConfig(
         helper_directory=helper_directory,
         file_allocation=file_allocation,
+    )
+
+
+def create_test_case(
+    test_case_identity: DeclarationIdentity = create_declaration_identity(),
+) -> TestCase:
+    return TestCase(
+        test_case_identity=test_case_identity,
+    )
+
+
+def create_test_item(
+    test_file_path: ProjectRelativePath = ProjectRelativePath(Path("src")),
+    test_kind: Literal["unit", "integration"] = "unit",
+    test_class_identity: DeclarationIdentity = create_declaration_identity(),
+    test_cases: tuple[TestCase, ...] = (),
+) -> TestItem:
+    return TestItem(
+        test_file_path=test_file_path,
+        test_kind=test_kind,
+        test_class_identity=test_class_identity,
+        test_cases=test_cases,
+    )
+
+
+def create_source_inventory_item(
+    target_identity: DeclarationIdentity = create_declaration_identity(),
+    target_kind: DeclarationKind = DeclarationKind.FUNCTION,
+    test_items: tuple[TestItem, ...] = (),
+    unknown_cases: tuple[TestCase, ...] = (),
+) -> SourceInventoryItem:
+    return SourceInventoryItem(
+        target_identity=target_identity,
+        target_kind=target_kind,
+        test_items=test_items,
+        unknown_cases=unknown_cases,
+    )
+
+
+def create_source_inventory(
+    source_file_path: ProjectRelativePath = ProjectRelativePath(Path("src")),
+    items: tuple[SourceInventoryItem, ...] = (),
+    unknown_cases: tuple[TestCase, ...] = (),
+) -> SourceInventory:
+    return SourceInventory(
+        source_file_path=source_file_path,
+        items=items,
+        unknown_cases=unknown_cases,
     )

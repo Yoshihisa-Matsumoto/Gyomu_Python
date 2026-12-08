@@ -35,3 +35,21 @@ def test_declaration_identity_get_module_name() -> None:
         declaration_id=DeclarationId("."),
     )
     assert identity.get_module_name() == PythonPath("")
+
+
+class TestDeclarationIdentity_GetDeclarationName:
+    def test_for_classmethod(self) -> None:
+        identity = DeclarationIdentity(
+            symbol_id=SymbolId("my_package.user::User"),
+            declaration_id=DeclarationId(".::validate"),
+        )
+
+        assert identity.get_declaration_name() == "validate"
+
+    def test_for_class(self) -> None:
+        identity = DeclarationIdentity(
+            symbol_id=SymbolId("my_package.user::User"),
+            declaration_id=DeclarationId("."),
+        )
+
+        assert identity.get_declaration_name() is None

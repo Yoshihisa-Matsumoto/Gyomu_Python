@@ -119,7 +119,7 @@ def create_literal_value(
 
 
 def create_name_structure_analysis(
-    kind: TypeStructureKind = TypeStructureKind.ATTRIBUTE,
+    kind: TypeStructureKind = TypeStructureKind.NAME,
     name: str = "name",
 ) -> NameStructureAnalysis:
     return NameStructureAnalysis(
