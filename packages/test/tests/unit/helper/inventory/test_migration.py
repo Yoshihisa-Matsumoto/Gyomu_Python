@@ -1,5 +1,6 @@
 from os import getcwd
 from pathlib import Path
+from shutil import copytree
 
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from gyomu_schema.schemas.types import FullPath
@@ -40,15 +41,28 @@ def migrate_default(
 
 
 class TestMigrate:
-    def test_parameter(self, mocker: MockerFixture) -> None:
+    def test_parameter(
+        self,
+        mocker: MockerFixture,
+        tmp_path: Path,
+    ) -> None:
+        target_path = tmp_path / "fixtures"
+        copytree(MONOREPO_FIXTURES_ROOT, target_path)
+
         migrate_default(
-            package_name="parameter", target_path=MONOREPO_FIXTURES_ROOT, mocker=mocker
+            package_name="parameter", target_path=target_path, mocker=mocker
         )
 
-    def test_project_b(self, mocker: MockerFixture) -> None:
+    def test_project_b(
+        self,
+        mocker: MockerFixture,
+        tmp_path: Path,
+    ) -> None:
+        target_path = tmp_path / "fixtures"
+        copytree(MONOREPO_FIXTURES_ROOT, target_path)
         migrate_default(
             package_name="project-b",
-            target_path=MONOREPO_FIXTURES_ROOT,
+            target_path=target_path,
             mocker=mocker,
             helper_files=(
                 ProjectRelativePath(Path("test_support/helpers.py")),

@@ -162,24 +162,24 @@ def create_test_item(
 def create_source_inventory_item(
     target_identity: DeclarationIdentity = create_declaration_identity(),
     target_kind: DeclarationKind = DeclarationKind.FUNCTION,
-    test_items: tuple[TestItem, ...] = (),
-    unknown_cases: tuple[TestCase, ...] = (),
+    test_item: TestItem = create_test_item(),
 ) -> SourceInventoryItem:
     return SourceInventoryItem(
         target_identity=target_identity,
         target_kind=target_kind,
-        test_items=test_items,
-        unknown_cases=unknown_cases,
+        test_item=test_item,
     )
 
 
 def create_source_inventory(
     source_file_path: ProjectRelativePath = ProjectRelativePath(Path("src")),
     items: tuple[SourceInventoryItem, ...] = (),
+    unknown_items: tuple[TestItem, ...] = (),
     unknown_cases: tuple[TestCase, ...] = (),
 ) -> SourceInventory:
     return SourceInventory(
         source_file_path=source_file_path,
         items=items,
+        unknown_items=unknown_items,
         unknown_cases=unknown_cases,
     )

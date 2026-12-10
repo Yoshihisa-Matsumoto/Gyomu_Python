@@ -1,5 +1,9 @@
 from pathlib import Path
 
+from gyomu_python_analysis.error.analysis import AnalysisError
+from gyomu_python_analysis.project.context import ProjectContext
+from gyomu_schema.option.analysis import AnalysisOption
+from gyomu_schema.schemas.python.file_analysis import FileAnalysisContext
 from gyomu_schema.schemas.python.symbol_base import DeclarationKind
 from gyomu_schema.schemas.python.types import (
     DeclarationId,
@@ -17,7 +21,7 @@ from gyomu_test.inventory.expected import (
     collect_source_inventory,
 )
 from pytest_mock import MockerFixture
-from returns.result import Failure, Success
+from returns.result import Failure, Result, Success
 
 from packages.python_analysis.test_support.helpers import (
     build_project_context,
@@ -201,8 +205,8 @@ class TestCollectSourceInventory:
             "my_package.user::validate"
         )
         assert source_item.target_kind == DeclarationKind.FUNCTION
-        assert len(source_item.test_items) == 1
-        item = source_item.test_items[0]
+
+        item = source_item.test_item
         assert item.test_file_path == ProjectRelativePath(
             Path("tests/unit/my_package/test_user.py")
         )
@@ -262,8 +266,7 @@ class TestCollectSourceInventory:
             "my_package.user::User"
         )
         assert source_item.target_kind == DeclarationKind.CLASS
-        assert len(source_item.test_items) == 1
-        item = source_item.test_items[0]
+        item = source_item.test_item
         assert item.test_file_path == ProjectRelativePath(
             Path("tests/unit/my_package/test_user.py")
         )
@@ -329,8 +332,7 @@ class TestCollectSourceInventory:
             declaration_id=DeclarationId(".::validate"),
         )
         assert source_item.target_kind == DeclarationKind.METHOD
-        assert len(source_item.test_items) == 1
-        item = source_item.test_items[0]
+        item = source_item.test_item
         assert item.test_file_path == ProjectRelativePath(
             Path("tests/unit/my_package/test_user.py")
         )
@@ -452,9 +454,8 @@ class TestCollectSourceInventory:
             declaration_id=DeclarationId(".::validate"),
         )
         assert source_item.target_kind == DeclarationKind.METHOD
-        assert len(source_item.test_items) == 1
 
-        validate_item = source_item.test_items[0]
+        validate_item = source_item.test_item
 
         assert validate_item.test_file_path == ProjectRelativePath(
             Path("tests/unit/my_package/test_user.py")
@@ -471,9 +472,8 @@ class TestCollectSourceInventory:
             declaration_id=DeclarationId(".::to_dict"),
         )
         assert source_item2.target_kind == DeclarationKind.METHOD
-        assert len(source_item2.test_items) == 1
 
-        to_dict_item = source_item2.test_items[0]
+        to_dict_item = source_item2.test_item
 
         assert to_dict_item.test_file_path == ProjectRelativePath(
             Path("tests/unit/my_package/test_user.py")
@@ -544,9 +544,8 @@ class TestCollectSourceInventory:
             "my_package.user::User"
         )
         assert source_item.target_kind == DeclarationKind.CLASS
-        assert len(source_item.test_items) == 1
 
-        model_item = source_item.test_items[0]
+        model_item = source_item.test_item
 
         assert model_item.test_file_path == ProjectRelativePath(
             Path("tests/unit/my_package/test_user.py")
@@ -563,8 +562,7 @@ class TestCollectSourceInventory:
             declaration_id=DeclarationId(".::validate"),
         )
         assert source_item2.target_kind == DeclarationKind.METHOD
-        assert len(source_item2.test_items) == 1
-        method_item = source_item2.test_items[0]
+        method_item = source_item2.test_item
         assert method_item.test_file_path == ProjectRelativePath(
             Path("tests/unit/my_package/test_user.py")
         )
@@ -634,9 +632,8 @@ class TestCollectSourceInventory:
             "my_package.user::User"
         )
         assert source_item.target_kind == DeclarationKind.CLASS
-        assert len(source_item.test_items) == 1
 
-        model_item = source_item.test_items[0]
+        model_item = source_item.test_item
 
         assert model_item.test_file_path == ProjectRelativePath(
             Path("tests/unit/my_package/test_user.py")
@@ -758,12 +755,23 @@ class TestCollectSourceInventory:
                 )
             )
         )
+
+        def load_analysis_side_effect(
+            context: ProjectContext,
+            file_path: ProjectRelativePath,
+            file_hash: str | None = None,
+            option: AnalysisOption | None = None,
+        ) -> Result[FileAnalysisContext, AnalysisError]:
+            if file_path == ProjectRelativePath(Path("src/my_package/user.py")):
+                return Success(user_analysis)
+            if file_path == ProjectRelativePath(Path("src/my_package/order.py")):
+                return Success(order_analysis)
+
+            raise AssertionError(f"Unexpected file path: {file_path}")
+
         mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
-            side_effect=[
-                Success(user_analysis),
-                Success(order_analysis),
-            ],
+            side_effect=load_analysis_side_effect,
         )
 
         result = collect_source_inventory(project_context, workspace_context)

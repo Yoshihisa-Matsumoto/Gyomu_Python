@@ -150,7 +150,7 @@ def collect_source_inventory(
             if not isinstance(symbol, FunctionAnalysis | ClassAnalysis):
                 continue
 
-            test_items: list[TestItem] = []
+            test_item: TestItem | None = None
             if isinstance(symbol, FunctionAnalysis):
                 test_item = _build_test_item(
                     source_identity=symbol.identity,
@@ -158,7 +158,6 @@ def collect_source_inventory(
                     project_context=project_context,
                     workspace_context=workspace_context,
                 )
-                test_items.append(test_item)
             else:
                 pydantic_check_result = inherits_from_pydantic_basemodel(
                     symbol, file_analysis.analysis, workspace_context
@@ -176,7 +175,6 @@ def collect_source_inventory(
                         project_context=project_context,
                         workspace_context=workspace_context,
                     )
-                    test_items.append(test_item)
 
                 for method in symbol.methods:
                     if method.name != "__init__":
@@ -190,18 +188,16 @@ def collect_source_inventory(
                             SourceInventoryItem(
                                 target_identity=method.identity,
                                 target_kind=method.kind,
-                                test_items=(test_method_item,),
-                                unknown_cases=(),
+                                test_item=test_method_item,
                             )
                         )
 
-            if test_items:
+            if test_item is not None:
                 items.append(
                     SourceInventoryItem(
                         target_identity=symbol.identity,
                         target_kind=symbol.kind,
-                        test_items=tuple(test_items),
-                        unknown_cases=(),
+                        test_item=test_item,
                     )
                 )
 
@@ -210,6 +206,7 @@ def collect_source_inventory(
                 SourceInventory(
                     source_file_path=file,
                     items=tuple(items),
+                    unknown_items=(),
                     unknown_cases=(),
                 )
             )
