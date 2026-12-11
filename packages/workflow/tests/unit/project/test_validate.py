@@ -117,3 +117,224 @@ class TestValidatePythonPackageStructure:
             ProjectRelativePath(Path("src/foo")),
         }
         assert len(error.errors) == 3
+
+    def test_requires_init_for_directories_in_unit_test_tree(
+        self,
+        tmp_path,
+    ) -> None:
+        context = build_test_project_structure(
+            project_root=tmp_path,
+            files={
+                "src/foo/py.typed": "",
+                "src/foo/__init__.py": "",
+                "src/foo/module.py": "",
+                "tests/unit/foo/test_module.py": "",
+            },
+        )
+
+        result = validate_python_package_structure(context)
+
+        assert isinstance(result, Failure)
+
+        error = result.failure()
+
+        assert isinstance(error, PyProjectStructureValidationErrors)
+        assert {item.path for item in error.errors} == {
+            ProjectRelativePath(Path("tests/unit/foo")),
+        }
+        assert all(
+            item.message == "__init__.py does not exist" for item in error.errors
+        )
+
+    def test_requires_init_for_directories_in_integration_test_tree(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        context = build_test_project_structure(
+            project_root=tmp_path,
+            files={
+                "src/foo/py.typed": "",
+                "src/foo/__init__.py": "",
+                "src/foo/module.py": "",
+                "tests/integration/foo/test_module.py": "",
+            },
+        )
+
+        result = validate_python_package_structure(context)
+
+        assert isinstance(result, Failure)
+        error = result.failure()
+        assert isinstance(error, PyProjectStructureValidationErrors)
+        assert {item.path for item in error.errors} == {
+            ProjectRelativePath(Path("tests/integration/foo")),
+        }
+        assert all(
+            item.message == "__init__.py does not exist" for item in error.errors
+        )
+
+    def test_does_not_require_init_for_test_directory_without_python_files(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        context = build_test_project_structure(
+            project_root=tmp_path,
+            files={
+                "src/foo/py.typed": "",
+                "src/foo/__init__.py": "",
+                "src/foo/module.py": "",
+                "tests/unit/docs/README.md": "",
+            },
+        )
+
+        result = validate_python_package_structure(context)
+
+        assert result == Success(None)
+
+    def test_requires_init_for_nested_directories_in_unit_test_tree(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        context = build_test_project_structure(
+            project_root=tmp_path,
+            files={
+                "src/foo/py.typed": "",
+                "src/foo/__init__.py": "",
+                "src/foo/module.py": "",
+                "tests/unit/foo/bar/baz/test_module.py": "",
+            },
+        )
+
+        result = validate_python_package_structure(context)
+
+        assert isinstance(result, Failure)
+        error = result.failure()
+        assert isinstance(error, PyProjectStructureValidationErrors)
+        assert {item.path for item in error.errors} == {
+            ProjectRelativePath(Path("tests/unit/foo")),
+            ProjectRelativePath(Path("tests/unit/foo/bar")),
+            ProjectRelativePath(Path("tests/unit/foo/bar/baz")),
+        }
+        assert all(
+            item.message == "__init__.py does not exist" for item in error.errors
+        )
+
+    def test_does_not_require_init_for_unit_test_root(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        context = build_test_project_structure(
+            project_root=tmp_path,
+            files={
+                "src/foo/py.typed": "",
+                "src/foo/__init__.py": "",
+                "src/foo/module.py": "",
+                "tests/unit/foo/__init__.py": "",
+                "tests/unit/foo/test_module.py": "",
+            },
+        )
+
+        result = validate_python_package_structure(context)
+
+        assert result == Success(None)
+
+    def test_does_not_require_init_for_test_root(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        context = build_test_project_structure(
+            project_root=tmp_path,
+            files={
+                "src/foo/py.typed": "",
+                "src/foo/__init__.py": "",
+                "src/foo/module.py": "",
+                "tests/unit/foo/__init__.py": "",
+                "tests/unit/foo/test_module.py": "",
+            },
+        )
+
+        result = validate_python_package_structure(context)
+
+        assert result == Success(None)
+
+    def test_succeeds_when_integration_test_directory_does_not_exist(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        context = build_test_project_structure(
+            project_root=tmp_path,
+            files={
+                "src/foo/py.typed": "",
+                "src/foo/__init__.py": "",
+                "src/foo/module.py": "",
+                "tests/unit/foo/__init__.py": "",
+                "tests/unit/foo/test_module.py": "",
+            },
+        )
+
+        result = validate_python_package_structure(context)
+
+        assert result == Success(None)
+
+    def test_succeeds_when_unit_test_directory_does_not_exist(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        context = build_test_project_structure(
+            project_root=tmp_path,
+            files={
+                "src/foo/py.typed": "",
+                "src/foo/__init__.py": "",
+                "src/foo/module.py": "",
+                "tests/integration/foo/__init__.py": "",
+                "tests/integration/foo/test_module.py": "",
+            },
+        )
+
+        result = validate_python_package_structure(context)
+
+        assert result == Success(None)
+
+    def test_returns_missing_init_files_from_both_test_trees(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        context = build_test_project_structure(
+            project_root=tmp_path,
+            files={
+                "src/foo/py.typed": "",
+                "src/foo/__init__.py": "",
+                "src/foo/module.py": "",
+                "tests/unit/foo/test_module.py": "",
+                "tests/integration/bar/test_service.py": "",
+            },
+        )
+
+        result = validate_python_package_structure(context)
+
+        assert isinstance(result, Failure)
+        error = result.failure()
+        assert isinstance(error, PyProjectStructureValidationErrors)
+        assert {item.path for item in error.errors} == {
+            ProjectRelativePath(Path("tests/unit/foo")),
+            ProjectRelativePath(Path("tests/integration/bar")),
+        }
+        assert all(
+            item.message == "__init__.py does not exist" for item in error.errors
+        )
+
+    def test_succeeds_when_test_root_does_not_exist(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        context = build_test_project_structure(
+            project_root=tmp_path,
+            files={
+                "src/foo/py.typed": "",
+                "src/foo/__init__.py": "",
+                "src/foo/module.py": "",
+            },
+        )
+
+        result = validate_python_package_structure(context)
+
+        assert result == Success(None)

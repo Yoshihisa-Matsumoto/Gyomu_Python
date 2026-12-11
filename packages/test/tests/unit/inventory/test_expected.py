@@ -4,7 +4,6 @@ from gyomu_python_analysis.error.analysis import AnalysisError
 from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_schema.option.analysis import AnalysisOption
 from gyomu_schema.schemas.python.file_analysis import FileAnalysisContext
-from gyomu_schema.schemas.python.symbol_base import DeclarationKind
 from gyomu_schema.schemas.python.types import (
     DeclarationId,
     DeclarationIdentity,
@@ -168,20 +167,15 @@ class TestCollectSourceInventory:
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
+        target_function = create_function_analysis(
+            name="validate",
+            identity=simple_create_declaration_identity("my_package.user::validate"),
+        )
         mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
-                    analysis=create_module_analysis(
-                        symbols=(
-                            create_function_analysis(
-                                name="validate",
-                                identity=simple_create_declaration_identity(
-                                    "my_package.user::validate"
-                                ),
-                            ),
-                        )
-                    )
+                    analysis=create_module_analysis(symbols=(target_function,))
                 )
             ),
         )
@@ -201,10 +195,7 @@ class TestCollectSourceInventory:
         assert not inventory.unknown_cases
         assert len(inventory.items)
         source_item = inventory.items[0]
-        assert source_item.target_identity == simple_create_declaration_identity(
-            "my_package.user::validate"
-        )
-        assert source_item.target_kind == DeclarationKind.FUNCTION
+        assert source_item.target_symbol == target_function
 
         item = source_item.test_item
         assert item.test_file_path == ProjectRelativePath(
@@ -225,20 +216,15 @@ class TestCollectSourceInventory:
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
+        target_class = create_class_analysis(
+            name="validate",
+            identity=simple_create_declaration_identity("my_package.user::User"),
+        )
         mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
-                    analysis=create_module_analysis(
-                        symbols=(
-                            create_class_analysis(
-                                name="validate",
-                                identity=simple_create_declaration_identity(
-                                    "my_package.user::User"
-                                ),
-                            ),
-                        )
-                    )
+                    analysis=create_module_analysis(symbols=(target_class,))
                 )
             ),
         )
@@ -262,10 +248,7 @@ class TestCollectSourceInventory:
         assert not inventory.unknown_cases
         assert len(inventory.items)
         source_item = inventory.items[0]
-        assert source_item.target_identity == simple_create_declaration_identity(
-            "my_package.user::User"
-        )
-        assert source_item.target_kind == DeclarationKind.CLASS
+        assert source_item.target_symbol == target_class
         item = source_item.test_item
         assert item.test_file_path == ProjectRelativePath(
             Path("tests/unit/my_package/test_user.py")
@@ -285,29 +268,24 @@ class TestCollectSourceInventory:
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
+
+        target_method = create_method_analysis(
+            name="validate",
+            identity=create_declaration_identity(
+                symbol_id=SymbolId("my_package.user::User"),
+                declaration_id=DeclarationId(".::validate"),
+            ),
+        )
+        target_class = create_class_analysis(
+            name="validate",
+            identity=simple_create_declaration_identity("my_package.user::User"),
+            methods=(target_method,),
+        )
         mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
-                    analysis=create_module_analysis(
-                        symbols=(
-                            create_class_analysis(
-                                name="validate",
-                                identity=simple_create_declaration_identity(
-                                    "my_package.user::User"
-                                ),
-                                methods=(
-                                    create_method_analysis(
-                                        name="validate",
-                                        identity=create_declaration_identity(
-                                            symbol_id=SymbolId("my_package.user::User"),
-                                            declaration_id=DeclarationId(".::validate"),
-                                        ),
-                                    ),
-                                ),
-                            ),
-                        )
-                    )
+                    analysis=create_module_analysis(symbols=(target_class,))
                 )
             ),
         )
@@ -327,11 +305,7 @@ class TestCollectSourceInventory:
         assert not inventory.unknown_cases
         assert len(inventory.items)
         source_item = inventory.items[0]
-        assert source_item.target_identity == create_declaration_identity(
-            symbol_id=SymbolId("my_package.user::User"),
-            declaration_id=DeclarationId(".::validate"),
-        )
-        assert source_item.target_kind == DeclarationKind.METHOD
+        assert source_item.target_symbol == target_method
         item = source_item.test_item
         assert item.test_file_path == ProjectRelativePath(
             Path("tests/unit/my_package/test_user.py")
@@ -398,6 +372,20 @@ class TestCollectSourceInventory:
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
+        target_method_validate = create_method_analysis(
+            name="validate",
+            identity=create_declaration_identity(
+                symbol_id=SymbolId("my_package.user::User"),
+                declaration_id=DeclarationId(".::validate"),
+            ),
+        )
+        target_method_to_dict = create_method_analysis(
+            name="to_dict",
+            identity=create_declaration_identity(
+                symbol_id=SymbolId("my_package.user::User"),
+                declaration_id=DeclarationId(".::to_dict"),
+            ),
+        )
         mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
@@ -410,20 +398,8 @@ class TestCollectSourceInventory:
                                     "my_package.user::User"
                                 ),
                                 methods=(
-                                    create_method_analysis(
-                                        name="validate",
-                                        identity=create_declaration_identity(
-                                            symbol_id=SymbolId("my_package.user::User"),
-                                            declaration_id=DeclarationId(".::validate"),
-                                        ),
-                                    ),
-                                    create_method_analysis(
-                                        name="to_dict",
-                                        identity=create_declaration_identity(
-                                            symbol_id=SymbolId("my_package.user::User"),
-                                            declaration_id=DeclarationId(".::to_dict"),
-                                        ),
-                                    ),
+                                    target_method_validate,
+                                    target_method_to_dict,
                                 ),
                             ),
                         )
@@ -449,11 +425,7 @@ class TestCollectSourceInventory:
         assert len(inventory.items) == 2
 
         source_item = inventory.items[0]
-        assert source_item.target_identity == create_declaration_identity(
-            symbol_id=SymbolId("my_package.user::User"),
-            declaration_id=DeclarationId(".::validate"),
-        )
-        assert source_item.target_kind == DeclarationKind.METHOD
+        assert source_item.target_symbol == target_method_validate
 
         validate_item = source_item.test_item
 
@@ -467,11 +439,7 @@ class TestCollectSourceInventory:
         assert not validate_item.test_cases
 
         source_item2 = inventory.items[1]
-        assert source_item2.target_identity == create_declaration_identity(
-            symbol_id=SymbolId("my_package.user::User"),
-            declaration_id=DeclarationId(".::to_dict"),
-        )
-        assert source_item2.target_kind == DeclarationKind.METHOD
+        assert source_item2.target_symbol == target_method_to_dict
 
         to_dict_item = source_item2.test_item
 
@@ -496,29 +464,23 @@ class TestCollectSourceInventory:
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
+        target_method = create_method_analysis(
+            name="validate",
+            identity=create_declaration_identity(
+                symbol_id=SymbolId("my_package.user::User"),
+                declaration_id=DeclarationId(".::validate"),
+            ),
+        )
+        target_class = create_class_analysis(
+            name="User",
+            identity=simple_create_declaration_identity("my_package.user::User"),
+            methods=(target_method,),
+        )
         mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
-                    analysis=create_module_analysis(
-                        symbols=(
-                            create_class_analysis(
-                                name="User",
-                                identity=simple_create_declaration_identity(
-                                    "my_package.user::User"
-                                ),
-                                methods=(
-                                    create_method_analysis(
-                                        name="validate",
-                                        identity=create_declaration_identity(
-                                            symbol_id=SymbolId("my_package.user::User"),
-                                            declaration_id=DeclarationId(".::validate"),
-                                        ),
-                                    ),
-                                ),
-                            ),
-                        )
-                    )
+                    analysis=create_module_analysis(symbols=(target_class,))
                 ),
             ),
         )
@@ -540,10 +502,7 @@ class TestCollectSourceInventory:
         assert len(inventory.items) == 2
 
         source_item = inventory.items[1]
-        assert source_item.target_identity == simple_create_declaration_identity(
-            "my_package.user::User"
-        )
-        assert source_item.target_kind == DeclarationKind.CLASS
+        assert source_item.target_symbol == target_class
 
         model_item = source_item.test_item
 
@@ -557,11 +516,7 @@ class TestCollectSourceInventory:
         assert not model_item.test_cases
 
         source_item2 = inventory.items[0]
-        assert source_item2.target_identity == create_declaration_identity(
-            symbol_id=SymbolId("my_package.user::User"),
-            declaration_id=DeclarationId(".::validate"),
-        )
-        assert source_item2.target_kind == DeclarationKind.METHOD
+        assert source_item2.target_symbol == target_method
         method_item = source_item2.test_item
         assert method_item.test_file_path == ProjectRelativePath(
             Path("tests/unit/my_package/test_user.py")
@@ -584,29 +539,24 @@ class TestCollectSourceInventory:
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
+        target_class = create_class_analysis(
+            name="User",
+            identity=simple_create_declaration_identity("my_package.user::User"),
+            methods=(
+                create_method_analysis(
+                    name="__init__",
+                    identity=create_declaration_identity(
+                        symbol_id=SymbolId("my_package.user::User"),
+                        declaration_id=DeclarationId(".::__init__"),
+                    ),
+                ),
+            ),
+        )
         mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
-                    analysis=create_module_analysis(
-                        symbols=(
-                            create_class_analysis(
-                                name="User",
-                                identity=simple_create_declaration_identity(
-                                    "my_package.user::User"
-                                ),
-                                methods=(
-                                    create_method_analysis(
-                                        name="__init__",
-                                        identity=create_declaration_identity(
-                                            symbol_id=SymbolId("my_package.user::User"),
-                                            declaration_id=DeclarationId(".::__init__"),
-                                        ),
-                                    ),
-                                ),
-                            ),
-                        )
-                    )
+                    analysis=create_module_analysis(symbols=(target_class,))
                 ),
             ),
         )
@@ -628,10 +578,7 @@ class TestCollectSourceInventory:
         assert len(inventory.items) == 1
 
         source_item = inventory.items[0]
-        assert source_item.target_identity == simple_create_declaration_identity(
-            "my_package.user::User"
-        )
-        assert source_item.target_kind == DeclarationKind.CLASS
+        assert source_item.target_symbol == target_class
 
         model_item = source_item.test_item
 
@@ -794,7 +741,7 @@ class TestCollectSourceInventory:
         assert len(user_inventory.items) == 1
         assert user_inventory.items[
             0
-        ].target_identity == simple_create_declaration_identity(
+        ].target_symbol.identity == simple_create_declaration_identity(
             "my_package.user::create_user"
         )
 
@@ -802,7 +749,7 @@ class TestCollectSourceInventory:
         assert len(order_inventory.items) == 1
         assert order_inventory.items[
             0
-        ].target_identity == simple_create_declaration_identity(
+        ].target_symbol.identity == simple_create_declaration_identity(
             "my_package.order::create_order"
         )
 
@@ -894,17 +841,16 @@ class TestCollectSourceInventory:
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
+        target_method = create_method_analysis(
+            name="validate",
+            identity=simple_create_declaration_identity(
+                "my_package.user::User.validate"
+            ),
+        )
         outer_class = create_class_analysis(
             name="User",
             identity=simple_create_declaration_identity("my_package.user::User"),
-            methods=(
-                create_method_analysis(
-                    name="validate",
-                    identity=simple_create_declaration_identity(
-                        "my_package.user::User.validate"
-                    ),
-                ),
-            ),
+            methods=(target_method,),
             inner_classes=(
                 create_inner_class_analysis(
                     name="Inner",
@@ -938,9 +884,7 @@ class TestCollectSourceInventory:
 
         inventory = inventories[0]
         assert len(inventory.items) == 1
-        assert inventory.items[0].target_identity == simple_create_declaration_identity(
-            "my_package.user::User.validate"
-        )
+        assert inventory.items[0].target_symbol == target_method
 
     def test_empty_without_in_scope_symbol(self, mocker: MockerFixture) -> None:
         project_context = build_project_context(

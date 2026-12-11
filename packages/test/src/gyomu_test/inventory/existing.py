@@ -272,8 +272,7 @@ def collect_existing_test_inventory(
                         items.append(
                             SourceInventoryItem(
                                 test_item=test_item,
-                                target_identity=source_symbol.identity,
-                                target_kind=source_symbol.kind,
+                                target_symbol=source_symbol,
                             )
                         )
 

@@ -1,19 +1,20 @@
+from dataclasses import dataclass
 from typing import Literal
 
-from pydantic import BaseModel
-
-from gyomu_schema.schemas.python.symbol_base import DeclarationKind
+from gyomu_schema.schemas.python.symbol import MemberAnalysis, SymbolAnalysis
 from gyomu_schema.schemas.python.types import DeclarationIdentity, ProjectRelativePath
 
 
-class TestCase(BaseModel):
+@dataclass(frozen=True)
+class TestCase:
     """A single test case."""
 
     __test__ = False
     test_case_identity: DeclarationIdentity
 
 
-class TestItem(BaseModel):
+@dataclass(frozen=True)
+class TestItem:
     """A test class associated with a source symbol."""
 
     __test__ = False
@@ -23,15 +24,16 @@ class TestItem(BaseModel):
     test_cases: tuple[TestCase, ...]
 
 
-class SourceInventoryItem(BaseModel):
+@dataclass(frozen=True)
+class SourceInventoryItem:
     """A testable source symbol and its associated tests."""
 
-    target_identity: DeclarationIdentity
-    target_kind: DeclarationKind
+    target_symbol: SymbolAnalysis | MemberAnalysis
     test_item: TestItem
 
 
-class SourceInventory(BaseModel):
+@dataclass(frozen=True)
+class SourceInventory:
     """Inventory of testable symbols in a source file."""
 
     source_file_path: ProjectRelativePath

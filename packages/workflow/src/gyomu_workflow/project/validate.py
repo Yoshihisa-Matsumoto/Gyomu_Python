@@ -67,10 +67,20 @@ def validate_python_package_structure(
         if entry.is_dir():
             validate_directory(entry)
 
-    # test_root_full_path = project_context.project_root / project_context.test_root
-    # for entry in test_root_full_path.iterdir():
-    #     if entry.is_dir():
-    #         validate_directory(entry)
+    test_root_full_path = project_context.project_root / project_context.test_root
+    # unit test
+    test_unit_full_path = test_root_full_path / "unit"
+    if test_unit_full_path.exists() and test_unit_full_path.is_dir():
+        for entry in test_unit_full_path.iterdir():
+            if entry.is_dir():
+                validate_directory(entry)
+
+    # integration test
+    test_integration_full_path = test_root_full_path / "integration"
+    if test_integration_full_path.exists() and test_integration_full_path.is_dir():
+        for entry in test_integration_full_path.iterdir():
+            if entry.is_dir():
+                validate_directory(entry)
 
     for package_root in project_context.package_roots:
         package_root_full_path = project_context.project_root / package_root.path

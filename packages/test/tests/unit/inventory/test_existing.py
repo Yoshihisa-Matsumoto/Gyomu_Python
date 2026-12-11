@@ -1,6 +1,5 @@
 from pathlib import Path
 
-from gyomu_schema.schemas.python.symbol_base import DeclarationKind
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
@@ -1015,8 +1014,7 @@ class TestCollectExistingTestInventory:
                                 test_class_identity=test_class.identity,
                                 test_cases=(),
                             ),
-                            target_identity=source_class.identity,
-                            target_kind=DeclarationKind.CLASS,
+                            target_symbol=source_class,
                         ),
                     ),
                     unknown_items=(),
@@ -1154,8 +1152,7 @@ class TestCollectExistingTestInventory:
                     source_file_path=expected_source_file_path,
                     items=(
                         SourceInventoryItem(
-                            target_identity=source_method.identity,
-                            target_kind=source_method.kind,
+                            target_symbol=source_method,
                             test_item=TestItem(
                                 test_file_path=test_file_path,
                                 test_kind="unit",
@@ -1306,8 +1303,7 @@ class TestCollectExistingTestInventory:
                     source_file_path=expected_source_file_path,
                     items=(
                         SourceInventoryItem(
-                            target_identity=source_method.identity,
-                            target_kind=source_method.kind,
+                            target_symbol=source_method,
                             test_item=TestItem(
                                 test_file_path=test_file_path,
                                 test_kind="unit",
@@ -1390,8 +1386,7 @@ class TestCollectExistingTestInventory:
                     source_file_path=expected_source_file_path,
                     items=(
                         SourceInventoryItem(
-                            target_identity=source_method.identity,
-                            target_kind=source_method.kind,
+                            target_symbol=source_method,
                             test_item=TestItem(
                                 test_file_path=test_file_path,
                                 test_kind="unit",
@@ -1507,8 +1502,7 @@ class TestCollectExistingTestInventory:
                                 test_class_identity=test_class_1.identity,
                                 test_cases=(),
                             ),
-                            target_identity=source_method_1.identity,
-                            target_kind=DeclarationKind.METHOD,
+                            target_symbol=source_method_1,
                         ),
                     ),
                     unknown_items=(),
@@ -1524,8 +1518,7 @@ class TestCollectExistingTestInventory:
                                 test_class_identity=test_class_2.identity,
                                 test_cases=(),
                             ),
-                            target_identity=source_method_2.identity,
-                            target_kind=DeclarationKind.METHOD,
+                            target_symbol=source_method_2,
                         ),
                     ),
                     unknown_items=(),

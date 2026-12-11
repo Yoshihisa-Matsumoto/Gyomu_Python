@@ -186,8 +186,7 @@ def collect_source_inventory(
                         )
                         items.append(
                             SourceInventoryItem(
-                                target_identity=method.identity,
-                                target_kind=method.kind,
+                                target_symbol=method,
                                 test_item=test_method_item,
                             )
                         )
@@ -195,8 +194,7 @@ def collect_source_inventory(
             if test_item is not None:
                 items.append(
                     SourceInventoryItem(
-                        target_identity=symbol.identity,
-                        target_kind=symbol.kind,
+                        target_symbol=symbol,
                         test_item=test_item,
                     )
                 )

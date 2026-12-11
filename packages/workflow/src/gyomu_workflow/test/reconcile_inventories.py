@@ -5,7 +5,7 @@ from gyomu_test.inventory.reconcile import TestInventoryReconcileResult
 from gyomu_workflow.test.inventory.reconcile import reconcile_package
 
 
-def reconcile_helper_inventories(
+def reconcile_test_inventories(
     workspace_context: WorkspaceContext,
     workspace_project_context: WorkspaceProject,
     # additional_filename: str | None = None,
@@ -54,21 +54,26 @@ def dump_reconcile_result(
 
         for mismatch in matching_mismatches:
             if mismatch.source_item is not None:
-                item = mismatch.source_item
+                inventory_item = mismatch.source_item
+                method_part = (
+                    inventory_item.target_symbol.identity.get_declaration_name()
+                )
                 details.append(
-                    f"  - {item.target_identity.symbol_id}\n"
-                    f"    Expected: {item.test_item.test_file_path}"
+                    f"  - {inventory_item.target_symbol.identity.symbol_id}"
+                    f"{('::' + method_part) if method_part is not None else ''}\n"
+                    f"    Expected: {inventory_item.test_item.test_file_path}"
+                    f"::{inventory_item.test_item.test_class_identity.get_symbol_name()}"
                     if kind == "missing-test-class"
                     else (
-                        f"  - {item.target_identity.symbol_id}\n"
-                        f"    Unexpected: {item.test_item.test_file_path}"
+                        f"  - {inventory_item.target_symbol.identity.symbol_id}\n"
+                        f"    Unexpected: {inventory_item.test_item.test_file_path}"
                     )
                 )
             elif mismatch.test_item is not None:
-                item = mismatch.test_item
+                test_item = mismatch.test_item
                 details.append(
-                    f"  - {item.test_file_path}"
-                    f"::{item.test_class_identity.get_symbol_name()}"
+                    f"  - {test_item.test_file_path}"
+                    f"::{test_item.test_class_identity.get_symbol_name()}"
                 )
             elif mismatch.test_case is not None:
                 case = mismatch.test_case

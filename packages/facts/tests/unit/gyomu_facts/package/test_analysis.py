@@ -1,11 +1,6 @@
 from pathlib import Path
 
 import pytest
-from gyomu_facts.package.analysis import (
-    ImportanceDirectorySelection,
-    PackageFacts,
-    TopScoreDirectorySelection,
-)
 from gyomu_schema.schemas.concept.directory.concept import DirectoryImportance
 from gyomu_schema.schemas.concept.package.analysis import (
     DirectoryAnalysis,
@@ -14,6 +9,11 @@ from gyomu_schema.schemas.concept.package.analysis import (
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from pytest_mock import MockerFixture
 
+from gyomu_facts.package.analysis import (
+    ImportanceDirectorySelection,
+    PackageFacts,
+    TopScoreDirectorySelection,
+)
 from packages.schema.test_support.concept_helpers import (
     create_dependency_analysis,
     create_directory_analysis,
@@ -26,72 +26,74 @@ from packages.schema.test_support.concept_helpers import (
 )
 
 
-class TestPackageFacts:
-    @pytest.fixture
-    def directories(self) -> tuple[DirectoryAnalysis, ...]:
-        return (
-            create_directory_analysis(
-                path=ProjectRelativePath(Path("core")),
-                concept=create_directory_concept(
-                    importance=DirectoryImportance.CORE,
-                ),
-                fact=create_directory_analysis_fact(
-                    public_symbol_count=10,
-                ),
+@pytest.fixture
+def directories() -> tuple[DirectoryAnalysis, ...]:
+    return (
+        create_directory_analysis(
+            path=ProjectRelativePath(Path("core")),
+            concept=create_directory_concept(
+                importance=DirectoryImportance.CORE,
             ),
-            create_directory_analysis(
-                path=ProjectRelativePath(Path("supporting")),
-                concept=create_directory_concept(
-                    importance=DirectoryImportance.SUPPORTING,
-                ),
-                fact=create_directory_analysis_fact(
-                    public_symbol_count=5,
-                ),
+            fact=create_directory_analysis_fact(
+                public_symbol_count=10,
             ),
-            create_directory_analysis(
-                path=ProjectRelativePath(Path("utility")),
-                concept=create_directory_concept(
-                    importance=DirectoryImportance.UTILITY,
-                ),
-                fact=create_directory_analysis_fact(
-                    public_symbol_count=2,
-                ),
+        ),
+        create_directory_analysis(
+            path=ProjectRelativePath(Path("supporting")),
+            concept=create_directory_concept(
+                importance=DirectoryImportance.SUPPORTING,
             ),
-        )
+            fact=create_directory_analysis_fact(
+                public_symbol_count=5,
+            ),
+        ),
+        create_directory_analysis(
+            path=ProjectRelativePath(Path("utility")),
+            concept=create_directory_concept(
+                importance=DirectoryImportance.UTILITY,
+            ),
+            fact=create_directory_analysis_fact(
+                public_symbol_count=2,
+            ),
+        ),
+    )
 
-    @pytest.fixture
-    def analysis(self, directories) -> PackageAnalysis:
-        return create_package_analysis(
-            package=create_py_project_analysis(),
-            dependencies=(
-                create_dependency_analysis(
-                    package_name="pydantic",
-                    kind="version",
-                    source="dependency",
-                    required_version="<3,>=2",
-                ),
-                create_dependency_analysis(
-                    package_name="pytest",
-                    kind="version",
-                    source="devDependency",
-                    required_version=">=9",
-                ),
+
+@pytest.fixture
+def analysis(directories) -> PackageAnalysis:
+    return create_package_analysis(
+        package=create_py_project_analysis(),
+        dependencies=(
+            create_dependency_analysis(
+                package_name="pydantic",
+                kind="version",
+                source="dependency",
+                required_version="<3,>=2",
             ),
-            directories=directories,
-            public_files=(
-                create_file_summary(
-                    path=ProjectRelativePath(Path("src/test.py")),
-                    exports=(
-                        create_public_declaration_summary(
-                            symbol="test.module",
-                            summary="Test symbol",
-                        ),
+            create_dependency_analysis(
+                package_name="pytest",
+                kind="version",
+                source="devDependency",
+                required_version=">=9",
+            ),
+        ),
+        directories=directories,
+        public_files=(
+            create_file_summary(
+                path=ProjectRelativePath(Path("src/test.py")),
+                exports=(
+                    create_public_declaration_summary(
+                        symbol="test.module",
+                        summary="Test symbol",
                     ),
-                    dependencies=(),
                 ),
+                dependencies=(),
             ),
-        )
+        ),
+    )
 
+
+class TestPackageFacts_GetRankedDirectories:
     def test_returns_all_ranked_directories_for_top_score_without_limit(
         self,
         mocker: MockerFixture,

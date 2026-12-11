@@ -3,7 +3,7 @@ from typing import Literal
 
 from gyomu_schema.schemas.config.test.model_defaults import Parameter
 from gyomu_schema.schemas.python.location import SourceLocation
-from gyomu_schema.schemas.python.symbol_base import DeclarationKind
+from gyomu_schema.schemas.python.symbol import MemberAnalysis, SymbolAnalysis
 from gyomu_schema.schemas.python.type.type_analysis import TypeAnalysis
 from gyomu_schema.schemas.python.types import (
     DeclarationIdentity,
@@ -29,6 +29,7 @@ from gyomu_schema.schemas.testing.inventory import (
 
 from packages.schema.test_support.python_helpers import (
     create_declaration_identity,
+    create_function_analysis,
     create_source_location,
     simple_create_declaration_identity,
 )
@@ -160,13 +161,11 @@ def create_test_item(
 
 
 def create_source_inventory_item(
-    target_identity: DeclarationIdentity = create_declaration_identity(),
-    target_kind: DeclarationKind = DeclarationKind.FUNCTION,
+    target_symbol: SymbolAnalysis | MemberAnalysis = create_function_analysis(),
     test_item: TestItem = create_test_item(),
 ) -> SourceInventoryItem:
     return SourceInventoryItem(
-        target_identity=target_identity,
-        target_kind=target_kind,
+        target_symbol=target_symbol,
         test_item=test_item,
     )
 

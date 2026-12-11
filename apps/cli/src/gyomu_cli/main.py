@@ -33,7 +33,7 @@ from gyomu_workflow.snapshot.models import (
 from gyomu_workflow.snapshot.project import find_project_by_name
 from gyomu_workflow.test.helpers.update import update_helper_inventories
 from gyomu_workflow.test.migrate_default import migrate_default_from_existing_helpers
-from gyomu_workflow.test.reconcile_helpers import reconcile_helper_inventories
+from gyomu_workflow.test.reconcile_inventories import reconcile_test_inventories
 from returns.result import Failure
 
 from gyomu_cli.snapshot import run_snapshot_request
@@ -152,7 +152,7 @@ def snapshot(
 def test(
     package: str,
     migrate_model_defaults: bool = False,
-    reconcile_helpers: bool = False,
+    reconcile_tests: bool = False,
     update_helpers: bool = False,
 ) -> None:
     """Executes tests and helper updates for the specified package.
@@ -168,7 +168,7 @@ def test(
     """
     print(
         f"package:{package} migrate_model_defaults:{migrate_model_defaults} "
-        f"reconcile_helpers:{reconcile_helpers}"
+        f"reconcile_tests:{reconcile_tests}"
     )
     current_path = FullPath(Path(getcwd()))
 
@@ -190,8 +190,19 @@ def test(
             workspace_context=workspace_context,
             workspace_project_context=workspace_project_context,
         )
-    if reconcile_helpers:
-        reconcile_helper_inventories(
+    if reconcile_tests:
+        project_context = workspace_context.get_project_context(
+            workspace_project_context.config.name
+        )
+        assert project_context
+        validation_result = validate_and_fix_python_package_structure(
+            project_context=project_context
+        )
+        if isinstance(validation_result, Failure):
+            logger.error(f"{package} Project Validation Fail")
+            logger.error_object(validation_result.failure(), depth=8)
+            return
+        reconcile_test_inventories(
             workspace_context=workspace_context,
             workspace_project_context=workspace_project_context,
         )

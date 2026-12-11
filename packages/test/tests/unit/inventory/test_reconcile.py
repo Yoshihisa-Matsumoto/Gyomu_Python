@@ -1,6 +1,5 @@
 from pathlib import Path
 
-from gyomu_schema.schemas.python.symbol_base import DeclarationKind
 from gyomu_schema.schemas.python.types import ProjectRelativePath, PythonPath
 from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
@@ -17,6 +16,7 @@ from gyomu_test.inventory.reconcile import (
 from packages.schema.test_support.python_helpers import (
     build_declaration_identity_for_class,
     build_declaration_identity_for_function,
+    create_function_analysis,
 )
 
 
@@ -25,10 +25,13 @@ class TestReconcile:
         self,
     ) -> None:
         source_item = SourceInventoryItem(
-            target_identity=build_declaration_identity_for_function(
-                module_path=PythonPath("package.user"), function_name="validate_user"
+            target_symbol=create_function_analysis(
+                name="validate_user",
+                identity=build_declaration_identity_for_function(
+                    module_path=PythonPath("package.user"),
+                    function_name="validate_user",
+                ),
             ),
-            target_kind=DeclarationKind.FUNCTION,
             test_item=TestItem(
                 test_file_path=ProjectRelativePath(
                     Path("tests/unit/package.test_user.py")
@@ -128,11 +131,13 @@ class TestReconcile:
         self,
     ) -> None:
         source_item = SourceInventoryItem(
-            target_identity=build_declaration_identity_for_function(
-                module_path=PythonPath("package.user"),
-                function_name="validate_user",
+            target_symbol=create_function_analysis(
+                name="validate_user",
+                identity=build_declaration_identity_for_function(
+                    module_path=PythonPath("package.user"),
+                    function_name="validate_user",
+                ),
             ),
-            target_kind=DeclarationKind.FUNCTION,
             test_item=TestItem(
                 test_file_path=ProjectRelativePath(
                     Path("tests/unit/package.test_user.py")
@@ -182,8 +187,10 @@ class TestReconcile:
             function_name="validate_user",
         )
         expected_item = SourceInventoryItem(
-            target_identity=target_identity,
-            target_kind=DeclarationKind.FUNCTION,
+            target_symbol=create_function_analysis(
+                name="validate_user",
+                identity=target_identity,
+            ),
             test_item=TestItem(
                 test_file_path=ProjectRelativePath(
                     Path("tests/unit/package/test_user.py")
@@ -199,8 +206,10 @@ class TestReconcile:
             ),
         )
         existing_item = SourceInventoryItem(
-            target_identity=target_identity,
-            target_kind=DeclarationKind.FUNCTION,
+            target_symbol=create_function_analysis(
+                name="validate_user",
+                identity=target_identity,
+            ),
             test_item=TestItem(
                 test_file_path=ProjectRelativePath(
                     Path("tests/unit/package/test_order.py")
@@ -248,11 +257,13 @@ class TestReconcile:
         self,
     ) -> None:
         source_item = SourceInventoryItem(
-            target_identity=build_declaration_identity_for_function(
-                module_path=PythonPath("package.user"),
-                function_name="validate_user",
+            target_symbol=create_function_analysis(
+                name="validate_user",
+                identity=build_declaration_identity_for_function(
+                    module_path=PythonPath("package.user"),
+                    function_name="validate_user",
+                ),
             ),
-            target_kind=DeclarationKind.FUNCTION,
             test_item=TestItem(
                 test_file_path=ProjectRelativePath(
                     Path("tests/unit/package/test_user.py")
@@ -285,11 +296,13 @@ class TestReconcile:
         self,
     ) -> None:
         validate_user_item = SourceInventoryItem(
-            target_identity=build_declaration_identity_for_function(
-                module_path=PythonPath("package.user"),
-                function_name="validate_user",
+            target_symbol=create_function_analysis(
+                name="validate_user",
+                identity=build_declaration_identity_for_function(
+                    module_path=PythonPath("package.user"),
+                    function_name="validate_user",
+                ),
             ),
-            target_kind=DeclarationKind.FUNCTION,
             test_item=TestItem(
                 test_file_path=ProjectRelativePath(
                     Path("tests/unit/package/test_user.py")
@@ -305,11 +318,13 @@ class TestReconcile:
             ),
         )
         create_user_item = SourceInventoryItem(
-            target_identity=build_declaration_identity_for_function(
-                module_path=PythonPath("package.user"),
-                function_name="create_user",
+            target_symbol=create_function_analysis(
+                name="create_user",
+                identity=build_declaration_identity_for_function(
+                    module_path=PythonPath("package.user"),
+                    function_name="create_user",
+                ),
             ),
-            target_kind=DeclarationKind.FUNCTION,
             test_item=TestItem(
                 test_file_path=ProjectRelativePath(
                     Path("tests/unit/package/test_user.py")
@@ -360,8 +375,10 @@ class TestReconcile:
             function_name="validate_user",
         )
         expected_item = SourceInventoryItem(
-            target_identity=target_identity,
-            target_kind=DeclarationKind.FUNCTION,
+            target_symbol=create_function_analysis(
+                name="validate_user",
+                identity=target_identity,
+            ),
             test_item=TestItem(
                 test_file_path=ProjectRelativePath(
                     Path("tests/unit/package/test_user.py")
@@ -377,8 +394,10 @@ class TestReconcile:
             ),
         )
         duplicate_item = SourceInventoryItem(
-            target_identity=target_identity,
-            target_kind=DeclarationKind.FUNCTION,
+            target_symbol=create_function_analysis(
+                name="validate_user",
+                identity=target_identity,
+            ),
             test_item=TestItem(
                 test_file_path=ProjectRelativePath(
                     Path("tests/unit/package/test_order.py")
