@@ -80,6 +80,20 @@ def build_declaration_identity(
     )
 
 
+def build_declaration_identity_for_class(
+    module_path: PythonPath, class_name: str
+) -> DeclarationIdentity:
+    return build_declaration_identity(module_path=module_path, symbol_name=class_name)
+
+
+def build_declaration_identity_for_function(
+    module_path: PythonPath, function_name: str
+) -> DeclarationIdentity:
+    return build_declaration_identity(
+        module_path=module_path, symbol_name=function_name
+    )
+
+
 def create_declaration_identity(
     symbol_id: SymbolId = SymbolId("test::Test"),
     declaration_id: DeclarationId = DeclarationId("."),
@@ -87,6 +101,15 @@ def create_declaration_identity(
     return DeclarationIdentity(
         symbol_id=symbol_id,
         declaration_id=declaration_id,
+    )
+
+
+def build_declaration_identity_for_class_method(
+    class_identity: DeclarationIdentity, method_name: str
+) -> DeclarationIdentity:
+    return create_declaration_identity(
+        symbol_id=class_identity.symbol_id,
+        declaration_id=DeclarationId(f".::{method_name}"),
     )
 
 

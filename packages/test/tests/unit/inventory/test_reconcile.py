@@ -1,0 +1,428 @@
+from pathlib import Path
+
+from gyomu_schema.schemas.python.symbol_base import DeclarationKind
+from gyomu_schema.schemas.python.types import ProjectRelativePath, PythonPath
+from gyomu_schema.schemas.testing.inventory import (
+    SourceInventory,
+    SourceInventoryItem,
+    TestCase,
+    TestItem,
+)
+from gyomu_test.inventory.reconcile import (
+    TestInventoryMismatch,
+    TestInventoryReconcileResult,
+    reconcile,
+)
+
+from packages.schema.test_support.python_helpers import (
+    build_declaration_identity_for_class,
+    build_declaration_identity_for_function,
+)
+
+
+class TestReconcile:
+    def test_missing_test_class_when_expected_item_has_no_existing_match(
+        self,
+    ) -> None:
+        source_item = SourceInventoryItem(
+            target_identity=build_declaration_identity_for_function(
+                module_path=PythonPath("package.user"), function_name="validate_user"
+            ),
+            target_kind=DeclarationKind.FUNCTION,
+            test_item=TestItem(
+                test_file_path=ProjectRelativePath(
+                    Path("tests/unit/package.test_user.py")
+                ),
+                test_kind="unit",
+                test_class_identity=build_declaration_identity_for_class(
+                    module_path=PythonPath(
+                        "packages.package.tests.unit.package.test_user"
+                    ),
+                    class_name="TestValidateUser",
+                ),
+                test_cases=(),
+            ),
+        )
+        expected = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(source_item,),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+        )
+
+        result = reconcile(existing=(), expected=expected)
+
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="missing-test-class",
+                    source_item=source_item,
+                ),
+            )
+        )
+
+    def test_unknown_test_class_when_existing_item_has_no_source_match(
+        self,
+    ) -> None:
+        test_item = TestItem(
+            test_file_path=ProjectRelativePath(Path("tests/unit/package.test_user.py")),
+            test_kind="unit",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath("packages.package.tests.unit.package.test_user"),
+                class_name="TestLegacyUser",
+            ),
+            test_cases=(),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(),
+                unknown_items=(test_item,),
+                unknown_cases=(),
+            ),
+        )
+
+        result = reconcile(existing=existing, expected=())
+
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="unknown-test-class",
+                    test_item=test_item,
+                ),
+            )
+        )
+
+    def test_top_level_test_function_when_existing_case_has_no_test_class(
+        self,
+    ) -> None:
+        test_case = TestCase(
+            test_case_identity=build_declaration_identity_for_function(
+                module_path=PythonPath("packages.package.tests.unit.package.test_user"),
+                function_name="test_validate_user",
+            ),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(),
+                unknown_items=(),
+                unknown_cases=(test_case,),
+            ),
+        )
+
+        result = reconcile(existing=existing, expected=())
+
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="top-level-test-function",
+                    test_case=test_case,
+                ),
+            )
+        )
+
+    def test_no_mismatch_when_target_exists_in_another_inventory(
+        self,
+    ) -> None:
+        source_item = SourceInventoryItem(
+            target_identity=build_declaration_identity_for_function(
+                module_path=PythonPath("package.user"),
+                function_name="validate_user",
+            ),
+            target_kind=DeclarationKind.FUNCTION,
+            test_item=TestItem(
+                test_file_path=ProjectRelativePath(
+                    Path("tests/unit/package.test_user.py")
+                ),
+                test_kind="unit",
+                test_class_identity=build_declaration_identity_for_class(
+                    module_path=PythonPath(
+                        "packages.package.tests.unit.package.test_user"
+                    ),
+                    class_name="TestValidateUser",
+                ),
+                test_cases=(),
+            ),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/other.py")),
+                items=(),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(source_item,),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+        )
+        expected = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(source_item,),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+        )
+
+        result = reconcile(existing=existing, expected=expected)
+
+        assert result == TestInventoryReconcileResult(mismatches=())
+
+    def test_missing_test_class_when_existing_match_is_in_another_test_file(
+        self,
+    ) -> None:
+        target_identity = build_declaration_identity_for_function(
+            module_path=PythonPath("package.user"),
+            function_name="validate_user",
+        )
+        expected_item = SourceInventoryItem(
+            target_identity=target_identity,
+            target_kind=DeclarationKind.FUNCTION,
+            test_item=TestItem(
+                test_file_path=ProjectRelativePath(
+                    Path("tests/unit/package/test_user.py")
+                ),
+                test_kind="unit",
+                test_class_identity=build_declaration_identity_for_class(
+                    module_path=PythonPath(
+                        "packages.package.tests.unit.package.test_user"
+                    ),
+                    class_name="TestValidateUser",
+                ),
+                test_cases=(),
+            ),
+        )
+        existing_item = SourceInventoryItem(
+            target_identity=target_identity,
+            target_kind=DeclarationKind.FUNCTION,
+            test_item=TestItem(
+                test_file_path=ProjectRelativePath(
+                    Path("tests/unit/package/test_order.py")
+                ),
+                test_kind="unit",
+                test_class_identity=build_declaration_identity_for_class(
+                    module_path=PythonPath(
+                        "packages.package.tests.unit.package.test_order"
+                    ),
+                    class_name="TestValidateUser",
+                ),
+                test_cases=(),
+            ),
+        )
+
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(existing_item,),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+        )
+        expected = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(expected_item,),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+        )
+
+        result = reconcile(existing=existing, expected=expected)
+
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="missing-test-class",
+                    source_item=expected_item,
+                ),
+            )
+        )
+
+    def test_no_mismatch_when_expected_test_class_exists_in_expected_file(
+        self,
+    ) -> None:
+        source_item = SourceInventoryItem(
+            target_identity=build_declaration_identity_for_function(
+                module_path=PythonPath("package.user"),
+                function_name="validate_user",
+            ),
+            target_kind=DeclarationKind.FUNCTION,
+            test_item=TestItem(
+                test_file_path=ProjectRelativePath(
+                    Path("tests/unit/package/test_user.py")
+                ),
+                test_kind="unit",
+                test_class_identity=build_declaration_identity_for_class(
+                    module_path=PythonPath(
+                        "packages.package.tests.unit.package.test_user"
+                    ),
+                    class_name="TestValidateUser",
+                ),
+                test_cases=(),
+            ),
+        )
+        inventory = SourceInventory(
+            source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+            items=(source_item,),
+            unknown_items=(),
+            unknown_cases=(),
+        )
+
+        result = reconcile(
+            existing=(inventory,),
+            expected=(inventory,),
+        )
+
+        assert result == TestInventoryReconcileResult(mismatches=())
+
+    def test_missing_test_class_only_for_unmatched_item_when_multiple_items_exist(
+        self,
+    ) -> None:
+        validate_user_item = SourceInventoryItem(
+            target_identity=build_declaration_identity_for_function(
+                module_path=PythonPath("package.user"),
+                function_name="validate_user",
+            ),
+            target_kind=DeclarationKind.FUNCTION,
+            test_item=TestItem(
+                test_file_path=ProjectRelativePath(
+                    Path("tests/unit/package/test_user.py")
+                ),
+                test_kind="unit",
+                test_class_identity=build_declaration_identity_for_class(
+                    module_path=PythonPath(
+                        "packages.package.tests.unit.package.test_user"
+                    ),
+                    class_name="TestValidateUser",
+                ),
+                test_cases=(),
+            ),
+        )
+        create_user_item = SourceInventoryItem(
+            target_identity=build_declaration_identity_for_function(
+                module_path=PythonPath("package.user"),
+                function_name="create_user",
+            ),
+            target_kind=DeclarationKind.FUNCTION,
+            test_item=TestItem(
+                test_file_path=ProjectRelativePath(
+                    Path("tests/unit/package/test_user.py")
+                ),
+                test_kind="unit",
+                test_class_identity=build_declaration_identity_for_class(
+                    module_path=PythonPath(
+                        "packages.package.tests.unit.package.test_user"
+                    ),
+                    class_name="TestCreateUser",
+                ),
+                test_cases=(),
+            ),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(validate_user_item,),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+        )
+        expected = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(validate_user_item, create_user_item),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+        )
+
+        result = reconcile(existing=existing, expected=expected)
+
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="missing-test-class",
+                    source_item=create_user_item,
+                ),
+            )
+        )
+
+    def test_duplicate_test_class_when_same_target_exists_in_another_file(
+        self,
+    ) -> None:
+        target_identity = build_declaration_identity_for_function(
+            module_path=PythonPath("package.user"),
+            function_name="validate_user",
+        )
+        expected_item = SourceInventoryItem(
+            target_identity=target_identity,
+            target_kind=DeclarationKind.FUNCTION,
+            test_item=TestItem(
+                test_file_path=ProjectRelativePath(
+                    Path("tests/unit/package/test_user.py")
+                ),
+                test_kind="unit",
+                test_class_identity=build_declaration_identity_for_class(
+                    module_path=PythonPath(
+                        "packages.package.tests.unit.package.test_user"
+                    ),
+                    class_name="TestValidateUser",
+                ),
+                test_cases=(),
+            ),
+        )
+        duplicate_item = SourceInventoryItem(
+            target_identity=target_identity,
+            target_kind=DeclarationKind.FUNCTION,
+            test_item=TestItem(
+                test_file_path=ProjectRelativePath(
+                    Path("tests/unit/package/test_order.py")
+                ),
+                test_kind="unit",
+                test_class_identity=build_declaration_identity_for_class(
+                    module_path=PythonPath(
+                        "packages.package.tests.unit.package.test_order"
+                    ),
+                    class_name="TestValidateUser",
+                ),
+                test_cases=(),
+            ),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(expected_item,),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(duplicate_item,),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+        )
+        expected = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(expected_item,),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+        )
+
+        result = reconcile(existing=existing, expected=expected)
+
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="duplicate-test-class",
+                    source_item=duplicate_item,
+                ),
+            )
+        )
