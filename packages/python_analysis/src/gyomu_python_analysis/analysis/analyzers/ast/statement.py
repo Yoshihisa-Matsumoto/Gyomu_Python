@@ -18,6 +18,7 @@ from gyomu_schema.schemas.python.type.expression import (
     BoolOpExpressionAnalysis,
     BreakStatementAnalysis,
     CallExpressionAnalysis,
+    ClassStatementAnalysis,
     CompareExpressionAnalysis,
     ComparehensionAnalysis,
     CompareOperator,
@@ -119,9 +120,9 @@ def analyze_statement(
         return _analyze_annotation_assign(
             statement, context, option, need_registration_dependency
         )
-    if isinstance(statement, ast.For):
+    if isinstance(statement, ast.For | ast.AsyncFor):
         return _analyze_for(statement, context, option, need_registration_dependency)
-    if isinstance(statement, ast.With):
+    if isinstance(statement, ast.With | ast.AsyncWith):
         return _analyze_with(statement, context, option, need_registration_dependency)
     if isinstance(statement, ast.Pass):
         return PassStatementAnalysis()
@@ -139,6 +140,8 @@ def analyze_statement(
         return _analyze_function(
             statement, context, option, need_registration_dependency
         )
+    if isinstance(statement, ast.ClassDef):
+        return _analyze_class(statement, context, option, need_registration_dependency)
     if isinstance(statement, ast.Global):
         return _analyze_global(statement)
 
@@ -799,13 +802,14 @@ def _analyze_with_item(
 
 
 def _analyze_with(
-    statement: ast.With,
+    statement: ast.With | ast.AsyncWith,
     context: SymbolContext,
     option: AnalysisOption | None,
     need_registration_dependency: bool,
 ) -> WithStatementAnalysis:
-
+    is_async = isinstance(statement, ast.AsyncWith)
     return WithStatementAnalysis(
+        is_async=is_async,
         body=tuple(
             [
                 analyze_statement(child, context, option, need_registration_dependency)
@@ -853,6 +857,49 @@ def _analyze_type_params(
             ),
         )
     raise ValueError(f"Unsupported type parameter: {type(param).__name__}")
+
+
+def _analyze_class(
+    statement: ast.ClassDef,
+    context: SymbolContext,
+    option: AnalysisOption | None,
+    need_registration_dependency: bool,
+) -> ClassStatementAnalysis:
+    return ClassStatementAnalysis(
+        name=statement.name,
+        bases=tuple(
+            [
+                analyze_expression(child, context, option, need_registration_dependency)
+                for child in statement.bases
+            ]
+        ),
+        keywords=tuple(
+            [
+                _analyze_keyword(child, context, option, need_registration_dependency)
+                for child in statement.keywords
+            ]
+        ),
+        body=tuple(
+            [
+                analyze_statement(child, context, option, need_registration_dependency)
+                for child in statement.body
+            ]
+        ),
+        decorator_list=tuple(
+            [
+                analyze_expression(child, context, option, need_registration_dependency)
+                for child in statement.decorator_list
+            ]
+        ),
+        type_params=tuple(
+            [
+                _analyze_type_params(
+                    child, context, option, need_registration_dependency
+                )
+                for child in statement.type_params
+            ]
+        ),
+    )
 
 
 def _analyze_function(
@@ -1201,12 +1248,14 @@ def _analyze_if(
 
 
 def _analyze_for(
-    statement: ast.For,
+    statement: ast.For | ast.AsyncFor,
     context: SymbolContext,
     option: AnalysisOption | None,
     need_registration_dependency: bool,
 ) -> ForStatementAnalysis:
+    is_async = isinstance(statement, ast.AsyncFor)
     return ForStatementAnalysis(
+        is_async=is_async,
         target=analyze_expression(
             statement.target, context, option, need_registration_dependency
         ),

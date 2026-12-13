@@ -1,6 +1,11 @@
 from pathlib import Path
 
 import pytest
+from gyomu_schema.error.config import ConfigError
+from pydantic_ai import Embedder
+from pydantic_ai.embeddings.google import GoogleEmbeddingModel
+from pydantic_ai.models import Model
+
 from gyomu_ai.execution.context import AiModelContext
 from gyomu_ai.provider.pydantic_ai.ai_model import PydanticAiModelRegistry
 from gyomu_ai.provider.pydantic_ai.google import (
@@ -10,13 +15,9 @@ from gyomu_ai.provider.pydantic_ai.google import (
     create_google_model,
     create_pydantic_ai_model_registry,
 )
-from gyomu_schema.error.config import ConfigError
-from pydantic_ai import Embedder
-from pydantic_ai.embeddings.google import GoogleEmbeddingModel
-from pydantic_ai.models import Model
 
 
-class TestCreateGoogleAgent:
+class TestCreateGoogleModel:
     def test_creates_model(self) -> None:
         factory = create_google_model(
             "gemini-3.5-flash-lite",

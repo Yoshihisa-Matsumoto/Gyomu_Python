@@ -1,16 +1,17 @@
 from dataclasses import dataclass
 from typing import Literal
 
-from gyomu_schema.schemas.python.symbol_base import DeclarationKind
-from gyomu_schema.schemas.python.types import DeclarationIdentity
+from gyomu_schema.schemas.python.types import DeclarationIdentity, ProjectRelativePath
 from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
     SourceInventoryItem,
-    TestCase,
+    TestFunctionItem,
     TestItem,
 )
+from gyomu_schema.schemas.types import FullPath
 
 TestInventoryMismatchKind = Literal[
+    "missing-source-file",
     "missing-test-class",
     "unknown-test-class",
     "top-level-test-function",
@@ -24,7 +25,7 @@ class TestInventoryMismatch:
     kind: TestInventoryMismatchKind
     source_item: SourceInventoryItem | None = None
     test_item: TestItem | None = None
-    test_case: TestCase | None = None
+    test_case: TestFunctionItem | None = None
 
 
 @dataclass(frozen=True)
@@ -34,14 +35,19 @@ class TestInventoryReconcileResult:
 
 
 def _is_optional_test_target(item: SourceInventoryItem) -> bool:
-    if item.target_symbol.kind != DeclarationKind.METHOD:
-        return False
+    # if item.target_symbol.kind != DeclarationKind.METHOD:
+    #     return False
     return item.target_symbol.name.startswith("_")
+
+
+def _file_exists(project_root_path: FullPath, file_path: ProjectRelativePath) -> bool:
+    return (project_root_path / file_path).exists()
 
 
 def reconcile(
     existing: tuple[SourceInventory, ...],
     expected: tuple[SourceInventory, ...],
+    project_root_path: FullPath,
 ) -> TestInventoryReconcileResult:
     existing_items_by_target: dict[DeclarationIdentity, list[SourceInventoryItem]] = {}
 
@@ -88,21 +94,42 @@ def reconcile(
                     )
 
     for inventory in existing:
+        source_path_exist = _file_exists(
+            project_root_path=project_root_path,
+            file_path=inventory.source_file_path,
+        )
         for test_item in inventory.unknown_items:
-            mismatches.append(
-                TestInventoryMismatch(
-                    kind="unknown-test-class",
-                    test_item=test_item,
+            if not source_path_exist:
+                mismatches.append(
+                    TestInventoryMismatch(
+                        kind="missing-source-file", test_item=test_item
+                    )
                 )
-            )
+            else:
+                if test_item.test_kind == "integration":
+                    continue
+                mismatches.append(
+                    TestInventoryMismatch(
+                        kind="unknown-test-class",
+                        test_item=test_item,
+                    )
+                )
 
         for case in inventory.unknown_cases:
-            mismatches.append(
-                TestInventoryMismatch(
-                    kind="top-level-test-function",
-                    test_case=case,
+            if not source_path_exist:
+                mismatches.append(
+                    TestInventoryMismatch(
+                        kind="missing-source-file",
+                        test_case=case,
+                    )
                 )
-            )
+            else:
+                mismatches.append(
+                    TestInventoryMismatch(
+                        kind="top-level-test-function",
+                        test_case=case,
+                    )
+                )
 
     return TestInventoryReconcileResult(
         mismatches=tuple(mismatches),

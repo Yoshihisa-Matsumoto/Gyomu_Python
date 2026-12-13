@@ -28,7 +28,7 @@ def analyze_for_functions(
     function = find_function("for", function_name)
     target_statements: list[ForStatementAnalysis] = []
     for stmt in function.body:
-        if isinstance(stmt, ast.For):
+        if isinstance(stmt, ast.For | ast.AsyncFor):
             result = analyze_statement(stmt, context, None, False)
             assert isinstance(result, ForStatementAnalysis)
             target_statements.append(result)
@@ -46,6 +46,7 @@ def test_simple_for(
     result = results[0]
 
     assert result.kind == StatementKind.FOR
+    assert result.is_async is False
     assert result.orelse == ()
     assert result.type_comment is None
 
@@ -92,6 +93,7 @@ def test_for_with_else(
     result = results[0]
 
     assert result.kind == StatementKind.FOR
+    assert result.is_async is False
     assert result.type_comment is None
 
     result.target = assert_expression_type(
@@ -156,6 +158,7 @@ def test_for_with_break(
     result = results[0]
 
     assert result.kind == StatementKind.FOR
+    assert result.is_async is False
     assert result.orelse == ()
     assert result.type_comment is None
 
@@ -234,6 +237,7 @@ def test_nested_for(
     result = results[0]
 
     assert result.kind == StatementKind.FOR
+    assert result.is_async is False
     assert result.orelse == ()
     assert result.type_comment is None
 
@@ -289,3 +293,115 @@ def test_nested_for(
         NameExpressionAnalysis,
     )
     assert nested_statement.value.name == "value"
+
+
+def test_async_for(
+    context: SymbolContext,
+) -> None:
+    results = analyze_for_functions(context, "async_for")
+
+    assert len(results) == 1
+
+    result = results[0]
+
+    assert result.kind == StatementKind.FOR
+    assert result.is_async is True
+    assert result.orelse == ()
+    assert result.type_comment is None
+
+    result.target = assert_expression_type(
+        result.target,
+        NameExpressionAnalysis,
+    )
+    assert result.target.name == "value"
+
+    result.iter = assert_expression_type(
+        result.iter,
+        NameExpressionAnalysis,
+    )
+    assert result.iter.name == "values"
+
+    assert len(result.body) == 1
+
+    statement = result.body[0]
+    assert statement.kind == StatementKind.AUGASSIGN
+    assert isinstance(statement, AugAssignStatementAnalysis)
+
+    statement.target = assert_expression_type(
+        statement.target,
+        NameExpressionAnalysis,
+    )
+    assert statement.target.name == "total"
+
+    assert statement.op == BinaryOperator.ADD
+
+    statement.value = assert_expression_type(
+        statement.value,
+        NameExpressionAnalysis,
+    )
+    assert statement.value.name == "value"
+
+
+def test_async_for_with_else(
+    context: SymbolContext,
+) -> None:
+    results = analyze_for_functions(context, "async_for_with_else")
+
+    assert len(results) == 1
+
+    result = results[0]
+
+    assert result.kind == StatementKind.FOR
+    assert result.is_async is True
+    assert result.type_comment is None
+
+    result.target = assert_expression_type(
+        result.target,
+        NameExpressionAnalysis,
+    )
+    assert result.target.name == "value"
+
+    result.iter = assert_expression_type(
+        result.iter,
+        NameExpressionAnalysis,
+    )
+    assert result.iter.name == "values"
+
+    assert len(result.body) == 1
+    assert len(result.orelse) == 1
+
+    statement = result.body[0]
+    assert statement.kind == StatementKind.AUGASSIGN
+    assert isinstance(statement, AugAssignStatementAnalysis)
+
+    statement.target = assert_expression_type(
+        statement.target,
+        NameExpressionAnalysis,
+    )
+    assert statement.target.name == "total"
+
+    assert statement.op == BinaryOperator.ADD
+
+    statement.value = assert_expression_type(
+        statement.value,
+        NameExpressionAnalysis,
+    )
+    assert statement.value.name == "value"
+
+    statement = result.orelse[0]
+    assert statement.kind == StatementKind.AUGASSIGN
+    assert isinstance(statement, AugAssignStatementAnalysis)
+
+    statement.target = assert_expression_type(
+        statement.target,
+        NameExpressionAnalysis,
+    )
+    assert statement.target.name == "total"
+
+    assert statement.op == BinaryOperator.ADD
+
+    statement.value = assert_expression_type(
+        statement.value,
+        LiteralValue,
+    )
+    assert statement.value.value == 1

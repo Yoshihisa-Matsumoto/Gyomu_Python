@@ -1298,6 +1298,7 @@ class StatementKind(StrEnum):
 
     The CONTINUE member.
     """
+    CLASSDEF = "classdef"
     FUNCTIONDEF = "functiondef"
     """The FUNCTIONDEF member.
 
@@ -1605,6 +1606,7 @@ type StatementAnalysis = (
     | MatchStatementAnalysis
     | AugAssignStatementAnalysis
     | FunctionDefStatementAnalysis
+    | ClassStatementAnalysis
     | GlobalStatementAnalysis
     | NonLocalStatementAnalysis
     | DeleteStatementAnalysis
@@ -1678,6 +1680,16 @@ class TypeVarTupleAnalysis(BaseModel):
 
     The default_value field.
     """
+
+
+class ClassStatementAnalysis(BaseModel):
+    kind: StatementKind = StatementKind.CLASSDEF
+    name: str
+    bases: tuple[ExpressionAnalysis, ...]
+    keywords: tuple[KeywordAnalysis, ...]
+    body: tuple[StatementAnalysis, ...]
+    decorator_list: tuple[ExpressionAnalysis, ...]
+    type_params: tuple[TypeParameter, ...]
 
 
 class FunctionDefStatementAnalysis(BaseModel):
@@ -1965,6 +1977,7 @@ class ForStatementAnalysis(BaseModel):
 
     The type_comment field.
     """
+    is_async: bool
 
 
 class WithItemAnalysis(BaseModel):
@@ -2011,6 +2024,7 @@ class WithStatementAnalysis(BaseModel):
 
     The type_comment field.
     """
+    is_async: bool
 
 
 class IfStatementAnalysis(BaseModel):

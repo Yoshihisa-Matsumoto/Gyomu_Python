@@ -44,7 +44,9 @@ def _build_test_class_name(identity: DeclarationIdentity) -> str:
 def _to_pascal_case(name: str) -> str:
     """Convert a snake_case name to PascalCase."""
 
-    return "".join(part.capitalize() for part in name.strip("_").split("_"))
+    return "".join(
+        part[0].upper() + part[1:] for part in name.strip("_").split("_") if part
+    )
 
 
 def _build_test_file_path(

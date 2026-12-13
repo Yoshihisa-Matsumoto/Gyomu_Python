@@ -1,4 +1,6 @@
 import pytest
+from gyomu_schema.option.retry import RetryOption
+
 from gyomu_ai.execution.context import AiExecutionContext
 from gyomu_ai.execution.parameter import (
     AiEmbeddingMode,
@@ -6,7 +8,6 @@ from gyomu_ai.execution.parameter import (
 )
 from gyomu_ai.provider.pydantic_ai.ai_model import PydanticAiModelRegistry
 from gyomu_ai.provider.pydantic_ai.execution import PydanticAiModelExecution
-from gyomu_schema.option.retry import RetryOption
 
 pytestmark = pytest.mark.integration
 

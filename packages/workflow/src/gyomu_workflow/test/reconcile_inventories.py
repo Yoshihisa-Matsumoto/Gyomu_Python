@@ -32,6 +32,7 @@ def dump_reconcile_result(
         ("unknown-test-class", "UNKNOWN TEST CLASS"),
         ("top-level-test-function", "TOP-LEVEL TEST FUNCTION"),
         ("duplicate-test-class", "DUPLICATE TEST CLASS"),
+        ("missing-source-file", "MISSING SOURCE FILE"),
     )
 
     mismatches = reconcile_result.mismatches
@@ -53,31 +54,40 @@ def dump_reconcile_result(
         details: list[str] = []
 
         for mismatch in matching_mismatches:
-            if mismatch.source_item is not None:
-                inventory_item = mismatch.source_item
-                method_part = (
-                    inventory_item.target_symbol.identity.get_declaration_name()
-                )
-                details.append(
-                    f"  - {inventory_item.target_symbol.identity.symbol_id}"
-                    f"{('::' + method_part) if method_part is not None else ''}\n"
-                    f"    Expected: {inventory_item.test_item.test_file_path}"
-                    f"::{inventory_item.test_item.test_class_identity.get_symbol_name()}"
-                    if kind == "missing-test-class"
-                    else (
-                        f"  - {inventory_item.target_symbol.identity.symbol_id}\n"
-                        f"    Unexpected: {inventory_item.test_item.test_file_path}"
+            if mismatch.kind == "missing-source-file":
+                if mismatch.test_item:
+                    details.append(f"  - {mismatch.test_item.test_file_path}")
+                elif mismatch.test_case:
+                    details.append(f"  - {mismatch.test_case.test_file_path}")
+            else:
+                if mismatch.source_item is not None:
+                    inventory_item = mismatch.source_item
+                    method_part = (
+                        inventory_item.target_symbol.identity.get_declaration_name()
                     )
-                )
-            elif mismatch.test_item is not None:
-                test_item = mismatch.test_item
-                details.append(
-                    f"  - {test_item.test_file_path}"
-                    f"::{test_item.test_class_identity.get_symbol_name()}"
-                )
-            elif mismatch.test_case is not None:
-                case = mismatch.test_case
-                details.append(f"  - {case.test_case_identity.symbol_id}")
+                    details.append(
+                        f"  - {inventory_item.target_symbol.identity.symbol_id}"
+                        f"{('::' + method_part) if method_part is not None else ''}\n"
+                        f"    Expected: {inventory_item.test_item.test_file_path}"
+                        f"::{inventory_item.test_item.test_class_identity.get_symbol_name()}"
+                        if kind == "missing-test-class"
+                        else (
+                            f"  - {inventory_item.target_symbol.identity.symbol_id}\n"
+                            f"    Unexpected: {inventory_item.test_item.test_file_path}"
+                        )
+                    )
+                elif mismatch.test_item is not None:
+                    test_item = mismatch.test_item
+                    details.append(
+                        f"  - {test_item.test_file_path}"
+                        f"::{test_item.test_class_identity.get_symbol_name()}"
+                    )
+                elif mismatch.test_case is not None:
+                    case = mismatch.test_case
+                    details.append(
+                        f"  - {case.test_file_path}"
+                        f"     {case.test_case.test_case_identity.symbol_id}"
+                    )
 
         if details:
             sections.append(f"{title}\n" + "\n".join(details))

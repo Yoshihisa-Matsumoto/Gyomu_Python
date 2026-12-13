@@ -25,6 +25,15 @@ class TestItem:
 
 
 @dataclass(frozen=True)
+class TestFunctionItem:
+    """A top-level test function."""
+
+    test_file_path: ProjectRelativePath
+    test_kind: Literal["unit", "integration", "out-of-scope"]
+    test_case: TestCase
+
+
+@dataclass(frozen=True)
 class SourceInventoryItem:
     """A testable source symbol and its associated tests."""
 
@@ -39,4 +48,4 @@ class SourceInventory:
     source_file_path: ProjectRelativePath
     items: tuple[SourceInventoryItem, ...]
     unknown_items: tuple[TestItem, ...]
-    unknown_cases: tuple[TestCase, ...]
+    unknown_cases: tuple[TestFunctionItem, ...]

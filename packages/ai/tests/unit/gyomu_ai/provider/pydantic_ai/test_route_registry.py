@@ -1,6 +1,8 @@
 from unittest.mock import MagicMock
 
 import pytest
+from gyomu_schema.option.retry import RetryObserver
+
 from gyomu_ai.error.route import RoutingError
 from gyomu_ai.execution import observer as observer_module
 from gyomu_ai.provider.pydantic_ai import route_registry
@@ -18,7 +20,6 @@ from gyomu_ai.provider.pydantic_ai.routing import (
     ModelRouteTableId,
     RouteNode,
 )
-from gyomu_schema.option.retry import RetryObserver
 
 
 @pytest.fixture(autouse=True)

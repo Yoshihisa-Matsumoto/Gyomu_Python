@@ -31,6 +31,10 @@ class TestReconcile:
         assert isinstance(source_result, Success)
         source_inventories = source_result.unwrap()
 
-        result = reconcile(existing=existing_inventories, expected=source_inventories)
+        result = reconcile(
+            existing=existing_inventories,
+            expected=source_inventories,
+            project_root_path=project_context.project_root,
+        )
         print("Reconcile Result: Gyomu Schema")
         print(format_object(result, depth=7))

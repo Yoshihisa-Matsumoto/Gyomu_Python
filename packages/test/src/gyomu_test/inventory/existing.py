@@ -1,4 +1,5 @@
 import re
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Literal
 
@@ -16,6 +17,7 @@ from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
     SourceInventoryItem,
     TestCase,
+    TestFunctionItem,
     TestItem,
 )
 from returns.result import Failure, Result, Success
@@ -61,7 +63,7 @@ def _get_expected_source_file_path(
 
 def _get_test_kind(
     test_file_path: ProjectRelativePath,
-) -> Literal["unit", "integration"] | None:
+) -> Literal["unit", "integration", "out-of-scope"] | None:
     parts = test_file_path.parts
 
     if len(parts) < 2 or parts[0] != "tests":
@@ -73,7 +75,7 @@ def _get_test_kind(
     if test_kind == "integration":
         return "integration"
 
-    return None
+    return "out-of-scope"
 
 
 def _get_expected_source_file(
@@ -81,7 +83,8 @@ def _get_expected_source_file(
 ) -> Result[
     tuple[
         ProjectRelativePath,
-        tuple[Literal["unit", "integration"], FileAnalysisContext] | None,
+        Literal["unit", "integration", "out-of-scope"],
+        FileAnalysisContext | None,
     ],
     GyomuTestError | FileInventoryError,
 ]:
@@ -94,10 +97,6 @@ def _get_expected_source_file(
     source_file_exists = (
         project_context.project_root / expected_source_file_path
     ).exists()
-
-    if not source_file_exists:
-        return Success((expected_source_file_path, None))
-
     test_kind = _get_test_kind(test_file_path=test_file_path)
 
     if test_kind is None:
@@ -108,6 +107,9 @@ def _get_expected_source_file(
                 reference_errors=(),
             )
         )
+    if not source_file_exists:
+        return Success((expected_source_file_path, test_kind, None))
+
     source_file_analysis_result = load_file_analysis_context(
         context=project_context, file_path=expected_source_file_path
     )
@@ -116,7 +118,7 @@ def _get_expected_source_file(
             lambda error: GyomuTestError("fail to analyze source file").chain(error)
         )
     return Success(
-        (expected_source_file_path, (test_kind, source_file_analysis_result.unwrap()))
+        (expected_source_file_path, test_kind, source_file_analysis_result.unwrap())
     )
 
 
@@ -126,69 +128,69 @@ def _to_snake_case(name: str) -> str:
     return name.lower()
 
 
+def _find_preferred_name[T](
+    candidates: Iterable[T],
+    get_name: Callable[[T], str],
+    target_name: str,
+) -> T | None:
+    candidates = tuple(candidates)
+
+    for item in candidates:
+        if get_name(item) == target_name:
+            return item
+
+    for item in candidates:
+        if get_name(item) == "_" + target_name:
+            return item
+
+    return None
+
+
 def _find_source_target(
     test_class: ClassAnalysis, source_file_analysis: FileAnalysisContext
 ) -> ClassAnalysis | FunctionAnalysis | MethodAnalysis | None:
     if not test_class.name.startswith("Test"):
         return None
+
     target_name = test_class.name[4:]
+    symbols = source_file_analysis.analysis.symbols
+
     if "_" in target_name:
         parts = target_name.split("_")
         if len(parts) > 2:
             return None
+
         target_class_name = parts[0]
         target_method_name = _to_snake_case(parts[1])
-        target_class = next(
-            (
-                symbol
-                for symbol in source_file_analysis.analysis.symbols
-                if (
-                    symbol.name == target_class_name
-                    or symbol.name == "_" + target_class_name
-                )
-                and symbol.kind == DeclarationKind.CLASS
-            ),
-            None,
+
+        target_class = _find_preferred_name(
+            (symbol for symbol in symbols if symbol.kind == DeclarationKind.CLASS),
+            lambda symbol: symbol.name,
+            target_class_name,
         )
         if target_class is None:
             return None
-        target_method = next(
-            (
-                method
-                for method in target_class.methods
-                if method.name == target_method_name
-                or method.name == "_" + target_method_name
-            ),
-            None,
-        )
-        return target_method
 
-    else:
-        target_class = next(
-            (
-                symbol
-                for symbol in source_file_analysis.analysis.symbols
-                if (symbol.name == target_name or symbol.name == "_" + target_name)
-                and symbol.kind == DeclarationKind.CLASS
-            ),
-            None,
+        return _find_preferred_name(
+            target_class.methods,
+            lambda method: method.name,
+            target_method_name,
         )
-        if target_class is not None:
-            return target_class
-        target_function_name = _to_snake_case(target_name)
-        target_function = next(
-            (
-                symbol
-                for symbol in source_file_analysis.analysis.symbols
-                if (
-                    symbol.name == target_function_name
-                    or symbol.name == "_" + target_function_name
-                )
-                and symbol.kind == DeclarationKind.FUNCTION
-            ),
-            None,
-        )
-        return target_function
+
+    target_class = _find_preferred_name(
+        (symbol for symbol in symbols if symbol.kind == DeclarationKind.CLASS),
+        lambda symbol: symbol.name,
+        target_name,
+    )
+    if target_class is not None:
+        return target_class
+
+    target_function_name = _to_snake_case(target_name)
+    return _find_preferred_name(
+        (symbol for symbol in symbols if symbol.kind == DeclarationKind.FUNCTION),
+        lambda symbol: symbol.name,
+        target_function_name,
+    )
 
 
 def collect_existing_test_inventory(
@@ -202,7 +204,14 @@ def collect_existing_test_inventory(
     files = enumerate_files(tests_path, _is_test_file)
     error_files: list[FileInventoryError] = []
 
-    inventories: list[SourceInventory] = []
+    inventory_parts: dict[
+        ProjectRelativePath,
+        tuple[
+            list[SourceInventoryItem],
+            list[TestItem],
+            list[TestFunctionItem],
+        ],
+    ] = {}
     for file in files:
         test_file_analysis_result = load_file_analysis_context(
             context=workspace_context.root_project_context,
@@ -229,15 +238,11 @@ def collect_existing_test_inventory(
                 error_files.append(failure)
                 continue
 
-        expected_source_file_path, source_file_exists = (
+        expected_source_file_path, test_kind, source_file_exists = (
             expected_source_file_result.unwrap()
         )
 
-        test_kind = (
-            source_file_exists[0] if source_file_exists is not None else "out-of-scope"
-        )
-
-        unknown_root_cases: list[TestCase] = []
+        unknown_root_cases: list[TestFunctionItem] = []
         unknown_root_items: list[TestItem] = []
         items: list[SourceInventoryItem] = []
         for symbol in test_file_analysis.analysis.symbols:
@@ -245,7 +250,11 @@ def collect_existing_test_inventory(
                 if symbol.name.startswith("test_"):
                     # -> to unknown cases
                     unknown_root_cases.append(
-                        TestCase(test_case_identity=symbol.identity)
+                        TestFunctionItem(
+                            test_file_path=test_file_path,
+                            test_kind=test_kind,
+                            test_case=TestCase(test_case_identity=symbol.identity),
+                        )
                     )
 
             elif isinstance(symbol, ClassAnalysis) and symbol.name.startswith("Test"):
@@ -264,7 +273,7 @@ def collect_existing_test_inventory(
                     unknown_root_items.append(test_item)
                 else:
                     source_symbol = _find_source_target(
-                        test_class=symbol, source_file_analysis=source_file_exists[1]
+                        test_class=symbol, source_file_analysis=source_file_exists
                     )
                     if source_symbol is None:
                         unknown_root_items.append(test_item)
@@ -276,14 +285,16 @@ def collect_existing_test_inventory(
                             )
                         )
 
-        inventories.append(
-            SourceInventory(
-                source_file_path=expected_source_file_path,
-                items=tuple(items),
-                unknown_items=tuple(unknown_root_items),
-                unknown_cases=tuple(unknown_root_cases),
+        inventory_items, inventory_unknown_items, inventory_unknown_cases = (
+            inventory_parts.setdefault(
+                expected_source_file_path,
+                ([], [], []),
             )
         )
+
+        inventory_items.extend(items)
+        inventory_unknown_items.extend(unknown_root_items)
+        inventory_unknown_cases.extend(unknown_root_cases)
 
     if error_files:
         return Failure(
@@ -296,4 +307,18 @@ def collect_existing_test_inventory(
             )
         )
 
-    return Success(tuple(inventories))
+    return Success(
+        tuple(
+            SourceInventory(
+                source_file_path=source_file_path,
+                items=tuple(items),
+                unknown_items=tuple(unknown_items),
+                unknown_cases=tuple(unknown_cases),
+            )
+            for source_file_path, (
+                items,
+                unknown_items,
+                unknown_cases,
+            ) in inventory_parts.items()
+        )
+    )

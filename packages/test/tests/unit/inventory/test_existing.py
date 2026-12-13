@@ -5,6 +5,7 @@ from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
     SourceInventoryItem,
     TestCase,
+    TestFunctionItem,
     TestItem,
 )
 from gyomu_schema.schemas.types import FullPath
@@ -126,14 +127,14 @@ class TestGetTestKind:
 
         assert result == "integration"
 
-    def test_none_for_unknown_kind(self) -> None:
+    def test_out_of_scope_for_unknown_kind(self) -> None:
         result = _get_test_kind(
             test_file_path=ProjectRelativePath(
                 Path("tests/functional/package/module/test_user.py")
             )
         )
 
-        assert result is None
+        assert result == "out-of-scope"
 
     def test_none_for_non_tests_folder(self) -> None:
         result = _get_test_kind(
@@ -562,6 +563,35 @@ class TestFindSourceTarget:
 
         assert result is None
 
+    def test_prefers_class_without_leading_underscore(self) -> None:
+        # Arrange
+        # 同一ファイル内に User と _User が存在する状況を作る。
+        # 既存テストの FileAnalysisContext / ClassAnalysis の生成方法に合わせる。
+        source_class = create_class_analysis(
+            name="_User",
+            identity=simple_create_declaration_identity("my_package.user::_User"),
+            methods=(),
+        )
+        public_class = create_class_analysis(
+            name="User",
+            identity=simple_create_declaration_identity("my_package.user::User"),
+            methods=(),
+        )
+        source_file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(source_class, public_class))
+        )
+        test_class = create_class_analysis(
+            name="TestUser",
+            identity=simple_create_declaration_identity(
+                "tests.unit.package.module.test_user::TestUser"
+            ),
+        )
+        # Act
+        result = _find_source_target(test_class, source_file_analysis)
+
+        # Assert
+        assert result is public_class
+
 
 class TestGetExpectedSourceFile:
     def test_success_when_source_file_does_not_exist(
@@ -592,6 +622,7 @@ class TestGetExpectedSourceFile:
         assert result == Success(
             (
                 ProjectRelativePath(Path("src/package/module/user.py")),
+                "unit",
                 None,
             )
         )
@@ -632,7 +663,7 @@ class TestGetExpectedSourceFile:
             test_file_path=test_file_path,
         )
 
-        assert result == Success((expected_source_file_path, None))
+        assert result == Success((expected_source_file_path, "unit", None))
         load_file_analysis_context.assert_not_called()
 
     def test_success_when_source_file_exists(
@@ -678,7 +709,7 @@ class TestGetExpectedSourceFile:
         )
 
         assert result == Success(
-            (expected_source_file_path, (test_kind, source_file_analysis))
+            (expected_source_file_path, test_kind, source_file_analysis)
         )
         load_file_analysis_context.assert_called_once_with(
             context=project_context,
@@ -925,7 +956,7 @@ class TestCollectExistingTestInventory:
         )
         mocker.patch(
             "gyomu_test.inventory.existing._get_expected_source_file",
-            return_value=Success((expected_source_file_path, None)),
+            return_value=Success((expected_source_file_path, "unit", None)),
         )
 
         result = collect_existing_test_inventory(
@@ -941,13 +972,19 @@ class TestCollectExistingTestInventory:
                     unknown_items=(
                         TestItem(
                             test_file_path=test_file_path,
-                            test_kind="out-of-scope",
+                            test_kind="unit",
                             test_class_identity=test_class.identity,
                             test_cases=(),
                         ),
                     ),
                     unknown_cases=(
-                        TestCase(test_case_identity=test_function.identity),
+                        TestFunctionItem(
+                            test_file_path=test_file_path,
+                            test_kind="unit",
+                            test_case=TestCase(
+                                test_case_identity=test_function.identity
+                            ),
+                        ),
                     ),
                 ),
             )
@@ -993,7 +1030,7 @@ class TestCollectExistingTestInventory:
         mocker.patch(
             "gyomu_test.inventory.existing._get_expected_source_file",
             return_value=Success(
-                (expected_source_file_path, ("unit", source_file_analysis))
+                (expected_source_file_path, "unit", source_file_analysis)
             ),
         )
 
@@ -1019,7 +1056,13 @@ class TestCollectExistingTestInventory:
                     ),
                     unknown_items=(),
                     unknown_cases=(
-                        TestCase(test_case_identity=test_function.identity),
+                        TestFunctionItem(
+                            test_file_path=test_file_path,
+                            test_kind="unit",
+                            test_case=TestCase(
+                                test_case_identity=test_function.identity
+                            ),
+                        ),
                     ),
                 ),
             )
@@ -1064,7 +1107,7 @@ class TestCollectExistingTestInventory:
         mocker.patch(
             "gyomu_test.inventory.existing._get_expected_source_file",
             return_value=Success(
-                (expected_source_file_path, ("unit", source_file_analysis))
+                (expected_source_file_path, "unit", source_file_analysis)
             ),
         )
 
@@ -1087,7 +1130,13 @@ class TestCollectExistingTestInventory:
                         ),
                     ),
                     unknown_cases=(
-                        TestCase(test_case_identity=test_function.identity),
+                        TestFunctionItem(
+                            test_file_path=test_file_path,
+                            test_kind="unit",
+                            test_case=TestCase(
+                                test_case_identity=test_function.identity
+                            ),
+                        ),
                     ),
                 ),
             )
@@ -1137,7 +1186,7 @@ class TestCollectExistingTestInventory:
         mocker.patch(
             "gyomu_test.inventory.existing._get_expected_source_file",
             return_value=Success(
-                (expected_source_file_path, ("unit", source_file_analysis))
+                (expected_source_file_path, "unit", source_file_analysis)
             ),
         )
 
@@ -1214,7 +1263,7 @@ class TestCollectExistingTestInventory:
         mocker.patch(
             "gyomu_test.inventory.existing._get_expected_source_file",
             return_value=Success(
-                (expected_source_file_path, ("unit", source_file_analysis))
+                (expected_source_file_path, "unit", source_file_analysis)
             ),
         )
 
@@ -1288,7 +1337,7 @@ class TestCollectExistingTestInventory:
         mocker.patch(
             "gyomu_test.inventory.existing._get_expected_source_file",
             return_value=Success(
-                (expected_source_file_path, ("unit", source_file_analysis))
+                (expected_source_file_path, "unit", source_file_analysis)
             ),
         )
 
@@ -1371,7 +1420,7 @@ class TestCollectExistingTestInventory:
         mocker.patch(
             "gyomu_test.inventory.existing._get_expected_source_file",
             return_value=Success(
-                (expected_source_file_path, ("unit", source_file_analysis))
+                (expected_source_file_path, "unit", source_file_analysis)
             ),
         )
 
@@ -1476,12 +1525,8 @@ class TestCollectExistingTestInventory:
         mocker.patch(
             "gyomu_test.inventory.existing._get_expected_source_file",
             side_effect=[
-                Success(
-                    (expected_source_file_path_1, ("unit", source_file_analysis_1))
-                ),
-                Success(
-                    (expected_source_file_path_2, ("unit", source_file_analysis_2))
-                ),
+                Success((expected_source_file_path_1, "unit", source_file_analysis_1)),
+                Success((expected_source_file_path_2, "unit", source_file_analysis_2)),
             ],
         )
 
@@ -1574,7 +1619,8 @@ class TestCollectExistingTestInventory:
                 Success(
                     (
                         ProjectRelativePath(Path("src/user.py")),
-                        ("unit", source_file_analysis),
+                        "unit",
+                        source_file_analysis,
                     )
                 ),
                 Failure(source_error),
@@ -1699,7 +1745,8 @@ class TestCollectExistingTestInventory:
             return_value=Success(
                 (
                     ProjectRelativePath(Path("src/user.py")),
-                    ("unit", test_file_analysis),
+                    "unit",
+                    test_file_analysis,
                 )
             ),
         )
@@ -1765,3 +1812,453 @@ class TestCollectExistingTestInventory:
         assert isinstance(result, Failure)
         assert result.failure() is expected_error
         mock_get_expected_source_file.assert_called_once()
+
+    def test_success_when_multiple_test_files_exist_for_same_source_file(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        test_file_1 = (
+            workspace_context.workspace_root.path
+            / "packages/project/tests/unit/test_user.py"
+        )
+        test_file_2 = (
+            workspace_context.workspace_root.path
+            / "packages/project/tests/unit/test_user_extended.py"
+        )
+        test_file_path_1 = ProjectRelativePath(Path("tests/unit/test_user.py"))
+        test_file_path_2 = ProjectRelativePath(Path("tests/unit/test_user_extended.py"))
+        expected_source_file_path = ProjectRelativePath(Path("src/user.py"))
+
+        test_method_1 = create_method_analysis(name="test_success")
+        test_class_1 = create_class_analysis(
+            name="TestUser_GetName",
+            methods=(test_method_1,),
+        )
+
+        test_method_2 = create_method_analysis(name="test_success_with_empty_name")
+        test_class_2 = create_class_analysis(
+            name="TestUser_GetName",
+            methods=(test_method_2,),
+        )
+
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("src")),
+            included_files=frozenset(),
+        )
+
+        test_file_analysis_1 = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(test_class_1,))
+        )
+        test_file_analysis_2 = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(test_class_2,))
+        )
+
+        source_method = create_method_analysis(name="get_name")
+        source_class = create_class_analysis(
+            name="User",
+            methods=(source_method,),
+        )
+        source_file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(source_class,))
+        )
+
+        mocker.patch(
+            "gyomu_test.inventory.existing.enumerate_files",
+            return_value=(test_file_1, test_file_2),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing.load_file_analysis_context",
+            side_effect=(
+                Success(test_file_analysis_1),
+                Success(test_file_analysis_2),
+            ),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing._get_expected_source_file",
+            return_value=Success(
+                (expected_source_file_path, "unit", source_file_analysis)
+            ),
+        )
+
+        result = collect_existing_test_inventory(
+            workspace_context=workspace_context,
+            project_context=project_context,
+        )
+
+        assert result == Success(
+            (
+                SourceInventory(
+                    source_file_path=expected_source_file_path,
+                    items=(
+                        SourceInventoryItem(
+                            target_symbol=source_method,
+                            test_item=TestItem(
+                                test_file_path=test_file_path_1,
+                                test_kind="unit",
+                                test_class_identity=test_class_1.identity,
+                                test_cases=(
+                                    TestCase(test_case_identity=test_method_1.identity),
+                                ),
+                            ),
+                        ),
+                        SourceInventoryItem(
+                            target_symbol=source_method,
+                            test_item=TestItem(
+                                test_file_path=test_file_path_2,
+                                test_kind="unit",
+                                test_class_identity=test_class_2.identity,
+                                test_cases=(
+                                    TestCase(test_case_identity=test_method_2.identity),
+                                ),
+                            ),
+                        ),
+                    ),
+                    unknown_items=(),
+                    unknown_cases=(),
+                ),
+            )
+        )
+
+    def test_success_when_multiple_test_files_exist_for_different_source_file(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        test_file_1 = (
+            workspace_context.workspace_root.path
+            / "packages/project/tests/unit/test_user.py"
+        )
+        test_file_2 = (
+            workspace_context.workspace_root.path
+            / "packages/project/tests/unit/test_account.py"
+        )
+        test_file_path_1 = ProjectRelativePath(Path("tests/unit/test_user.py"))
+        test_file_path_2 = ProjectRelativePath(Path("tests/unit/test_account.py"))
+        expected_source_file_path_1 = ProjectRelativePath(Path("src/user.py"))
+        expected_source_file_path_2 = ProjectRelativePath(Path("src/account.py"))
+
+        test_method_1 = create_method_analysis(name="test_success")
+        test_class_1 = create_class_analysis(
+            name="TestUser_GetName",
+            methods=(test_method_1,),
+        )
+
+        test_method_2 = create_method_analysis(name="test_success_with_empty_name")
+        test_class_2 = create_class_analysis(
+            name="TestAccount_GetName",
+            methods=(test_method_2,),
+        )
+
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("src")),
+            included_files=frozenset(),
+        )
+
+        test_file_analysis_1 = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(test_class_1,))
+        )
+        test_file_analysis_2 = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(test_class_2,))
+        )
+
+        source_method_1 = create_method_analysis(name="get_name")
+        source_class_1 = create_class_analysis(
+            name="User",
+            methods=(source_method_1,),
+        )
+        source_file_analysis_1 = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(source_class_1,))
+        )
+        source_method_2 = create_method_analysis(name="get_name")
+        source_class_2 = create_class_analysis(
+            name="Account",
+            methods=(source_method_2,),
+        )
+        source_file_analysis_2 = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(source_class_2,))
+        )
+
+        mocker.patch(
+            "gyomu_test.inventory.existing.enumerate_files",
+            return_value=(test_file_1, test_file_2),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing.load_file_analysis_context",
+            side_effect=(
+                Success(test_file_analysis_1),
+                Success(test_file_analysis_2),
+            ),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing._get_expected_source_file",
+            side_effect=(
+                Success((expected_source_file_path_1, "unit", source_file_analysis_1)),
+                Success((expected_source_file_path_2, "unit", source_file_analysis_2)),
+            ),
+        )
+
+        result = collect_existing_test_inventory(
+            workspace_context=workspace_context,
+            project_context=project_context,
+        )
+
+        assert result == Success(
+            (
+                SourceInventory(
+                    source_file_path=expected_source_file_path_1,
+                    items=(
+                        SourceInventoryItem(
+                            target_symbol=source_method_1,
+                            test_item=TestItem(
+                                test_file_path=test_file_path_1,
+                                test_kind="unit",
+                                test_class_identity=test_class_1.identity,
+                                test_cases=(
+                                    TestCase(test_case_identity=test_method_1.identity),
+                                ),
+                            ),
+                        ),
+                    ),
+                    unknown_items=(),
+                    unknown_cases=(),
+                ),
+                SourceInventory(
+                    source_file_path=expected_source_file_path_2,
+                    items=(
+                        SourceInventoryItem(
+                            target_symbol=source_method_2,
+                            test_item=TestItem(
+                                test_file_path=test_file_path_2,
+                                test_kind="unit",
+                                test_class_identity=test_class_2.identity,
+                                test_cases=(
+                                    TestCase(test_case_identity=test_method_2.identity),
+                                ),
+                            ),
+                        ),
+                    ),
+                    unknown_items=(),
+                    unknown_cases=(),
+                ),
+            )
+        )
+
+    def test_success_when_multiple_test_files_exist_with_unknown_item(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        test_file_1 = (
+            workspace_context.workspace_root.path
+            / "packages/project/tests/unit/test_user.py"
+        )
+        test_file_2 = (
+            workspace_context.workspace_root.path
+            / "packages/project/tests/unit/test_user_extended.py"
+        )
+        test_file_path_1 = ProjectRelativePath(Path("tests/unit/test_user.py"))
+        test_file_path_2 = ProjectRelativePath(Path("tests/unit/test_user_extended.py"))
+        expected_source_file_path = ProjectRelativePath(Path("src/user.py"))
+
+        test_method_1 = create_method_analysis(name="test_success")
+        test_class_1 = create_class_analysis(
+            name="TestUser_GetName",
+            methods=(test_method_1,),
+        )
+
+        unknown_test_method = create_method_analysis(name="test_unknown")
+        unknown_test_class = create_class_analysis(
+            name="TestUnknown",
+            methods=(unknown_test_method,),
+        )
+
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("src")),
+            included_files=frozenset(),
+        )
+
+        test_file_analysis_1 = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(test_class_1,))
+        )
+        test_file_analysis_2 = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(unknown_test_class,))
+        )
+
+        source_method = create_method_analysis(name="get_name")
+        source_class = create_class_analysis(
+            name="User",
+            methods=(source_method,),
+        )
+        source_file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(source_class,))
+        )
+
+        mocker.patch(
+            "gyomu_test.inventory.existing.enumerate_files",
+            return_value=(test_file_1, test_file_2),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing.load_file_analysis_context",
+            side_effect=(
+                Success(test_file_analysis_1),
+                Success(test_file_analysis_2),
+            ),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing._get_expected_source_file",
+            return_value=Success(
+                (expected_source_file_path, "unit", source_file_analysis)
+            ),
+        )
+
+        result = collect_existing_test_inventory(
+            workspace_context=workspace_context,
+            project_context=project_context,
+        )
+
+        assert result == Success(
+            (
+                SourceInventory(
+                    source_file_path=expected_source_file_path,
+                    items=(
+                        SourceInventoryItem(
+                            target_symbol=source_method,
+                            test_item=TestItem(
+                                test_file_path=test_file_path_1,
+                                test_kind="unit",
+                                test_class_identity=test_class_1.identity,
+                                test_cases=(
+                                    TestCase(test_case_identity=test_method_1.identity),
+                                ),
+                            ),
+                        ),
+                    ),
+                    unknown_items=(
+                        TestItem(
+                            test_file_path=test_file_path_2,
+                            test_kind="unit",
+                            test_class_identity=unknown_test_class.identity,
+                            test_cases=(
+                                TestCase(
+                                    test_case_identity=unknown_test_method.identity
+                                ),
+                            ),
+                        ),
+                    ),
+                    unknown_cases=(),
+                ),
+            )
+        )
+
+    def test_success_when_multiple_test_files_include_unknown_case(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        test_file_1 = (
+            workspace_context.workspace_root.path
+            / "packages/project/tests/unit/test_user.py"
+        )
+        test_file_2 = (
+            workspace_context.workspace_root.path
+            / "packages/project/tests/unit/test_user_extended.py"
+        )
+        test_file_path_1 = ProjectRelativePath(Path("tests/unit/test_user.py"))
+        test_file_path_2 = ProjectRelativePath(Path("tests/unit/test_user_extended.py"))
+
+        expected_source_file_path = ProjectRelativePath(Path("src/user.py"))
+
+        test_method = create_method_analysis(name="test_success")
+        test_class = create_class_analysis(
+            name="TestUser_GetName",
+            methods=(test_method,),
+        )
+        root_test_function = create_function_analysis(name="test_root_case")
+
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("src")),
+            included_files=frozenset(),
+        )
+
+        test_file_analysis_1 = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(test_class,))
+        )
+        test_file_analysis_2 = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(root_test_function,))
+        )
+
+        source_method = create_method_analysis(name="get_name")
+        source_class = create_class_analysis(
+            name="User",
+            methods=(source_method,),
+        )
+        source_file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(source_class,))
+        )
+
+        mocker.patch(
+            "gyomu_test.inventory.existing.enumerate_files",
+            return_value=(test_file_1, test_file_2),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing.load_file_analysis_context",
+            side_effect=(
+                Success(test_file_analysis_1),
+                Success(test_file_analysis_2),
+            ),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing._get_expected_source_file",
+            return_value=Success(
+                (expected_source_file_path, "unit", source_file_analysis)
+            ),
+        )
+
+        result = collect_existing_test_inventory(
+            workspace_context=workspace_context,
+            project_context=project_context,
+        )
+
+        assert result == Success(
+            (
+                SourceInventory(
+                    source_file_path=expected_source_file_path,
+                    items=(
+                        SourceInventoryItem(
+                            target_symbol=source_method,
+                            test_item=TestItem(
+                                test_file_path=test_file_path_1,
+                                test_kind="unit",
+                                test_class_identity=test_class.identity,
+                                test_cases=(
+                                    TestCase(test_case_identity=test_method.identity),
+                                ),
+                            ),
+                        ),
+                    ),
+                    unknown_items=(),
+                    unknown_cases=(
+                        TestFunctionItem(
+                            test_file_path=test_file_path_2,
+                            test_kind="unit",
+                            test_case=TestCase(
+                                test_case_identity=root_test_function.identity,
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        )

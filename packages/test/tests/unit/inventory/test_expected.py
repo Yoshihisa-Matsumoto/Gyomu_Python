@@ -90,6 +90,14 @@ class TestBuildTestClassName:
 
         assert _build_test_class_name(identity) == "TestUser_ToDict"
 
+    def test_for_class_with_multiple_words(self) -> None:
+        identity = DeclarationIdentity(
+            symbol_id=SymbolId("my_package.user::AdvancedUser"),
+            declaration_id=DeclarationId(".::to_dict"),
+        )
+
+        assert _build_test_class_name(identity) == "TestAdvancedUser_ToDict"
+
 
 class TestExpectedBuildTestFilePath:
     def test_simple(

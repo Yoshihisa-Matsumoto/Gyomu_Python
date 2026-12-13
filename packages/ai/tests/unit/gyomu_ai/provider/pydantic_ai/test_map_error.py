@@ -1,6 +1,5 @@
 from typing import Any
 
-from gyomu_ai.provider.pydantic_ai.map_error import map_pydantic_ai_error
 from gyomu_schema.error.ai import (
     AiError,
     AiErrorPhase,
@@ -10,6 +9,8 @@ from gyomu_schema.error.ai import (
     AiRetryResolution,
 )
 from pydantic_ai.exceptions import ModelHTTPError
+
+from gyomu_ai.provider.pydantic_ai.map_error import map_pydantic_ai_error
 
 
 class TestMapPydanticAiError:

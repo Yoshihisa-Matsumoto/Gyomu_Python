@@ -3,12 +3,13 @@ from typing import Self
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-from gyomu_ai.execution.result import AiGenerateTextResult
-from gyomu_ai.provider.pydantic_ai.stream import PydanticAiTextStream
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.error.ai import AiError, AiErrorPhase, AiFailResolution, AiOperation
 from gyomu_schema.utility.execution_timer import ExecutionTimer
 from pydantic_ai import ModelHTTPError
+
+from gyomu_ai.execution.result import AiGenerateTextResult
+from gyomu_ai.provider.pydantic_ai.stream import PydanticAiTextStream
 
 
 class FakeAsyncIterator:

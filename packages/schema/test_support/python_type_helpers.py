@@ -1024,6 +1024,7 @@ def create_for_statement_analysis(
     body: tuple[StatementAnalysis, ...] = (),
     orelse: tuple[StatementAnalysis, ...] = (),
     type_comment: str | None = None,
+    is_async: bool = False,
 ) -> ForStatementAnalysis:
     return ForStatementAnalysis(
         kind=kind,
@@ -1032,6 +1033,7 @@ def create_for_statement_analysis(
         body=body,
         orelse=orelse,
         type_comment=type_comment,
+        is_async=is_async,
     )
 
 
@@ -1050,12 +1052,10 @@ def create_with_statement_analysis(
     items: tuple[WithItemAnalysis, ...] = (),
     body: tuple[StatementAnalysis, ...] = (),
     type_comment: str | None = None,
+    is_async: bool = False,
 ) -> WithStatementAnalysis:
     return WithStatementAnalysis(
-        kind=kind,
-        items=items,
-        body=body,
-        type_comment=type_comment,
+        kind=kind, items=items, body=body, type_comment=type_comment, is_async=is_async
     )
 
 

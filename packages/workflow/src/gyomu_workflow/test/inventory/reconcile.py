@@ -45,5 +45,12 @@ def reconcile_package(
     existing = existing_result.unwrap()
 
     return Success(
-        (reconcile(existing=existing, expected=source_inventories), project_context)
+        (
+            reconcile(
+                existing=existing,
+                expected=source_inventories,
+                project_root_path=project_context.project_root,
+            ),
+            project_context,
+        )
     )

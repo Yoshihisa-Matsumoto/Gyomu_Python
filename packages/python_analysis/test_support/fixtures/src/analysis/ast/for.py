@@ -61,3 +61,14 @@ async def async_for(values: AsyncValues) -> int:
         total += value
 
     return total
+
+async def async_for_with_else(values: AsyncValues) -> int:
+    total = 0
+
+    async for value in values:
+        total += value
+    else:
+        total += 1
+
+    return total
+
