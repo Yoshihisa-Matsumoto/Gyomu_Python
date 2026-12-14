@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from gyomu_schema.schemas.python.types import ProjectRelativePath
+from gyomu_schema.schemas.python.types import ProjectRelativePath, SourceRelativePath
 from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
     SourceInventoryItem,
@@ -13,6 +13,7 @@ from gyomu_test.error.inventory import FileInventoryError, ProjectInventoryError
 from gyomu_test.error.test import GyomuTestError
 from gyomu_test.inventory.existing import (
     _find_source_target,
+    _find_target_config,
     _get_expected_source_file,
     _get_expected_source_file_path,
     _get_test_kind,
@@ -27,6 +28,11 @@ from packages.python_analysis.test_support.helpers import (
     build_workspace_context,
     create_workspace_root,
 )
+from packages.schema.test_support.config_helpers import (
+    create_source_file_mapping,
+    create_source_file_mappings,
+    create_test_file_mapping,
+)
 from packages.schema.test_support.python_helpers import (
     create_class_analysis,
     create_file_analysis_context,
@@ -38,74 +44,367 @@ from packages.schema.test_support.python_helpers import (
 from packages.test.test_support.helpers import create_file_inventory_error
 
 
-class TestGetExpectedSourceFilePath:
-    def test_success(self) -> None:
-        project_context = build_project_context(
-            project_root=FullPath(Path("/tmp/packages/project")),
-            source_root=ProjectRelativePath(Path("packages/my_package/src")),
-            included_files=frozenset(),
+class TestFindTargetConfig:
+    def test_returns_matching_source_file_mapping(
+        self,
+    ) -> None:
+        source_file_mapping = create_source_file_mapping(
+            source_file_path=SourceRelativePath(Path("package/module/user.py")),
+            test_files_by_mode={
+                "unit": (
+                    create_test_file_mapping(
+                        file=Path("test_user.py"),
+                    ),
+                ),
+            },
+        )
+        source_file_mapping_config = create_source_file_mappings(
+            mappings=(source_file_mapping,),
         )
 
-        result = _get_expected_source_file_path(
-            project_context=project_context,
+        result = _find_target_config(
             test_file_path=ProjectRelativePath(
                 Path("tests/unit/package/module/test_user.py")
             ),
+            source_file_mapping_config=source_file_mapping_config,
+            test_kind="unit",
+        )
+
+        assert result == source_file_mapping
+
+    def test_returns_matching_integration_mapping(
+        self,
+    ) -> None:
+        source_file_mapping = create_source_file_mapping(
+            source_file_path=SourceRelativePath(Path("package/module/user.py")),
+            test_files_by_mode={
+                "unit": (
+                    create_test_file_mapping(
+                        file=Path("test_user.py"),
+                    ),
+                ),
+                "integration": (
+                    create_test_file_mapping(
+                        file=Path("test_user_integration.py"),
+                    ),
+                ),
+            },
+        )
+        source_file_mapping_config = create_source_file_mappings(
+            mappings=(source_file_mapping,),
+        )
+
+        result = _find_target_config(
+            test_file_path=ProjectRelativePath(
+                Path("tests/integration/package/module/test_user_integration.py")
+            ),
+            source_file_mapping_config=source_file_mapping_config,
+            test_kind="integration",
+        )
+
+        assert result == source_file_mapping
+
+    def test_returns_none_when_config_is_none(
+        self,
+    ) -> None:
+        result = _find_target_config(
+            test_file_path=ProjectRelativePath(
+                Path("tests/unit/package/module/test_user.py")
+            ),
+            source_file_mapping_config=None,
+            test_kind="unit",
+        )
+
+        assert result is None
+
+    def test_returns_none_when_test_kind_is_out_of_scope(
+        self,
+    ) -> None:
+        source_file_mapping = create_source_file_mapping(
+            source_file_path=SourceRelativePath(Path("package/module/user.py")),
+            test_files_by_mode={
+                "unit": (
+                    create_test_file_mapping(
+                        file=Path("test_user.py"),
+                    ),
+                ),
+                "integration": (
+                    create_test_file_mapping(
+                        file=Path("test_user_integration.py"),
+                    ),
+                ),
+            },
+        )
+        source_file_mapping_config = create_source_file_mappings(
+            mappings=(source_file_mapping,),
+        )
+
+        result = _find_target_config(
+            test_file_path=ProjectRelativePath(
+                Path("tests/unit/package/module/test_user.py")
+            ),
+            source_file_mapping_config=source_file_mapping_config,
+            test_kind="out-of-scope",
+        )
+
+        assert result is None
+
+    def test_returns_none_when_test_file_path_does_not_match(
+        self,
+    ) -> None:
+        source_file_mapping = create_source_file_mapping(
+            source_file_path=SourceRelativePath(Path("package/module/user.py")),
+            test_files_by_mode={
+                "unit": (
+                    create_test_file_mapping(
+                        file=Path("test_user.py"),
+                    ),
+                ),
+            },
+        )
+        source_file_mapping_config = create_source_file_mappings(
+            mappings=(source_file_mapping,),
+        )
+
+        result = _find_target_config(
+            test_file_path=ProjectRelativePath(
+                Path("tests/unit/package/module/test_other.py")
+            ),
+            source_file_mapping_config=source_file_mapping_config,
+            test_kind="unit",
+        )
+
+        assert result is None
+
+    def test_returns_none_when_test_kind_is_not_configured(
+        self,
+    ) -> None:
+        source_file_mapping = create_source_file_mapping(
+            source_file_path=SourceRelativePath(Path("package/module/user.py")),
+            test_files_by_mode={
+                "unit": (
+                    create_test_file_mapping(
+                        file=Path("test_user.py"),
+                    ),
+                ),
+            },
+        )
+        source_file_mapping_config = create_source_file_mappings(
+            mappings=(source_file_mapping,),
+        )
+
+        result = _find_target_config(
+            test_file_path=ProjectRelativePath(
+                Path("tests/integration/package/module/test_user_integration.py")
+            ),
+            source_file_mapping_config=source_file_mapping_config,
+            test_kind="integration",
+        )
+
+        assert result is None
+
+    def test_returns_matching_source_file_mapping_when_second_file_matches(
+        self,
+    ) -> None:
+        source_file_mapping = create_source_file_mapping(
+            source_file_path=SourceRelativePath(Path("package/module/user.py")),
+            test_files_by_mode={
+                "unit": (
+                    create_test_file_mapping(
+                        file=Path("test_user.py"),
+                    ),
+                    create_test_file_mapping(
+                        file=Path("test_user_service.py"),
+                    ),
+                ),
+            },
+        )
+        source_file_mapping_config = create_source_file_mappings(
+            mappings=(source_file_mapping,),
+        )
+
+        result = _find_target_config(
+            test_file_path=ProjectRelativePath(
+                Path("tests/unit/package/module/test_user_service.py")
+            ),
+            source_file_mapping_config=source_file_mapping_config,
+            test_kind="unit",
+        )
+
+        assert result == source_file_mapping
+
+    def test_returns_matching_mapping_when_multiple_source_mappings_exist(
+        self,
+    ) -> None:
+        first_mapping = create_source_file_mapping(
+            source_file_path=SourceRelativePath(Path("package/module/other.py")),
+            test_files_by_mode={
+                "unit": (
+                    create_test_file_mapping(
+                        file=Path("test_other.py"),
+                    ),
+                ),
+            },
+        )
+        matching_mapping = create_source_file_mapping(
+            source_file_path=SourceRelativePath(Path("package/module/user.py")),
+            test_files_by_mode={
+                "unit": (
+                    create_test_file_mapping(
+                        file=Path("test_user.py"),
+                    ),
+                ),
+            },
+        )
+        source_file_mapping_config = create_source_file_mappings(
+            mappings=(first_mapping, matching_mapping),
+        )
+
+        result = _find_target_config(
+            test_file_path=ProjectRelativePath(
+                Path("tests/unit/package/module/test_user.py")
+            ),
+            source_file_mapping_config=source_file_mapping_config,
+            test_kind="unit",
+        )
+
+        assert result == matching_mapping
+
+
+class TestGetExpectedSourceFilePath:
+    def test_success(self) -> None:
+
+        result = _get_expected_source_file_path(
+            test_file_path=ProjectRelativePath(
+                Path("tests/unit/package/module/test_user.py")
+            ),
+            test_kind="unit",
+            source_file_mapping_config=None,
         )
 
         assert isinstance(result, Success)
-        assert result.unwrap() == ProjectRelativePath(
-            Path("packages/my_package/src/package/module/user.py")
-        )
+        assert result.unwrap() == SourceRelativePath(Path("package/module/user.py"))
 
     def test_fail_with_non_tests_folder(self) -> None:
-        project_context = build_project_context(
-            project_root=FullPath(Path("/tmp/packages/project")),
-            source_root=ProjectRelativePath(Path("packages/my_package/src")),
-            included_files=frozenset(),
-        )
-
         result = _get_expected_source_file_path(
-            project_context=project_context,
             test_file_path=ProjectRelativePath(
                 Path("non_support/unit/package/module/test_user.py")
             ),
+            test_kind="unit",
+            source_file_mapping_config=None,
         )
 
         assert isinstance(result, Failure)
         assert isinstance(result.failure(), GyomuTestError)
 
     def test_fail_with_insufficient_path_parts(self) -> None:
-        project_context = build_project_context(
-            project_root=FullPath(Path("/tmp/packages/project")),
-            source_root=ProjectRelativePath(Path("packages/my_package/src")),
-            included_files=frozenset(),
-        )
 
         result = _get_expected_source_file_path(
-            project_context=project_context,
             test_file_path=ProjectRelativePath(Path("tests/test_user.py")),
+            test_kind="out-of-scope",
+            source_file_mapping_config=None,
         )
 
         assert isinstance(result, Failure)
         assert isinstance(result.failure(), GyomuTestError)
 
     def test_fail_with_invalid_test_file_name(self) -> None:
-        project_context = build_project_context(
-            project_root=FullPath(Path("/tmp/packages/project")),
-            source_root=ProjectRelativePath(Path("packages/my_package/src")),
-            included_files=frozenset(),
-        )
 
         result = _get_expected_source_file_path(
-            project_context=project_context,
             test_file_path=ProjectRelativePath(
                 Path("tests/unit/package/module/user.py")
             ),
+            test_kind="unit",
+            source_file_mapping_config=None,
         )
 
         assert isinstance(result, Failure)
         assert isinstance(result.failure(), GyomuTestError)
+
+    def test_success_with_source_file_mapping(self) -> None:
+        source_file_path = SourceRelativePath(Path("package/module/user.py"))
+        source_file_mapping_config = create_source_file_mappings(
+            mappings=(
+                create_source_file_mapping(
+                    source_file_path=source_file_path,
+                    test_files_by_mode={
+                        "unit": (
+                            create_test_file_mapping(
+                                file=Path("test_user_custom.py"),
+                            ),
+                        ),
+                    },
+                ),
+            ),
+        )
+
+        result = _get_expected_source_file_path(
+            test_file_path=ProjectRelativePath(
+                Path("tests/unit/package/module/test_user_custom.py")
+            ),
+            test_kind="unit",
+            source_file_mapping_config=source_file_mapping_config,
+        )
+
+        assert isinstance(result, Success)
+        assert result.unwrap() == source_file_path
+
+    def test_success_with_integration_source_file_mapping(self) -> None:
+        source_file_path = SourceRelativePath(Path("package/module/model_execution.py"))
+        source_file_mapping_config = create_source_file_mappings(
+            mappings=(
+                create_source_file_mapping(
+                    source_file_path=source_file_path,
+                    test_files_by_mode={
+                        "integration": (
+                            create_test_file_mapping(
+                                file=Path("test_generate_object.py"),
+                            ),
+                        ),
+                    },
+                ),
+            ),
+        )
+
+        result = _get_expected_source_file_path(
+            test_file_path=ProjectRelativePath(
+                Path("tests/integration/package/module/test_generate_object.py")
+            ),
+            test_kind="integration",
+            source_file_mapping_config=source_file_mapping_config,
+        )
+
+        assert isinstance(result, Success)
+        assert result.unwrap() == source_file_path
+
+    def test_success_falls_back_when_no_mapping_matches(self) -> None:
+        source_file_mapping_config = create_source_file_mappings(
+            mappings=(
+                create_source_file_mapping(
+                    source_file_path=SourceRelativePath(
+                        Path("package/module/model_execution.py")
+                    ),
+                    test_files_by_mode={
+                        "unit": (
+                            create_test_file_mapping(
+                                file=Path("test_model_execution.py"),
+                            ),
+                        ),
+                    },
+                ),
+            ),
+        )
+
+        result = _get_expected_source_file_path(
+            test_file_path=ProjectRelativePath(
+                Path("tests/unit/package/module/test_user.py")
+            ),
+            test_kind="unit",
+            source_file_mapping_config=source_file_mapping_config,
+        )
+
+        assert isinstance(result, Success)
+        assert result.unwrap() == SourceRelativePath(Path("package/module/user.py"))
 
 
 class TestGetTestKind:
@@ -608,15 +907,14 @@ class TestGetExpectedSourceFile:
 
         mocker.patch(
             "gyomu_test.inventory.existing._get_expected_source_file_path",
-            return_value=Success(
-                ProjectRelativePath(Path("src/package/module/user.py"))
-            ),
+            return_value=Success(SourceRelativePath(Path("package/module/user.py"))),
         )
         mocker.patch("gyomu_test.inventory.existing.load_file_analysis_context")
 
         result = _get_expected_source_file(
             project_context=project_context,
             test_file_path=test_file_path,
+            source_file_mapping_config=None,
         )
 
         assert result == Success(
@@ -636,9 +934,7 @@ class TestGetExpectedSourceFile:
         test_file_path = ProjectRelativePath(
             Path("tests/unit/package/module/test_user.py")
         )
-        expected_source_file_path = ProjectRelativePath(
-            Path("src/package/module/user.py")
-        )
+        expected_source_file_path = SourceRelativePath(Path("package/module/user.py"))
 
         test_file = project_root / test_file_path
         test_file.parent.mkdir(parents=True)
@@ -661,9 +957,12 @@ class TestGetExpectedSourceFile:
         result = _get_expected_source_file(
             project_context=project_context,
             test_file_path=test_file_path,
+            source_file_mapping_config=None,
         )
 
-        assert result == Success((expected_source_file_path, "unit", None))
+        assert result == Success(
+            (project_context.source_root / expected_source_file_path, "unit", None)
+        )
         load_file_analysis_context.assert_not_called()
 
     def test_success_when_source_file_exists(
@@ -673,16 +972,16 @@ class TestGetExpectedSourceFile:
         test_file_path = ProjectRelativePath(
             Path("tests/unit/package/module/test_user.py")
         )
-        expected_source_file_path = ProjectRelativePath(
-            Path("src/package/module/user.py")
-        )
+        expected_source_file_path = SourceRelativePath(Path("package/module/user.py"))
         test_kind = "unit"
         source_file_analysis = create_file_analysis_context()
 
         project_context = build_project_context(
             project_root=FullPath(Path("/tmp/packages/project")),
             source_root=ProjectRelativePath(Path("src")),
-            included_files=frozenset((expected_source_file_path,)),
+            included_files=frozenset(
+                (ProjectRelativePath(Path("src") / expected_source_file_path),)
+            ),
         )
 
         mocker.patch(
@@ -706,14 +1005,19 @@ class TestGetExpectedSourceFile:
         result = _get_expected_source_file(
             project_context=project_context,
             test_file_path=test_file_path,
+            source_file_mapping_config=None,
         )
 
         assert result == Success(
-            (expected_source_file_path, test_kind, source_file_analysis)
+            (
+                project_context.source_root / expected_source_file_path,
+                test_kind,
+                source_file_analysis,
+            )
         )
         load_file_analysis_context.assert_called_once_with(
             context=project_context,
-            file_path=expected_source_file_path,
+            file_path=project_context.source_root / expected_source_file_path,
         )
 
     def test_failure_when_test_kind_is_unknown(
@@ -723,14 +1027,14 @@ class TestGetExpectedSourceFile:
         test_file_path = ProjectRelativePath(
             Path("tests/unknown/package/module/test_user.py")
         )
-        expected_source_file_path = ProjectRelativePath(
-            Path("src/package/module/user.py")
-        )
+        expected_source_file_path = SourceRelativePath(Path("package/module/user.py"))
 
         project_context = build_project_context(
             project_root=FullPath(Path("/tmp/packages/project")),
             source_root=ProjectRelativePath(Path("src")),
-            included_files=frozenset((expected_source_file_path,)),
+            included_files=frozenset(
+                (ProjectRelativePath(Path("src")) / expected_source_file_path,)
+            ),
         )
 
         mocker.patch(
@@ -749,6 +1053,7 @@ class TestGetExpectedSourceFile:
         result = _get_expected_source_file(
             project_context=project_context,
             test_file_path=test_file_path,
+            source_file_mapping_config=None,
         )
 
         assert result == Failure(
@@ -767,11 +1072,12 @@ class TestGetExpectedSourceFile:
         test_file_path = ProjectRelativePath(
             Path("tests/unit/package/module/test_user.py")
         )
-        expected_source_file_path = ProjectRelativePath(
-            Path("src/package/module/user.py")
+        expected_source_file_path = SourceRelativePath(Path("package/module/user.py"))
+        expected_source_file_projectpath = (
+            ProjectRelativePath(Path("src")) / expected_source_file_path
         )
         source_file_error = FileInventoryError(
-            project_relative_path=expected_source_file_path,
+            project_relative_path=expected_source_file_projectpath,
             missing_annotations=(),
             reference_errors=(),
         )
@@ -779,7 +1085,7 @@ class TestGetExpectedSourceFile:
         project_context = build_project_context(
             project_root=FullPath(Path("/tmp/packages/project")),
             source_root=ProjectRelativePath(Path("src")),
-            included_files=frozenset((expected_source_file_path,)),
+            included_files=frozenset((expected_source_file_projectpath,)),
         )
 
         mocker.patch(
@@ -799,6 +1105,7 @@ class TestGetExpectedSourceFile:
         result = _get_expected_source_file(
             project_context=project_context,
             test_file_path=test_file_path,
+            source_file_mapping_config=None,
         )
 
         assert isinstance(result, Failure)
@@ -834,10 +1141,11 @@ class TestGetExpectedSourceFile:
                 included_files=frozenset(),
             ),
             test_file_path=test_file_path,
+            source_file_mapping_config=None,
         )
 
         assert result == Failure(error)
-        get_test_kind.assert_not_called()
+        get_test_kind.assert_called_once_with(test_file_path=test_file_path)
         load_file_analysis_context.assert_not_called()
 
 
@@ -951,6 +1259,10 @@ class TestCollectExistingTestInventory:
             return_value=(test_file,),
         )
         mocker.patch(
+            "gyomu_test.inventory.existing.load_project_file_mapping_config",
+            return_value=Success(None),
+        )
+        mocker.patch(
             "gyomu_test.inventory.existing.load_file_analysis_context",
             return_value=Success(test_file_analysis),
         )
@@ -1045,11 +1357,13 @@ class TestCollectExistingTestInventory:
                     source_file_path=expected_source_file_path,
                     items=(
                         SourceInventoryItem(
-                            test_item=TestItem(
-                                test_file_path=test_file_path,
-                                test_kind="unit",
-                                test_class_identity=test_class.identity,
-                                test_cases=(),
+                            test_items=(
+                                TestItem(
+                                    test_file_path=test_file_path,
+                                    test_kind="unit",
+                                    test_class_identity=test_class.identity,
+                                    test_cases=(),
+                                ),
                             ),
                             target_symbol=source_class,
                         ),
@@ -1202,13 +1516,15 @@ class TestCollectExistingTestInventory:
                     items=(
                         SourceInventoryItem(
                             target_symbol=source_method,
-                            test_item=TestItem(
-                                test_file_path=test_file_path,
-                                test_kind="unit",
-                                test_class_identity=test_class.identity,
-                                test_cases=(
-                                    TestCase(
-                                        test_case_identity=test_class_method.identity
+                            test_items=(
+                                TestItem(
+                                    test_file_path=test_file_path,
+                                    test_kind="unit",
+                                    test_class_identity=test_class.identity,
+                                    test_cases=(
+                                        TestCase(
+                                            test_case_identity=test_class_method.identity
+                                        ),
                                     ),
                                 ),
                             ),
@@ -1353,16 +1669,18 @@ class TestCollectExistingTestInventory:
                     items=(
                         SourceInventoryItem(
                             target_symbol=source_method,
-                            test_item=TestItem(
-                                test_file_path=test_file_path,
-                                test_kind="unit",
-                                test_class_identity=test_class.identity,
-                                test_cases=(
-                                    TestCase(
-                                        test_case_identity=test_class_method.identity
-                                    ),
-                                    TestCase(
-                                        test_case_identity=test_class_method_fail.identity
+                            test_items=(
+                                TestItem(
+                                    test_file_path=test_file_path,
+                                    test_kind="unit",
+                                    test_class_identity=test_class.identity,
+                                    test_cases=(
+                                        TestCase(
+                                            test_case_identity=test_class_method.identity
+                                        ),
+                                        TestCase(
+                                            test_case_identity=test_class_method_fail.identity
+                                        ),
                                     ),
                                 ),
                             ),
@@ -1436,16 +1754,18 @@ class TestCollectExistingTestInventory:
                     items=(
                         SourceInventoryItem(
                             target_symbol=source_method,
-                            test_item=TestItem(
-                                test_file_path=test_file_path,
-                                test_kind="unit",
-                                test_class_identity=test_class.identity,
-                                test_cases=(
-                                    TestCase(
-                                        test_case_identity=test_class_method.identity
-                                    ),
-                                    TestCase(
-                                        test_case_identity=test_class_method_fail.identity
+                            test_items=(
+                                TestItem(
+                                    test_file_path=test_file_path,
+                                    test_kind="unit",
+                                    test_class_identity=test_class.identity,
+                                    test_cases=(
+                                        TestCase(
+                                            test_case_identity=test_class_method.identity
+                                        ),
+                                        TestCase(
+                                            test_case_identity=test_class_method_fail.identity
+                                        ),
                                     ),
                                 ),
                             ),
@@ -1541,11 +1861,13 @@ class TestCollectExistingTestInventory:
                     source_file_path=expected_source_file_path_1,
                     items=(
                         SourceInventoryItem(
-                            test_item=TestItem(
-                                test_file_path=test_file_path_1,
-                                test_kind="unit",
-                                test_class_identity=test_class_1.identity,
-                                test_cases=(),
+                            test_items=(
+                                TestItem(
+                                    test_file_path=test_file_path_1,
+                                    test_kind="unit",
+                                    test_class_identity=test_class_1.identity,
+                                    test_cases=(),
+                                ),
                             ),
                             target_symbol=source_method_1,
                         ),
@@ -1557,11 +1879,13 @@ class TestCollectExistingTestInventory:
                     source_file_path=expected_source_file_path_2,
                     items=(
                         SourceInventoryItem(
-                            test_item=TestItem(
-                                test_file_path=test_file_path_2,
-                                test_kind="unit",
-                                test_class_identity=test_class_2.identity,
-                                test_cases=(),
+                            test_items=(
+                                TestItem(
+                                    test_file_path=test_file_path_2,
+                                    test_kind="unit",
+                                    test_class_identity=test_class_2.identity,
+                                    test_cases=(),
+                                ),
                             ),
                             target_symbol=source_method_2,
                         ),
@@ -1896,23 +2220,26 @@ class TestCollectExistingTestInventory:
                     items=(
                         SourceInventoryItem(
                             target_symbol=source_method,
-                            test_item=TestItem(
-                                test_file_path=test_file_path_1,
-                                test_kind="unit",
-                                test_class_identity=test_class_1.identity,
-                                test_cases=(
-                                    TestCase(test_case_identity=test_method_1.identity),
+                            test_items=(
+                                TestItem(
+                                    test_file_path=test_file_path_1,
+                                    test_kind="unit",
+                                    test_class_identity=test_class_1.identity,
+                                    test_cases=(
+                                        TestCase(
+                                            test_case_identity=test_method_1.identity
+                                        ),
+                                    ),
                                 ),
-                            ),
-                        ),
-                        SourceInventoryItem(
-                            target_symbol=source_method,
-                            test_item=TestItem(
-                                test_file_path=test_file_path_2,
-                                test_kind="unit",
-                                test_class_identity=test_class_2.identity,
-                                test_cases=(
-                                    TestCase(test_case_identity=test_method_2.identity),
+                                TestItem(
+                                    test_file_path=test_file_path_2,
+                                    test_kind="unit",
+                                    test_class_identity=test_class_2.identity,
+                                    test_cases=(
+                                        TestCase(
+                                            test_case_identity=test_method_2.identity
+                                        ),
+                                    ),
                                 ),
                             ),
                         ),
@@ -2016,12 +2343,16 @@ class TestCollectExistingTestInventory:
                     items=(
                         SourceInventoryItem(
                             target_symbol=source_method_1,
-                            test_item=TestItem(
-                                test_file_path=test_file_path_1,
-                                test_kind="unit",
-                                test_class_identity=test_class_1.identity,
-                                test_cases=(
-                                    TestCase(test_case_identity=test_method_1.identity),
+                            test_items=(
+                                TestItem(
+                                    test_file_path=test_file_path_1,
+                                    test_kind="unit",
+                                    test_class_identity=test_class_1.identity,
+                                    test_cases=(
+                                        TestCase(
+                                            test_case_identity=test_method_1.identity
+                                        ),
+                                    ),
                                 ),
                             ),
                         ),
@@ -2034,12 +2365,16 @@ class TestCollectExistingTestInventory:
                     items=(
                         SourceInventoryItem(
                             target_symbol=source_method_2,
-                            test_item=TestItem(
-                                test_file_path=test_file_path_2,
-                                test_kind="unit",
-                                test_class_identity=test_class_2.identity,
-                                test_cases=(
-                                    TestCase(test_case_identity=test_method_2.identity),
+                            test_items=(
+                                TestItem(
+                                    test_file_path=test_file_path_2,
+                                    test_kind="unit",
+                                    test_class_identity=test_class_2.identity,
+                                    test_cases=(
+                                        TestCase(
+                                            test_case_identity=test_method_2.identity
+                                        ),
+                                    ),
                                 ),
                             ),
                         ),
@@ -2133,12 +2468,16 @@ class TestCollectExistingTestInventory:
                     items=(
                         SourceInventoryItem(
                             target_symbol=source_method,
-                            test_item=TestItem(
-                                test_file_path=test_file_path_1,
-                                test_kind="unit",
-                                test_class_identity=test_class_1.identity,
-                                test_cases=(
-                                    TestCase(test_case_identity=test_method_1.identity),
+                            test_items=(
+                                TestItem(
+                                    test_file_path=test_file_path_1,
+                                    test_kind="unit",
+                                    test_class_identity=test_class_1.identity,
+                                    test_cases=(
+                                        TestCase(
+                                            test_case_identity=test_method_1.identity
+                                        ),
+                                    ),
                                 ),
                             ),
                         ),
@@ -2239,12 +2578,16 @@ class TestCollectExistingTestInventory:
                     items=(
                         SourceInventoryItem(
                             target_symbol=source_method,
-                            test_item=TestItem(
-                                test_file_path=test_file_path_1,
-                                test_kind="unit",
-                                test_class_identity=test_class.identity,
-                                test_cases=(
-                                    TestCase(test_case_identity=test_method.identity),
+                            test_items=(
+                                TestItem(
+                                    test_file_path=test_file_path_1,
+                                    test_kind="unit",
+                                    test_class_identity=test_class.identity,
+                                    test_cases=(
+                                        TestCase(
+                                            test_case_identity=test_method.identity
+                                        ),
+                                    ),
                                 ),
                             ),
                         ),
@@ -2261,4 +2604,186 @@ class TestCollectExistingTestInventory:
                     ),
                 ),
             )
+        )
+
+    def test_failure_when_file_mapping_config_load_fails(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("src")),
+            included_files=frozenset(),
+        )
+        error = GyomuTestError("failed to load file mapping config")
+
+        mocker.patch(
+            "gyomu_test.inventory.existing.enumerate_files",
+            return_value=(),
+        )
+        load_file_mapping_config = mocker.patch(
+            "gyomu_test.inventory.existing.load_project_file_mapping_config",
+            return_value=Failure(error),
+        )
+
+        result = collect_existing_test_inventory(
+            workspace_context=workspace_context,
+            project_context=project_context,
+        )
+
+        assert result == Failure(error)
+        load_file_mapping_config.assert_called_once_with(
+            project_context=project_context,
+        )
+
+    def test_success_passes_file_mapping_config_to_get_expected_source_file(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("src")),
+            included_files=frozenset(),
+        )
+        file_mapping_config = create_source_file_mappings()
+
+        mocker.patch(
+            "gyomu_test.inventory.existing.enumerate_files",
+            return_value=(),
+        )
+        load_file_mapping_config = mocker.patch(
+            "gyomu_test.inventory.existing.load_project_file_mapping_config",
+            return_value=Success(file_mapping_config),
+        )
+
+        result = collect_existing_test_inventory(
+            workspace_context=workspace_context,
+            project_context=project_context,
+        )
+
+        assert isinstance(result, Success)
+        load_file_mapping_config.assert_called_once_with(
+            project_context=project_context,
+        )
+
+    def test_passes_file_mapping_config_to_get_expected_source_file(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("src")),
+            included_files=frozenset(),
+        )
+        test_file_path = ProjectRelativePath(
+            Path("tests/unit/package/module/test_user.py")
+        )
+        file_mapping_config = create_source_file_mappings(
+            mappings=(
+                create_source_file_mapping(
+                    source_file_path=SourceRelativePath(Path("package/module/user.py")),
+                    test_files_by_mode={
+                        "unit": (
+                            create_test_file_mapping(
+                                file=Path("test_user_custom.py"),
+                            ),
+                        ),
+                    },
+                ),
+            ),
+        )
+
+        mocker.patch(
+            "gyomu_test.inventory.existing.enumerate_files",
+            return_value=(project_context.project_root / test_file_path,),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing.load_project_file_mapping_config",
+            return_value=Success(file_mapping_config),
+        )
+        test_file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis()
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing.load_file_analysis_context",
+            return_value=Success(test_file_analysis),
+        )
+        get_expected_source_file = mocker.patch(
+            "gyomu_test.inventory.existing._get_expected_source_file",
+            return_value=Success(
+                (
+                    ProjectRelativePath(Path("src/package/module/user.py")),
+                    "unit",
+                    None,
+                )
+            ),
+        )
+
+        result = collect_existing_test_inventory(
+            workspace_context=workspace_context,
+            project_context=project_context,
+        )
+
+        assert isinstance(result, Success)
+        get_expected_source_file.assert_called_once_with(
+            project_context=project_context,
+            test_file_path=test_file_path,
+            source_file_mapping_config=file_mapping_config,
+        )
+
+    def test_failure_when_expected_source_file_fails(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("src")),
+            included_files=frozenset(),
+        )
+        test_file_path = ProjectRelativePath(
+            Path("tests/unit/package/module/test_user.py")
+        )
+        error = GyomuTestError("failed to get expected source file")
+
+        mocker.patch(
+            "gyomu_test.inventory.existing.enumerate_files",
+            return_value=(project_context.project_root / test_file_path,),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing.load_project_file_mapping_config",
+            return_value=Success(create_source_file_mappings()),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.existing.load_file_analysis_context",
+            return_value=Success(
+                create_file_analysis_context(analysis=create_module_analysis())
+            ),
+        )
+        get_expected_source_file = mocker.patch(
+            "gyomu_test.inventory.existing._get_expected_source_file",
+            return_value=Failure(error),
+        )
+
+        result = collect_existing_test_inventory(
+            workspace_context=workspace_context,
+            project_context=project_context,
+        )
+
+        assert result == Failure(error)
+        get_expected_source_file.assert_called_once_with(
+            project_context=project_context,
+            test_file_path=test_file_path,
+            source_file_mapping_config=create_source_file_mappings(),
         )

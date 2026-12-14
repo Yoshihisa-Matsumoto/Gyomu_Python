@@ -7,12 +7,21 @@ from gyomu_infra.filesystem.file_io import enumerate_files
 from gyomu_python_analysis.analysis.load_file_context import load_file_analysis_context
 from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_python_analysis.project.workspace import WorkspaceContext
+from gyomu_schema.schemas.config.test.file_mappings import (
+    SourceFileMapping,
+    SourceFileMappings,
+)
 from gyomu_schema.schemas.python.class_analysis import ClassAnalysis
 from gyomu_schema.schemas.python.file_analysis import FileAnalysisContext
 from gyomu_schema.schemas.python.function_analysis import FunctionAnalysis
 from gyomu_schema.schemas.python.method_analysis import MethodAnalysis
+from gyomu_schema.schemas.python.symbol import MemberAnalysis, SymbolAnalysis
 from gyomu_schema.schemas.python.symbol_base import DeclarationKind
-from gyomu_schema.schemas.python.types import ProjectRelativePath
+from gyomu_schema.schemas.python.types import (
+    DeclarationIdentity,
+    ProjectRelativePath,
+    SourceRelativePath,
+)
 from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
     SourceInventoryItem,
@@ -24,6 +33,7 @@ from returns.result import Failure, Result, Success
 
 from gyomu_test.error.inventory import FileInventoryError, ProjectInventoryError
 from gyomu_test.error.test import GyomuTestError
+from gyomu_test.inventory.config import load_project_file_mapping_config
 
 
 def _is_test_file(path: Path) -> bool:
@@ -34,13 +44,51 @@ def _is_test_file(path: Path) -> bool:
     ) and path.suffix == ".py"
 
 
+def _find_target_config(
+    test_file_path: ProjectRelativePath,
+    source_file_mapping_config: SourceFileMappings | None,
+    test_kind: Literal["unit", "integration", "out-of-scope"],
+) -> SourceFileMapping | None:
+    if source_file_mapping_config is None:
+        return None
+    if test_kind == "out-of-scope":
+        return None
+
+    for mapping in source_file_mapping_config.mappings:
+        source_relative_path = mapping.source_file_path
+
+        if test_kind in mapping.test_files_by_mode:
+            file_mappings = mapping.test_files_by_mode[test_kind]
+            for file_mapping in file_mappings:
+                calculated_test_file_path = (
+                    Path("tests")
+                    / test_kind
+                    / source_relative_path.parent
+                    / file_mapping.file
+                )
+                if calculated_test_file_path == test_file_path:
+                    return mapping
+
+    return None
+
+
 def _get_expected_source_file_path(
-    project_context: ProjectContext, test_file_path: ProjectRelativePath
-) -> Result[ProjectRelativePath, GyomuTestError]:
+    test_file_path: ProjectRelativePath,
+    source_file_mapping_config: SourceFileMappings | None,
+    test_kind: Literal["unit", "integration", "out-of-scope"],
+) -> Result[SourceRelativePath, GyomuTestError]:
     parts = test_file_path.parts
 
     if len(parts) < 3 or parts[0] != "tests":
         return Failure(GyomuTestError(f"Invalid test file path: {test_file_path}"))
+
+    target_file_mapping = _find_target_config(
+        test_file_path=test_file_path,
+        source_file_mapping_config=source_file_mapping_config,
+        test_kind=test_kind,
+    )
+    if target_file_mapping:
+        return Success(target_file_mapping.source_file_path)
 
     test_file_name = parts[-1]
     if test_file_name.startswith("test_"):
@@ -51,9 +99,8 @@ def _get_expected_source_file_path(
         return Failure(GyomuTestError(f"Invalid test file name: {test_file_name}"))
 
     return Success(
-        ProjectRelativePath(
+        SourceRelativePath(
             Path(
-                project_context.source_root,
                 *parts[2:-1],
                 source_file_name,
             )
@@ -79,7 +126,9 @@ def _get_test_kind(
 
 
 def _get_expected_source_file(
-    project_context: ProjectContext, test_file_path: ProjectRelativePath
+    project_context: ProjectContext,
+    test_file_path: ProjectRelativePath,
+    source_file_mapping_config: SourceFileMappings | None,
 ) -> Result[
     tuple[
         ProjectRelativePath,
@@ -88,15 +137,6 @@ def _get_expected_source_file(
     ],
     GyomuTestError | FileInventoryError,
 ]:
-    expected_source_file_path_result = _get_expected_source_file_path(
-        project_context=project_context, test_file_path=test_file_path
-    )
-    if isinstance(expected_source_file_path_result, Failure):
-        return expected_source_file_path_result
-    expected_source_file_path = expected_source_file_path_result.unwrap()
-    source_file_exists = (
-        project_context.project_root / expected_source_file_path
-    ).exists()
     test_kind = _get_test_kind(test_file_path=test_file_path)
 
     if test_kind is None:
@@ -107,6 +147,22 @@ def _get_expected_source_file(
                 reference_errors=(),
             )
         )
+
+    expected_source_file_path_result = _get_expected_source_file_path(
+        test_file_path=test_file_path,
+        source_file_mapping_config=source_file_mapping_config,
+        test_kind=test_kind,
+    )
+    if isinstance(expected_source_file_path_result, Failure):
+        return expected_source_file_path_result
+    expected_source_file_path = (
+        project_context.source_root / expected_source_file_path_result.unwrap()
+    )
+
+    source_file_exists = (
+        project_context.project_root / expected_source_file_path
+    ).exists()
+
     if not source_file_exists:
         return Success((expected_source_file_path, test_kind, None))
 
@@ -207,11 +263,22 @@ def collect_existing_test_inventory(
     inventory_parts: dict[
         ProjectRelativePath,
         tuple[
-            list[SourceInventoryItem],
+            dict[
+                DeclarationIdentity,
+                tuple[SymbolAnalysis | MemberAnalysis, list[TestItem]],
+            ],
             list[TestItem],
             list[TestFunctionItem],
         ],
     ] = {}
+
+    file_mapping_config_result = load_project_file_mapping_config(
+        project_context=project_context
+    )
+    if isinstance(file_mapping_config_result, Failure):
+        return file_mapping_config_result
+    file_mapping_config = file_mapping_config_result.unwrap()
+
     for file in files:
         test_file_analysis_result = load_file_analysis_context(
             context=workspace_context.root_project_context,
@@ -224,32 +291,39 @@ def collect_existing_test_inventory(
                 lambda error: GyomuTestError("fail to analyze test file").chain(error)
             )
         test_file_analysis = test_file_analysis_result.unwrap()
+
         test_file_path = ProjectRelativePath(
             file.relative_to(project_context.project_root)
         )
         expected_source_file_result = _get_expected_source_file(
-            project_context=project_context, test_file_path=test_file_path
+            project_context=project_context,
+            test_file_path=test_file_path,
+            source_file_mapping_config=file_mapping_config,
         )
         if isinstance(expected_source_file_result, Failure):
             failure = expected_source_file_result.failure()
             if isinstance(failure, GyomuTestError):
                 return Failure(failure)
-            else:
-                error_files.append(failure)
-                continue
+            error_files.append(failure)
+            continue
 
         expected_source_file_path, test_kind, source_file_exists = (
             expected_source_file_result.unwrap()
         )
 
-        unknown_root_cases: list[TestFunctionItem] = []
-        unknown_root_items: list[TestItem] = []
-        items: list[SourceInventoryItem] = []
+        (
+            inventory_items,
+            inventory_unknown_items,
+            inventory_unknown_cases,
+        ) = inventory_parts.setdefault(
+            expected_source_file_path,
+            ({}, [], []),
+        )
+
         for symbol in test_file_analysis.analysis.symbols:
             if isinstance(symbol, FunctionAnalysis):
                 if symbol.name.startswith("test_"):
-                    # -> to unknown cases
-                    unknown_root_cases.append(
+                    inventory_unknown_cases.append(
                         TestFunctionItem(
                             test_file_path=test_file_path,
                             test_kind=test_kind,
@@ -258,43 +332,47 @@ def collect_existing_test_inventory(
                     )
 
             elif isinstance(symbol, ClassAnalysis) and symbol.name.startswith("Test"):
-                test_cases: list[TestCase] = []
-                for method in symbol.methods:
-                    if method.name.startswith("test_"):
-                        test_cases.append(TestCase(test_case_identity=method.identity))
+                test_cases = tuple(
+                    TestCase(test_case_identity=method.identity)
+                    for method in symbol.methods
+                    if method.name.startswith("test_")
+                )
                 test_item = TestItem(
                     test_file_path=test_file_path,
                     test_kind=test_kind,
                     test_class_identity=symbol.identity,
-                    test_cases=tuple(test_cases),
+                    test_cases=test_cases,
                 )
 
                 if source_file_exists is None:
-                    unknown_root_items.append(test_item)
-                else:
-                    source_symbol = _find_source_target(
-                        test_class=symbol, source_file_analysis=source_file_exists
+                    inventory_unknown_items.append(test_item)
+                    continue
+
+                source_symbol = _find_source_target(
+                    test_class=symbol,
+                    source_file_analysis=source_file_exists,
+                )
+                if source_symbol is None:
+                    inventory_unknown_items.append(test_item)
+                    continue
+
+                source_symbol_identity = source_symbol.identity
+                existing_item = inventory_items.get(source_symbol_identity)
+
+                if existing_item is None:
+                    inventory_items[source_symbol_identity] = (
+                        source_symbol,
+                        [test_item],
                     )
-                    if source_symbol is None:
-                        unknown_root_items.append(test_item)
-                    else:
-                        items.append(
-                            SourceInventoryItem(
-                                test_item=test_item,
-                                target_symbol=source_symbol,
-                            )
-                        )
+                else:
+                    existing_symbol, existing_test_items = existing_item
+                    existing_test_items.append(test_item)
 
-        inventory_items, inventory_unknown_items, inventory_unknown_cases = (
-            inventory_parts.setdefault(
-                expected_source_file_path,
-                ([], [], []),
-            )
-        )
-
-        inventory_items.extend(items)
-        inventory_unknown_items.extend(unknown_root_items)
-        inventory_unknown_cases.extend(unknown_root_cases)
+                    # Keep the original target symbol and append the test.
+                    inventory_items[source_symbol_identity] = (
+                        existing_symbol,
+                        existing_test_items,
+                    )
 
     if error_files:
         return Failure(
@@ -311,7 +389,13 @@ def collect_existing_test_inventory(
         tuple(
             SourceInventory(
                 source_file_path=source_file_path,
-                items=tuple(items),
+                items=tuple(
+                    SourceInventoryItem(
+                        target_symbol=target_symbol,
+                        test_items=tuple(test_items),
+                    )
+                    for target_symbol, test_items in items.values()
+                ),
                 unknown_items=tuple(unknown_items),
                 unknown_cases=tuple(unknown_cases),
             )

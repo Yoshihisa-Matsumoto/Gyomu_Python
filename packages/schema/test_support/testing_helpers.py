@@ -24,6 +24,7 @@ from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
     SourceInventoryItem,
     TestCase,
+    TestFunctionItem,
     TestItem,
 )
 
@@ -140,33 +141,37 @@ def create_helper_config(
 
 def create_test_case(
     test_case_identity: DeclarationIdentity = create_declaration_identity(),
+    __test__: bool = False,
 ) -> TestCase:
     return TestCase(
         test_case_identity=test_case_identity,
+        __test__=__test__,
     )
 
 
 def create_test_item(
     test_file_path: ProjectRelativePath = ProjectRelativePath(Path("src")),
-    test_kind: Literal["unit", "integration"] = "unit",
+    test_kind: Literal["unit", "integration", "out-of-scope"] = "unit",
     test_class_identity: DeclarationIdentity = create_declaration_identity(),
     test_cases: tuple[TestCase, ...] = (),
+    __test__: bool = False,
 ) -> TestItem:
     return TestItem(
         test_file_path=test_file_path,
         test_kind=test_kind,
         test_class_identity=test_class_identity,
         test_cases=test_cases,
+        __test__=__test__,
     )
 
 
 def create_source_inventory_item(
     target_symbol: SymbolAnalysis | MemberAnalysis = create_function_analysis(),
-    test_item: TestItem = create_test_item(),
+    test_items: tuple[TestItem, ...] = (create_test_item(),),
 ) -> SourceInventoryItem:
     return SourceInventoryItem(
         target_symbol=target_symbol,
-        test_item=test_item,
+        test_items=test_items,
     )
 
 
@@ -174,11 +179,23 @@ def create_source_inventory(
     source_file_path: ProjectRelativePath = ProjectRelativePath(Path("src")),
     items: tuple[SourceInventoryItem, ...] = (),
     unknown_items: tuple[TestItem, ...] = (),
-    unknown_cases: tuple[TestCase, ...] = (),
+    unknown_cases: tuple[TestFunctionItem, ...] = (),
 ) -> SourceInventory:
     return SourceInventory(
         source_file_path=source_file_path,
         items=items,
         unknown_items=unknown_items,
         unknown_cases=unknown_cases,
+    )
+
+
+def create_test_function_item(
+    test_file_path: ProjectRelativePath = ProjectRelativePath(Path("src")),
+    test_kind: Literal["unit", "integration", "out-of-scope"] = "unit",
+    test_case: TestCase = create_test_case(),
+) -> TestFunctionItem:
+    return TestFunctionItem(
+        test_file_path=test_file_path,
+        test_kind=test_kind,
+        test_case=test_case,
     )

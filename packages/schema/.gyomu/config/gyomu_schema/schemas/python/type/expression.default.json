@@ -2338,7 +2338,7 @@
           "value": {
             "kind": "call",
             "callable_identity": {
-              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "symbol_id": "packages.schema.test_support.python_type_helpers::create_literal_value",
               "declaration_id": "."
             },
             "args": [
@@ -2355,7 +2355,7 @@
           "value": {
             "kind": "call",
             "callable_identity": {
-              "symbol_id": "packages.schema.test_support.helpers::create_literal_value",
+              "symbol_id": "packages.schema.test_support.python_type_helpers::create_literal_value",
               "declaration_id": "."
             },
             "args": [
@@ -2385,6 +2385,13 @@
           "name": "type_comment",
           "value": {
             "kind": "none"
+          }
+        },
+        {
+          "name": "is_async",
+          "value": {
+            "kind": "literal",
+            "value": false
           }
         }
       ]
@@ -2461,6 +2468,13 @@
           "name": "type_comment",
           "value": {
             "kind": "none"
+          }
+        },
+        {
+          "name": "is_async",
+          "value": {
+            "kind": "literal",
+            "value": false
           }
         }
       ]
@@ -2634,6 +2648,65 @@
         },
         {
           "name": "handlers",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ClassStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "bases",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "keywords",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "body",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "decorator_list",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "type_params",
           "value": {
             "kind": "tuple",
             "elements": []

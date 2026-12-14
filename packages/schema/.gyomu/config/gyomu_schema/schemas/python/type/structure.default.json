@@ -24,7 +24,7 @@
               "name": "TypeStructureKind",
               "symbol_id": "gyomu_schema.schemas.python.type.structure::TypeStructureKind"
             },
-            "attribute": "ATTRIBUTE"
+            "attribute": "NAME"
           }
         },
         {

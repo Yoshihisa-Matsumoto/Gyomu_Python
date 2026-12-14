@@ -16,6 +16,7 @@ TestInventoryMismatchKind = Literal[
     "unknown-test-class",
     "top-level-test-function",
     "duplicate-test-class",
+    "unnecessary-test-file",
 ]
 
 
@@ -64,50 +65,90 @@ def reconcile(
             existing_items = existing_items_by_target.get(
                 expected_item.target_symbol.identity, []
             )
-            expected_file_path = expected_item.test_item.test_file_path
 
-            matching_items = [
-                item
-                for item in existing_items
-                if item.test_item.test_file_path == expected_file_path
-            ]
-
-            if not matching_items:
-                if _is_optional_test_target(expected_item):
-                    continue
-
-                mismatches.append(
-                    TestInventoryMismatch(
-                        kind="missing-test-class",
-                        source_item=expected_item,
-                    )
-                )
+            # このターゲットにはテストを作成しない。
+            # 既存のテストクラスは削除候補として報告する。
+            if not expected_item.test_items:
+                for existing_item in existing_items:
+                    for existing_test_item in existing_item.test_items:
+                        mismatches.append(
+                            TestInventoryMismatch(
+                                kind="unnecessary-test-file",
+                                test_item=existing_test_item,
+                            )
+                        )
                 continue
 
-            for inventory_item in existing_items:
-                if inventory_item.test_item.test_file_path != expected_file_path:
+            expected_file_paths = {
+                test_item.test_file_path for test_item in expected_item.test_items
+            }
+
+            # 期待するテストファイルの欠落を検出する。
+            for expected_test_item in expected_item.test_items:
+                has_matching_item = any(
+                    test_item.test_file_path == expected_test_item.test_file_path
+                    for item in existing_items
+                    for test_item in item.test_items
+                )
+
+                if not has_matching_item:
+                    if _is_optional_test_target(expected_item):
+                        continue
+
                     mismatches.append(
                         TestInventoryMismatch(
-                            kind="duplicate-test-class",
-                            source_item=inventory_item,
+                            kind="missing-test-class",
+                            source_item=expected_item,
                         )
                     )
+
+            # 期待するテストファイルが1つ以上存在する場合、
+            # 期待するファイルに含まれないテストクラスを検出する。
+            has_matching_expected_file = any(
+                test_item.test_file_path in expected_file_paths
+                for item in existing_items
+                for test_item in item.test_items
+            )
+            print("expected_file_paths:", expected_file_paths)
+            print(
+                "existing_test_file_paths:",
+                [
+                    test_item.test_file_path
+                    for item in existing_items
+                    for test_item in item.test_items
+                ],
+            )
+            print("has_matching_expected_file:", has_matching_expected_file)
+            if has_matching_expected_file:
+                for existing_item in existing_items:
+                    for existing_test_item in existing_item.test_items:
+                        if existing_test_item.test_file_path not in expected_file_paths:
+                            mismatches.append(
+                                TestInventoryMismatch(
+                                    kind="duplicate-test-class",
+                                    source_item=existing_item,
+                                    test_item=existing_test_item,
+                                )
+                            )
 
     for inventory in existing:
         source_path_exist = _file_exists(
             project_root_path=project_root_path,
             file_path=inventory.source_file_path,
         )
+
         for test_item in inventory.unknown_items:
             if not source_path_exist:
                 mismatches.append(
                     TestInventoryMismatch(
-                        kind="missing-source-file", test_item=test_item
+                        kind="missing-source-file",
+                        test_item=test_item,
                     )
                 )
             else:
                 if test_item.test_kind == "integration":
                     continue
+
                 mismatches.append(
                     TestInventoryMismatch(
                         kind="unknown-test-class",
@@ -124,6 +165,8 @@ def reconcile(
                     )
                 )
             else:
+                if case.test_kind == "integration":
+                    continue
                 mismatches.append(
                     TestInventoryMismatch(
                         kind="top-level-test-function",
@@ -131,6 +174,4 @@ def reconcile(
                     )
                 )
 
-    return TestInventoryReconcileResult(
-        mismatches=tuple(mismatches),
-    )
+    return TestInventoryReconcileResult(mismatches=tuple(mismatches))

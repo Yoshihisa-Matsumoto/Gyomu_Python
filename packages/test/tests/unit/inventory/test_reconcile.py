@@ -21,6 +21,7 @@ from packages.schema.test_support.python_helpers import (
     build_declaration_identity_for_function,
     create_function_analysis,
 )
+from packages.schema.test_support.testing_helpers import create_test_item
 
 
 class TestReconcile:
@@ -35,18 +36,20 @@ class TestReconcile:
                     function_name="validate_user",
                 ),
             ),
-            test_item=TestItem(
-                test_file_path=ProjectRelativePath(
-                    Path("tests/unit/package.test_user.py")
-                ),
-                test_kind="unit",
-                test_class_identity=build_declaration_identity_for_class(
-                    module_path=PythonPath(
-                        "packages.package.tests.unit.package.test_user"
+            test_items=(
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/unit/package.test_user.py")
                     ),
-                    class_name="TestValidateUser",
+                    test_kind="unit",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath(
+                            "packages.package.tests.unit.package.test_user"
+                        ),
+                        class_name="TestValidateUser",
+                    ),
+                    test_cases=(),
                 ),
-                test_cases=(),
             ),
         )
         expected = (
@@ -106,6 +109,38 @@ class TestReconcile:
                 ),
             )
         )
+
+    def test_integration_no_unknown_test_class_when_existing_item_has_no_source_match(
+        self, mocker: MockerFixture
+    ) -> None:
+        test_item = TestItem(
+            test_file_path=ProjectRelativePath(
+                Path("tests/integration/package.test_user.py")
+            ),
+            test_kind="integration",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath(
+                    "packages.package.tests.integration.package.test_user"
+                ),
+                class_name="TestLegacyUser",
+            ),
+            test_cases=(),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(),
+                unknown_items=(test_item,),
+                unknown_cases=(),
+            ),
+        )
+        project_root_path = FullPath(Path("/tmp"))
+        mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=True)
+        result = reconcile(
+            existing=existing, expected=(), project_root_path=project_root_path
+        )
+
+        assert result == TestInventoryReconcileResult(mismatches=())
 
     def test_unknown_test_class_when_existing_item_has_no_source_file(
         self, mocker: MockerFixture
@@ -180,6 +215,39 @@ class TestReconcile:
             )
         )
 
+    def test_integration_no_top_level_function_without_source_class(
+        self, mocker: MockerFixture
+    ) -> None:
+        test_case = TestFunctionItem(
+            test_file_path=ProjectRelativePath(
+                Path("tests/integration/package/test_user.py")
+            ),
+            test_kind="integration",
+            test_case=TestCase(
+                test_case_identity=build_declaration_identity_for_function(
+                    module_path=PythonPath(
+                        "packages.package.tests.integration.package.test_user"
+                    ),
+                    function_name="test_validate_user",
+                )
+            ),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(),
+                unknown_items=(),
+                unknown_cases=(test_case,),
+            ),
+        )
+        project_root_path = FullPath(Path("/tmp"))
+        mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=True)
+        result = reconcile(
+            existing=existing, expected=(), project_root_path=project_root_path
+        )
+
+        assert result == TestInventoryReconcileResult(mismatches=())
+
     def test_top_level_test_function_when_existing_case_has_no_source_file(
         self, mocker: MockerFixture
     ) -> None:
@@ -229,18 +297,20 @@ class TestReconcile:
                     function_name="validate_user",
                 ),
             ),
-            test_item=TestItem(
-                test_file_path=ProjectRelativePath(
-                    Path("tests/unit/package.test_user.py")
-                ),
-                test_kind="unit",
-                test_class_identity=build_declaration_identity_for_class(
-                    module_path=PythonPath(
-                        "packages.package.tests.unit.package.test_user"
+            test_items=(
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/unit/package.test_user.py")
                     ),
-                    class_name="TestValidateUser",
+                    test_kind="unit",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath(
+                            "packages.package.tests.unit.package.test_user"
+                        ),
+                        class_name="TestValidateUser",
+                    ),
+                    test_cases=(),
                 ),
-                test_cases=(),
             ),
         )
         existing = (
@@ -284,18 +354,20 @@ class TestReconcile:
                 name="validate_user",
                 identity=target_identity,
             ),
-            test_item=TestItem(
-                test_file_path=ProjectRelativePath(
-                    Path("tests/unit/package/test_user.py")
-                ),
-                test_kind="unit",
-                test_class_identity=build_declaration_identity_for_class(
-                    module_path=PythonPath(
-                        "packages.package.tests.unit.package.test_user"
+            test_items=(
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/unit/package/test_user.py")
                     ),
-                    class_name="TestValidateUser",
+                    test_kind="unit",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath(
+                            "packages.package.tests.unit.package.test_user"
+                        ),
+                        class_name="TestValidateUser",
+                    ),
+                    test_cases=(),
                 ),
-                test_cases=(),
             ),
         )
         existing_item = SourceInventoryItem(
@@ -303,18 +375,20 @@ class TestReconcile:
                 name="validate_user",
                 identity=target_identity,
             ),
-            test_item=TestItem(
-                test_file_path=ProjectRelativePath(
-                    Path("tests/unit/package/test_order.py")
-                ),
-                test_kind="unit",
-                test_class_identity=build_declaration_identity_for_class(
-                    module_path=PythonPath(
-                        "packages.package.tests.unit.package.test_order"
+            test_items=(
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/unit/package/test_order.py")
                     ),
-                    class_name="TestValidateUser",
+                    test_kind="unit",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath(
+                            "packages.package.tests.unit.package.test_order"
+                        ),
+                        class_name="TestValidateUser",
+                    ),
+                    test_cases=(),
                 ),
-                test_cases=(),
             ),
         )
 
@@ -349,30 +423,43 @@ class TestReconcile:
             )
         )
 
-    def test_no_mismatch_when_expected_test_class_exists_in_expected_file(
-        self, mocker: MockerFixture
+    def test_no_mismatch_when_expected_test_classes_exist_in_expected_files(
+        self,
+        mocker: MockerFixture,
     ) -> None:
+        target_identity = build_declaration_identity_for_function(
+            module_path=PythonPath("package.user"),
+            function_name="validate_user",
+        )
+        target_symbol = create_function_analysis(
+            name="validate_user",
+            identity=target_identity,
+        )
+        first_test_item = TestItem(
+            test_file_path=ProjectRelativePath(Path("tests/unit/package/test_user.py")),
+            test_kind="unit",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath("packages.package.tests.unit.package.test_user"),
+                class_name="TestValidateUser",
+            ),
+            test_cases=(),
+        )
+        second_test_item = TestItem(
+            test_file_path=ProjectRelativePath(
+                Path("tests/integration/package/test_user.py")
+            ),
+            test_kind="integration",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath(
+                    "packages.package.tests.integration.package.test_user"
+                ),
+                class_name="TestValidateUser",
+            ),
+            test_cases=(),
+        )
         source_item = SourceInventoryItem(
-            target_symbol=create_function_analysis(
-                name="validate_user",
-                identity=build_declaration_identity_for_function(
-                    module_path=PythonPath("package.user"),
-                    function_name="validate_user",
-                ),
-            ),
-            test_item=TestItem(
-                test_file_path=ProjectRelativePath(
-                    Path("tests/unit/package/test_user.py")
-                ),
-                test_kind="unit",
-                test_class_identity=build_declaration_identity_for_class(
-                    module_path=PythonPath(
-                        "packages.package.tests.unit.package.test_user"
-                    ),
-                    class_name="TestValidateUser",
-                ),
-                test_cases=(),
-            ),
+            target_symbol=target_symbol,
+            test_items=(first_test_item, second_test_item),
         )
         inventory = SourceInventory(
             source_file_path=ProjectRelativePath(Path("src/package/user.py")),
@@ -381,7 +468,12 @@ class TestReconcile:
             unknown_cases=(),
         )
         project_root_path = FullPath(Path("/tmp"))
-        mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=True)
+
+        mocker.patch(
+            "gyomu_test.inventory.reconcile._file_exists",
+            return_value=True,
+        )
+
         result = reconcile(
             existing=(inventory,),
             expected=(inventory,),
@@ -401,18 +493,20 @@ class TestReconcile:
                     function_name="validate_user",
                 ),
             ),
-            test_item=TestItem(
-                test_file_path=ProjectRelativePath(
-                    Path("tests/unit/package/test_user.py")
-                ),
-                test_kind="unit",
-                test_class_identity=build_declaration_identity_for_class(
-                    module_path=PythonPath(
-                        "packages.package.tests.unit.package.test_user"
+            test_items=(
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/unit/package/test_user.py")
                     ),
-                    class_name="TestValidateUser",
+                    test_kind="unit",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath(
+                            "packages.package.tests.unit.package.test_user"
+                        ),
+                        class_name="TestValidateUser",
+                    ),
+                    test_cases=(),
                 ),
-                test_cases=(),
             ),
         )
         create_user_item = SourceInventoryItem(
@@ -423,18 +517,20 @@ class TestReconcile:
                     function_name="create_user",
                 ),
             ),
-            test_item=TestItem(
-                test_file_path=ProjectRelativePath(
-                    Path("tests/unit/package/test_user.py")
-                ),
-                test_kind="unit",
-                test_class_identity=build_declaration_identity_for_class(
-                    module_path=PythonPath(
-                        "packages.package.tests.unit.package.test_user"
+            test_items=(
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/unit/package/test_user.py")
                     ),
-                    class_name="TestCreateUser",
+                    test_kind="unit",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath(
+                            "packages.package.tests.unit.package.test_user"
+                        ),
+                        class_name="TestCreateUser",
+                    ),
+                    test_cases=(),
                 ),
-                test_cases=(),
             ),
         )
         existing = (
@@ -479,18 +575,20 @@ class TestReconcile:
                 name="validate_user",
                 identity=target_identity,
             ),
-            test_item=TestItem(
-                test_file_path=ProjectRelativePath(
-                    Path("tests/unit/package/test_user.py")
-                ),
-                test_kind="unit",
-                test_class_identity=build_declaration_identity_for_class(
-                    module_path=PythonPath(
-                        "packages.package.tests.unit.package.test_user"
+            test_items=(
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/unit/package/test_user.py")
                     ),
-                    class_name="TestValidateUser",
+                    test_kind="unit",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath(
+                            "packages.package.tests.unit.package.test_user"
+                        ),
+                        class_name="TestValidateUser",
+                    ),
+                    test_cases=(),
                 ),
-                test_cases=(),
             ),
         )
         duplicate_item = SourceInventoryItem(
@@ -498,18 +596,20 @@ class TestReconcile:
                 name="validate_user",
                 identity=target_identity,
             ),
-            test_item=TestItem(
-                test_file_path=ProjectRelativePath(
-                    Path("tests/unit/package/test_order.py")
-                ),
-                test_kind="unit",
-                test_class_identity=build_declaration_identity_for_class(
-                    module_path=PythonPath(
-                        "packages.package.tests.unit.package.test_order"
+            test_items=(
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/unit/package/test_order.py")
                     ),
-                    class_name="TestValidateUser",
+                    test_kind="unit",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath(
+                            "packages.package.tests.unit.package.test_order"
+                        ),
+                        class_name="TestValidateUser",
+                    ),
+                    test_cases=(),
                 ),
-                test_cases=(),
             ),
         )
         existing = (
@@ -545,6 +645,250 @@ class TestReconcile:
                 TestInventoryMismatch(
                     kind="duplicate-test-class",
                     source_item=duplicate_item,
+                    test_item=duplicate_item.test_items[0],
                 ),
             )
+        )
+
+    def test_missing_test_class_when_only_one_of_multiple_test_files_exists(
+        self,
+    ) -> None:
+        target_identity = build_declaration_identity_for_function(
+            module_path=PythonPath("package.user"),
+            function_name="validate_user",
+        )
+        target_symbol = create_function_analysis(
+            name="validate_user",
+            identity=target_identity,
+        )
+        unit_test_item = TestItem(
+            test_file_path=ProjectRelativePath(Path("tests/unit/package/test_user.py")),
+            test_kind="unit",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath("packages.package.tests.unit.package.test_user"),
+                class_name="TestValidateUser",
+            ),
+            test_cases=(),
+        )
+        integration_test_item = TestItem(
+            test_file_path=ProjectRelativePath(
+                Path("tests/integration/package/test_user.py")
+            ),
+            test_kind="integration",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath(
+                    "packages.package.tests.integration.package.test_user"
+                ),
+                class_name="TestValidateUser",
+            ),
+            test_cases=(),
+        )
+
+        existing_item = SourceInventoryItem(
+            target_symbol=target_symbol,
+            test_items=(unit_test_item,),
+        )
+        expected_item = SourceInventoryItem(
+            target_symbol=target_symbol,
+            test_items=(unit_test_item, integration_test_item),
+        )
+
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(existing_item,),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+        )
+        expected = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(expected_item,),
+                unknown_items=(),
+                unknown_cases=(),
+            ),
+        )
+
+        result = reconcile(
+            existing=existing,
+            expected=expected,
+            project_root_path=FullPath(Path("/tmp")),
+        )
+
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="missing-test-class",
+                    source_item=expected_item,
+                ),
+            )
+        )
+
+    def test_unnecessary_test_file_when_expected_item_has_no_test_items(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        target_identity = build_declaration_identity_for_function(
+            module_path=PythonPath("package.user"),
+            function_name="validate_user",
+        )
+        target_symbol = create_function_analysis(
+            identity=target_identity,
+        )
+
+        existing_test_item = create_test_item(
+            test_file_path=ProjectRelativePath(Path("tests/unit/package/test_user.py")),
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath("tests.unit.package.test_user"),
+                class_name="TestValidateUser",
+            ),
+        )
+
+        existing_item = SourceInventoryItem(
+            target_symbol=target_symbol,
+            test_items=(existing_test_item,),
+        )
+        expected_item = SourceInventoryItem(
+            target_symbol=target_symbol,
+            test_items=(),
+        )
+
+        mocker.patch(
+            "gyomu_test.inventory.reconcile._file_exists",
+            return_value=True,
+        )
+
+        result = reconcile(
+            existing=(
+                SourceInventory(
+                    source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                    items=(existing_item,),
+                    unknown_items=(),
+                    unknown_cases=(),
+                ),
+            ),
+            expected=(
+                SourceInventory(
+                    source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                    items=(expected_item,),
+                    unknown_items=(),
+                    unknown_cases=(),
+                ),
+            ),
+            project_root_path=FullPath(Path("/tmp/project")),
+        )
+
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="unnecessary-test-file",
+                    test_item=existing_test_item,
+                ),
+            )
+        )
+
+    def test_missing_and_duplicate_test_classes_when_expected_file_is_missing(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        target_identity = build_declaration_identity_for_function(
+            module_path=PythonPath("package.user"),
+            function_name="get_user",
+        )
+        target = create_function_analysis(
+            identity=target_identity,
+        )
+
+        expected_item = SourceInventoryItem(
+            target_symbol=target,
+            test_items=(
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/unit/package/test_user.py")
+                    ),
+                    test_kind="unit",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath("tests.unit.package.test_user"),
+                        class_name="TestGetUser",
+                    ),
+                    test_cases=(),
+                ),
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/integration/package/test_user.py")
+                    ),
+                    test_kind="integration",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath("tests.integration.package.test_user"),
+                        class_name="TestGetUser",
+                    ),
+                    test_cases=(),
+                ),
+            ),
+        )
+
+        existing_item = SourceInventoryItem(
+            target_symbol=target,
+            test_items=(
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/unit/package/test_user.py")
+                    ),
+                    test_kind="unit",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath("tests.unit.package.test_user"),
+                        class_name="TestGetUser",
+                    ),
+                    test_cases=(),
+                ),
+                TestItem(
+                    test_file_path=ProjectRelativePath(
+                        Path("tests/unit/package/test_user_extra.py")
+                    ),
+                    test_kind="unit",
+                    test_class_identity=build_declaration_identity_for_class(
+                        module_path=PythonPath("tests.unit.package.test_user_extra"),
+                        class_name="TestGetUserExtra",
+                    ),
+                    test_cases=(),
+                ),
+            ),
+        )
+
+        mocker.patch(
+            "gyomu_test.inventory.reconcile._file_exists",
+            return_value=True,
+        )
+
+        result = reconcile(
+            existing=(
+                SourceInventory(
+                    source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                    items=(existing_item,),
+                    unknown_items=(),
+                    unknown_cases=(),
+                ),
+            ),
+            expected=(
+                SourceInventory(
+                    source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                    items=(expected_item,),
+                    unknown_items=(),
+                    unknown_cases=(),
+                ),
+            ),
+            project_root_path=FullPath(Path("/tmp/project")),
+        )
+
+        assert result.mismatches == (
+            TestInventoryMismatch(
+                kind="missing-test-class",
+                source_item=expected_item,
+            ),
+            TestInventoryMismatch(
+                kind="duplicate-test-class",
+                source_item=existing_item,
+                test_item=existing_item.test_items[1],
+            ),
         )

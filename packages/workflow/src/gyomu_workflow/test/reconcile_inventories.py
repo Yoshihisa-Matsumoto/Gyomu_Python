@@ -33,6 +33,7 @@ def dump_reconcile_result(
         ("top-level-test-function", "TOP-LEVEL TEST FUNCTION"),
         ("duplicate-test-class", "DUPLICATE TEST CLASS"),
         ("missing-source-file", "MISSING SOURCE FILE"),
+        ("unnecessary-test-file", "DELETE CANDIDATES"),
     )
 
     mismatches = reconcile_result.mismatches
@@ -62,20 +63,30 @@ def dump_reconcile_result(
             else:
                 if mismatch.source_item is not None:
                     inventory_item = mismatch.source_item
-                    method_part = (
-                        inventory_item.target_symbol.identity.get_declaration_name()
+                    target_identity = inventory_item.target_symbol.identity
+                    method_part = target_identity.get_declaration_name()
+                    target_name = (
+                        f"{target_identity.symbol_id}"
+                        f"{('::' + method_part) if method_part is not None else ''}"
                     )
-                    details.append(
-                        f"  - {inventory_item.target_symbol.identity.symbol_id}"
-                        f"{('::' + method_part) if method_part is not None else ''}\n"
-                        f"    Expected: {inventory_item.test_item.test_file_path}"
-                        f"::{inventory_item.test_item.test_class_identity.get_symbol_name()}"
-                        if kind == "missing-test-class"
-                        else (
-                            f"  - {inventory_item.target_symbol.identity.symbol_id}\n"
-                            f"    Unexpected: {inventory_item.test_item.test_file_path}"
-                        )
-                    )
+
+                    if kind == "missing-test-class":
+                        for test_item in inventory_item.test_items:
+                            details.append(
+                                f"  - {target_name}\n"
+                                f"    Expected: {test_item.test_file_path}"
+                                f"::{test_item.test_class_identity.get_symbol_name()}"
+                            )
+                    elif kind == "duplicate-test-class":
+                        if mismatch.test_item is not None:
+                            test_item = mismatch.test_item
+                            details.append(
+                                f"  - {target_identity.symbol_id}\n"
+                                f"    Unexpected: {test_item.test_file_path}"
+                                f"::{test_item.test_class_identity.get_symbol_name()}"
+                            )
+                    else:
+                        details.append(f"  - {target_identity.symbol_id}")
                 elif mismatch.test_item is not None:
                     test_item = mismatch.test_item
                     details.append(
@@ -88,7 +99,6 @@ def dump_reconcile_result(
                         f"  - {case.test_file_path}"
                         f"     {case.test_case.test_case_identity.symbol_id}"
                     )
-
         if details:
             sections.append(f"{title}\n" + "\n".join(details))
 

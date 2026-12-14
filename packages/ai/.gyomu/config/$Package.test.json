@@ -1,0 +1,39 @@
+{
+  "mappings": [
+    {
+      "source_file_path": "gyomu_ai/provider/pydantic_ai/execution.py",
+      "test_files_by_mode": {
+        "integration": [
+          {
+            "file": "test_embed.py",
+            "criteria": {
+              "target_symbol_id": "gyomu_ai.provider.pydantic_ai.execution::PydanticAiModelExecution",
+              "target_declaration_ids": [".::embed"]
+            }
+          },
+          {
+            "file": "test_generate_objecty.py",
+            "criteria": {
+              "target_symbol_id": "gyomu_ai.provider.pydantic_ai.execution::PydanticAiModelExecution",
+              "target_declaration_ids": [".::generate_objecty"]
+            }
+          },
+          {
+            "file": "test_generate_text.py",
+            "criteria": {
+              "target_symbol_id": "gyomu_ai.provider.pydantic_ai.execution::PydanticAiModelExecution",
+              "target_declaration_ids": [".::generate_text"]
+            }
+          },
+          {
+            "file": "test_stream_text.py",
+            "criteria": {
+              "target_symbol_id": "gyomu_ai.provider.pydantic_ai.execution::PydanticAiModelExecution",
+              "target_declaration_ids": [".::stream_text"]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

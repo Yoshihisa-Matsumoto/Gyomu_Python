@@ -14,6 +14,13 @@
             "args": [],
             "kwargs": []
           }
+        },
+        {
+          "name": "__test__",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
         }
       ]
     },
@@ -72,6 +79,13 @@
             "kind": "tuple",
             "elements": []
           }
+        },
+        {
+          "name": "__test__",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
         }
       ]
     },
@@ -79,11 +93,11 @@
       "symbol_name": "SourceInventoryItem",
       "parameters": [
         {
-          "name": "target_identity",
+          "name": "target_symbol",
           "value": {
             "kind": "call",
             "callable_identity": {
-              "symbol_id": "packages.schema.test_support.python_helpers::create_declaration_identity",
+              "symbol_id": "packages.schema.test_support.python_helpers::create_function_analysis",
               "declaration_id": "."
             },
             "args": [],
@@ -91,29 +105,15 @@
           }
         },
         {
-          "name": "target_kind",
+          "name": "test_item",
           "value": {
-            "kind": "attr",
-            "value": {
-              "kind": "name",
-              "name": "DeclarationKind",
-              "symbol_id": "gyomu_schema.schemas.python.symbol_base::DeclarationKind"
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.testing_helpers::create_test_item",
+              "declaration_id": "."
             },
-            "attribute": "FUNCTION"
-          }
-        },
-        {
-          "name": "test_items",
-          "value": {
-            "kind": "tuple",
-            "elements": []
-          }
-        },
-        {
-          "name": "unknown_cases",
-          "value": {
-            "kind": "tuple",
-            "elements": []
+            "args": [],
+            "kwargs": []
           }
         }
       ]
@@ -156,10 +156,68 @@
           }
         },
         {
+          "name": "unknown_items",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
           "name": "unknown_cases",
           "value": {
             "kind": "tuple",
             "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TestFunctionItem",
+      "parameters": [
+        {
+          "name": "test_file_path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "test_kind",
+          "value": {
+            "kind": "literal",
+            "value": "unit"
+          }
+        },
+        {
+          "name": "test_case",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.testing_helpers::create_test_case",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
           }
         }
       ]

@@ -1,5 +1,13 @@
+from pathlib import Path
 from typing import Literal
 
+from gyomu_schema.schemas.config.test.file_mappings import (
+    SourceFileMapping,
+    SourceFileMappings,
+    TestFileMapping,
+    TestFileMappingCriteriaForMethods,
+    TestFileMappingCriteriaForSymbols,
+)
 from gyomu_schema.schemas.config.test.model_defaults import (
     Argument,
     Arguments,
@@ -24,7 +32,13 @@ from gyomu_schema.schemas.config.test.model_defaults import (
     SymbolDefaults,
     TupleParameter,
 )
-from gyomu_schema.schemas.python.types import DeclarationIdentity, PythonPath, SymbolId
+from gyomu_schema.schemas.python.types import (
+    DeclarationId,
+    DeclarationIdentity,
+    PythonPath,
+    SourceRelativePath,
+    SymbolId,
+)
 
 from packages.schema.test_support.python_helpers import (
     simple_create_declaration_identity,
@@ -246,4 +260,56 @@ def create_package_model_defaults(
     return PackageModelDefaults(
         models_per_module_path=models_per_module_path,
         primitives_per_type=primitives_per_type,
+    )
+
+
+def create_test_file_mapping_criteria_for_symbols(
+    target_symbol_ids: tuple[SymbolId, ...] = (),
+) -> TestFileMappingCriteriaForSymbols:
+    return TestFileMappingCriteriaForSymbols(
+        target_symbol_ids=target_symbol_ids,
+    )
+
+
+def create_test_file_mapping(
+    file: Path = Path("test_sample.py"),
+    criteria: (
+        TestFileMappingCriteriaForSymbols | TestFileMappingCriteriaForMethods
+    ) = create_test_file_mapping_criteria_for_symbols(),
+    __test__: bool = False,
+) -> TestFileMapping:
+    return TestFileMapping(
+        file=file,
+        criteria=criteria,
+        __test__=__test__,
+    )
+
+
+def create_source_file_mapping(
+    source_file_path: SourceRelativePath = SourceRelativePath(Path("src")),
+    test_files_by_mode: dict[
+        Literal["unit", "integration"], tuple[TestFileMapping, ...]
+    ] = {"unit": ()},
+) -> SourceFileMapping:
+    return SourceFileMapping(
+        source_file_path=source_file_path,
+        test_files_by_mode=test_files_by_mode,
+    )
+
+
+def create_source_file_mappings(
+    mappings: tuple[SourceFileMapping, ...] = (),
+) -> SourceFileMappings:
+    return SourceFileMappings(
+        mappings=mappings,
+    )
+
+
+def create_test_file_mapping_criteria_for_methods(
+    target_symbol_id: SymbolId = SymbolId("test::Test"),
+    target_declaration_ids: tuple[DeclarationId, ...] = (),
+) -> TestFileMappingCriteriaForMethods:
+    return TestFileMappingCriteriaForMethods(
+        target_symbol_id=target_symbol_id,
+        target_declaration_ids=target_declaration_ids,
     )

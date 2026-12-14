@@ -1,0 +1,148 @@
+{
+  "models": [
+    {
+      "symbol_name": "TestFileMapping",
+      "parameters": [
+        {
+          "name": "file",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "pathlib::Path",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test_sample.py"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "criteria",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.config_helpers::create_test_file_mapping_criteria_for_symbols",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "__test__",
+          "value": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SourceFileMapping",
+      "parameters": [
+        {
+          "name": "source_file_path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::SourceRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "test_files_by_mode",
+          "value": {
+            "kind": "dict",
+            "entries": [
+              {
+                "key": {
+                  "kind": "literal",
+                  "value": "unit"
+                },
+                "value": {
+                  "kind": "tuple",
+                  "elements": []
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "SourceFileMappings",
+      "parameters": [
+        {
+          "name": "mappings",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TestFileMappingCriteriaForSymbols",
+      "parameters": [
+        {
+          "name": "target_symbol_ids",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TestFileMappingCriteriaForMethods",
+      "parameters": [
+        {
+          "name": "target_symbol_id",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::SymbolId",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test::Test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "target_declaration_ids",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -16,6 +16,7 @@ from gyomu_schema.schemas.python.type.expression import (
     BoolOpExpressionAnalysis,
     BreakStatementAnalysis,
     CallExpressionAnalysis,
+    ClassStatementAnalysis,
     CompareExpressionAnalysis,
     ComparehensionAnalysis,
     CompareOperator,
@@ -1055,7 +1056,11 @@ def create_with_statement_analysis(
     is_async: bool = False,
 ) -> WithStatementAnalysis:
     return WithStatementAnalysis(
-        kind=kind, items=items, body=body, type_comment=type_comment, is_async=is_async
+        kind=kind,
+        items=items,
+        body=body,
+        type_comment=type_comment,
+        is_async=is_async,
     )
 
 
@@ -1112,4 +1117,24 @@ def create_try_statement_analysis(
         orelse=orelse,
         finalbody=finalbody,
         handlers=handlers,
+    )
+
+
+def create_class_statement_analysis(
+    kind: StatementKind = StatementKind.ASSIGN,
+    name: str = "test",
+    bases: tuple[ExpressionAnalysis, ...] = (),
+    keywords: tuple[KeywordAnalysis, ...] = (),
+    body: tuple[StatementAnalysis, ...] = (),
+    decorator_list: tuple[ExpressionAnalysis, ...] = (),
+    type_params: tuple[TypeParameter, ...] = (),
+) -> ClassStatementAnalysis:
+    return ClassStatementAnalysis(
+        kind=kind,
+        name=name,
+        bases=bases,
+        keywords=keywords,
+        body=body,
+        decorator_list=decorator_list,
+        type_params=type_params,
     )
