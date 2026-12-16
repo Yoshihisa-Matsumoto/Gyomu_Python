@@ -31,13 +31,6 @@
             "args": [],
             "kwargs": []
           }
-        },
-        {
-          "name": "__test__",
-          "value": {
-            "kind": "literal",
-            "value": false
-          }
         }
       ]
     },
@@ -83,7 +76,17 @@
                 },
                 "value": {
                   "kind": "tuple",
-                  "elements": []
+                  "elements": [
+                    {
+                      "kind": "call",
+                      "callable_identity": {
+                        "symbol_id": "packages.schema.test_support.config_helpers::create_test_file_mapping",
+                        "declaration_id": "."
+                      },
+                      "args": [],
+                      "kwargs": []
+                    }
+                  ]
                 }
               }
             ]
@@ -140,6 +143,96 @@
           "value": {
             "kind": "tuple",
             "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "IndependentTestFile",
+      "parameters": [
+        {
+          "name": "module_path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::PythonPath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "literal",
+                "value": "test::Test"
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "test_file_path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "IndependentTestFiles",
+      "parameters": [
+        {
+          "name": "files",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "TestFileConfiguration",
+      "parameters": [
+        {
+          "name": "source_file_mappings",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.config_helpers::create_source_file_mappings",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "independent_test_files",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.schema.test_support.config_helpers::create_independent_test_files",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
           }
         }
       ]

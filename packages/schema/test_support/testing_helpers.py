@@ -141,11 +141,9 @@ def create_helper_config(
 
 def create_test_case(
     test_case_identity: DeclarationIdentity = create_declaration_identity(),
-    __test__: bool = False,
 ) -> TestCase:
     return TestCase(
         test_case_identity=test_case_identity,
-        __test__=__test__,
     )
 
 
@@ -154,14 +152,12 @@ def create_test_item(
     test_kind: Literal["unit", "integration", "out-of-scope"] = "unit",
     test_class_identity: DeclarationIdentity = create_declaration_identity(),
     test_cases: tuple[TestCase, ...] = (),
-    __test__: bool = False,
 ) -> TestItem:
     return TestItem(
         test_file_path=test_file_path,
         test_kind=test_kind,
         test_class_identity=test_class_identity,
         test_cases=test_cases,
-        __test__=__test__,
     )
 
 

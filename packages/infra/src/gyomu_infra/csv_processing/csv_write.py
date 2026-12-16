@@ -1,12 +1,12 @@
 import codecs
-import csv
+import csv as csvmodule
 from collections.abc import Iterable, Iterator
 from io import StringIO
 from pathlib import Path
 
 from pydantic import BaseModel
 
-from gyomu_infra.csv.csv_options import CsvWriteOptions
+from gyomu_infra.csv_processing.csv_options import CsvWriteOptions
 from gyomu_infra.stream.stream_io import stream_to_file
 
 
@@ -104,7 +104,7 @@ class CsvWriter[T: BaseModel]:
         """
         buffer = StringIO()
 
-        writer = csv.writer(
+        writer = csvmodule.writer(
             buffer,
             delimiter=options.delimiter,
             quotechar=options.quotechar,

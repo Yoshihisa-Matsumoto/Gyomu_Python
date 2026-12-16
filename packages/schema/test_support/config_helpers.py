@@ -2,8 +2,11 @@ from pathlib import Path
 from typing import Literal
 
 from gyomu_schema.schemas.config.test.file_mappings import (
+    IndependentTestFile,
+    IndependentTestFiles,
     SourceFileMapping,
     SourceFileMappings,
+    TestFileConfiguration,
     TestFileMapping,
     TestFileMappingCriteriaForMethods,
     TestFileMappingCriteriaForSymbols,
@@ -35,6 +38,7 @@ from gyomu_schema.schemas.config.test.model_defaults import (
 from gyomu_schema.schemas.python.types import (
     DeclarationId,
     DeclarationIdentity,
+    ProjectRelativePath,
     PythonPath,
     SourceRelativePath,
     SymbolId,
@@ -273,15 +277,12 @@ def create_test_file_mapping_criteria_for_symbols(
 
 def create_test_file_mapping(
     file: Path = Path("test_sample.py"),
-    criteria: (
-        TestFileMappingCriteriaForSymbols | TestFileMappingCriteriaForMethods
-    ) = create_test_file_mapping_criteria_for_symbols(),
-    __test__: bool = False,
+    criteria: TestFileMappingCriteriaForSymbols
+    | TestFileMappingCriteriaForMethods = create_test_file_mapping_criteria_for_symbols(),
 ) -> TestFileMapping:
     return TestFileMapping(
         file=file,
         criteria=criteria,
-        __test__=__test__,
     )
 
 
@@ -289,7 +290,7 @@ def create_source_file_mapping(
     source_file_path: SourceRelativePath = SourceRelativePath(Path("src")),
     test_files_by_mode: dict[
         Literal["unit", "integration"], tuple[TestFileMapping, ...]
-    ] = {"unit": ()},
+    ] = {"unit": (create_test_file_mapping(),)},
 ) -> SourceFileMapping:
     return SourceFileMapping(
         source_file_path=source_file_path,
@@ -312,4 +313,32 @@ def create_test_file_mapping_criteria_for_methods(
     return TestFileMappingCriteriaForMethods(
         target_symbol_id=target_symbol_id,
         target_declaration_ids=target_declaration_ids,
+    )
+
+
+def create_independent_test_file(
+    module_path: PythonPath = PythonPath("test::Test"),
+    test_file_path: ProjectRelativePath = ProjectRelativePath(Path("src")),
+) -> IndependentTestFile:
+    return IndependentTestFile(
+        module_path=module_path,
+        test_file_path=test_file_path,
+    )
+
+
+def create_independent_test_files(
+    files: tuple[IndependentTestFile, ...] = (),
+) -> IndependentTestFiles:
+    return IndependentTestFiles(
+        files=files,
+    )
+
+
+def create_test_file_configuration(
+    source_file_mappings: SourceFileMappings = create_source_file_mappings(),
+    independent_test_files: IndependentTestFiles = create_independent_test_files(),
+) -> TestFileConfiguration:
+    return TestFileConfiguration(
+        source_file_mappings=source_file_mappings,
+        independent_test_files=independent_test_files,
     )

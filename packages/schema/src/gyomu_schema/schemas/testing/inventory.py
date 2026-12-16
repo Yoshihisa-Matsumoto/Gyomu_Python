@@ -9,29 +9,32 @@ from gyomu_schema.schemas.python.types import DeclarationIdentity, ProjectRelati
 class TestCase:
     """A single test case."""
 
+    __test__ = False
+
     test_case_identity: DeclarationIdentity
-    __test__: bool = False
 
 
 @dataclass(frozen=True)
 class TestItem:
     """A test class associated with a source symbol."""
 
+    __test__ = False
+
     test_file_path: ProjectRelativePath
     test_kind: Literal["unit", "integration", "out-of-scope"]
     test_class_identity: DeclarationIdentity
     test_cases: tuple[TestCase, ...]
-    __test__: bool = False
 
 
 @dataclass(frozen=True)
 class TestFunctionItem:
     """A top-level test function."""
 
+    __test__ = False
+
     test_file_path: ProjectRelativePath
     test_kind: Literal["unit", "integration", "out-of-scope"]
     test_case: TestCase
-    __test__: bool = False
 
 
 @dataclass(frozen=True)

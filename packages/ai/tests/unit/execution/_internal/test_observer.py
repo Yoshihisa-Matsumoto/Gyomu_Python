@@ -69,7 +69,6 @@ class TestRegisterRetryObserver:
         monkeypatch.setattr(observer_module, "__OBSERVER", None)
         observer = RetryObserver()
 
-        result = observer_module.register_retry_observer(observer)
+        observer_module.register_retry_observer(observer)
 
-        assert result is None
         assert observer_module.get_retry_observer() is observer

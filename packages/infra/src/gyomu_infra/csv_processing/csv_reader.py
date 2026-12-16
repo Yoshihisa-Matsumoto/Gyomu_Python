@@ -1,5 +1,5 @@
 import codecs
-import csv
+import csv as csvmodule
 from collections.abc import Iterator
 from io import TextIOBase
 from typing import BinaryIO, TextIO, cast
@@ -10,7 +10,7 @@ from gyomu_schema.error.validation import ValidationError
 from pydantic import BaseModel
 from returns.result import Failure, Result, Success
 
-from gyomu_infra.csv.csv_options import (
+from gyomu_infra.csv_processing.csv_options import (
     CsvHeaderMode,
     CsvIoOptions,
     CsvNoHeaderMode,
@@ -94,7 +94,7 @@ def _parse_raw_records(
 
             yield Success(row)
 
-    except csv.Error as exc:
+    except csvmodule.Error as exc:
         yield Failure(
             GyomuIoError(
                 message="Failed to parse CSV",
@@ -121,7 +121,7 @@ def _parse_csv(
 ) -> Iterator[dict[str, str]]:
     """Parses a text stream using the standard csv module and options."""
 
-    reader = csv.reader(
+    reader = csvmodule.reader(
         stream,
         delimiter=options.delimiter,
         quotechar=options.quotechar,

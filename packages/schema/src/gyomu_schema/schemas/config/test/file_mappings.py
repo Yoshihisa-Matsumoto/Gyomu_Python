@@ -5,26 +5,28 @@ from pydantic import BaseModel
 
 from gyomu_schema.schemas.python.types import (
     DeclarationId,
+    ProjectRelativePath,
+    PythonPath,
     SourceRelativePath,
     SymbolId,
 )
 
 
 class TestFileMappingCriteriaForSymbols(BaseModel):
+    __test__ = False
     target_symbol_ids: tuple[SymbolId, ...]
-    __test__: bool = False
 
 
 class TestFileMappingCriteriaForMethods(BaseModel):
+    __test__ = False
     target_symbol_id: SymbolId
     target_declaration_ids: tuple[DeclarationId, ...]
-    __test__: bool = False
 
 
 class TestFileMapping(BaseModel):
+    __test__ = False
     file: Path
     criteria: TestFileMappingCriteriaForSymbols | TestFileMappingCriteriaForMethods
-    __test__: bool = False
 
 
 class SourceFileMapping(BaseModel):
@@ -38,3 +40,18 @@ class SourceFileMapping(BaseModel):
 
 class SourceFileMappings(BaseModel):
     mappings: tuple[SourceFileMapping, ...]
+
+
+class IndependentTestFile(BaseModel):
+    module_path: PythonPath
+    test_file_path: ProjectRelativePath
+
+
+class IndependentTestFiles(BaseModel):
+    files: tuple[IndependentTestFile, ...]
+
+
+class TestFileConfiguration(BaseModel):
+    __test__ = False
+    source_file_mappings: SourceFileMappings
+    independent_test_files: IndependentTestFiles

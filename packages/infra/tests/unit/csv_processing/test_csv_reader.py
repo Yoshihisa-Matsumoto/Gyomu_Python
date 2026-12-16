@@ -1,9 +1,9 @@
 from io import StringIO
 
-from gyomu_infra.csv.csv_options import (
+from gyomu_infra.csv_processing.csv_options import (
     CsvReadOptions,
 )
-from gyomu_infra.csv.csv_reader import CsvReader
+from gyomu_infra.csv_processing.csv_reader import CsvReader
 from gyomu_schema.error.validation import ValidationError
 from pydantic import BaseModel
 

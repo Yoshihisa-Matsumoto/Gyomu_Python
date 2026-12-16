@@ -20,7 +20,7 @@ def _create_zip(
     return zipfile.ZipFile(io.BytesIO(data), "r")
 
 
-class TestZipCreate:
+class TestZip_Create:
     def test_create_single_file(
         self,
         tmp_path: Path,
@@ -179,24 +179,24 @@ class TestZipCreate:
             ]
 
 
-class TestZipExtract:
-    @staticmethod
-    def _create_zip(
-        path: Path,
-        entries: dict[str, bytes],
-    ) -> None:
-        with zipfile.ZipFile(
-            path,
-            mode="w",
-            compression=zipfile.ZIP_DEFLATED,
-        ) as zip_file:
-            for entry_path, data in entries.items():
-                zip_file.writestr(entry_path, data)
+def _create_zip_for_general(
+    path: Path,
+    entries: dict[str, bytes],
+) -> None:
+    with zipfile.ZipFile(
+        path,
+        mode="w",
+        compression=zipfile.ZIP_DEFLATED,
+    ) as zip_file:
+        for entry_path, data in entries.items():
+            zip_file.writestr(entry_path, data)
 
+
+class TestZip_Entries:
     def test_entries(self, tmp_path: Path) -> None:
         zip_path = tmp_path / "test.zip"
 
-        self._create_zip(
+        _create_zip_for_general(
             zip_path,
             {
                 "file1.txt": b"hello",
@@ -244,10 +244,12 @@ class TestZipExtract:
         assert entries[1].path == "folder/file.txt"
         assert not entries[1].is_directory
 
+
+class TestZip_ReadEntry:
     def test_read_entry(self, tmp_path: Path) -> None:
         zip_path = tmp_path / "test.zip"
 
-        self._create_zip(
+        _create_zip_for_general(
             zip_path,
             {
                 "test.txt": b"hello world",
@@ -261,12 +263,43 @@ class TestZipExtract:
 
         assert result == b"hello world"
 
+    def test_invalid_entry_is_rejected(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        zip_path = tmp_path / "test.zip"
+
+        _create_zip_for_general(
+            zip_path,
+            {
+                "test.txt": b"hello",
+            },
+        )
+
+        zip = Zip(zip_path)
+
+        entry = ZipEntry(
+            index=0,
+            path="different.txt",
+            crc32=0,
+            uncompressed_size=0,
+            is_directory=False,
+        )
+
+        with pytest.raises(
+            ValueError,
+            match="ZIP entry no longer matches the archive",
+        ):
+            zip.read_entry(entry)
+
+
+class TestZip_ReadTextEntry:
     def test_read_text_entry(self, tmp_path: Path) -> None:
         zip_path = tmp_path / "test.zip"
 
         text = "こんにちは、世界！"
 
-        self._create_zip(
+        _create_zip_for_general(
             zip_path,
             {
                 "test.txt": text.encode("utf-8"),
@@ -288,7 +321,7 @@ class TestZipExtract:
 
         text = "こんにちは、世界！"
 
-        self._create_zip(
+        _create_zip_for_general(
             zip_path,
             {
                 "test.txt": text.encode("utf-16"),
@@ -305,6 +338,8 @@ class TestZipExtract:
 
         assert result == text
 
+
+class TestZip_ReadEntryStream:
     def test_read_entry_stream(
         self,
         tmp_path: Path,
@@ -313,7 +348,7 @@ class TestZipExtract:
 
         data = bytes(range(256)) * 100_000
 
-        self._create_zip(
+        _create_zip_for_general(
             zip_path,
             {
                 "large.bin": data,
@@ -328,11 +363,13 @@ class TestZipExtract:
         assert len(chunks) > 1
         assert b"".join(chunks) == data
 
+
+class TestZip_Extract:
     def test_extract(self, tmp_path: Path) -> None:
         zip_path = tmp_path / "test.zip"
         destination = tmp_path / "destination"
 
-        self._create_zip(
+        _create_zip_for_general(
             zip_path,
             {
                 "folder/file.txt": b"hello world",
@@ -372,29 +409,6 @@ class TestZipExtract:
 
         assert extracted.is_dir()
 
-    def test_extract_all(self, tmp_path: Path) -> None:
-        zip_path = tmp_path / "test.zip"
-        destination = tmp_path / "destination"
-
-        self._create_zip(
-            zip_path,
-            {
-                "file1.txt": b"hello",
-                "folder/file2.txt": b"world",
-                "folder/sub/file3.txt": b"gyomu",
-            },
-        )
-
-        zip = Zip(zip_path)
-
-        zip.extract_all(destination)
-
-        assert (destination / "file1.txt").read_bytes() == b"hello"
-
-        assert (destination / "folder" / "file2.txt").read_bytes() == b"world"
-
-        assert (destination / "folder" / "sub" / "file3.txt").read_bytes() == b"gyomu"
-
     def test_extract_rejects_parent_path(
         self,
         tmp_path: Path,
@@ -402,7 +416,7 @@ class TestZipExtract:
         zip_path = tmp_path / "test.zip"
         destination = tmp_path / "destination"
 
-        self._create_zip(
+        _create_zip_for_general(
             zip_path,
             {
                 "../evil.txt": b"evil",
@@ -427,7 +441,7 @@ class TestZipExtract:
         zip_path = tmp_path / "test.zip"
         destination = tmp_path / "destination"
 
-        self._create_zip(
+        _create_zip_for_general(
             zip_path,
             {
                 "/evil.txt": b"evil",
@@ -450,7 +464,7 @@ class TestZipExtract:
         zip_path = tmp_path / "test.zip"
         destination = tmp_path / "destination"
 
-        self._create_zip(
+        _create_zip_for_general(
             zip_path,
             {
                 r"..\evil.txt": b"evil",
@@ -468,50 +482,27 @@ class TestZipExtract:
 
         assert not (tmp_path / "evil.txt").exists()
 
-    def test_invalid_entry_is_rejected(
-        self,
-        tmp_path: Path,
-    ) -> None:
-        zip_path = tmp_path / "test.zip"
 
-        self._create_zip(
+class TestZip_ExtractAll:
+    def test_extract_all(self, tmp_path: Path) -> None:
+        zip_path = tmp_path / "test.zip"
+        destination = tmp_path / "destination"
+
+        _create_zip_for_general(
             zip_path,
             {
-                "test.txt": b"hello",
+                "file1.txt": b"hello",
+                "folder/file2.txt": b"world",
+                "folder/sub/file3.txt": b"gyomu",
             },
         )
 
         zip = Zip(zip_path)
 
-        entry = ZipEntry(
-            index=0,
-            path="different.txt",
-            crc32=0,
-            uncompressed_size=0,
-            is_directory=False,
-        )
+        zip.extract_all(destination)
 
-        with pytest.raises(
-            ValueError,
-            match="ZIP entry no longer matches the archive",
-        ):
-            zip.read_entry(entry)
+        assert (destination / "file1.txt").read_bytes() == b"hello"
 
-    # def test_entries_contains_crc32(self, tmp_path: Path) -> None:
-    #     zip_path = tmp_path / "test.zip"
+        assert (destination / "folder" / "file2.txt").read_bytes() == b"world"
 
-    #     data = b"hello world"
-
-    #     self._create_zip(
-    #         zip_path,
-    #         {
-    #             "test.txt": data,
-    #         },
-    #     )
-
-    #     zip = Zip(zip_path)
-    #     entry = next(zip.entries())
-
-    #     expected = zipfile.crc32(data)
-
-    #     assert entry.crc32 == expected
+        assert (destination / "folder" / "sub" / "file3.txt").read_bytes() == b"gyomu"

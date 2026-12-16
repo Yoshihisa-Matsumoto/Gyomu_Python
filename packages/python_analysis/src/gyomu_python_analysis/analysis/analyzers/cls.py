@@ -141,6 +141,8 @@ def _build_class_variables(
 
     variables: list[ClassVariableAnalysis] = []
     for member_name, member in cls.members.items():
+        if member_name in ["__test__"]:
+            continue
         if isinstance(member, Attribute):
             ast_assign = (
                 ast_symbols.get(

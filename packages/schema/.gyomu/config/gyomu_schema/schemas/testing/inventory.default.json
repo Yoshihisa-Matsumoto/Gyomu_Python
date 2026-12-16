@@ -14,13 +14,6 @@
             "args": [],
             "kwargs": []
           }
-        },
-        {
-          "name": "__test__",
-          "value": {
-            "kind": "literal",
-            "value": false
-          }
         }
       ]
     },
@@ -79,13 +72,6 @@
             "kind": "tuple",
             "elements": []
           }
-        },
-        {
-          "name": "__test__",
-          "value": {
-            "kind": "literal",
-            "value": false
-          }
         }
       ]
     },
@@ -105,15 +91,20 @@
           }
         },
         {
-          "name": "test_item",
+          "name": "test_items",
           "value": {
-            "kind": "call",
-            "callable_identity": {
-              "symbol_id": "packages.schema.test_support.testing_helpers::create_test_item",
-              "declaration_id": "."
-            },
-            "args": [],
-            "kwargs": []
+            "kind": "tuple",
+            "elements": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "packages.schema.test_support.testing_helpers::create_test_item",
+                  "declaration_id": "."
+                },
+                "args": [],
+                "kwargs": []
+              }
+            ]
           }
         }
       ]
