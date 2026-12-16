@@ -12,11 +12,13 @@ from gyomu_schema.schemas.python.types import (
 
 class TestFileMappingCriteriaForSymbols(BaseModel):
     target_symbol_ids: tuple[SymbolId, ...]
+    __test__: bool = False
 
 
 class TestFileMappingCriteriaForMethods(BaseModel):
     target_symbol_id: SymbolId
     target_declaration_ids: tuple[DeclarationId, ...]
+    __test__: bool = False
 
 
 class TestFileMapping(BaseModel):

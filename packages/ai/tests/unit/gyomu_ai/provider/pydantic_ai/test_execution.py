@@ -22,8 +22,8 @@ from pydantic_ai.models import Model
 from pydantic_ai.models.test import TestModel
 from returns.result import Failure, Success
 
+from gyomu_ai.execution._internal.observer import register_retry_observer
 from gyomu_ai.execution.context import AiExecutionContext, AiModelContext
-from gyomu_ai.execution.observer import register_retry_observer
 from gyomu_ai.execution.parameter import (
     AiEmbeddingMode,
     EmbedParams,

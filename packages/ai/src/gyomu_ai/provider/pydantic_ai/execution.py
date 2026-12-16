@@ -18,8 +18,8 @@ from pydantic_ai import Embedder, EmbeddingModel
 from pydantic_ai.models import Model
 from returns.result import Failure, Result, Success
 
+from gyomu_ai.execution._internal.observer import get_retry_observer
 from gyomu_ai.execution.context import AiModelContext
-from gyomu_ai.execution.observer import _get_retry_observer
 from gyomu_ai.execution.parameter import (
     EmbedParams,
     GenerateObjectParams,
@@ -135,7 +135,7 @@ class PydanticAiModelExecution:
                 error.resolution.strategy, retry_count
             )
 
-            observer = _get_retry_observer()
+            observer = get_retry_observer()
             if observer is not None:
                 observer.on_retry(
                     RetryParameter(

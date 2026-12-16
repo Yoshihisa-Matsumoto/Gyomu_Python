@@ -131,6 +131,29 @@ class TestCreatePydanticAiAgent:
 
         assert usage_limits is None
 
+
+class TestCreatePydanticAiAgentForObject:
+    def _create_tool(
+        self,
+    ) -> AiTool[
+        SearchFileInput,
+        Any,
+        SearchFileConfig,
+    ]:
+        async def execute(
+            input: SearchFileInput,
+            config: SearchFileConfig | None,
+        ) -> ToolSuccessResult[Any]:
+            return ToolSuccessResult(data=input.path)
+
+        return AiTool(
+            name="search_file",
+            description="Search files.",
+            input_type=SearchFileInput,
+            config=None,
+            execute=execute,
+        )
+
     def test_creates_object_agent_without_tools(
         self,
     ) -> None:

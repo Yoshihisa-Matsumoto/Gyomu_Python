@@ -39,6 +39,7 @@ FileMappingValidationErrorCode = Literal[
     "duplicate_target_symbol_ids",
     "duplicate_target_declaration_ids",
     "target_mapped_to_multiple_test_files",
+    "invalid_source_file_path",
 ]
 
 
@@ -68,7 +69,7 @@ def _create_file_mapping_validation_error(
 
 
 def _validate_file_mapping_config(
-    file_mappings: SourceFileMappings | None,
+    file_mappings: SourceFileMappings | None, project_context: ProjectContext
 ) -> Result[SourceFileMappings | None, GyomuTestError]:
     if file_mappings is None:
         return Success(None)
@@ -78,8 +79,21 @@ def _validate_file_mapping_config(
 
     for mapping in file_mappings.mappings:
         source_path = mapping.source_file_path
-
-        if source_path in source_paths:
+        target_module_name = source_path.parts[0]
+        found_project_root = any(
+            project_root
+            for project_root in project_context.package_roots
+            if project_root.module_name == target_module_name
+        )
+        if not found_project_root:
+            errors.append(
+                _create_file_mapping_validation_error(
+                    code="invalid_source_file_path",
+                    source_file_path=source_path,
+                    values={"source_file_path": source_path},
+                )
+            )
+        elif source_path in source_paths:
             errors.append(
                 _create_file_mapping_validation_error(
                     code="duplicate_source_file_mapping",
@@ -215,4 +229,6 @@ def load_project_file_mapping_config(
     )
     if isinstance(result, Failure):
         return result
-    return _validate_file_mapping_config(file_mappings=result.unwrap())
+    return _validate_file_mapping_config(
+        file_mappings=result.unwrap(), project_context=project_context
+    )

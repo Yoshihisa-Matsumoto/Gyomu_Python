@@ -86,7 +86,7 @@ def _get_target_test_file_mappings(
 
 def _build_test_file_paths_per_mode(
     source_file_path: ProjectRelativePath,
-    project: ProjectContext,
+    project_context: ProjectContext,
     source_file_mapping: SourceFileMapping | None,
     symbol: SymbolAnalysis,
     test_mode: Literal["unit", "integration"],
@@ -95,9 +95,15 @@ def _build_test_file_paths_per_mode(
 
     source_relative_path = project_relative_path_to_source_relative_path(
         source_file_path,
-        project,
+        project_context,
+    )
+    next(
+        package_root
+        for package_root in project_context.package_roots
+        if source_relative_path.parts[0] == package_root.module_name
     )
 
+    source_path_without_package = Path(*source_relative_path.parts[1:])
     test_file_mappings = _get_target_test_file_mappings(
         source_file_mapping=source_file_mapping, symbol=symbol, test_mode=test_mode
     )
@@ -106,7 +112,7 @@ def _build_test_file_paths_per_mode(
             return (
                 ProjectRelativePath(
                     Path("tests/unit")
-                    / source_relative_path.parent
+                    / source_path_without_package.parent
                     / f"test_{source_relative_path.stem}.py"
                 ),
             )
@@ -117,7 +123,7 @@ def _build_test_file_paths_per_mode(
             ProjectRelativePath(
                 Path("tests")
                 / test_mode
-                / source_relative_path.parent
+                / source_path_without_package.parent
                 / test_file_mapping.file
             )
             for test_file_mapping in test_file_mappings
@@ -132,20 +138,20 @@ TestFilePathWithMode = tuple[
 
 def _build_test_file_paths(
     source_file_path: ProjectRelativePath,
-    project: ProjectContext,
+    project_context: ProjectContext,
     source_file_mapping: SourceFileMapping | None,
     symbol: SymbolAnalysis,
 ) -> tuple[TestFilePathWithMode, ...]:
     unit_paths = _build_test_file_paths_per_mode(
         source_file_path=source_file_path,
-        project=project,
+        project_context=project_context,
         source_file_mapping=source_file_mapping,
         symbol=symbol,
         test_mode="unit",
     )
     integration_paths = _build_test_file_paths_per_mode(
         source_file_path=source_file_path,
-        project=project,
+        project_context=project_context,
         source_file_mapping=source_file_mapping,
         symbol=symbol,
         test_mode="integration",
@@ -279,7 +285,7 @@ def collect_source_inventory(
 
             test_file_paths_result = _build_test_file_paths(
                 source_file_path=file,
-                project=project_context,
+                project_context=project_context,
                 source_file_mapping=source_file_mapping,
                 symbol=symbol,
             )

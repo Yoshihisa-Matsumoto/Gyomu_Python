@@ -1,6 +1,8 @@
 from gyomu_python_analysis.project.context import ProjectContext, WorkspaceProject
 from gyomu_python_analysis.project.workspace import WorkspaceContext
+from gyomu_schema.utility.fromatting import format_object
 from gyomu_test.inventory.reconcile import TestInventoryReconcileResult
+from returns.result import Failure
 
 from gyomu_workflow.test.inventory.reconcile import reconcile_package
 
@@ -10,11 +12,13 @@ def reconcile_test_inventories(
     workspace_project_context: WorkspaceProject,
     # additional_filename: str | None = None,
 ) -> None:
-
-    reconcile_result, project_context = reconcile_package(
+    result = reconcile_package(
         workspace_context=workspace_context,
         workspace_project_context=workspace_project_context,
-    ).unwrap()
+    )
+    if isinstance(result, Failure):
+        print(format_object(result.failure(), depth=8))
+    reconcile_result, project_context = result.unwrap()
 
     dump_reconcile_result(
         reconcile_result=reconcile_result, project_context=project_context

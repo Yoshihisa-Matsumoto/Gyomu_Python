@@ -21,12 +21,14 @@ from gyomu_test.inventory.expected import (
     _get_target_test_file_mappings,
     collect_source_inventory,
 )
+from pytest import fixture
 from pytest_mock import MockerFixture
 from returns.result import Failure, Result, Success
 
 from packages.python_analysis.test_support.helpers import (
     build_project_context,
     build_workspace_context,
+    create_package_root,
     create_resolve_error,
     create_workspace_root,
 )
@@ -48,6 +50,11 @@ from packages.schema.test_support.python_helpers import (
     simple_create_declaration_identity,
 )
 from packages.schema.test_support.testing_helpers import create_test_item
+
+
+@fixture
+def project_context() -> ProjectContext:
+    return build_project_context()
 
 
 class TestBuildTestClassName:
@@ -298,11 +305,11 @@ class TestGetTargetTestFileMappings:
 
 class TestBuildTestFilePathsPerMode:
     def test_success_when_unit_mode_and_no_mapping(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         result = _build_test_file_paths_per_mode(
             source_file_path=ProjectRelativePath(Path("src/package/user.py")),
-            project=build_project_context(),
+            project_context=project_context,
             source_file_mapping=None,
             symbol=create_function_analysis(
                 name="validate_user",
@@ -314,14 +321,14 @@ class TestBuildTestFilePathsPerMode:
             test_mode="unit",
         )
 
-        assert result == (ProjectRelativePath(Path("tests/unit/package/test_user.py")),)
+        assert result == (ProjectRelativePath(Path("tests/unit/test_user.py")),)
 
     def test_success_when_integration_mode_and_no_mapping(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         result = _build_test_file_paths_per_mode(
             source_file_path=ProjectRelativePath(Path("src/package/user.py")),
-            project=build_project_context(),
+            project_context=project_context,
             source_file_mapping=None,
             symbol=create_function_analysis(
                 name="validate_user",
@@ -336,7 +343,7 @@ class TestBuildTestFilePathsPerMode:
         assert result == ()
 
     def test_success_when_unit_mode_and_mapping_exists(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         symbol_id = SymbolId("package.user::validate_user")
         symbol = create_function_analysis(
@@ -360,18 +367,16 @@ class TestBuildTestFilePathsPerMode:
 
         result = _build_test_file_paths_per_mode(
             source_file_path=ProjectRelativePath(Path("src/package/user.py")),
-            project=build_project_context(),
+            project_context=project_context,
             source_file_mapping=source_file_mapping,
             symbol=symbol,
             test_mode="unit",
         )
 
-        assert result == (
-            ProjectRelativePath(Path("tests/unit/package/test_user_custom.py")),
-        )
+        assert result == (ProjectRelativePath(Path("tests/unit/test_user_custom.py")),)
 
     def test_success_when_integration_mode_and_mapping_exists(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         symbol_id = SymbolId("package.user::validate_user")
         symbol = create_function_analysis(
@@ -395,20 +400,18 @@ class TestBuildTestFilePathsPerMode:
 
         result = _build_test_file_paths_per_mode(
             source_file_path=ProjectRelativePath(Path("src/package/user.py")),
-            project=build_project_context(),
+            project_context=project_context,
             source_file_mapping=source_file_mapping,
             symbol=symbol,
             test_mode="integration",
         )
 
         assert result == (
-            ProjectRelativePath(
-                Path("tests/integration/package/test_user_integration.py")
-            ),
+            ProjectRelativePath(Path("tests/integration/test_user_integration.py")),
         )
 
     def test_success_when_multiple_mappings_match(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         symbol_id = SymbolId("package.user::validate_user")
         symbol = create_function_analysis(
@@ -438,19 +441,19 @@ class TestBuildTestFilePathsPerMode:
 
         result = _build_test_file_paths_per_mode(
             source_file_path=ProjectRelativePath(Path("src/package/user.py")),
-            project=build_project_context(),
+            project_context=project_context,
             source_file_mapping=source_file_mapping,
             symbol=symbol,
             test_mode="unit",
         )
 
         assert result == (
-            ProjectRelativePath(Path("tests/unit/package/test_user_basic.py")),
-            ProjectRelativePath(Path("tests/unit/package/test_user_extended.py")),
+            ProjectRelativePath(Path("tests/unit/test_user_basic.py")),
+            ProjectRelativePath(Path("tests/unit/test_user_extended.py")),
         )
 
     def test_success_when_no_mapping_matches_symbol_in_unit_mode(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         symbol = create_function_analysis(
             name="validate_user",
@@ -473,16 +476,16 @@ class TestBuildTestFilePathsPerMode:
 
         result = _build_test_file_paths_per_mode(
             source_file_path=ProjectRelativePath(Path("src/package/user.py")),
-            project=build_project_context(),
+            project_context=project_context,
             source_file_mapping=source_file_mapping,
             symbol=symbol,
             test_mode="unit",
         )
 
-        assert result == (ProjectRelativePath(Path("tests/unit/package/test_user.py")),)
+        assert result == (ProjectRelativePath(Path("tests/unit/test_user.py")),)
 
     def test_success_when_no_mapping_matches_symbol_in_integration_mode(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         symbol = create_function_analysis(
             name="validate_user",
@@ -505,7 +508,7 @@ class TestBuildTestFilePathsPerMode:
 
         result = _build_test_file_paths_per_mode(
             source_file_path=ProjectRelativePath(Path("src/package/user.py")),
-            project=build_project_context(),
+            project_context=project_context,
             source_file_mapping=source_file_mapping,
             symbol=symbol,
             test_mode="integration",
@@ -516,11 +519,11 @@ class TestBuildTestFilePathsPerMode:
 
 class TestBuildTestFilePaths:
     def test_success_when_no_mapping_exists(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         result = _build_test_file_paths(
             source_file_path=ProjectRelativePath(Path("src/package/user.py")),
-            project=build_project_context(),
+            project_context=project_context,
             source_file_mapping=None,
             symbol=create_function_analysis(
                 name="validate_user",
@@ -532,11 +535,11 @@ class TestBuildTestFilePaths:
         )
 
         assert result == (
-            (ProjectRelativePath(Path("tests/unit/package/test_user.py")), "unit"),
+            (ProjectRelativePath(Path("tests/unit/test_user.py")), "unit"),
         )
 
     def test_success_when_unit_and_integration_mappings_exist(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         symbol_id = SymbolId("package.user::validate_user")
         symbol = create_function_analysis(
@@ -567,26 +570,24 @@ class TestBuildTestFilePaths:
 
         result = _build_test_file_paths(
             source_file_path=ProjectRelativePath(Path("src/package/user.py")),
-            project=build_project_context(),
+            project_context=project_context,
             source_file_mapping=source_file_mapping,
             symbol=symbol,
         )
 
         assert result == (
             (
-                ProjectRelativePath(Path("tests/unit/package/test_user_custom.py")),
+                ProjectRelativePath(Path("tests/unit/test_user_custom.py")),
                 "unit",
             ),
             (
-                ProjectRelativePath(
-                    Path("tests/integration/package/test_user_integration.py")
-                ),
+                ProjectRelativePath(Path("tests/integration/test_user_integration.py")),
                 "integration",
             ),
         )
 
     def test_success_when_multiple_mappings_exist_for_both_modes(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         symbol_id = SymbolId("package.user::validate_user")
         symbol = create_function_analysis(
@@ -631,28 +632,26 @@ class TestBuildTestFilePaths:
 
         result = _build_test_file_paths(
             source_file_path=ProjectRelativePath(Path("src/package/user.py")),
-            project=build_project_context(),
+            project_context=project_context,
             source_file_mapping=source_file_mapping,
             symbol=symbol,
         )
 
         assert result == (
             (
-                ProjectRelativePath(Path("tests/unit/package/test_user_basic.py")),
+                ProjectRelativePath(Path("tests/unit/test_user_basic.py")),
                 "unit",
             ),
             (
-                ProjectRelativePath(Path("tests/unit/package/test_user_extended.py")),
+                ProjectRelativePath(Path("tests/unit/test_user_extended.py")),
                 "unit",
             ),
             (
-                ProjectRelativePath(Path("tests/integration/package/test_user_api.py")),
+                ProjectRelativePath(Path("tests/integration/test_user_api.py")),
                 "integration",
             ),
             (
-                ProjectRelativePath(
-                    Path("tests/integration/package/test_user_database.py")
-                ),
+                ProjectRelativePath(Path("tests/integration/test_user_database.py")),
                 "integration",
             ),
         )
@@ -746,6 +745,12 @@ class TestCollectSourceInventory:
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
             ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
         )
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
@@ -786,11 +791,11 @@ class TestCollectSourceInventory:
 
         item = source_item.test_items[0]
         assert item.test_file_path == ProjectRelativePath(
-            Path("tests/unit/my_package/test_user.py")
+            Path("tests/unit/test_user.py")
         )
         assert item.test_kind == "unit"
         assert item.test_class_identity == simple_create_declaration_identity(
-            "packages.project.tests.unit.my_package.test_user::TestValidate"
+            "packages.project.tests.unit.test_user::TestValidate"
         )
 
     def test_success_pydantic_basemodel_class(self, mocker: MockerFixture) -> None:
@@ -798,6 +803,12 @@ class TestCollectSourceInventory:
             project_root=FullPath(Path("/tmp/packages/project")),
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(
@@ -842,11 +853,11 @@ class TestCollectSourceInventory:
         assert source_item.target_symbol == target_class
         item = source_item.test_items[0]
         assert item.test_file_path == ProjectRelativePath(
-            Path("tests/unit/my_package/test_user.py")
+            Path("tests/unit/test_user.py")
         )
         assert item.test_kind == "unit"
         assert item.test_class_identity == simple_create_declaration_identity(
-            "packages.project.tests.unit.my_package.test_user::TestUser"
+            "packages.project.tests.unit.test_user::TestUser"
         )
 
     def test_success_class_with_function(self, mocker: MockerFixture) -> None:
@@ -854,6 +865,12 @@ class TestCollectSourceInventory:
             project_root=FullPath(Path("/tmp/packages/project")),
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(
@@ -903,11 +920,11 @@ class TestCollectSourceInventory:
         assert source_item.target_symbol == target_method
         item = source_item.test_items[0]
         assert item.test_file_path == ProjectRelativePath(
-            Path("tests/unit/my_package/test_user.py")
+            Path("tests/unit/test_user.py")
         )
         assert item.test_kind == "unit"
         assert item.test_class_identity == simple_create_declaration_identity(
-            "packages.project.tests.unit.my_package.test_user::TestUser_Validate"
+            "packages.project.tests.unit.test_user::TestUser_Validate"
         )
 
     def test_return_empty_when_class_with_init_only(
@@ -917,6 +934,12 @@ class TestCollectSourceInventory:
             project_root=FullPath(Path("/tmp/packages/project")),
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(
@@ -966,6 +989,12 @@ class TestCollectSourceInventory:
             project_root=FullPath(Path("/tmp/packages/project")),
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(
@@ -1033,11 +1062,11 @@ class TestCollectSourceInventory:
         validate_item = source_item.test_items[0]
 
         assert validate_item.test_file_path == ProjectRelativePath(
-            Path("tests/unit/my_package/test_user.py")
+            Path("tests/unit/test_user.py")
         )
         assert validate_item.test_kind == "unit"
         assert validate_item.test_class_identity == simple_create_declaration_identity(
-            "packages.project.tests.unit.my_package.test_user::TestUser_Validate"
+            "packages.project.tests.unit.test_user::TestUser_Validate"
         )
         assert not validate_item.test_cases
 
@@ -1047,11 +1076,11 @@ class TestCollectSourceInventory:
         to_dict_item = source_item2.test_items[0]
 
         assert to_dict_item.test_file_path == ProjectRelativePath(
-            Path("tests/unit/my_package/test_user.py")
+            Path("tests/unit/test_user.py")
         )
         assert to_dict_item.test_kind == "unit"
         assert to_dict_item.test_class_identity == simple_create_declaration_identity(
-            "packages.project.tests.unit.my_package.test_user::TestUser_ToDict"
+            "packages.project.tests.unit.test_user::TestUser_ToDict"
         )
         assert not to_dict_item.test_cases
 
@@ -1062,6 +1091,12 @@ class TestCollectSourceInventory:
             project_root=FullPath(Path("/tmp/packages/project")),
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(
@@ -1079,11 +1114,9 @@ class TestCollectSourceInventory:
             identity=simple_create_declaration_identity("my_package.user::User"),
             methods=(target_method,),
         )
-        first_test_path = ProjectRelativePath(
-            Path("tests/unit/my_package/test_user.py")
-        )
+        first_test_path = ProjectRelativePath(Path("tests/unit/test_user.py"))
         second_test_path = ProjectRelativePath(
-            Path("tests/integration/my_package/test_user_integration.py")
+            Path("tests/integration/test_user_integration.py")
         )
 
         mocker.patch(
@@ -1142,10 +1175,10 @@ class TestCollectSourceInventory:
 
         assert tuple(item.test_class_identity for item in model_item.test_items) == (
             simple_create_declaration_identity(
-                "packages.project.tests.unit.my_package.test_user::TestUser"
+                "packages.project.tests.unit.test_user::TestUser"
             ),
             simple_create_declaration_identity(
-                "packages.project.tests.integration.my_package.test_user_integration::TestUser"
+                "packages.project.tests.integration.test_user_integration::TestUser"
             ),
         )
 
@@ -1164,10 +1197,10 @@ class TestCollectSourceInventory:
 
         assert tuple(item.test_class_identity for item in method_item.test_items) == (
             simple_create_declaration_identity(
-                "packages.project.tests.unit.my_package.test_user::TestUser_Validate"
+                "packages.project.tests.unit.test_user::TestUser_Validate"
             ),
             simple_create_declaration_identity(
-                "packages.project.tests.integration.my_package.test_user_integration::TestUser_Validate"
+                "packages.project.tests.integration.test_user_integration::TestUser_Validate"
             ),
         )
 
@@ -1180,6 +1213,12 @@ class TestCollectSourceInventory:
             project_root=FullPath(Path("/tmp/packages/project")),
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(
@@ -1233,11 +1272,11 @@ class TestCollectSourceInventory:
         model_item = source_item.test_items[0]
 
         assert model_item.test_file_path == ProjectRelativePath(
-            Path("tests/unit/my_package/test_user.py")
+            Path("tests/unit/test_user.py")
         )
         assert model_item.test_kind == "unit"
         assert model_item.test_class_identity == simple_create_declaration_identity(
-            "packages.project.tests.unit.my_package.test_user::TestUser"
+            "packages.project.tests.unit.test_user::TestUser"
         )
         assert not model_item.test_cases
 
@@ -1250,6 +1289,12 @@ class TestCollectSourceInventory:
             project_root=FullPath(Path("/tmp/packages/project")),
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(
@@ -1294,6 +1339,12 @@ class TestCollectSourceInventory:
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
             ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
         )
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
@@ -1322,6 +1373,12 @@ class TestCollectSourceInventory:
                     ProjectRelativePath(Path("src/my_package/user.py")),
                     ProjectRelativePath(Path("src/my_package/order.py")),
                 )
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(
@@ -1450,6 +1507,12 @@ class TestCollectSourceInventory:
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
             ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
         )
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
@@ -1486,6 +1549,12 @@ class TestCollectSourceInventory:
             project_root=FullPath(Path("/tmp/packages/project")),
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(
@@ -1542,6 +1611,12 @@ class TestCollectSourceInventory:
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
             ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
         )
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
@@ -1580,6 +1655,12 @@ class TestCollectSourceInventory:
             project_root=FullPath(Path("/tmp/packages/project")),
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(
@@ -1642,6 +1723,12 @@ class TestCollectSourceInventory:
             project_root=FullPath(Path("/tmp/packages/project")),
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(
@@ -1737,6 +1824,12 @@ class TestCollectSourceInventory:
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
             ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
         )
         workspace_context = build_workspace_context(
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
@@ -1768,6 +1861,12 @@ class TestCollectSourceInventory:
             project_root=FullPath(Path("/tmp/packages/project")),
             included_files=frozenset(
                 (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
             ),
         )
         workspace_context = build_workspace_context(

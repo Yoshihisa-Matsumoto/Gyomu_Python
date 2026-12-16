@@ -22,12 +22,12 @@ def to_pydantic_ai_tool[InputT: BaseModel, OutputT, ConfigT: BaseModel](
     result = Tool(
         description=tool.description,
         name=tool.name,
-        function=call_from_pydantic_ai(tool),
+        function=_call_from_pydantic_ai(tool),
     )
     return result
 
 
-def call_from_pydantic_ai[InputT: BaseModel, OutputT, ConfigT: BaseModel](
+def _call_from_pydantic_ai[InputT: BaseModel, OutputT, ConfigT: BaseModel](
     tool: AiTool[InputT, OutputT, ConfigT],
 ) -> Callable[[InputT], Awaitable[ToolResult[OutputT]]]:
     """Creates an execution wrapper for an AiTool compatible with Pydantic AI.

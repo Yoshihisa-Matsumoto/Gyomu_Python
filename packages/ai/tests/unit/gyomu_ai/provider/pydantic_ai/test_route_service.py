@@ -53,8 +53,8 @@ def execution(
     )
 
 
-class TestPydanticAiRoutingExecution:
-    async def test_run_node(
+class TestPydanticAiRoutingExecution_RunNode:
+    async def test(
         self,
         mocker: MockerFixture,
         route_node: RouteNode,
@@ -88,7 +88,9 @@ class TestPydanticAiRoutingExecution:
             retry_option=route_node.retry_option,
         )
 
-    async def test_run_with_model_route_returns_success(
+
+class TestPydanticAiRoutingExecution_RunWithModelRoute:
+    async def test_returns_success(
         self,
         mocker: MockerFixture,
         route_node: RouteNode,
@@ -115,7 +117,7 @@ class TestPydanticAiRoutingExecution:
             execute,
         )
 
-    async def test_run_with_model_route_stops_on_non_fallback_error(
+    async def test_stops_on_non_fallback_error(
         self,
         mocker: MockerFixture,
         route_node: RouteNode,
@@ -147,7 +149,7 @@ class TestPydanticAiRoutingExecution:
             execute,
         )
 
-    async def test_run_with_model_route_falls_back_to_next_node(
+    async def test_falls_back_to_next_node(
         self,
         route_node: RouteNode,
         second_route_node: RouteNode,
@@ -183,7 +185,7 @@ class TestPydanticAiRoutingExecution:
         execution.run_node.assert_any_await(route_node, execute)
         execution.run_node.assert_any_await(second_route_node, execute)
 
-    async def test_run_with_model_route_returns_last_error_when_all_nodes_fallback(
+    async def test_returns_last_error_when_all_nodes_fallback(
         self,
         route_node: RouteNode,
         second_route_node: RouteNode,
@@ -219,7 +221,9 @@ class TestPydanticAiRoutingExecution:
         assert actual.failure() is last_error
         assert execution.run_node.await_count == 2
 
-    async def test_generate_text_delegates_to_model_execution(
+
+class TestPydanticAiRoutingExecution_GenerateText:
+    async def test_delegates_to_model_execution(
         self,
         mocker: MockerFixture,
         execution,
@@ -250,7 +254,9 @@ class TestPydanticAiRoutingExecution:
         assert actual is expected
         service.generate_text.assert_awaited_once_with(conversation, params)
 
-    async def test_stream_text_delegates_to_model_execution(
+
+class TestPydanticAiRoutingExecution_StreamText:
+    async def test_delegates_to_model_execution(
         self,
         mocker: MockerFixture,
         execution,
@@ -280,7 +286,9 @@ class TestPydanticAiRoutingExecution:
         run_with_model_route.assert_called_once()
         service.stream_text.assert_awaited_once_with(conversation, params)
 
-    async def test_generate_object_delegates_to_model_execution(
+
+class TestPydanticAiRoutingExecution_GenerateObject:
+    async def test_delegates_to_model_execution(
         self,
         mocker: MockerFixture,
         execution: route_service_module.PydanticAiRoutingExecution,
@@ -315,7 +323,9 @@ class TestPydanticAiRoutingExecution:
         run_with_model_route.assert_called_once()
         service.generate_object.assert_awaited_once_with(conversation, params)
 
-    async def test_embed_uses_first_route_node(
+
+class TestPydanticAiRoutingExecution_Embed:
+    async def test_uses_first_route_node(
         self,
         route_node: RouteNode,
         second_route_node: RouteNode,

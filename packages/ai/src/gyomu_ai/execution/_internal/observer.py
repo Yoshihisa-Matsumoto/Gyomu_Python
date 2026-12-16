@@ -23,7 +23,7 @@ def register_retry_observer(observer: RetryObserver) -> None:
         raise ValueError("RetryObserver is already registered")
 
 
-def _get_retry_observer() -> RetryObserver | None:
+def get_retry_observer() -> RetryObserver | None:
     """Retrieves the currently registered retry observer.
 
     Returns:

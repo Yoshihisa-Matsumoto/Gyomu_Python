@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_schema.schemas.python.types import ProjectRelativePath, SourceRelativePath
 from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
@@ -20,12 +21,14 @@ from gyomu_test.inventory.existing import (
     _to_snake_case,
     collect_existing_test_inventory,
 )
+from pytest import fixture
 from pytest_mock import MockerFixture
-from returns.result import Failure, Success
+from returns.result import Failure, Result, Success
 
 from packages.python_analysis.test_support.helpers import (
     build_project_context,
     build_workspace_context,
+    create_package_root,
     create_workspace_root,
 )
 from packages.schema.test_support.config_helpers import (
@@ -45,8 +48,14 @@ from packages.test.test_support.helpers import create_file_inventory_error
 
 
 class TestFindTargetConfig:
+    @fixture
+    def project_context(self) -> ProjectContext:
+        return build_project_context(
+            package_roots=(create_package_root(module_name="package"),)
+        )
+
     def test_returns_matching_source_file_mapping(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         source_file_mapping = create_source_file_mapping(
             source_file_path=SourceRelativePath(Path("package/module/user.py")),
@@ -61,19 +70,18 @@ class TestFindTargetConfig:
         source_file_mapping_config = create_source_file_mappings(
             mappings=(source_file_mapping,),
         )
-
+        project_context = build_project_context()
         result = _find_target_config(
-            test_file_path=ProjectRelativePath(
-                Path("tests/unit/package/module/test_user.py")
-            ),
+            test_file_path=ProjectRelativePath(Path("tests/unit/module/test_user.py")),
             source_file_mapping_config=source_file_mapping_config,
             test_kind="unit",
+            project_context=project_context,
         )
 
         assert result == source_file_mapping
 
     def test_returns_matching_integration_mapping(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         source_file_mapping = create_source_file_mapping(
             source_file_path=SourceRelativePath(Path("package/module/user.py")),
@@ -96,29 +104,29 @@ class TestFindTargetConfig:
 
         result = _find_target_config(
             test_file_path=ProjectRelativePath(
-                Path("tests/integration/package/module/test_user_integration.py")
+                Path("tests/integration/module/test_user_integration.py")
             ),
             source_file_mapping_config=source_file_mapping_config,
             test_kind="integration",
+            project_context=project_context,
         )
 
         assert result == source_file_mapping
 
     def test_returns_none_when_config_is_none(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         result = _find_target_config(
-            test_file_path=ProjectRelativePath(
-                Path("tests/unit/package/module/test_user.py")
-            ),
+            test_file_path=ProjectRelativePath(Path("tests/unit/module/test_user.py")),
             source_file_mapping_config=None,
             test_kind="unit",
+            project_context=project_context,
         )
 
         assert result is None
 
     def test_returns_none_when_test_kind_is_out_of_scope(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         source_file_mapping = create_source_file_mapping(
             source_file_path=SourceRelativePath(Path("package/module/user.py")),
@@ -140,17 +148,16 @@ class TestFindTargetConfig:
         )
 
         result = _find_target_config(
-            test_file_path=ProjectRelativePath(
-                Path("tests/unit/package/module/test_user.py")
-            ),
+            test_file_path=ProjectRelativePath(Path("tests/unit/module/test_user.py")),
             source_file_mapping_config=source_file_mapping_config,
             test_kind="out-of-scope",
+            project_context=project_context,
         )
 
         assert result is None
 
     def test_returns_none_when_test_file_path_does_not_match(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         source_file_mapping = create_source_file_mapping(
             source_file_path=SourceRelativePath(Path("package/module/user.py")),
@@ -172,12 +179,13 @@ class TestFindTargetConfig:
             ),
             source_file_mapping_config=source_file_mapping_config,
             test_kind="unit",
+            project_context=project_context,
         )
 
         assert result is None
 
     def test_returns_none_when_test_kind_is_not_configured(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         source_file_mapping = create_source_file_mapping(
             source_file_path=SourceRelativePath(Path("package/module/user.py")),
@@ -199,12 +207,13 @@ class TestFindTargetConfig:
             ),
             source_file_mapping_config=source_file_mapping_config,
             test_kind="integration",
+            project_context=project_context,
         )
 
         assert result is None
 
     def test_returns_matching_source_file_mapping_when_second_file_matches(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         source_file_mapping = create_source_file_mapping(
             source_file_path=SourceRelativePath(Path("package/module/user.py")),
@@ -225,16 +234,17 @@ class TestFindTargetConfig:
 
         result = _find_target_config(
             test_file_path=ProjectRelativePath(
-                Path("tests/unit/package/module/test_user_service.py")
+                Path("tests/unit/module/test_user_service.py")
             ),
             source_file_mapping_config=source_file_mapping_config,
             test_kind="unit",
+            project_context=project_context,
         )
 
         assert result == source_file_mapping
 
     def test_returns_matching_mapping_when_multiple_source_mappings_exist(
-        self,
+        self, project_context: ProjectContext
     ) -> None:
         first_mapping = create_source_file_mapping(
             source_file_path=SourceRelativePath(Path("package/module/other.py")),
@@ -261,54 +271,78 @@ class TestFindTargetConfig:
         )
 
         result = _find_target_config(
-            test_file_path=ProjectRelativePath(
-                Path("tests/unit/package/module/test_user.py")
-            ),
+            test_file_path=ProjectRelativePath(Path("tests/unit/module/test_user.py")),
             source_file_mapping_config=source_file_mapping_config,
             test_kind="unit",
+            project_context=project_context,
         )
 
         assert result == matching_mapping
 
 
-class TestGetExpectedSourceFilePath:
-    def test_success(self) -> None:
+def resolve_source_file_path(
+    *,
+    test_file_path: ProjectRelativePath,
+    target_paths: tuple[SourceRelativePath, ...],
+    project_context: ProjectContext,
+) -> Result[SourceRelativePath, FileInventoryError]:
+    assert target_paths
+    return Success(target_paths[0])
 
+
+class TestGetExpectedSourceFilePath:
+    @fixture
+    def project_context(self) -> ProjectContext:
+        return build_project_context(
+            package_roots=(create_package_root(module_name="package"),)
+        )
+
+    def test_success(self, mocker: MockerFixture) -> None:
+        project_context = build_project_context()
+        mocker.patch(
+            "gyomu_test.inventory.existing._resolve_source_file_path",
+            side_effect=resolve_source_file_path,
+        )
         result = _get_expected_source_file_path(
-            test_file_path=ProjectRelativePath(
-                Path("tests/unit/package/module/test_user.py")
-            ),
+            test_file_path=ProjectRelativePath(Path("tests/unit/module/test_user.py")),
             test_kind="unit",
             source_file_mapping_config=None,
+            project_context=project_context,
         )
 
         assert isinstance(result, Success)
         assert result.unwrap() == SourceRelativePath(Path("package/module/user.py"))
 
     def test_fail_with_non_tests_folder(self) -> None:
+        project_context = build_project_context()
         result = _get_expected_source_file_path(
             test_file_path=ProjectRelativePath(
-                Path("non_support/unit/package/module/test_user.py")
+                Path("non_support/unit/module/test_user.py")
             ),
             test_kind="unit",
             source_file_mapping_config=None,
+            project_context=project_context,
         )
 
         assert isinstance(result, Failure)
-        assert isinstance(result.failure(), GyomuTestError)
+        assert isinstance(result.failure(), FileInventoryError)
 
     def test_fail_with_insufficient_path_parts(self) -> None:
+        project_context = build_project_context()
 
         result = _get_expected_source_file_path(
             test_file_path=ProjectRelativePath(Path("tests/test_user.py")),
             test_kind="out-of-scope",
             source_file_mapping_config=None,
+            project_context=project_context,
         )
 
         assert isinstance(result, Failure)
-        assert isinstance(result.failure(), GyomuTestError)
+        assert isinstance(result.failure(), FileInventoryError)
 
-    def test_fail_with_invalid_test_file_name(self) -> None:
+    def test_fail_with_invalid_test_file_name(
+        self, project_context: ProjectContext
+    ) -> None:
 
         result = _get_expected_source_file_path(
             test_file_path=ProjectRelativePath(
@@ -316,12 +350,15 @@ class TestGetExpectedSourceFilePath:
             ),
             test_kind="unit",
             source_file_mapping_config=None,
+            project_context=project_context,
         )
 
         assert isinstance(result, Failure)
-        assert isinstance(result.failure(), GyomuTestError)
+        assert isinstance(result.failure(), FileInventoryError)
 
-    def test_success_with_source_file_mapping(self) -> None:
+    def test_success_with_source_file_mapping(
+        self, project_context: ProjectContext
+    ) -> None:
         source_file_path = SourceRelativePath(Path("package/module/user.py"))
         source_file_mapping_config = create_source_file_mappings(
             mappings=(
@@ -340,16 +377,19 @@ class TestGetExpectedSourceFilePath:
 
         result = _get_expected_source_file_path(
             test_file_path=ProjectRelativePath(
-                Path("tests/unit/package/module/test_user_custom.py")
+                Path("tests/unit/module/test_user_custom.py")
             ),
             test_kind="unit",
             source_file_mapping_config=source_file_mapping_config,
+            project_context=project_context,
         )
 
         assert isinstance(result, Success)
         assert result.unwrap() == source_file_path
 
-    def test_success_with_integration_source_file_mapping(self) -> None:
+    def test_success_with_integration_source_file_mapping(
+        self, project_context: ProjectContext
+    ) -> None:
         source_file_path = SourceRelativePath(Path("package/module/model_execution.py"))
         source_file_mapping_config = create_source_file_mappings(
             mappings=(
@@ -368,16 +408,19 @@ class TestGetExpectedSourceFilePath:
 
         result = _get_expected_source_file_path(
             test_file_path=ProjectRelativePath(
-                Path("tests/integration/package/module/test_generate_object.py")
+                Path("tests/integration/module/test_generate_object.py")
             ),
             test_kind="integration",
             source_file_mapping_config=source_file_mapping_config,
+            project_context=project_context,
         )
 
         assert isinstance(result, Success)
         assert result.unwrap() == source_file_path
 
-    def test_success_falls_back_when_no_mapping_matches(self) -> None:
+    def test_success_falls_back_when_no_mapping_matches(
+        self, mocker: MockerFixture
+    ) -> None:
         source_file_mapping_config = create_source_file_mappings(
             mappings=(
                 create_source_file_mapping(
@@ -394,13 +437,16 @@ class TestGetExpectedSourceFilePath:
                 ),
             ),
         )
-
+        project_context = build_project_context()
+        mocker.patch(
+            "gyomu_test.inventory.existing._resolve_source_file_path",
+            side_effect=resolve_source_file_path,
+        )
         result = _get_expected_source_file_path(
-            test_file_path=ProjectRelativePath(
-                Path("tests/unit/package/module/test_user.py")
-            ),
+            test_file_path=ProjectRelativePath(Path("tests/unit/module/test_user.py")),
             test_kind="unit",
             source_file_mapping_config=source_file_mapping_config,
+            project_context=project_context,
         )
 
         assert isinstance(result, Success)
@@ -410,9 +456,7 @@ class TestGetExpectedSourceFilePath:
 class TestGetTestKind:
     def test_unit(self) -> None:
         result = _get_test_kind(
-            test_file_path=ProjectRelativePath(
-                Path("tests/unit/package/module/test_user.py")
-            )
+            test_file_path=ProjectRelativePath(Path("tests/unit/module/test_user.py"))
         )
 
         assert result == "unit"
@@ -901,9 +945,7 @@ class TestGetExpectedSourceFile:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
-        test_file_path = ProjectRelativePath(
-            Path("tests/unit/package/module/test_user.py")
-        )
+        test_file_path = ProjectRelativePath(Path("tests/unit/module/test_user.py"))
 
         mocker.patch(
             "gyomu_test.inventory.existing._get_expected_source_file_path",
@@ -931,9 +973,7 @@ class TestGetExpectedSourceFile:
         mocker: MockerFixture,
     ) -> None:
         project_root = FullPath(tmp_path)
-        test_file_path = ProjectRelativePath(
-            Path("tests/unit/package/module/test_user.py")
-        )
+        test_file_path = ProjectRelativePath(Path("tests/unit/module/test_user.py"))
         expected_source_file_path = SourceRelativePath(Path("package/module/user.py"))
 
         test_file = project_root / test_file_path
@@ -969,9 +1009,7 @@ class TestGetExpectedSourceFile:
         self,
         mocker: MockerFixture,
     ) -> None:
-        test_file_path = ProjectRelativePath(
-            Path("tests/unit/package/module/test_user.py")
-        )
+        test_file_path = ProjectRelativePath(Path("tests/unit/module/test_user.py"))
         expected_source_file_path = SourceRelativePath(Path("package/module/user.py"))
         test_kind = "unit"
         source_file_analysis = create_file_analysis_context()
@@ -1061,6 +1099,7 @@ class TestGetExpectedSourceFile:
                 project_relative_path=test_file_path,
                 missing_annotations=(),
                 reference_errors=(),
+                invalid_reason="invalid_test_path",
             )
         )
         load_file_analysis_context.assert_not_called()
@@ -1069,9 +1108,7 @@ class TestGetExpectedSourceFile:
         self,
         mocker: MockerFixture,
     ) -> None:
-        test_file_path = ProjectRelativePath(
-            Path("tests/unit/package/module/test_user.py")
-        )
+        test_file_path = ProjectRelativePath(Path("tests/unit/module/test_user.py"))
         expected_source_file_path = SourceRelativePath(Path("package/module/user.py"))
         expected_source_file_projectpath = (
             ProjectRelativePath(Path("src")) / expected_source_file_path
@@ -1118,9 +1155,7 @@ class TestGetExpectedSourceFile:
         self,
         mocker: MockerFixture,
     ) -> None:
-        test_file_path = ProjectRelativePath(
-            Path("tests/unit/package/module/test_user.py")
-        )
+        test_file_path = ProjectRelativePath(Path("tests/unit/module/test_user.py"))
         error = GyomuTestError("Invalid test file path")
 
         mocker.patch(
@@ -2684,9 +2719,7 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
-        test_file_path = ProjectRelativePath(
-            Path("tests/unit/package/module/test_user.py")
-        )
+        test_file_path = ProjectRelativePath(Path("tests/unit/module/test_user.py"))
         file_mapping_config = create_source_file_mappings(
             mappings=(
                 create_source_file_mapping(
@@ -2752,9 +2785,7 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
-        test_file_path = ProjectRelativePath(
-            Path("tests/unit/package/module/test_user.py")
-        )
+        test_file_path = ProjectRelativePath(Path("tests/unit/module/test_user.py"))
         error = GyomuTestError("failed to get expected source file")
 
         mocker.patch(

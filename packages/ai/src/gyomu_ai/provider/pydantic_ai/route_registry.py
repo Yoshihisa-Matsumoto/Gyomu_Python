@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from gyomu_schema.option.retry import RetryObserver
 
 from gyomu_ai.error.route import RoutingError
-from gyomu_ai.execution.observer import register_retry_observer
+from gyomu_ai.execution._internal.observer import register_retry_observer
 from gyomu_ai.provider.pydantic_ai.routing import (
     ModelRoute,
     ModelRouteId,

@@ -48,6 +48,7 @@ def _find_target_config(
     test_file_path: ProjectRelativePath,
     source_file_mapping_config: SourceFileMappings | None,
     test_kind: Literal["unit", "integration", "out-of-scope"],
+    project_context: ProjectContext,
 ) -> SourceFileMapping | None:
     if source_file_mapping_config is None:
         return None
@@ -56,14 +57,20 @@ def _find_target_config(
 
     for mapping in source_file_mapping_config.mappings:
         source_relative_path = mapping.source_file_path
+        next(
+            package_root
+            for package_root in project_context.package_roots
+            if source_relative_path.parts[0] == package_root.module_name
+        )
 
+        source_path_without_package = Path(*source_relative_path.parts[1:])
         if test_kind in mapping.test_files_by_mode:
             file_mappings = mapping.test_files_by_mode[test_kind]
             for file_mapping in file_mappings:
                 calculated_test_file_path = (
                     Path("tests")
                     / test_kind
-                    / source_relative_path.parent
+                    / source_path_without_package.parent
                     / file_mapping.file
                 )
                 if calculated_test_file_path == test_file_path:
@@ -72,20 +79,84 @@ def _find_target_config(
     return None
 
 
+def _resolve_source_file_path(
+    test_file_path: ProjectRelativePath,
+    target_paths: tuple[SourceRelativePath, ...],
+    project_context: ProjectContext,
+) -> Result[SourceRelativePath, FileInventoryError]:
+    existing_paths = tuple(
+        path
+        for path in target_paths
+        if (project_context.project_root / project_context.source_root / path).is_file()
+    )
+
+    if len(existing_paths) == 1:
+        return Success(existing_paths[0])
+
+    if len(existing_paths) > 1:
+        return Failure(
+            FileInventoryError(
+                project_relative_path=test_file_path,
+                missing_annotations=(),
+                reference_errors=(),
+                invalid_reason="multiple_module_paths",
+            )
+        )
+
+    existing_parent_paths = tuple(
+        path
+        for path in target_paths
+        if (
+            project_context.project_root / project_context.source_root / path.parent
+        ).is_dir()
+    )
+
+    if len(existing_parent_paths) == 1:
+        return Success(existing_parent_paths[0])
+
+    if len(existing_parent_paths) > 1:
+        return Failure(
+            FileInventoryError(
+                project_relative_path=test_file_path,
+                missing_annotations=(),
+                reference_errors=(),
+                invalid_reason="multiple_module_paths",
+            )
+        )
+
+    return Failure(
+        FileInventoryError(
+            project_relative_path=test_file_path,
+            missing_annotations=(),
+            reference_errors=(),
+            invalid_reason="invalid_test_path",
+        )
+    )
+
+
 def _get_expected_source_file_path(
     test_file_path: ProjectRelativePath,
     source_file_mapping_config: SourceFileMappings | None,
     test_kind: Literal["unit", "integration", "out-of-scope"],
-) -> Result[SourceRelativePath, GyomuTestError]:
+    project_context: ProjectContext,
+) -> Result[SourceRelativePath, FileInventoryError]:
     parts = test_file_path.parts
 
     if len(parts) < 3 or parts[0] != "tests":
-        return Failure(GyomuTestError(f"Invalid test file path: {test_file_path}"))
+        return Failure(
+            FileInventoryError(
+                project_relative_path=test_file_path,
+                missing_annotations=(),
+                reference_errors=(),
+                invalid_reason="invalid_test_path",
+            )
+        )
 
     target_file_mapping = _find_target_config(
         test_file_path=test_file_path,
         source_file_mapping_config=source_file_mapping_config,
         test_kind=test_kind,
+        project_context=project_context,
     )
     if target_file_mapping:
         return Success(target_file_mapping.source_file_path)
@@ -96,15 +167,26 @@ def _get_expected_source_file_path(
     elif test_file_name.endswith("_test.py"):
         source_file_name = test_file_name[: -len("_test.py")] + ".py"
     else:
-        return Failure(GyomuTestError(f"Invalid test file name: {test_file_name}"))
-
-    return Success(
-        SourceRelativePath(
-            Path(
-                *parts[2:-1],
-                source_file_name,
+        return Failure(
+            FileInventoryError(
+                project_relative_path=test_file_path,
+                missing_annotations=(),
+                reference_errors=(),
+                invalid_reason="invalid_test_path",
             )
         )
+
+    target_paths = tuple(
+        SourceRelativePath(
+            Path(package_root.module_name, *parts[2:-1], source_file_name)
+        )
+        for package_root in project_context.package_roots
+    )
+
+    return _resolve_source_file_path(
+        test_file_path=test_file_path,
+        target_paths=target_paths,
+        project_context=project_context,
     )
 
 
@@ -145,6 +227,7 @@ def _get_expected_source_file(
                 project_relative_path=test_file_path,
                 missing_annotations=(),
                 reference_errors=(),
+                invalid_reason="invalid_test_path",
             )
         )
 
@@ -152,6 +235,7 @@ def _get_expected_source_file(
         test_file_path=test_file_path,
         source_file_mapping_config=source_file_mapping_config,
         test_kind=test_kind,
+        project_context=project_context,
     )
     if isinstance(expected_source_file_path_result, Failure):
         return expected_source_file_path_result

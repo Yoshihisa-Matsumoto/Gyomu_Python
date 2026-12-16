@@ -1,5 +1,6 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
+from typing import Literal
 
 from gyomu_schema.error.base import BaseError
 from gyomu_schema.schemas.python.types import DeclarationIdentity, ProjectRelativePath
@@ -47,6 +48,11 @@ class InvalidReference(Exception):
     """The invalid reference string."""
 
 
+FileInventoryInvalidReason = Literal[
+    "invalid_test_filename", "invalid_test_path", "multiple_module_paths"
+]
+
+
 @dataclass(frozen=True)
 class FileInventoryError(Exception):
     """Exception raised when file inventory errors occur, containing path, missing
@@ -61,6 +67,7 @@ class FileInventoryError(Exception):
 
     reference_errors: tuple[InvalidReference, ...]
     """Tuple of invalid reference errors."""
+    invalid_reason: FileInventoryInvalidReason | None = None
 
 
 class ProjectInventoryError(BaseError):

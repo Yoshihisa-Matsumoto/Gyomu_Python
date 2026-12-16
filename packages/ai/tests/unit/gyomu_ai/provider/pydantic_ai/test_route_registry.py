@@ -4,7 +4,7 @@ import pytest
 from gyomu_schema.option.retry import RetryObserver
 
 from gyomu_ai.error.route import RoutingError
-from gyomu_ai.execution import observer as observer_module
+from gyomu_ai.execution._internal import observer as observer_module
 from gyomu_ai.provider.pydantic_ai import route_registry
 from gyomu_ai.provider.pydantic_ai.ai_model import PydanticAiModelRegistry
 from gyomu_ai.provider.pydantic_ai.route_registry import (
@@ -181,7 +181,7 @@ class TestInitializeAi:
             )
         )
 
-        assert observer_module._get_retry_observer() is observer
+        assert observer_module.get_retry_observer() is observer
 
     def test_do_not_register_retry_observer_when_not_specified(self) -> None:
         routes, _ = create_model_routes(ModelRouteId("test-route"))
@@ -192,7 +192,7 @@ class TestInitializeAi:
             )
         )
 
-        assert observer_module._get_retry_observer() is None
+        assert observer_module.get_retry_observer() is None
 
     def test_raise_when_retry_observer_already_registered(self) -> None:
         routes, _ = create_model_routes(ModelRouteId("test-route"))
@@ -209,4 +209,4 @@ class TestInitializeAi:
                 )
             )
 
-        assert observer_module._get_retry_observer() is first_observer
+        assert observer_module.get_retry_observer() is first_observer

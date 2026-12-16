@@ -150,12 +150,22 @@ def create_py_project_config(
     )
 
 
+def create_package_root(
+    path: ProjectRelativePath = ProjectRelativePath(Path("")), module_name: str = "test"
+) -> PackageRoot:
+    return PackageRoot(path=path, module_name=module_name)
+
+
 def build_project_context(
     project_root: FullPath = FullPath(Path("/tmp")),
     source_root: ProjectRelativePath = ProjectRelativePath(Path("src")),
     config: PyProjectConfig = create_py_project_config(),
     included_files: frozenset[ProjectRelativePath] = frozenset(),
-    package_roots: tuple[PackageRoot, ...] = tuple(),
+    package_roots: tuple[PackageRoot, ...] = (
+        create_package_root(
+            module_name="package", path=ProjectRelativePath(Path("src/package"))
+        ),
+    ),
     test_root: ProjectRelativePath = DEFAULT_TEST_PATH,
 ) -> ProjectContext:
     return ProjectContext(
@@ -328,12 +338,6 @@ def create_literal_value_type(
     parameter_name: str = "parameter",
 ) -> LiteralValueType:
     return LiteralValueType(value=value, parameter_name=parameter_name)
-
-
-def create_package_root(
-    path: ProjectRelativePath = ProjectRelativePath(Path("")), module_name: str = "test"
-) -> PackageRoot:
-    return PackageRoot(path=path, module_name=module_name)
 
 
 def assert_resolved_type_included(
