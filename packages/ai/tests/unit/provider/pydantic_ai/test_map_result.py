@@ -3,23 +3,6 @@ from decimal import Decimal
 from unittest.mock import MagicMock
 
 import pytest
-from gyomu_schema.conversation.conversation import ConversationSchema
-from gyomu_schema.conversation.message import AiTextPart, MessageSchema
-from gyomu_schema.utility.execution_timer import ExecutionTimer
-from pydantic import BaseModel
-from pydantic_ai import (
-    FinishReason,
-    ModelMessage,
-    ModelRequest,
-    ModelResponse,
-    ModelResponseState,
-    RequestUsage,
-    TextPart,
-    ToolCallPart,
-    ToolReturnPart,
-)
-from pydantic_ai.embeddings import EmbeddingResult
-
 from gyomu_ai.execution.result import (
     AiEmbeddingResult,
     AiFinishReason,
@@ -38,6 +21,22 @@ from gyomu_ai.provider.pydantic_ai.map_result import (
     _map_result_metadata,
     map_pydantic_finish_reason,
 )
+from gyomu_schema.conversation.conversation import ConversationSchema
+from gyomu_schema.conversation.message import AiTextPart, MessageSchema
+from gyomu_schema.utility.execution_timer import ExecutionTimer
+from pydantic import BaseModel
+from pydantic_ai import (
+    FinishReason,
+    ModelMessage,
+    ModelRequest,
+    ModelResponse,
+    ModelResponseState,
+    RequestUsage,
+    TextPart,
+    ToolCallPart,
+    ToolReturnPart,
+)
+from pydantic_ai.embeddings import EmbeddingResult
 
 
 class TestMapPydanticFinishReason:

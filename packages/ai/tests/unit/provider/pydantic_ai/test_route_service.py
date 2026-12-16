@@ -3,14 +3,6 @@ from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-from gyomu_schema.error.ai import (
-    AiError,
-    AiFailResolution,
-    AiFallbackResolution,
-)
-from pytest_mock import MockerFixture
-from returns.result import Failure, Result, Success
-
 from gyomu_ai.execution.result import AiGenerateObjectResult
 from gyomu_ai.provider.pydantic_ai import route_service as route_service_module
 from gyomu_ai.provider.pydantic_ai.execution import PydanticAiModelExecution
@@ -19,6 +11,13 @@ from gyomu_ai.provider.pydantic_ai.routing import (
     ModelRouteId,
     RouteNode,
 )
+from gyomu_schema.error.ai import (
+    AiError,
+    AiFailResolution,
+    AiFallbackResolution,
+)
+from pytest_mock import MockerFixture
+from returns.result import Failure, Result, Success
 
 
 @pytest.fixture

@@ -1,12 +1,6 @@
 from pathlib import Path
 
 import pytest
-from gyomu_schema.error.config import ConfigError
-from gyomu_schema.utility.serialization import _assert_json_round_trip
-from pydantic_ai import Embedder
-from pydantic_ai.embeddings.google import GoogleEmbeddingModel
-from pydantic_ai.models import Model
-
 from gyomu_ai.execution.context import AiModelContext
 from gyomu_ai.provider.pydantic_ai.ai_model import PydanticAiModelRegistry
 from gyomu_ai.provider.pydantic_ai.google import (
@@ -16,6 +10,12 @@ from gyomu_ai.provider.pydantic_ai.google import (
     create_google_model,
     create_pydantic_ai_model_registry,
 )
+from gyomu_schema.error.config import ConfigError
+from gyomu_schema.utility.serialization import _assert_json_round_trip
+from pydantic_ai import Embedder
+from pydantic_ai.embeddings.google import GoogleEmbeddingModel
+from pydantic_ai.models import Model
+
 from packages.ai.test_support.helpers import create_google_api_config
 
 

@@ -109,16 +109,16 @@ def reconcile(
                 for item in existing_items
                 for test_item in item.test_items
             )
-            print("expected_file_paths:", expected_file_paths)
-            print(
-                "existing_test_file_paths:",
-                [
-                    test_item.test_file_path
-                    for item in existing_items
-                    for test_item in item.test_items
-                ],
-            )
-            print("has_matching_expected_file:", has_matching_expected_file)
+            # print("expected_file_paths:", expected_file_paths)
+            # print(
+            #     "existing_test_file_paths:",
+            #     [
+            #         test_item.test_file_path
+            #         for item in existing_items
+            #         for test_item in item.test_items
+            #     ],
+            # )
+            # print("has_matching_expected_file:", has_matching_expected_file)
             if has_matching_expected_file:
                 for existing_item in existing_items:
                     for existing_test_item in existing_item.test_items:

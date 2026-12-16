@@ -3,25 +3,6 @@ from dataclasses import dataclass
 from unittest.mock import AsyncMock, MagicMock, call
 
 import pytest
-from gyomu_schema.conversation.conversation import ConversationSchema
-from gyomu_schema.conversation.message import MessageSchema
-from gyomu_schema.error.ai import (
-    AiError,
-    AiErrorPhase,
-    AiFailResolution,
-    AiOperation,
-    AiRetryAfter,
-    AiRetryExponential,
-    AiRetryImmediate,
-    AiRetryResolution,
-)
-from gyomu_schema.option.retry import RetryOption
-from pydantic import BaseModel
-from pydantic_ai import ModelHTTPError, UsageLimits
-from pydantic_ai.models import Model
-from pydantic_ai.models.test import TestModel
-from returns.result import Failure, Success
-
 from gyomu_ai.execution._internal.observer import register_retry_observer
 from gyomu_ai.execution.context import AiExecutionContext, AiModelContext
 from gyomu_ai.execution.parameter import (
@@ -50,6 +31,25 @@ from gyomu_ai.tool.ai_tool import (
     ToolResult,
     ToolSuccessResult,
 )
+from gyomu_schema.conversation.conversation import ConversationSchema
+from gyomu_schema.conversation.message import MessageSchema
+from gyomu_schema.error.ai import (
+    AiError,
+    AiErrorPhase,
+    AiFailResolution,
+    AiOperation,
+    AiRetryAfter,
+    AiRetryExponential,
+    AiRetryImmediate,
+    AiRetryResolution,
+)
+from gyomu_schema.option.retry import RetryOption
+from pydantic import BaseModel
+from pydantic_ai import ModelHTTPError, UsageLimits
+from pydantic_ai.models import Model
+from pydantic_ai.models.test import TestModel
+from returns.result import Failure, Success
+
 from packages.ai.test_support.helpers import (
     build_pydantic_ai_embedder_definition,
     build_pydantic_ai_model_definition,

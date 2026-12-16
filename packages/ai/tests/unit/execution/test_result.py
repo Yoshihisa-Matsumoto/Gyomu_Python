@@ -1,6 +1,6 @@
+from gyomu_ai.execution.result import AiAssistantTextMessage
 from gyomu_schema.conversation.message import AiTextPart
 
-from gyomu_ai.execution.result import AiAssistantTextMessage
 from packages.schema.test_support.helpers import create_message_schema
 
 

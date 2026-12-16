@@ -1,6 +1,11 @@
 from pathlib import Path
 
 import pytest
+from gyomu_facts.package.analysis import (
+    ImportanceDirectorySelection,
+    PackageFacts,
+    TopScoreDirectorySelection,
+)
 from gyomu_schema.schemas.concept.directory.concept import DirectoryImportance
 from gyomu_schema.schemas.concept.package.analysis import (
     DirectoryAnalysis,
@@ -9,11 +14,6 @@ from gyomu_schema.schemas.concept.package.analysis import (
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from pytest_mock import MockerFixture
 
-from gyomu_facts.package.analysis import (
-    ImportanceDirectorySelection,
-    PackageFacts,
-    TopScoreDirectorySelection,
-)
 from packages.schema.test_support.concept_helpers import (
     create_dependency_analysis,
     create_directory_analysis,

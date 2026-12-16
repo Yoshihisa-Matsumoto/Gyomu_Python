@@ -1,4 +1,5 @@
 import pytest
+from gyomu_ai.provider.pydantic_ai.build_prompt import build_prompt
 from gyomu_schema.conversation.conversation import ConversationSchema
 from gyomu_schema.conversation.message import (
     AiTextPart,
@@ -11,8 +12,6 @@ from pydantic_ai import (
     TextPart,
     UserPromptPart,
 )
-
-from gyomu_ai.provider.pydantic_ai.build_prompt import build_prompt
 
 
 class TestBuildPrompt:
