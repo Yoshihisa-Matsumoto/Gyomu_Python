@@ -1,0 +1,10 @@
+{
+  "independent_test_files": {
+    "files": [
+      {
+        "module_path": "csv",
+        "test_file_path": "tests/unit/archive/test_zipfile_compatibility.py"
+      }
+    ]
+  }
+}

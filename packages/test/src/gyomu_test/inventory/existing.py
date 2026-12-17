@@ -33,7 +33,6 @@ from returns.result import Failure, Result, Success
 
 from gyomu_test.error.inventory import FileInventoryError, ProjectInventoryError
 from gyomu_test.error.test import GyomuTestError
-from gyomu_test.inventory.config import load_project_file_mapping_config
 
 
 def _is_test_file(path: Path) -> bool:
@@ -336,6 +335,7 @@ def _find_source_target(
 def collect_existing_test_inventory(
     workspace_context: WorkspaceContext,
     project_context: ProjectContext,
+    source_file_mappings: SourceFileMappings | None,
 ) -> Result[
     tuple[SourceInventory, ...],
     GyomuTestError | ProjectInventoryError,
@@ -356,13 +356,6 @@ def collect_existing_test_inventory(
         ],
     ] = {}
 
-    file_mapping_config_result = load_project_file_mapping_config(
-        project_context=project_context
-    )
-    if isinstance(file_mapping_config_result, Failure):
-        return file_mapping_config_result
-    file_mapping_config = file_mapping_config_result.unwrap()
-
     for file in files:
         test_file_analysis_result = load_file_analysis_context(
             context=workspace_context.root_project_context,
@@ -382,7 +375,7 @@ def collect_existing_test_inventory(
         expected_source_file_result = _get_expected_source_file(
             project_context=project_context,
             test_file_path=test_file_path,
-            source_file_mapping_config=file_mapping_config,
+            source_file_mapping_config=source_file_mappings,
         )
         if isinstance(expected_source_file_result, Failure):
             failure = expected_source_file_result.failure()

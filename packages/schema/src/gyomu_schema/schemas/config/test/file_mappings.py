@@ -6,7 +6,6 @@ from pydantic import BaseModel
 from gyomu_schema.schemas.python.types import (
     DeclarationId,
     ProjectRelativePath,
-    PythonPath,
     SourceRelativePath,
     SymbolId,
 )
@@ -43,7 +42,6 @@ class SourceFileMappings(BaseModel):
 
 
 class IndependentTestFile(BaseModel):
-    module_path: PythonPath
     test_file_path: ProjectRelativePath
 
 
@@ -53,5 +51,5 @@ class IndependentTestFiles(BaseModel):
 
 class TestFileConfiguration(BaseModel):
     __test__ = False
-    source_file_mappings: SourceFileMappings
-    independent_test_files: IndependentTestFiles
+    source_file_mappings: SourceFileMappings | None = None
+    independent_test_files: IndependentTestFiles | None = None

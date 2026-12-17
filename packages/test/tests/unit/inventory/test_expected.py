@@ -760,10 +760,6 @@ class TestCollectSourceInventory:
             identity=simple_create_declaration_identity("my_package.user::validate"),
         )
         mocker.patch(
-            "gyomu_test.inventory.expected.load_project_file_mapping_config",
-            return_value=Success(None),
-        )
-        mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
@@ -773,7 +769,9 @@ class TestCollectSourceInventory:
         )
 
         result = collect_source_inventory(
-            project_context=project_context, workspace_context=workspace_context
+            project_context=project_context,
+            workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Success)
@@ -819,10 +817,6 @@ class TestCollectSourceInventory:
             identity=simple_create_declaration_identity("my_package.user::User"),
         )
         mocker.patch(
-            "gyomu_test.inventory.expected.load_project_file_mapping_config",
-            return_value=Success(None),
-        )
-        mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
@@ -836,7 +830,9 @@ class TestCollectSourceInventory:
         )
 
         result = collect_source_inventory(
-            project_context=project_context, workspace_context=workspace_context
+            project_context=project_context,
+            workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Success)
@@ -890,10 +886,6 @@ class TestCollectSourceInventory:
             methods=(target_method,),
         )
         mocker.patch(
-            "gyomu_test.inventory.expected.load_project_file_mapping_config",
-            return_value=Success(None),
-        )
-        mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
@@ -903,7 +895,9 @@ class TestCollectSourceInventory:
         )
 
         result = collect_source_inventory(
-            project_context=project_context, workspace_context=workspace_context
+            project_context=project_context,
+            workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Success)
@@ -946,10 +940,6 @@ class TestCollectSourceInventory:
             workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
         )
         mocker.patch(
-            "gyomu_test.inventory.expected.load_project_file_mapping_config",
-            return_value=Success(None),
-        )
-        mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
@@ -977,7 +967,9 @@ class TestCollectSourceInventory:
         )
 
         result = collect_source_inventory(
-            project_context=project_context, workspace_context=workspace_context
+            project_context=project_context,
+            workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Success)
@@ -1015,10 +1007,6 @@ class TestCollectSourceInventory:
             ),
         )
         mocker.patch(
-            "gyomu_test.inventory.expected.load_project_file_mapping_config",
-            return_value=Success(None),
-        )
-        mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
@@ -1047,6 +1035,7 @@ class TestCollectSourceInventory:
         result = collect_source_inventory(
             project_context=project_context,
             workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Success)
@@ -1124,10 +1113,6 @@ class TestCollectSourceInventory:
             return_value=((first_test_path, "unit"), (second_test_path, "integration")),
         )
         mocker.patch(
-            "gyomu_test.inventory.expected.load_project_file_mapping_config",
-            return_value=Success(None),
-        )
-        mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
@@ -1143,6 +1128,7 @@ class TestCollectSourceInventory:
         result = collect_source_inventory(
             project_context=project_context,
             workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Success)
@@ -1238,10 +1224,6 @@ class TestCollectSourceInventory:
             ),
         )
         mocker.patch(
-            "gyomu_test.inventory.expected.load_project_file_mapping_config",
-            return_value=Success(None),
-        )
-        mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
@@ -1257,6 +1239,7 @@ class TestCollectSourceInventory:
         result = collect_source_inventory(
             project_context=project_context,
             workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Success)
@@ -1326,6 +1309,7 @@ class TestCollectSourceInventory:
         result = collect_source_inventory(
             project_context=project_context,
             workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Failure)
@@ -1358,6 +1342,7 @@ class TestCollectSourceInventory:
         result = collect_source_inventory(
             project_context=project_context,
             workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Failure)
@@ -1428,7 +1413,9 @@ class TestCollectSourceInventory:
             side_effect=load_analysis_side_effect,
         )
 
-        result = collect_source_inventory(project_context, workspace_context)
+        result = collect_source_inventory(
+            project_context, workspace_context, source_file_mappings=None
+        )
 
         assert isinstance(result, Success)
         inventories = result.unwrap()
@@ -1478,7 +1465,9 @@ class TestCollectSourceInventory:
             return_value=Success(file_analysis),
         )
 
-        result = collect_source_inventory(project_context, workspace_context)
+        result = collect_source_inventory(
+            project_context, workspace_context, source_file_mappings=None
+        )
 
         assert isinstance(result, Success)
         assert result.unwrap() == ()
@@ -1495,7 +1484,9 @@ class TestCollectSourceInventory:
             "gyomu_test.inventory.expected.load_file_analysis_context"
         )
 
-        result = collect_source_inventory(project_context, workspace_context)
+        result = collect_source_inventory(
+            project_context, workspace_context, source_file_mappings=None
+        )
 
         assert isinstance(result, Success)
         assert result.unwrap() == ()
@@ -1537,7 +1528,9 @@ class TestCollectSourceInventory:
             return_value=Success(file_analysis),
         )
 
-        result = collect_source_inventory(project_context, workspace_context)
+        result = collect_source_inventory(
+            project_context, workspace_context, source_file_mappings=None
+        )
 
         assert isinstance(result, Success)
         assert result.unwrap() == ()
@@ -1595,7 +1588,9 @@ class TestCollectSourceInventory:
             return_value=Success(file_analysis),
         )
 
-        result = collect_source_inventory(project_context, workspace_context)
+        result = collect_source_inventory(
+            project_context, workspace_context, source_file_mappings=None
+        )
 
         assert isinstance(result, Success)
         inventories = result.unwrap()
@@ -1640,7 +1635,9 @@ class TestCollectSourceInventory:
         )
 
         result = collect_source_inventory(
-            project_context=project_context, workspace_context=workspace_context
+            project_context=project_context,
+            workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Success)
@@ -1678,10 +1675,6 @@ class TestCollectSourceInventory:
         )
 
         mocker.patch(
-            "gyomu_test.inventory.expected.load_project_file_mapping_config",
-            return_value=Success(None),
-        )
-        mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
@@ -1697,6 +1690,7 @@ class TestCollectSourceInventory:
         result = collect_source_inventory(
             project_context=project_context,
             workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Success)
@@ -1763,10 +1757,6 @@ class TestCollectSourceInventory:
         )
 
         mocker.patch(
-            "gyomu_test.inventory.expected.load_project_file_mapping_config",
-            return_value=Success(None),
-        )
-        mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(
                 create_file_analysis_context(
@@ -1787,6 +1777,7 @@ class TestCollectSourceInventory:
         result = collect_source_inventory(
             project_context=project_context,
             workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Success)
@@ -1814,44 +1805,6 @@ class TestCollectSourceInventory:
             first_test_path,
             second_test_path,
         )
-
-    def test_failure_load_project_file_mapping_config(
-        self,
-        mocker: MockerFixture,
-    ) -> None:
-        project_context = build_project_context(
-            project_root=FullPath(Path("/tmp/packages/project")),
-            included_files=frozenset(
-                (ProjectRelativePath(Path("src/my_package/user.py")),)
-            ),
-            package_roots=(
-                create_package_root(
-                    module_name="my_package",
-                    path=ProjectRelativePath(Path("src/my_package")),
-                ),
-            ),
-        )
-        workspace_context = build_workspace_context(
-            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
-        )
-        error = create_resolve_error()
-
-        mocker.patch(
-            "gyomu_test.inventory.expected.load_project_file_mapping_config",
-            return_value=Failure(error),
-        )
-        mock_load_file_analysis = mocker.patch(
-            "gyomu_test.inventory.expected.load_file_analysis_context"
-        )
-
-        result = collect_source_inventory(
-            project_context=project_context,
-            workspace_context=workspace_context,
-        )
-
-        assert isinstance(result, Failure)
-        assert result.failure() is error
-        mock_load_file_analysis.assert_not_called()
 
     def test_ignore_variable_when_function_exists(
         self,
@@ -1881,10 +1834,6 @@ class TestCollectSourceInventory:
         )
 
         mocker.patch(
-            "gyomu_test.inventory.expected.load_project_file_mapping_config",
-            return_value=Success(None),
-        )
-        mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",
             return_value=Success(create_file_analysis_context(analysis=file_analysis)),
         )
@@ -1902,6 +1851,7 @@ class TestCollectSourceInventory:
         result = collect_source_inventory(
             project_context=project_context,
             workspace_context=workspace_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Success)

@@ -1212,6 +1212,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=create_source_file_mappings(),
         )
 
         assert result == Success(())
@@ -1255,6 +1256,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=create_source_file_mappings(),
         )
 
         assert isinstance(result, Failure)
@@ -1294,10 +1296,6 @@ class TestCollectExistingTestInventory:
             return_value=(test_file,),
         )
         mocker.patch(
-            "gyomu_test.inventory.existing.load_project_file_mapping_config",
-            return_value=Success(None),
-        )
-        mocker.patch(
             "gyomu_test.inventory.existing.load_file_analysis_context",
             return_value=Success(test_file_analysis),
         )
@@ -1309,6 +1307,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -1384,6 +1383,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -1463,6 +1463,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -1542,6 +1543,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -1621,6 +1623,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -1695,6 +1698,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -1780,6 +1784,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -1888,6 +1893,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -1989,6 +1995,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Failure)
@@ -2050,6 +2057,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Failure)
@@ -2113,6 +2121,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Failure)
@@ -2166,6 +2175,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert isinstance(result, Failure)
@@ -2246,6 +2256,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -2369,6 +2380,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -2494,6 +2506,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -2604,6 +2617,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=None,
         )
 
         assert result == Success(
@@ -2641,72 +2655,6 @@ class TestCollectExistingTestInventory:
             )
         )
 
-    def test_failure_when_file_mapping_config_load_fails(
-        self,
-        mocker: MockerFixture,
-    ) -> None:
-        workspace_context = build_workspace_context(
-            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
-        )
-        project_context = build_project_context(
-            project_root=FullPath(Path("/tmp/packages/project")),
-            source_root=ProjectRelativePath(Path("src")),
-            included_files=frozenset(),
-        )
-        error = GyomuTestError("failed to load file mapping config")
-
-        mocker.patch(
-            "gyomu_test.inventory.existing.enumerate_files",
-            return_value=(),
-        )
-        load_file_mapping_config = mocker.patch(
-            "gyomu_test.inventory.existing.load_project_file_mapping_config",
-            return_value=Failure(error),
-        )
-
-        result = collect_existing_test_inventory(
-            workspace_context=workspace_context,
-            project_context=project_context,
-        )
-
-        assert result == Failure(error)
-        load_file_mapping_config.assert_called_once_with(
-            project_context=project_context,
-        )
-
-    def test_success_passes_file_mapping_config_to_get_expected_source_file(
-        self,
-        mocker: MockerFixture,
-    ) -> None:
-        workspace_context = build_workspace_context(
-            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
-        )
-        project_context = build_project_context(
-            project_root=FullPath(Path("/tmp/packages/project")),
-            source_root=ProjectRelativePath(Path("src")),
-            included_files=frozenset(),
-        )
-        file_mapping_config = create_source_file_mappings()
-
-        mocker.patch(
-            "gyomu_test.inventory.existing.enumerate_files",
-            return_value=(),
-        )
-        load_file_mapping_config = mocker.patch(
-            "gyomu_test.inventory.existing.load_project_file_mapping_config",
-            return_value=Success(file_mapping_config),
-        )
-
-        result = collect_existing_test_inventory(
-            workspace_context=workspace_context,
-            project_context=project_context,
-        )
-
-        assert isinstance(result, Success)
-        load_file_mapping_config.assert_called_once_with(
-            project_context=project_context,
-        )
-
     def test_passes_file_mapping_config_to_get_expected_source_file(
         self,
         mocker: MockerFixture,
@@ -2739,10 +2687,7 @@ class TestCollectExistingTestInventory:
             "gyomu_test.inventory.existing.enumerate_files",
             return_value=(project_context.project_root / test_file_path,),
         )
-        mocker.patch(
-            "gyomu_test.inventory.existing.load_project_file_mapping_config",
-            return_value=Success(file_mapping_config),
-        )
+
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis()
         )
@@ -2764,6 +2709,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=file_mapping_config,
         )
 
         assert isinstance(result, Success)
@@ -2792,10 +2738,7 @@ class TestCollectExistingTestInventory:
             "gyomu_test.inventory.existing.enumerate_files",
             return_value=(project_context.project_root / test_file_path,),
         )
-        mocker.patch(
-            "gyomu_test.inventory.existing.load_project_file_mapping_config",
-            return_value=Success(create_source_file_mappings()),
-        )
+
         mocker.patch(
             "gyomu_test.inventory.existing.load_file_analysis_context",
             return_value=Success(
@@ -2810,6 +2753,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            source_file_mappings=create_source_file_mappings(),
         )
 
         assert result == Failure(error)

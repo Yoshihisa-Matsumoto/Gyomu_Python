@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import Literal
 
+from gyomu_schema.schemas.config.test.file_mappings import IndependentTestFiles
 from gyomu_schema.schemas.python.types import DeclarationIdentity, ProjectRelativePath
 from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
@@ -17,6 +18,7 @@ TestInventoryMismatchKind = Literal[
     "top-level-test-function",
     "duplicate-test-class",
     "unnecessary-test-file",
+    "independent-test-has-source-file",
 ]
 
 
@@ -45,11 +47,26 @@ def _file_exists(project_root_path: FullPath, file_path: ProjectRelativePath) ->
     return (project_root_path / file_path).exists()
 
 
+def _is_indenpendent_test(
+    test_file_path: ProjectRelativePath,
+    independent_test_files: IndependentTestFiles | None,
+) -> bool:
+    if independent_test_files is None:
+        return False
+
+    for file in independent_test_files.files:
+        if file.test_file_path == test_file_path:
+            return True
+    return False
+
+
 def reconcile(
     existing: tuple[SourceInventory, ...],
     expected: tuple[SourceInventory, ...],
     project_root_path: FullPath,
+    independent_test_files: IndependentTestFiles | None,
 ) -> TestInventoryReconcileResult:
+
     existing_items_by_target: dict[DeclarationIdentity, list[SourceInventoryItem]] = {}
 
     for inventory in existing:
@@ -137,41 +154,82 @@ def reconcile(
             file_path=inventory.source_file_path,
         )
 
+        for source_item in inventory.items:
+            for test_item in source_item.test_items:
+                if _is_indenpendent_test(
+                    test_file_path=test_item.test_file_path,
+                    independent_test_files=independent_test_files,
+                ):
+                    mismatches.append(
+                        TestInventoryMismatch(
+                            kind="independent-test-has-source-file", test_item=test_item
+                        )
+                    )
+
         for test_item in inventory.unknown_items:
             if not source_path_exist:
-                mismatches.append(
-                    TestInventoryMismatch(
-                        kind="missing-source-file",
-                        test_item=test_item,
+                if not _is_indenpendent_test(
+                    test_file_path=test_item.test_file_path,
+                    independent_test_files=independent_test_files,
+                ):
+                    mismatches.append(
+                        TestInventoryMismatch(
+                            kind="missing-source-file",
+                            test_item=test_item,
+                        )
                     )
-                )
             else:
-                if test_item.test_kind == "integration":
-                    continue
-
-                mismatches.append(
-                    TestInventoryMismatch(
-                        kind="unknown-test-class",
-                        test_item=test_item,
+                if _is_indenpendent_test(
+                    test_file_path=test_item.test_file_path,
+                    independent_test_files=independent_test_files,
+                ):
+                    mismatches.append(
+                        TestInventoryMismatch(
+                            kind="independent-test-has-source-file",
+                            test_item=test_item,
+                        )
                     )
-                )
+                else:
+                    if test_item.test_kind == "integration":
+                        continue
+                    mismatches.append(
+                        TestInventoryMismatch(
+                            kind="unknown-test-class",
+                            test_item=test_item,
+                        )
+                    )
 
         for case in inventory.unknown_cases:
             if not source_path_exist:
-                mismatches.append(
-                    TestInventoryMismatch(
-                        kind="missing-source-file",
-                        test_case=case,
+                if not _is_indenpendent_test(
+                    test_file_path=case.test_file_path,
+                    independent_test_files=independent_test_files,
+                ):
+                    mismatches.append(
+                        TestInventoryMismatch(
+                            kind="missing-source-file",
+                            test_case=case,
+                        )
                     )
-                )
             else:
-                if case.test_kind == "integration":
-                    continue
-                mismatches.append(
-                    TestInventoryMismatch(
-                        kind="top-level-test-function",
-                        test_case=case,
+                if _is_indenpendent_test(
+                    test_file_path=case.test_file_path,
+                    independent_test_files=independent_test_files,
+                ):
+                    mismatches.append(
+                        TestInventoryMismatch(
+                            kind="independent-test-has-source-file",
+                            test_case=case,
+                        )
                     )
-                )
+                else:
+                    if case.test_kind == "integration":
+                        continue
+                    mismatches.append(
+                        TestInventoryMismatch(
+                            kind="top-level-test-function",
+                            test_case=case,
+                        )
+                    )
 
     return TestInventoryReconcileResult(mismatches=tuple(mismatches))

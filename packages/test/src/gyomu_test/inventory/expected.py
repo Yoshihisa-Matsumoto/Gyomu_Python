@@ -36,7 +36,6 @@ from returns.result import Failure, Result, Success
 
 from gyomu_test.error.inventory import ProjectInventoryError
 from gyomu_test.error.test import GyomuTestError
-from gyomu_test.inventory.config import load_project_file_mapping_config
 
 
 def _build_test_class_name(identity: DeclarationIdentity) -> str:
@@ -244,18 +243,12 @@ def _get_source_file_mapping(
 def collect_source_inventory(
     project_context: ProjectContext,
     workspace_context: WorkspaceContext,
+    source_file_mappings: SourceFileMappings | None,
 ) -> Result[
     tuple[SourceInventory, ...],
     GyomuTestError | ProjectInventoryError,
 ]:
     inventories: list[SourceInventory] = []
-
-    file_mapping_config_result = load_project_file_mapping_config(
-        project_context=project_context
-    )
-    if isinstance(file_mapping_config_result, Failure):
-        return file_mapping_config_result
-    file_mapping_config = file_mapping_config_result.unwrap()
 
     for file in project_context.included_files:
         file_result = load_file_analysis_context(project_context, file)
@@ -268,7 +261,7 @@ def collect_source_inventory(
         file_analysis = file_result.unwrap()
 
         source_file_mapping = _get_source_file_mapping(
-            source_file_mappings=file_mapping_config,
+            source_file_mappings=source_file_mappings,
             file_path=project_relative_path_to_source_relative_path(
                 path=file, context=project_context
             ),

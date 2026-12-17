@@ -63,7 +63,10 @@ class TestReconcile:
         project_root_path = FullPath(Path("/tmp"))
 
         result = reconcile(
-            existing=(), expected=expected, project_root_path=project_root_path
+            existing=(),
+            expected=expected,
+            project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(
@@ -98,7 +101,10 @@ class TestReconcile:
         project_root_path = FullPath(Path("/tmp"))
         mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=True)
         result = reconcile(
-            existing=existing, expected=(), project_root_path=project_root_path
+            existing=existing,
+            expected=(),
+            project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(
@@ -137,7 +143,10 @@ class TestReconcile:
         project_root_path = FullPath(Path("/tmp"))
         mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=True)
         result = reconcile(
-            existing=existing, expected=(), project_root_path=project_root_path
+            existing=existing,
+            expected=(),
+            project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(mismatches=())
@@ -165,7 +174,10 @@ class TestReconcile:
         project_root_path = FullPath(Path("/tmp"))
         mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=False)
         result = reconcile(
-            existing=existing, expected=(), project_root_path=project_root_path
+            existing=existing,
+            expected=(),
+            project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(
@@ -203,7 +215,10 @@ class TestReconcile:
         project_root_path = FullPath(Path("/tmp"))
         mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=True)
         result = reconcile(
-            existing=existing, expected=(), project_root_path=project_root_path
+            existing=existing,
+            expected=(),
+            project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(
@@ -243,7 +258,10 @@ class TestReconcile:
         project_root_path = FullPath(Path("/tmp"))
         mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=True)
         result = reconcile(
-            existing=existing, expected=(), project_root_path=project_root_path
+            existing=existing,
+            expected=(),
+            project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(mismatches=())
@@ -274,7 +292,10 @@ class TestReconcile:
         project_root_path = FullPath(Path("/tmp"))
         mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=False)
         result = reconcile(
-            existing=existing, expected=(), project_root_path=project_root_path
+            existing=existing,
+            expected=(),
+            project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(
@@ -337,7 +358,10 @@ class TestReconcile:
         )
         project_root_path = FullPath(Path("/tmp"))
         result = reconcile(
-            existing=existing, expected=expected, project_root_path=project_root_path
+            existing=existing,
+            expected=expected,
+            project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(mismatches=())
@@ -411,7 +435,10 @@ class TestReconcile:
         project_root_path = FullPath(Path("/tmp"))
         mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=True)
         result = reconcile(
-            existing=existing, expected=expected, project_root_path=project_root_path
+            existing=existing,
+            expected=expected,
+            project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(
@@ -478,6 +505,7 @@ class TestReconcile:
             existing=(inventory,),
             expected=(inventory,),
             project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(mismatches=())
@@ -551,7 +579,10 @@ class TestReconcile:
         )
         project_root_path = FullPath(Path("/tmp"))
         result = reconcile(
-            existing=existing, expected=expected, project_root_path=project_root_path
+            existing=existing,
+            expected=expected,
+            project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(
@@ -637,7 +668,10 @@ class TestReconcile:
         project_root_path = FullPath(Path("/tmp"))
 
         result = reconcile(
-            existing=existing, expected=expected, project_root_path=project_root_path
+            existing=existing,
+            expected=expected,
+            project_root_path=project_root_path,
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(
@@ -714,6 +748,7 @@ class TestReconcile:
             existing=existing,
             expected=expected,
             project_root_path=FullPath(Path("/tmp")),
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(
@@ -777,6 +812,7 @@ class TestReconcile:
                 ),
             ),
             project_root_path=FullPath(Path("/tmp/project")),
+            independent_test_files=None,
         )
 
         assert result == TestInventoryReconcileResult(
@@ -879,6 +915,7 @@ class TestReconcile:
                 ),
             ),
             project_root_path=FullPath(Path("/tmp/project")),
+            independent_test_files=None,
         )
 
         assert result.mismatches == (
@@ -891,4 +928,278 @@ class TestReconcile:
                 source_item=existing_item,
                 test_item=existing_item.test_items[1],
             ),
+        )
+
+    def test_independent_test_when_expected_test_classes_exist_in_expected_files(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        target_identity = build_declaration_identity_for_function(
+            module_path=PythonPath("package.user"),
+            function_name="validate_user",
+        )
+        target_symbol = create_function_analysis(
+            name="validate_user",
+            identity=target_identity,
+        )
+        first_test_item = TestItem(
+            test_file_path=ProjectRelativePath(Path("tests/unit/package/test_user.py")),
+            test_kind="unit",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath("packages.package.tests.unit.package.test_user"),
+                class_name="TestValidateUser",
+            ),
+            test_cases=(),
+        )
+        second_test_item = TestItem(
+            test_file_path=ProjectRelativePath(
+                Path("tests/integration/package/test_user.py")
+            ),
+            test_kind="integration",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath(
+                    "packages.package.tests.integration.package.test_user"
+                ),
+                class_name="TestValidateUser",
+            ),
+            test_cases=(),
+        )
+        source_item = SourceInventoryItem(
+            target_symbol=target_symbol,
+            test_items=(first_test_item, second_test_item),
+        )
+        inventory = SourceInventory(
+            source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+            items=(source_item,),
+            unknown_items=(),
+            unknown_cases=(),
+        )
+        project_root_path = FullPath(Path("/tmp"))
+
+        mocker.patch(
+            "gyomu_test.inventory.reconcile._file_exists",
+            return_value=True,
+        )
+
+        independent_call = mocker.patch(
+            "gyomu_test.inventory.reconcile._is_indenpendent_test",
+            side_effect=[True, False],
+        )
+
+        result = reconcile(
+            existing=(inventory,),
+            expected=(inventory,),
+            project_root_path=project_root_path,
+            independent_test_files=None,
+        )
+        assert independent_call.call_count == 2
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="independent-test-has-source-file",
+                    test_item=first_test_item,
+                ),
+            )
+        )
+
+    def test_independent_test_when_existing_item_has_source_match(
+        self, mocker: MockerFixture
+    ) -> None:
+        test_item = TestItem(
+            test_file_path=ProjectRelativePath(Path("tests/unit/package.test_user.py")),
+            test_kind="unit",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath("packages.package.tests.unit.package.test_user"),
+                class_name="TestLegacyUser",
+            ),
+            test_cases=(),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(),
+                unknown_items=(test_item,),
+                unknown_cases=(),
+            ),
+        )
+        project_root_path = FullPath(Path("/tmp"))
+        mocker.patch(
+            "gyomu_test.inventory.reconcile._is_indenpendent_test",
+            return_value=True,
+        )
+        mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=True)
+        result = reconcile(
+            existing=existing,
+            expected=(),
+            project_root_path=project_root_path,
+            independent_test_files=None,
+        )
+
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="independent-test-has-source-file",
+                    test_item=test_item,
+                ),
+            )
+        )
+
+    def test_independent_test_when_existing_case_has_source_file(
+        self, mocker: MockerFixture
+    ) -> None:
+        test_case = TestFunctionItem(
+            test_file_path=ProjectRelativePath(Path("tests/unit/package/test_user.py")),
+            test_kind="unit",
+            test_case=TestCase(
+                test_case_identity=build_declaration_identity_for_function(
+                    module_path=PythonPath(
+                        "packages.package.tests.unit.package.test_user"
+                    ),
+                    function_name="test_validate_user",
+                )
+            ),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(),
+                unknown_items=(),
+                unknown_cases=(test_case,),
+            ),
+        )
+        project_root_path = FullPath(Path("/tmp"))
+        mocker.patch(
+            "gyomu_test.inventory.reconcile._is_indenpendent_test",
+            return_value=True,
+        )
+        mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=True)
+        result = reconcile(
+            existing=existing,
+            expected=(),
+            project_root_path=project_root_path,
+            independent_test_files=None,
+        )
+
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="independent-test-has-source-file",
+                    test_case=test_case,
+                ),
+            )
+        )
+
+    def test_independent_test_when_existing_item_has_no_source_match(
+        self, mocker: MockerFixture
+    ) -> None:
+        test_item = TestItem(
+            test_file_path=ProjectRelativePath(Path("tests/unit/package.test_user.py")),
+            test_kind="unit",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath("packages.package.tests.unit.package.test_user"),
+                class_name="TestLegacyUser",
+            ),
+            test_cases=(),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(),
+                unknown_items=(test_item,),
+                unknown_cases=(),
+            ),
+        )
+        project_root_path = FullPath(Path("/tmp"))
+        mocker.patch(
+            "gyomu_test.inventory.reconcile._is_indenpendent_test",
+            return_value=True,
+        )
+        mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=False)
+        result = reconcile(
+            existing=existing,
+            expected=(),
+            project_root_path=project_root_path,
+            independent_test_files=None,
+        )
+
+        assert result == TestInventoryReconcileResult(mismatches=())
+
+    def test_independent_test_when_existing_case_has_no_source_file(
+        self, mocker: MockerFixture
+    ) -> None:
+        test_case = TestFunctionItem(
+            test_file_path=ProjectRelativePath(Path("tests/unit/package/test_user.py")),
+            test_kind="unit",
+            test_case=TestCase(
+                test_case_identity=build_declaration_identity_for_function(
+                    module_path=PythonPath(
+                        "packages.package.tests.unit.package.test_user"
+                    ),
+                    function_name="test_validate_user",
+                )
+            ),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(),
+                unknown_items=(),
+                unknown_cases=(test_case,),
+            ),
+        )
+        project_root_path = FullPath(Path("/tmp"))
+        mocker.patch(
+            "gyomu_test.inventory.reconcile._is_indenpendent_test",
+            return_value=True,
+        )
+        mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=False)
+        result = reconcile(
+            existing=existing,
+            expected=(),
+            project_root_path=project_root_path,
+            independent_test_files=None,
+        )
+
+        assert result == TestInventoryReconcileResult(mismatches=())
+
+    def test_independent_test_when_existing_integration_has_source_match(
+        self, mocker: MockerFixture
+    ) -> None:
+        test_item = TestItem(
+            test_file_path=ProjectRelativePath(Path("tests/integration/test_user.py")),
+            test_kind="integration",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath("packages.package.tests.integration.test_user"),
+                class_name="TestLegacyUser",
+            ),
+            test_cases=(),
+        )
+        existing = (
+            SourceInventory(
+                source_file_path=ProjectRelativePath(Path("src/package/user.py")),
+                items=(),
+                unknown_items=(test_item,),
+                unknown_cases=(),
+            ),
+        )
+        project_root_path = FullPath(Path("/tmp"))
+        mocker.patch(
+            "gyomu_test.inventory.reconcile._is_indenpendent_test",
+            return_value=True,
+        )
+        mocker.patch("gyomu_test.inventory.reconcile._file_exists", return_value=True)
+        result = reconcile(
+            existing=existing,
+            expected=(),
+            project_root_path=project_root_path,
+            independent_test_files=None,
+        )
+
+        assert result == TestInventoryReconcileResult(
+            mismatches=(
+                TestInventoryMismatch(
+                    kind="independent-test-has-source-file",
+                    test_item=test_item,
+                ),
+            )
         )

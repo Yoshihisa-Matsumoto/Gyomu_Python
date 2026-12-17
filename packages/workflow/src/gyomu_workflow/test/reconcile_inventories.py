@@ -38,6 +38,7 @@ def dump_reconcile_result(
         ("duplicate-test-class", "DUPLICATE TEST CLASS"),
         ("missing-source-file", "MISSING SOURCE FILE"),
         ("unnecessary-test-file", "DELETE CANDIDATES"),
+        ("independent-test-has-source-file", "INVALID INDEPENDENT TEST SETTINGS"),
     )
 
     mismatches = reconcile_result.mismatches
@@ -59,7 +60,10 @@ def dump_reconcile_result(
         details: list[str] = []
 
         for mismatch in matching_mismatches:
-            if mismatch.kind == "missing-source-file":
+            if (
+                mismatch.kind == "missing-source-file"
+                or mismatch.kind == "independent-test-has-source-file"
+            ):
                 if mismatch.test_item:
                     details.append(f"  - {mismatch.test_item.test_file_path}")
                 elif mismatch.test_case:

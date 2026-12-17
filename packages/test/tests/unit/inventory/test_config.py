@@ -2,7 +2,11 @@ from pathlib import Path
 
 from gyomu_schema.error.validation import ValidationError
 from gyomu_schema.schemas.config.test.file_mappings import (
+    IndependentTestFile,
+    IndependentTestFiles,
+    SourceFileMapping,
     SourceFileMappings,
+    TestFileConfiguration,
     TestFileMapping,
     TestFileMappingCriteriaForMethods,
     TestFileMappingCriteriaForSymbols,
@@ -17,8 +21,11 @@ from gyomu_schema.schemas.types import FullPath
 from gyomu_test.error.test import GyomuTestError
 from gyomu_test.inventory.config import (
     FileMappingValidationError,
+    IndependentTestFileValidationError,
     _validate_file_mapping_config,
-    load_project_file_mapping_config,
+    _validate_independent_test_config,
+    _validate_test_configuration,
+    load_project_test_file_config,
 )
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
@@ -30,11 +37,12 @@ from packages.python_analysis.test_support.helpers import (
 from packages.schema.test_support.config_helpers import (
     create_source_file_mapping,
     create_source_file_mappings,
+    create_test_file_configuration,
 )
 from packages.schema.test_support.helpers import create_config_error
 
 
-class TestLoadProjectFileMappingConfig:
+class TestLoadProjectTestFilConfig:
     def test_success_load_project_file_mapping_config(
         self,
         mocker: MockerFixture,
@@ -44,19 +52,19 @@ class TestLoadProjectFileMappingConfig:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
-        config = create_source_file_mappings()
+        config = create_test_file_configuration()
         retrieve_simple_config = mocker.patch(
             "gyomu_test.inventory.config.retrieve_simple_config",
             return_value=Success(config),
         )
 
-        result = load_project_file_mapping_config(
+        result = load_project_test_file_config(
             project_context=project_context,
         )
 
         assert result == Success(config)
         retrieve_simple_config.assert_called_once_with(
-            config_type=SourceFileMappings,
+            config_type=TestFileConfiguration,
             path=FullPath(
                 Path("/tmp/packages/project/.gyomu/config/$Package.test.json")
             ),
@@ -77,7 +85,7 @@ class TestLoadProjectFileMappingConfig:
             return_value=Failure(error),
         )
 
-        result = load_project_file_mapping_config(
+        result = load_project_test_file_config(
             project_context=project_context,
         )
 
@@ -85,22 +93,158 @@ class TestLoadProjectFileMappingConfig:
         assert isinstance(result.failure(), GyomuTestError)
         assert str(result.failure()) == "fail to load project file mapping config"
         retrieve_simple_config.assert_called_once_with(
-            config_type=SourceFileMappings,
+            config_type=TestFileConfiguration,
             path=FullPath(
                 Path("/tmp/packages/project/.gyomu/config/$Package.test.json")
             ),
         )
 
 
-class TestValidateFileMappingConfig:
-    def test_validate_file_mapping_config_when_none(self) -> None:
+class TestValidateTestConfiguration:
+    def _get_detail_errors(
+        self,
+        error: GyomuTestError,
+    ) -> tuple[
+        list[FileMappingValidationError], list[IndependentTestFileValidationError]
+    ]:
+        assert isinstance(error.__cause__, ValidationError)
+        valiidation_error = error.__cause__
+        assert valiidation_error.details
+        file_errors = valiidation_error.details["file_mapping_errors"]
+        assert isinstance(file_errors, list)
+        independent_errors = valiidation_error.details["independent_test_errors"]
+        assert isinstance(independent_errors, list)
+        return file_errors, independent_errors
+
+    def test_test_file_config_when_none(self) -> None:
         project_context = build_project_context()
-        result = _validate_file_mapping_config(
-            file_mappings=None, project_context=project_context
+        result = _validate_test_configuration(
+            test_file_config=None, project_context=project_context
         )
 
         assert result == Success(None)
 
+    def test_test_file_config_when_independent_test_errors_exist(
+        self,
+    ) -> None:
+        project_context = build_project_context()
+        first_test_file_path = ProjectRelativePath(Path("tests/unit/test_result.py"))
+
+        test_file_config = TestFileConfiguration(
+            source_file_mappings=SourceFileMappings(mappings=()),
+            independent_test_files=IndependentTestFiles(
+                files=(
+                    IndependentTestFile(
+                        test_file_path=first_test_file_path,
+                    ),
+                    IndependentTestFile(
+                        test_file_path=first_test_file_path,
+                    ),
+                )
+            ),
+        )
+
+        result = _validate_test_configuration(
+            test_file_config=test_file_config,
+            project_context=project_context,
+        )
+
+        assert isinstance(result, Failure)
+
+    def test_test_file_config_when_file_mapping_errors_exist(
+        self,
+    ) -> None:
+        project_context = build_project_context()
+        source_file_path = SourceRelativePath(Path("unknown_package/module.py"))
+        test_file_config = TestFileConfiguration(
+            source_file_mappings=SourceFileMappings(
+                mappings=(
+                    SourceFileMapping(
+                        source_file_path=source_file_path,
+                        test_files_by_mode={},
+                    ),
+                )
+            ),
+            independent_test_files=IndependentTestFiles(files=()),
+        )
+
+        result = _validate_test_configuration(
+            test_file_config=test_file_config,
+            project_context=project_context,
+        )
+
+        assert isinstance(result, Failure)
+
+    def test_test_file_config_when_both_validation_errors_exist(
+        self,
+    ) -> None:
+        project_context = build_project_context()
+
+        source_file_path = SourceRelativePath(Path("unknown_package/module.py"))
+        first_test_file_path = ProjectRelativePath(Path("tests/unit/test_result.py"))
+        second_test_file_path = ProjectRelativePath(
+            Path("tests/unit/test_result_helpers.py")
+        )
+
+        test_file_config = TestFileConfiguration(
+            source_file_mappings=SourceFileMappings(
+                mappings=(
+                    SourceFileMapping(
+                        source_file_path=source_file_path,
+                        test_files_by_mode={},
+                    ),
+                )
+            ),
+            independent_test_files=IndependentTestFiles(
+                files=(
+                    IndependentTestFile(
+                        test_file_path=first_test_file_path,
+                    ),
+                    IndependentTestFile(
+                        test_file_path=second_test_file_path,
+                    ),
+                )
+            ),
+        )
+
+        result = _validate_test_configuration(
+            test_file_config=test_file_config,
+            project_context=project_context,
+        )
+
+        assert isinstance(result, Failure)
+
+        validation_error = result.failure()
+        assert isinstance(validation_error, GyomuTestError)
+        file_errors, independent_errors = self._get_detail_errors(validation_error)
+        assert file_errors == [
+            {
+                "code": "invalid_source_file_path",
+                "source_file_path": source_file_path,
+                "test_kind": None,
+                "test_file_path": None,
+                "values": {"source_file_path": source_file_path},
+            }
+        ]
+
+    def test_test_file_config_when_no_validation_errors(
+        self,
+    ) -> None:
+        project_context = build_project_context()
+        test_file_config = TestFileConfiguration(
+            source_file_mappings=SourceFileMappings(mappings=()),
+            independent_test_files=IndependentTestFiles(files=()),
+        )
+
+        result = _validate_test_configuration(
+            test_file_config=test_file_config,
+            project_context=project_context,
+        )
+
+        assert result == Success(test_file_config)
+
+
+class TestValidateFileMappingConfig:
     def _get_file_mapping_validation_errors(
         self,
         error: GyomuTestError,
@@ -108,7 +252,7 @@ class TestValidateFileMappingConfig:
         assert isinstance(error.__cause__, ValidationError)
         valiidation_error = error.__cause__
         assert valiidation_error.details
-        errors = valiidation_error.details["errors"]
+        errors = valiidation_error.details["file_mapping_errors"]
         assert isinstance(errors, list)
         return errors
 
@@ -147,14 +291,17 @@ class TestValidateFileMappingConfig:
         project_context = build_project_context(
             package_roots=(create_package_root(module_name="package"),)
         )
+        file_mapping_errors: list[FileMappingValidationError] = []
         result = _validate_file_mapping_config(
-            file_mappings, project_context=project_context
+            file_mappings,
+            project_context=project_context,
+            file_mapping_errors=file_mapping_errors,
         )
 
-        assert isinstance(result, Failure)
+        assert isinstance(result, Success)
 
         # 既存のテストで使っている方法で ValidationError の details を取得する
-        errors = self._get_file_mapping_validation_errors(result.failure())
+        errors = file_mapping_errors
 
         assert any(
             error["code"] == "target_mapped_to_multiple_test_files"
@@ -204,13 +351,16 @@ class TestValidateFileMappingConfig:
         project_context = build_project_context(
             package_roots=(create_package_root(module_name="package"),)
         )
+        file_mapping_errors: list[FileMappingValidationError] = []
         result = _validate_file_mapping_config(
-            file_mappings, project_context=project_context
+            file_mappings,
+            project_context=project_context,
+            file_mapping_errors=file_mapping_errors,
         )
 
-        assert isinstance(result, Failure)
+        assert isinstance(result, Success)
 
-        errors = self._get_file_mapping_validation_errors(result.failure())
+        errors = file_mapping_errors
 
         assert any(
             error["code"] == "target_mapped_to_multiple_test_files"
@@ -254,12 +404,14 @@ class TestValidateFileMappingConfig:
         project_context = build_project_context(
             package_roots=(create_package_root(module_name="package"),)
         )
+        file_mapping_errors: list[FileMappingValidationError] = []
         result = _validate_file_mapping_config(
-            file_mappings, project_context=project_context
+            file_mappings,
+            project_context=project_context,
+            file_mapping_errors=file_mapping_errors,
         )
 
         assert isinstance(result, Success)
-        assert result.unwrap() == file_mappings
 
     def test_same_target_allowed_across_multiple_module_names(self) -> None:
         target_symbol_id = SymbolId("package.user.validate_user")
@@ -295,12 +447,14 @@ class TestValidateFileMappingConfig:
                 create_package_root(module_name="package"),
             )
         )
+        file_mapping_errors: list[FileMappingValidationError] = []
         result = _validate_file_mapping_config(
-            file_mappings, project_context=project_context
+            file_mappings,
+            project_context=project_context,
+            file_mapping_errors=file_mapping_errors,
         )
 
         assert isinstance(result, Success)
-        assert result.unwrap() == file_mappings
 
     def test_fail_with_invalid_module_names(self) -> None:
         target_symbol_id = SymbolId("invalid.user.validate_user")
@@ -333,13 +487,16 @@ class TestValidateFileMappingConfig:
         project_context = build_project_context(
             package_roots=(create_package_root(module_name="package"),)
         )
+        file_mapping_errors: list[FileMappingValidationError] = []
         result = _validate_file_mapping_config(
-            file_mappings, project_context=project_context
+            file_mappings,
+            project_context=project_context,
+            file_mapping_errors=file_mapping_errors,
         )
 
-        assert isinstance(result, Failure)
+        assert isinstance(result, Success)
 
-        errors = self._get_file_mapping_validation_errors(result.failure())
+        errors = file_mapping_errors
 
         assert any(
             error["code"] == "invalid_source_file_path"
@@ -375,13 +532,16 @@ class TestValidateFileMappingConfig:
         project_context = build_project_context(
             package_roots=(create_package_root(module_name="package"),)
         )
+        file_mapping_errors: list[FileMappingValidationError] = []
         result = _validate_file_mapping_config(
-            file_mappings, project_context=project_context
+            file_mappings,
+            project_context=project_context,
+            file_mapping_errors=file_mapping_errors,
         )
 
-        assert isinstance(result, Failure)
+        assert isinstance(result, Success)
 
-        errors = self._get_file_mapping_validation_errors(result.failure())
+        errors = file_mapping_errors
 
         assert any(
             error["code"] == "duplicate_target_symbol_ids"
@@ -418,13 +578,16 @@ class TestValidateFileMappingConfig:
         project_context = build_project_context(
             package_roots=(create_package_root(module_name="package"),)
         )
+        file_mapping_errors: list[FileMappingValidationError] = []
         result = _validate_file_mapping_config(
-            file_mappings, project_context=project_context
+            file_mappings,
+            project_context=project_context,
+            file_mapping_errors=file_mapping_errors,
         )
 
-        assert isinstance(result, Failure)
+        assert isinstance(result, Success)
 
-        errors = self._get_file_mapping_validation_errors(result.failure())
+        errors = file_mapping_errors
 
         assert any(
             error["code"] == "duplicate_target_declaration_ids"
@@ -452,13 +615,16 @@ class TestValidateFileMappingConfig:
         project_context = build_project_context(
             package_roots=(create_package_root(module_name="package"),)
         )
+        file_mapping_errors: list[FileMappingValidationError] = []
         result = _validate_file_mapping_config(
-            file_mappings, project_context=project_context
+            file_mappings,
+            project_context=project_context,
+            file_mapping_errors=file_mapping_errors,
         )
 
-        assert isinstance(result, Failure)
+        assert isinstance(result, Success)
 
-        errors = self._get_file_mapping_validation_errors(result.failure())
+        errors = file_mapping_errors
 
         assert any(
             error["code"] == "duplicate_source_file_mapping"
@@ -498,13 +664,16 @@ class TestValidateFileMappingConfig:
         project_context = build_project_context(
             package_roots=(create_package_root(module_name="package"),)
         )
+        file_mapping_errors: list[FileMappingValidationError] = []
         result = _validate_file_mapping_config(
-            file_mappings, project_context=project_context
+            file_mappings,
+            project_context=project_context,
+            file_mapping_errors=file_mapping_errors,
         )
 
-        assert isinstance(result, Failure)
+        assert isinstance(result, Success)
 
-        errors = self._get_file_mapping_validation_errors(result.failure())
+        errors = file_mapping_errors
 
         assert any(
             error["code"] == "duplicate_test_file_mapping"
@@ -541,13 +710,16 @@ class TestValidateFileMappingConfig:
         project_context = build_project_context(
             package_roots=(create_package_root(module_name="package"),)
         )
+        file_mapping_errors: list[FileMappingValidationError] = []
         result = _validate_file_mapping_config(
-            file_mappings, project_context=project_context
+            file_mappings,
+            project_context=project_context,
+            file_mapping_errors=file_mapping_errors,
         )
 
-        assert isinstance(result, Failure)
+        assert isinstance(result, Success)
 
-        errors = self._get_file_mapping_validation_errors(result.failure())
+        errors = file_mapping_errors
 
         assert any(
             error["code"] == "invalid_test_file_path"
@@ -584,14 +756,16 @@ class TestValidateFileMappingConfig:
         project_context = build_project_context(
             package_roots=(create_package_root(module_name="package"),)
         )
+        file_mapping_errors: list[FileMappingValidationError] = []
         result = _validate_file_mapping_config(
-            file_mappings, project_context=project_context
+            file_mappings,
+            project_context=project_context,
+            file_mapping_errors=file_mapping_errors,
         )
 
-        assert isinstance(result, Failure)
+        assert isinstance(result, Success)
 
-        errors = self._get_file_mapping_validation_errors(result.failure())
-
+        errors = file_mapping_errors
         assert any(
             error["code"] == "invalid_test_file_path"
             and error["source_file_path"] == source_path
@@ -600,3 +774,100 @@ class TestValidateFileMappingConfig:
             and error["values"]["test_file_path"] == test_path
             for error in errors
         )
+
+
+class TestValidateIndependentTestConfig:
+    def test_validate_independent_test_config_when_module_path_is_duplicated(
+        self,
+    ) -> None:
+        first_test_file_path = ProjectRelativePath(Path("tests/unit/test_result.py"))
+        second_test_file_path = ProjectRelativePath(
+            Path("tests/unit/test_result_helpers.py")
+        )
+        independent_test_files = IndependentTestFiles(
+            files=(
+                IndependentTestFile(
+                    test_file_path=first_test_file_path,
+                ),
+                IndependentTestFile(
+                    test_file_path=second_test_file_path,
+                ),
+            )
+        )
+        errors: list[IndependentTestFileValidationError] = []
+
+        result = _validate_independent_test_config(
+            independent_test_files=independent_test_files,
+            errors=errors,
+        )
+
+        assert isinstance(result, Success)
+        assert errors == []
+
+    def test_validate_independent_test_config_when_test_file_path_is_duplicated(
+        self,
+    ) -> None:
+        test_file_path = ProjectRelativePath(Path("tests/unit/test_independent.py"))
+        independent_test_files = IndependentTestFiles(
+            files=(
+                IndependentTestFile(
+                    test_file_path=test_file_path,
+                ),
+                IndependentTestFile(
+                    test_file_path=test_file_path,
+                ),
+            )
+        )
+        errors: list[IndependentTestFileValidationError] = []
+
+        result = _validate_independent_test_config(
+            independent_test_files=independent_test_files,
+            errors=errors,
+        )
+
+        assert isinstance(result, Success)
+        assert errors == [
+            {
+                "code": "duplicate_independent_test_file_path",
+                "test_file_path": test_file_path,
+            }
+        ]
+
+    def test_validate_independent_test_config_when_no_duplicates(
+        self,
+    ) -> None:
+        first_test_file_path = ProjectRelativePath(Path("tests/unit/test_result.py"))
+        second_test_file_path = ProjectRelativePath(Path("tests/unit/test_zipfile.py"))
+        independent_test_files = IndependentTestFiles(
+            files=(
+                IndependentTestFile(
+                    test_file_path=first_test_file_path,
+                ),
+                IndependentTestFile(
+                    test_file_path=second_test_file_path,
+                ),
+            )
+        )
+        errors: list[IndependentTestFileValidationError] = []
+
+        result = _validate_independent_test_config(
+            independent_test_files=independent_test_files,
+            errors=errors,
+        )
+
+        assert isinstance(result, Success)
+        assert errors == []
+
+    def test_validate_independent_test_config_when_no_files(
+        self,
+    ) -> None:
+        independent_test_files = IndependentTestFiles(files=())
+        errors: list[IndependentTestFileValidationError] = []
+
+        result = _validate_independent_test_config(
+            independent_test_files=independent_test_files,
+            errors=errors,
+        )
+
+        assert isinstance(result, Success)
+        assert errors == []

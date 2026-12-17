@@ -4,6 +4,7 @@ from gyomu_python_analysis.analysis.initialize import (
 from gyomu_python_analysis.project.context import ProjectContext, WorkspaceProject
 from gyomu_python_analysis.project.workspace import WorkspaceContext
 from gyomu_schema.error.gyomu import GyomuError
+from gyomu_test.inventory.config import load_project_test_file_config
 from gyomu_test.inventory.existing import collect_existing_test_inventory
 from gyomu_test.inventory.expected import collect_source_inventory
 from gyomu_test.inventory.reconcile import TestInventoryReconcileResult, reconcile
@@ -21,7 +22,21 @@ def reconcile_package(
         workspace_path=workspace_context.workspace_root.path,
         project=workspace_project_context,
     )
-    source_result = collect_source_inventory(project_context, workspace_context)
+    load_result = load_project_test_file_config(project_context=project_context)
+    if isinstance(load_result, Failure):
+        return load_result.alt(
+            lambda error: wrap_gyomu_error(
+                error=error, message="fail to load project test file config"
+            )
+        )
+    test_config = load_result.unwrap()
+    source_result = collect_source_inventory(
+        project_context,
+        workspace_context,
+        source_file_mappings=test_config.source_file_mappings
+        if test_config is not None
+        else None,
+    )
 
     if isinstance(source_result, Failure):
         return source_result.alt(
@@ -34,6 +49,9 @@ def reconcile_package(
     existing_result = collect_existing_test_inventory(
         workspace_context=workspace_context,
         project_context=project_context,
+        source_file_mappings=test_config.source_file_mappings
+        if test_config is not None
+        else None,
     )
 
     if isinstance(existing_result, Failure):
@@ -50,6 +68,9 @@ def reconcile_package(
                 existing=existing,
                 expected=source_inventories,
                 project_root_path=project_context.project_root,
+                independent_test_files=test_config.independent_test_files
+                if test_config is not None
+                else None,
             ),
             project_context,
         )

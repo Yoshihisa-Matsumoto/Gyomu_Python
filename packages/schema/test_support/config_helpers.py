@@ -317,11 +317,9 @@ def create_test_file_mapping_criteria_for_methods(
 
 
 def create_independent_test_file(
-    module_path: PythonPath = PythonPath("test::Test"),
     test_file_path: ProjectRelativePath = ProjectRelativePath(Path("src")),
 ) -> IndependentTestFile:
     return IndependentTestFile(
-        module_path=module_path,
         test_file_path=test_file_path,
     )
 
@@ -335,8 +333,9 @@ def create_independent_test_files(
 
 
 def create_test_file_configuration(
-    source_file_mappings: SourceFileMappings = create_source_file_mappings(),
-    independent_test_files: IndependentTestFiles = create_independent_test_files(),
+    source_file_mappings: SourceFileMappings | None = create_source_file_mappings(),
+    independent_test_files: IndependentTestFiles
+    | None = create_independent_test_files(),
 ) -> TestFileConfiguration:
     return TestFileConfiguration(
         source_file_mappings=source_file_mappings,
