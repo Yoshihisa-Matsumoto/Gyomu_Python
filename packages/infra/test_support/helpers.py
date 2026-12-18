@@ -3,7 +3,7 @@ from subprocess import Popen
 from unittest.mock import Mock
 
 from gyomu_infra.archive.zip import ZipEntry
-from gyomu_infra.csv_processing.csv_options import (
+from gyomu_infra.csv_processing.options import (
     CsvColumnMode,
     CsvEncodingOptions,
     CsvHeaderField,

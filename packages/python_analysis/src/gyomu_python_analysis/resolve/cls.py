@@ -240,6 +240,33 @@ def inherits_from_pydantic_basemodel(
     return Success(False)
 
 
+def inherits_from_protocol(
+    cls: ClassAnalysis,
+    module: ModuleAnalysis,
+    workspace: WorkspaceContext,
+) -> Result[bool, ResolveError]:
+    """Checks whether a class inherits from typing.Protocol."""
+
+    resolve_result = collect_class_hierarchy(
+        cls=cls,
+        module=module,
+        workspace=workspace,
+    )
+    if isinstance(resolve_result, Failure):
+        return resolve_result
+
+    protocol_symbol_ids = {
+        SymbolId("typing::Protocol"),
+        SymbolId("typing_extensions::Protocol"),
+    }
+
+    for external in resolve_result.unwrap().external():
+        if external.reference.symbol_id in protocol_symbol_ids:
+            return Success(True)
+
+    return Success(False)
+
+
 def resolve_class_analysis(
     declaration_identity: DeclarationIdentity, workspace_context: WorkspaceContext
 ) -> Result[tuple[FileAnalysisContext, ClassAnalysis], ResolveError]:

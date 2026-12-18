@@ -6,7 +6,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from gyomu_infra.csv_processing.csv_options import CsvWriteOptions
+from gyomu_infra.csv_processing.options import CsvWriteOptions
 from gyomu_infra.stream.stream_io import stream_to_file
 
 

@@ -1,11 +1,16 @@
 from pathlib import Path
 
 from gyomu_infra.filesystem.file_io import (
+    copy_file,
     create_temp_file,
+    delete_file,
     ensure_directory,
     enumerate_files,
+    get_file_stat,
+    move_file,
     read_json,
     read_json_data,
+    read_source_text,
     read_text,
     read_yaml,
     write_json,
@@ -13,8 +18,12 @@ from gyomu_infra.filesystem.file_io import (
 )
 from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.error.validation import ValidationError
+from gyomu_schema.schemas.types import FullPath
 from pydantic import BaseModel
+from pytest_mock import MockerFixture
 from returns.result import Failure, Success
+
+from packages.schema.test_support.helpers import create_gyomu_io_error
 
 
 class TestEnsureDirectory:
@@ -468,3 +477,170 @@ class TestCreateTempFile:
         assert isinstance(error, GyomuIoError)
         assert error.layer == IOLayer.FILESYSTEM
         assert error.operation == IOOperation.WRITE
+
+
+class TestGetFileStat:
+    def test_success(self, tmp_path: Path) -> None:
+        path = tmp_path / "sample.txt"
+        path.write_text("sample", encoding="utf-8")
+
+        result = get_file_stat(path)
+
+        assert isinstance(result, Success)
+        stat_result = result.unwrap()
+        assert stat_result is not None
+        assert stat_result == path.stat()
+
+    def test_file_not_found(self, tmp_path: Path) -> None:
+        path = tmp_path / "not_found.txt"
+
+        result = get_file_stat(path)
+
+        assert isinstance(result, Success)
+        assert result.unwrap() is None
+
+    def test_failure_os_error(self, tmp_path: Path, mocker: MockerFixture) -> None:
+        path = tmp_path / "sample.txt"
+        error = OSError("permission denied")
+        mocker.patch.object(Path, "stat", side_effect=error)
+
+        result = get_file_stat(path)
+
+        assert isinstance(result, Failure)
+        failure = result.failure()
+        assert isinstance(failure, GyomuIoError)
+        assert failure.message == "fail to retrieve file stat"
+        assert failure.operation == IOOperation.CHECK
+        assert failure.layer == IOLayer.FILESYSTEM
+        assert failure.target == str(path)
+        assert failure.__cause__ is error
+
+
+class TestReadSourceText:
+    def test_normalize_crlf(self, tmp_path: Path) -> None:
+        path = tmp_path / "sample.py"
+        path.write_bytes(b"first\r\nsecond\r\n")
+
+        result = read_source_text(FullPath(path))
+
+        assert isinstance(result, Success)
+        assert result.unwrap() == "first\nsecond\n"
+
+    def test_normalize_cr(self, tmp_path: Path) -> None:
+        path = tmp_path / "sample.py"
+        path.write_bytes(b"first\rsecond\r")
+
+        result = read_source_text(FullPath(path))
+
+        assert isinstance(result, Success)
+        assert result.unwrap() == "first\nsecond\n"
+
+    def test_failure_read_text(self, tmp_path: Path, mocker: MockerFixture) -> None:
+        path = FullPath(tmp_path / "sample.py")
+        error = create_gyomu_io_error()
+        mocker.patch(
+            "gyomu_infra.filesystem.file_io.read_text",
+            return_value=Failure(error),
+        )
+
+        result = read_source_text(path)
+
+        assert isinstance(result, Failure)
+        assert result.failure() is error
+
+
+class TestDeleteFile:
+    def test_success(self, tmp_path: Path) -> None:
+        path = tmp_path / "sample.txt"
+        path.write_text("sample", encoding="utf-8")
+
+        result = delete_file(path)
+
+        assert isinstance(result, Success)
+        assert result.unwrap() is None
+        assert not path.exists()
+
+    def test_failure_os_error(self, tmp_path: Path, mocker: MockerFixture) -> None:
+        path = tmp_path / "sample.txt"
+        error = OSError("permission denied")
+        mocker.patch(
+            "gyomu_infra.filesystem.file_io.remove",
+            side_effect=error,
+        )
+
+        result = delete_file(path)
+
+        assert isinstance(result, Failure)
+        failure = result.failure()
+        assert isinstance(failure, GyomuIoError)
+        assert failure.message == "Failed to delete file."
+        assert failure.layer == IOLayer.FILESYSTEM
+        assert failure.operation == IOOperation.DELETE
+        assert failure.target == str(path)
+        assert failure.reason == str(error)
+
+
+class TestCopyFile:
+    def test_success(self, tmp_path: Path) -> None:
+        source_file = tmp_path / "source.txt"
+        destination_file = tmp_path / "destination.txt"
+        source_file.write_text("sample content", encoding="utf-8")
+
+        result = copy_file(source_file, destination_file)
+
+        assert isinstance(result, Success)
+        assert result.unwrap() is None
+        assert destination_file.read_text(encoding="utf-8") == "sample content"
+        assert source_file.exists()
+
+    def test_failure_os_error(self, tmp_path: Path, mocker: MockerFixture) -> None:
+        source_file = tmp_path / "source.txt"
+        destination_file = tmp_path / "destination.txt"
+        error = OSError("permission denied")
+        mocker.patch(
+            "gyomu_infra.filesystem.file_io.shutil.copy",
+            side_effect=error,
+        )
+
+        result = copy_file(source_file, destination_file)
+
+        assert isinstance(result, Failure)
+        failure = result.failure()
+        assert isinstance(failure, GyomuIoError)
+        assert failure.message == "Failed to copy file"
+        assert failure.layer == IOLayer.FILESYSTEM
+        assert failure.operation == IOOperation.WRITE
+        assert failure.target == "copy file"
+        assert failure.__cause__ is error
+
+
+class TestMoveFile:
+    def test_success(self, tmp_path: Path) -> None:
+        source_file = tmp_path / "source.txt"
+        destination_file = tmp_path / "destination.txt"
+        source_file.write_text("sample content", encoding="utf-8")
+
+        result = move_file(source_file, destination_file)
+
+        assert isinstance(result, Success)
+        assert result.unwrap() is None
+        assert not source_file.exists()
+        assert destination_file.read_text(encoding="utf-8") == "sample content"
+
+    def test_failure_os_error(self, tmp_path: Path, mocker: MockerFixture) -> None:
+        source_file = tmp_path / "source.txt"
+        destination_file = tmp_path / "destination.txt"
+        error = OSError("permission denied")
+        mocker.patch.object(Path, "replace", side_effect=error)
+
+        result = move_file(source_file, destination_file)
+
+        assert isinstance(result, Failure)
+        failure = result.failure()
+        assert isinstance(failure, GyomuIoError)
+        assert failure.message == "Failed to move file"
+        assert failure.layer == IOLayer.FILESYSTEM
+        assert failure.operation == IOOperation.WRITE
+        assert failure.target == "copy file"
+        assert failure.details == {"source_file": source_file}
+        assert failure.__cause__ is error

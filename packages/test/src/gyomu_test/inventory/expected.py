@@ -10,7 +10,10 @@ from gyomu_python_analysis.path.workspace import (
 )
 from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_python_analysis.project.workspace import WorkspaceContext
-from gyomu_python_analysis.resolve.cls import inherits_from_pydantic_basemodel
+from gyomu_python_analysis.resolve.cls import (
+    inherits_from_protocol,
+    inherits_from_pydantic_basemodel,
+)
 from gyomu_schema.schemas.config.test.file_mappings import (
     SourceFileMapping,
     SourceFileMappings,
@@ -296,6 +299,21 @@ def collect_source_inventory(
                         items_by_identity[symbol.identity] = (symbol, [])
                     items_by_identity[symbol.identity][1].append(test_item)
 
+                continue
+
+            protocol_check_result = inherits_from_protocol(
+                symbol,
+                file_analysis.analysis,
+                workspace_context,
+            )
+            if isinstance(protocol_check_result, Failure):
+                return protocol_check_result.alt(
+                    lambda error: GyomuTestError(
+                        "fail to check Protocol inheritance"
+                    ).chain(error)
+                )
+
+            if protocol_check_result.unwrap():
                 continue
 
             pydantic_check_result = inherits_from_pydantic_basemodel(

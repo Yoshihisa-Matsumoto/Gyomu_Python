@@ -40,7 +40,7 @@ def make_schema(model: GyomuParamMaster) -> ParameterMaster:
     )
 
 
-class TestFindByItemParameterMaster:
+class TestSqlAlchemyParameterMasterRepository_FindByItemKey:
     def test_returns_parameters(self) -> None:
         session = MagicMock()
 
@@ -93,7 +93,7 @@ class TestFindByItemParameterMaster:
         assert isinstance(result, Success)
         assert result.unwrap() == []
 
-    def test_find_by_item_key_returns_database_error(self) -> None:
+    def test_returns_database_error(self) -> None:
         session = MagicMock()
 
         session.scalars.side_effect = SQLAlchemyError("database error")
@@ -118,7 +118,7 @@ def to_model_for_insert(schema: ParameterMasterCreate) -> GyomuParamMaster:
     )
 
 
-class TestInsertParameterMaster:
+class TestSqlAlchemyParameterMasterRepository_Insert:
     def test_returns_created_parameter(self) -> None:
         session = MagicMock()
 
@@ -167,7 +167,7 @@ class TestInsertParameterMaster:
 TestUUID = uuid7()
 
 
-class TestUpdateParameterMaster:
+class TestSqlAlchemyParameterMasterRepository_Update:
     def test_updates_all_specified_fields(self) -> None:
         session = MagicMock()
 
@@ -503,7 +503,7 @@ class TestUpdateParameterMaster:
         session.execute.assert_called_once()
 
 
-class TestDeleteParameterMaster:
+class TestSqlAlchemyParameterMasterRepository_Delete:
     def test_returns_deleted_parameter(self) -> None:
         session = MagicMock()
 
@@ -536,7 +536,7 @@ class TestDeleteParameterMaster:
         assert isinstance(statement.table, Table)
         assert statement.table.name == GyomuParamMaster.__tablename__
 
-    def test_delete_returns_database_error(self) -> None:
+    def test_returns_database_error(self) -> None:
         session = MagicMock()
 
         parameter_id = uuid7()

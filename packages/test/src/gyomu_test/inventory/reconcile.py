@@ -40,7 +40,9 @@ class TestInventoryReconcileResult:
 def _is_optional_test_target(item: SourceInventoryItem) -> bool:
     # if item.target_symbol.kind != DeclarationKind.METHOD:
     #     return False
-    return item.target_symbol.name.startswith("_")
+    return item.target_symbol.name.startswith(
+        "_"
+    ) or item.target_symbol.identity.get_symbol_name().startswith("_")
 
 
 def _file_exists(project_root_path: FullPath, file_path: ProjectRelativePath) -> bool:

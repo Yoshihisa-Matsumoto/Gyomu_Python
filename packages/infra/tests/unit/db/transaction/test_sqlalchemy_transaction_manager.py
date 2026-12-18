@@ -9,7 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 
-class TestSqlAlchemyTransactionManager_Init:
+class TestSqlAlchemyTransactionManager:
     def test_begin_root_transaction(self) -> None:
         session = MagicMock(spec=Session)
         transaction = MagicMock()
@@ -34,21 +34,6 @@ class TestSqlAlchemyTransactionManager_Init:
         session.begin_nested.assert_called_once_with()
         assert manager._transaction is transaction
 
-
-class TestSqlAlchemyTransactionManager_Enter:
-    def test_enter_returns_self(self) -> None:
-        session = MagicMock(spec=Session)
-        transaction = MagicMock()
-        session.begin.return_value = transaction
-
-        manager = SqlAlchemyTransactionManager(session, None)
-
-        result = manager.__enter__()
-
-        assert result is manager
-
-
-class TestSqlAlchemyTransactionManager_Exit:
     def test_exit_commits_when_no_exception(self) -> None:
         session = MagicMock(spec=Session)
         transaction = MagicMock()
@@ -79,6 +64,17 @@ class TestSqlAlchemyTransactionManager_Exit:
 
         transaction.rollback.assert_called_once_with()
         transaction.commit.assert_not_called()
+
+    def test_enter_returns_self(self) -> None:
+        session = MagicMock(spec=Session)
+        transaction = MagicMock()
+        session.begin.return_value = transaction
+
+        manager = SqlAlchemyTransactionManager(session, None)
+
+        result = manager.__enter__()
+
+        assert result is manager
 
 
 class TestSqlAlchemyTransactionManager_Rollback:

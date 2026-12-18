@@ -1860,3 +1860,113 @@ class TestCollectSourceInventory:
         assert inventories[0].source_file_path == source_file_path
         assert len(inventories[0].items) == 1
         assert inventories[0].items[0].target_symbol is function
+
+    def test_success_exclude_protocol_model(self, mocker: MockerFixture) -> None:
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            included_files=frozenset(
+                (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
+        )
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        target_method = create_method_analysis(
+            name="validate",
+            identity=create_declaration_identity(
+                symbol_id=SymbolId("my_package.user::User"),
+                declaration_id=DeclarationId(".::validate"),
+            ),
+        )
+        target_class = create_class_analysis(
+            name="User",
+            identity=simple_create_declaration_identity("my_package.user::User"),
+            methods=(target_method,),
+        )
+        first_test_path = ProjectRelativePath(Path("tests/unit/test_user.py"))
+        second_test_path = ProjectRelativePath(
+            Path("tests/integration/test_user_integration.py")
+        )
+
+        mocker.patch(
+            "gyomu_test.inventory.expected._build_test_file_paths",
+            return_value=((first_test_path, "unit"), (second_test_path, "integration")),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.expected.load_file_analysis_context",
+            return_value=Success(
+                create_file_analysis_context(
+                    analysis=create_module_analysis(symbols=(target_class,))
+                ),
+            ),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.expected.inherits_from_protocol",
+            return_value=Success(True),
+        )
+
+        result = collect_source_inventory(
+            project_context=project_context,
+            workspace_context=workspace_context,
+            source_file_mappings=None,
+        )
+
+        assert isinstance(result, Success)
+        inventories = result.unwrap()
+        assert len(inventories) == 0
+
+    def test_failure_inherits_from_protocol(self, mocker: MockerFixture) -> None:
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            included_files=frozenset(
+                (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
+        )
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        mocker.patch(
+            "gyomu_test.inventory.expected.load_file_analysis_context",
+            return_value=Success(
+                create_file_analysis_context(
+                    analysis=create_module_analysis(
+                        symbols=(
+                            create_class_analysis(
+                                name="User",
+                                identity=simple_create_declaration_identity(
+                                    "my_package.user::User"
+                                ),
+                            ),
+                        )
+                    )
+                ),
+            ),
+        )
+        error = create_resolve_error()
+        mocker.patch(
+            "gyomu_test.inventory.expected.inherits_from_protocol",
+            return_value=Failure(error),
+        )
+
+        result = collect_source_inventory(
+            project_context=project_context,
+            workspace_context=workspace_context,
+            source_file_mappings=None,
+        )
+
+        assert isinstance(result, Failure)
+        failure = result.failure()
+        assert isinstance(failure, GyomuTestError)
+        assert failure.__cause__ is error

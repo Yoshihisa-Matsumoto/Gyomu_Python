@@ -22,7 +22,7 @@ class DummyConfig(BaseModel):
     enabled: bool
 
 
-class TestConfigLoaderEnv:
+class TestConfigLoader_Load:
     def test_load_from_environment(
         self,
         monkeypatch: pytest.MonkeyPatch,
@@ -50,6 +50,8 @@ class TestConfigLoaderEnv:
             )
         )
 
+
+class TestConfigLoader_Load_Environment:
     def test_load_from_dot_env(
         self,
         tmp_path: Path,
@@ -156,7 +158,7 @@ class TestConfigLoaderEnv:
         assert error.schema is DummyConfig
 
 
-class TestConfigLoaderJson:
+class TestConfigLoader_Load_Json:
     def test_load_from_json(
         self,
         tmp_path: Path,
@@ -257,7 +259,7 @@ class TestConfigLoaderJson:
         assert error.schema is DummyConfig
 
 
-class TestConfigLoaderYaml:
+class TestConfigLoader_Load_Yaml:
     def test_load_from_yaml(
         self,
         tmp_path: Path,
@@ -328,7 +330,7 @@ class TestConfigLoaderYaml:
         assert isinstance(error.__cause__, OSError)
 
 
-class TestConfigLoaderToml:
+class TestConfigLoader_Load_Toml:
     def test_load_from_toml(
         self,
         tmp_path: Path,

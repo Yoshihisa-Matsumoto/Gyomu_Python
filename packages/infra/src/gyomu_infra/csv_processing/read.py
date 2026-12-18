@@ -10,7 +10,7 @@ from gyomu_schema.error.validation import ValidationError
 from pydantic import BaseModel
 from returns.result import Failure, Result, Success
 
-from gyomu_infra.csv_processing.csv_options import (
+from gyomu_infra.csv_processing.options import (
     CsvHeaderMode,
     CsvIoOptions,
     CsvNoHeaderMode,
