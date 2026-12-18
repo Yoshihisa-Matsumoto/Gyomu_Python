@@ -17,7 +17,7 @@ class CustomerWithDate(BaseModel):
     age: int
 
 
-class TestCsvWriter:
+class TestCsvWriter_Stream:
     def test_writes_all_fields_by_default(self) -> None:
         writer = CsvWriter(
             schema=Customer,

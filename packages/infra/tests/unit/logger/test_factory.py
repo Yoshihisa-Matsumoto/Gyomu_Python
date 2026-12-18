@@ -6,7 +6,7 @@ from gyomu_infra.logger.factory import LoggerFactory
 from gyomu_schema.error.config import ConfigError
 
 
-class TestLoggerFactory:
+class TestLoggerFactory_Get:
     @pytest.fixture(autouse=True)
     def reset_factory(self) -> Iterator[None]:
         LoggerFactory._reset()
@@ -74,6 +74,8 @@ class TestLoggerFactory:
         with pytest.raises(ConfigError):
             LoggerFactory.get(dot_env_path=dot_env)
 
+
+class TestLoggerFactory_Reset:
     def test_reset_creates_new_logger(
         self,
         tmp_path: Path,

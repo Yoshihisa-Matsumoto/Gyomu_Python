@@ -170,6 +170,8 @@ class TestParameterAccessIntegration:
 
             assert record is None
 
+
+class TestSqlAlchemyParameterMasterRepository_Transaction:
     def test_transaction_rolls_back_insert_on_failure(
         self,
         db_engine,

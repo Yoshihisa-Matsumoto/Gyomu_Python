@@ -70,7 +70,7 @@ def repository(
     return repository
 
 
-class TestParameterAccess_GetItemKey:
+class TestParameterAccessImpl_GetItemKey:
     def test_returns_key_when_user_is_none(
         self,
         repository: MagicMock,
@@ -93,7 +93,7 @@ class TestParameterAccess_GetItemKey:
         assert result == "user123_test_key"
 
 
-class TestParameterAccess_GetValue:
+class TestParameterAccessImpl_GetValue:
     def test_returns_first_parameter_when_target_date_is_none(
         self,
         repository: MagicMock,
@@ -396,7 +396,7 @@ class TestParameterAccess_GetValue:
         assert result == Success("2025-value")
 
 
-class TestParameterAccess_KeyExists:
+class TestParameterAccessImpl_KeyExists:
     def test_returns_true_when_parameter_exists(
         self,
         repository: MagicMock,
@@ -466,7 +466,7 @@ class TestParameterAccess_KeyExists:
         repository.find_by_item_key.assert_called_once_with("user123_test_key")
 
 
-class TestParameterAccess_SetValue:
+class TestParameterAccessImpl_SetValue:
     def test_inserts_parameter_when_key_does_not_exist(
         self,
         repository: MagicMock,
@@ -684,7 +684,7 @@ class TestParameterAccess_SetValue:
         transaction.rollback.assert_called_once()
 
 
-class TestParameterAccessFactory:
+class TestCreateParameterAccess:
     def test_creates_parameter_access(self) -> None:
         session = Mock(spec=Session)
 
@@ -693,7 +693,7 @@ class TestParameterAccessFactory:
         assert isinstance(service, ParameterAccessImpl)
 
 
-class TestParameterAccess_GetBoolValue:
+class TestParameterAccessImpl_GetBoolValue:
     def test_returns_true_when_value_is_true(
         self,
         repository: MagicMock,
@@ -804,7 +804,7 @@ class TestParameterAccess_GetBoolValue:
         assert result == Failure(error)
 
 
-class TestParameterAccess_GetIntValue:
+class TestParameterAccessImpl_GetIntValue:
     def test_returns_integer_value(
         self,
         repository: MagicMock,
@@ -937,7 +937,7 @@ class TestParameterAccess_GetIntValue:
         assert result == Failure(error)
 
 
-class TestParameterAccess_GetDecimalValue:
+class TestParameterAccessImpl_GetDecimalValue:
     def test_returns_decimal_value(
         self,
         repository: MagicMock,

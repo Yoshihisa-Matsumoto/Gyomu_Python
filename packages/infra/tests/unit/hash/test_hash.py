@@ -2,8 +2,9 @@ import hashlib
 import json
 from pathlib import Path
 
-from gyomu_infra.hash.hash import hash_file, hash_object, sha256
+from gyomu_infra.hash.hash import hash_file, hash_object, sha256, short_sha256
 from gyomu_schema.error.io import GyomuIoError
+from pytest_mock import MockerFixture
 
 
 class TestSha256:
@@ -108,3 +109,28 @@ class TestHashObject:
 
         expected = sha256('{"name":"Gyomu","version":1}')
         assert actual == expected
+
+
+class TestShortSha256:
+    def test_success(self, mocker: MockerFixture) -> None:
+        expected_hash = "0123456789abcdef"
+        mocker.patch(
+            "gyomu_infra.hash.hash.sha256",
+            return_value=expected_hash,
+        )
+
+        result = short_sha256("test")
+
+        assert result == expected_hash[:12]
+
+    def test_bytes_input(self, mocker: MockerFixture) -> None:
+        expected_hash = "fedcba9876543210"
+        mock_sha256 = mocker.patch(
+            "gyomu_infra.hash.hash.sha256",
+            return_value=expected_hash,
+        )
+
+        result = short_sha256(b"test")
+
+        assert result == expected_hash[:12]
+        mock_sha256.assert_called_once_with(b"test")

@@ -2,7 +2,7 @@ from gyomu_infra.stream.record_stream import RecordStream
 from returns.result import Failure, Result, Success
 
 
-class TestRecordStream:
+class TestRecordStream_FromIterator:
     def test_map(self) -> None:
         stream = RecordStream.from_iterator(
             iter(
@@ -22,6 +22,43 @@ class TestRecordStream:
             Success(30),
         ]
 
+    def test_is_lazy(self) -> None:
+        consumed = False
+
+        def source():
+            nonlocal consumed
+            consumed = True
+            yield Success(1)
+
+        stream = RecordStream.from_iterator(source())
+
+        mapped = stream.map(lambda value: value * 10)
+
+        assert consumed is False
+
+        assert list(mapped) == [Success(10)]
+
+        assert consumed is True
+
+    def test_is_single_use(self) -> None:
+        stream = RecordStream.from_iterator(
+            iter(
+                [
+                    Success(1),
+                    Success(2),
+                ]
+            )
+        )
+
+        assert list(stream) == [
+            Success(1),
+            Success(2),
+        ]
+
+        assert list(stream) == []
+
+
+class TestRecordStream_Map:
     def test_map_preserves_failure(self) -> None:
         error = ValueError("invalid")
 
@@ -43,6 +80,8 @@ class TestRecordStream:
             Success(30),
         ]
 
+
+class TestRecordStream_Filter:
     def test_filter(self) -> None:
         stream = RecordStream.from_iterator(
             iter(
@@ -82,6 +121,8 @@ class TestRecordStream:
             Success(2),
         ]
 
+
+class TestRecordStream_Tap:
     def test_tap(self) -> None:
         values: list[int] = []
 
@@ -102,6 +143,8 @@ class TestRecordStream:
             Success(2),
         ]
 
+
+class TestRecordStream_TapFailure:
     def test_tap_failure(self) -> None:
         errors: list[ValueError] = []
         error = ValueError("invalid")
@@ -125,41 +168,8 @@ class TestRecordStream:
             Success(2),
         ]
 
-    def test_is_lazy(self) -> None:
-        consumed = False
 
-        def source():
-            nonlocal consumed
-            consumed = True
-            yield Success(1)
-
-        stream = RecordStream.from_iterator(source())
-
-        mapped = stream.map(lambda value: value * 10)
-
-        assert consumed is False
-
-        assert list(mapped) == [Success(10)]
-
-        assert consumed is True
-
-    def test_is_single_use(self) -> None:
-        stream = RecordStream.from_iterator(
-            iter(
-                [
-                    Success(1),
-                    Success(2),
-                ]
-            )
-        )
-
-        assert list(stream) == [
-            Success(1),
-            Success(2),
-        ]
-
-        assert list(stream) == []
-
+class TestRecordStream_Collect:
     def test_collect(self) -> None:
         error = ValueError("invalid")
 
@@ -198,6 +208,8 @@ class TestRecordStream:
 
         assert stream.collect() == []
 
+
+class TestRecordStream_MapResult:
     def test_map_result(self) -> None:
         stream = RecordStream.from_iterator(
             iter(
@@ -272,6 +284,8 @@ class TestRecordStream:
             Failure(conversion_error),
         ]
 
+
+class TestRecordStream_MapError:
     def test_map_error(self) -> None:
         error = ValueError("invalid")
 

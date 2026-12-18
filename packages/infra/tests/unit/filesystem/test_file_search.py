@@ -9,7 +9,7 @@ from gyomu_schema.filesystem.file import (
 )
 
 
-class TestFileSearch:
+class TestFileSearch_Search:
     def test_returns_empty_list_when_directory_does_not_exist(
         self,
         tmp_path: Path,
@@ -121,7 +121,7 @@ class TestFileSearch:
         assert [file_info.full_path for file_info in result] == [txt_file]
 
 
-class TestFileSearchFileNameMatch:
+class TestFileSearch_IsFileNameMatch:
     def test_equal_uses_regular_expression(self) -> None:
         assert FileSearch._is_file_name_match(
             "test.txt",
@@ -158,7 +158,7 @@ class TestFileSearchFileNameMatch:
         )
 
 
-class TestFileSearchFileDateMatch:
+class TestFileSearch_IsFileDateMatch:
     def test_equal(self) -> None:
         target = datetime(2026, 1, 1, tzinfo=UTC)
 

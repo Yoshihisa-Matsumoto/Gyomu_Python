@@ -1,9 +1,16 @@
 from datetime import date
+from uuid import uuid4
 
-from gyomu_infra.gyomu.date.business_calendar import BusinessCalendarImpl
+from gyomu_infra.gyomu.date.business_calendar import (
+    BusinessCalendarImpl,
+    BusinessCalendarService,
+)
+from gyomu_schema.error.database import DatabaseError
+from gyomu_schema.market_holiday import MarketHoliday
+from returns.result import Failure, Result, Success
 
 
-class TestIsBusinessDay:
+class TestBusinessCalendarImpl_IsBusinessDay:
     def test_returns_true_for_weekday(self):
         calendar = BusinessCalendarImpl([])
 
@@ -27,7 +34,7 @@ class TestIsBusinessDay:
         assert not calendar.is_business_day(date(2026, 8, 18))
 
 
-class TestBusinessDay:
+class TestBusinessCalendarImpl_BusinessDay:
     def test_returns_next_business_day(self):
         calendar = BusinessCalendarImpl([])
 
@@ -63,7 +70,7 @@ class TestBusinessDay:
         ) == date(2026, 8, 20)
 
 
-class TestGetHolidays:
+class TestBusinessCalendarImpl_GetHolidays:
     def test_returns_holidays_in_range(self):
         calendar = BusinessCalendarImpl(
             [
@@ -97,7 +104,7 @@ class TestGetHolidays:
         ]
 
 
-class TestBusinessDayOfBeginningMonthWithOffset:
+class TestBusinessCalendarImpl_BusinessDayOfBeginningMonthWithOffset:
     def test_returns_first_business_day(self):
         calendar = BusinessCalendarImpl([])
 
@@ -156,7 +163,7 @@ class TestBusinessDayOfBeginningMonthWithOffset:
         ) == date(2026, 8, 3)
 
 
-class TestBusinessDayOfBeginningOfNextMonthWithOffset:
+class TestBusinessCalendarImpl_BusinessDayOfBeginningOfNextMonthWithOffset:
     def test_returns_first_business_day_when_next_month_start_is_weekend(self):
         calendar = BusinessCalendarImpl([])
 
@@ -223,7 +230,7 @@ class TestBusinessDayOfBeginningOfNextMonthWithOffset:
         ) == date(2027, 1, 4)
 
 
-class TestBusinessDayOfBeginningOfPreviousMonthWithOffset:
+class TestBusinessCalendarImpl_BusinessDayOfBeginningOfPreviousMonthWithOffset:
     def test_returns_first_day_when_previous_month_start_is_business_day(self):
         calendar = BusinessCalendarImpl([])
 
@@ -290,7 +297,7 @@ class TestBusinessDayOfBeginningOfPreviousMonthWithOffset:
         ) == date(2026, 12, 2)
 
 
-class TestBusinessDayOfEndMonthWithOffset:
+class TestBusinessCalendarImpl_BusinessDayOfEndMonthWithOffset:
     def test_returns_last_business_day(self):
         calendar = BusinessCalendarImpl([])
 
@@ -363,7 +370,7 @@ class TestBusinessDayOfEndMonthWithOffset:
         ) == date(2026, 12, 31)
 
 
-class TestBusinessDayOfEndOfNextMonthWithOffset:
+class TestBusinessCalendarImpl_BusinessDayOfEndOfNextMonthWithOffset:
     def test_returns_last_business_day_of_next_month(self):
         calendar = BusinessCalendarImpl([])
 
@@ -415,7 +422,7 @@ class TestBusinessDayOfEndOfNextMonthWithOffset:
         ) == date(2027, 1, 29)
 
 
-class TestBusinessDayOfEndOfPreviousMonthWithOffset:
+class TestBusinessCalendarImpl_BusinessDayOfEndOfPreviousMonthWithOffset:
     def test_returns_last_business_day_of_previous_month(self):
         calendar = BusinessCalendarImpl([])
 
@@ -488,7 +495,7 @@ class TestBusinessDayOfEndOfPreviousMonthWithOffset:
         ) == date(2027, 2, 26)
 
 
-class TestBusinessDayOfBeginningOfYear:
+class TestBusinessCalendarImpl_BusinessDayOfBeginningOfYear:
     def test_returns_first_business_day_when_january_first_is_business_day(self):
         calendar = BusinessCalendarImpl([])
 
@@ -527,7 +534,7 @@ class TestBusinessDayOfBeginningOfYear:
         ) == date(2025, 12, 31)
 
 
-class TestBusinessDayOfEndOfYear:
+class TestBusinessCalendarImpl_BusinessDayOfEndOfYear:
     def test_returns_last_business_day_of_year(self):
         calendar = BusinessCalendarImpl([])
 
@@ -574,3 +581,77 @@ class TestBusinessDayOfEndOfYear:
             date(2026, 6, 15),
             1,
         ) == date(2026, 12, 29)
+
+
+class DummyMarketHolidayRepository:
+    def __init__(
+        self,
+        result: Result[list[MarketHoliday], DatabaseError],
+    ) -> None:
+        self._result = result
+        self.call_count = 0
+
+    def find_by_market(
+        self,
+        market: str,
+    ) -> Result[list[MarketHoliday], DatabaseError]:
+        self.call_count += 1
+        return self._result
+
+    def get_supported_market(self) -> Result[list[str], DatabaseError]:
+        return Success([])
+
+
+class TestBusinessCalendarService_Get:
+    def test_get_returns_business_calendar(self):
+        holiday = MarketHoliday(
+            id=uuid4(),
+            market="JPX",
+            holiday=date(2026, 8, 18),
+        )
+
+        repository = DummyMarketHolidayRepository(
+            Success([holiday]),
+        )
+
+        service = BusinessCalendarService(repository)
+
+        result = service.get("JPX")
+
+        assert isinstance(result, Success)
+
+        calendar = result.unwrap()
+
+        assert not calendar.is_business_day(
+            date(2026, 8, 18),
+        )
+
+    def test_get_propagates_repository_failure(self):
+        error = DatabaseError("invalid io")
+
+        repository = DummyMarketHolidayRepository(
+            Failure(error),
+        )
+
+        service = BusinessCalendarService(repository)
+
+        result = service.get("JPX")
+
+        assert isinstance(result, Failure)
+        assert result.failure() is error
+
+    def test_get_uses_cache(self):
+        repository = DummyMarketHolidayRepository(
+            Success([]),
+        )
+
+        service = BusinessCalendarService(repository)
+
+        first = service.get("JPX")
+        second = service.get("JPX")
+
+        assert isinstance(first, Success)
+        assert isinstance(second, Success)
+
+        assert first.unwrap() is second.unwrap()
+        assert repository.call_count == 1

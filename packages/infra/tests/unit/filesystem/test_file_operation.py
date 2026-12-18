@@ -7,7 +7,7 @@ from gyomu_schema.error.timeout import GyomuTimeoutError
 from returns.result import Failure, Success
 
 
-class TestFileOperationCanAccess:
+class TestFileOperation_CanAccess:
     def test_returns_false_when_file_does_not_exist(self, tmp_path: Path) -> None:
         operation = FileOperation()
 
@@ -85,7 +85,7 @@ class TestFileOperationCanAccess:
         assert result is True
 
 
-class TestFileOperationWaitTillExclusiveAccess:
+class TestFileOperation_WaitTillExclusiveAccess:
     def test_returns_polling_result(
         self,
         tmp_path: Path,

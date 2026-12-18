@@ -24,7 +24,7 @@ def gyomu_logger() -> Iterator[None]:
     logger.handlers.clear()
 
 
-class TestLoggerImpl:
+class TestLoggerImpl_Info:
     def test_console_logging(
         self,
         gyomu_logger: None,
@@ -59,113 +59,6 @@ class TestLoggerImpl:
 
         assert captured.out == ""
         assert captured.err == ""
-
-    def test_log_level(
-        self,
-        capsys,
-        gyomu_logger: None,
-    ) -> None:
-        logger = LoggerImpl(
-            LoggerConfig(
-                level=LogLevel.WARNING,
-            )
-        )
-
-        logger.debug("debug")
-        logger.info("info")
-        logger.warning("warning")
-        logger.error("error")
-        logger.critical("critical")
-
-        captured = capsys.readouterr()
-
-        assert "[DEBUG] debug" not in captured.err
-        assert "[INFO] info" not in captured.err
-        assert "[WARNING] warning" in captured.err
-        assert "[ERROR] error" in captured.err
-        assert "[CRITICAL] critical" in captured.err
-
-    def test_debug_object(
-        self,
-        capsys,
-        gyomu_logger: None,
-    ) -> None:
-        logger = LoggerImpl(
-            LoggerConfig(
-                level=LogLevel.DEBUG,
-            )
-        )
-
-        logger.debug_object({"message": "debug object"})
-
-        captured = capsys.readouterr()
-
-        assert "[DEBUG] {'message': 'debug object'}" in captured.err
-
-    def test_error_object(
-        self,
-        capsys,
-        gyomu_logger: None,
-    ) -> None:
-        logger = LoggerImpl(
-            LoggerConfig(
-                level=LogLevel.ERROR,
-            )
-        )
-
-        logger.error_object({"message": "error object"})
-
-        captured = capsys.readouterr()
-
-        assert "[ERROR] {'message': 'error object'}" in captured.err
-
-    def test_string_formatting(self, gyomu_logger: None, capsys) -> None:
-        logger = LoggerImpl(
-            LoggerConfig(),
-        )
-
-        logger.info("Processing file: %s", "test.txt")
-
-        captured = capsys.readouterr()
-
-        assert "[INFO] Processing file: test.txt" in captured.err
-
-    def test_extra(self, gyomu_logger: None, capsys) -> None:
-        logger = LoggerImpl(
-            LoggerConfig(),
-        )
-
-        logger.info(
-            "Processing completed",
-            extra={
-                "file": "test.txt",
-                "count": 10,
-            },
-        )
-
-        captured = capsys.readouterr()
-
-        assert "[INFO] Processing completed" in captured.err
-        assert '"file": "test.txt"' in captured.err
-        assert '"count": 10' in captured.err
-
-    def test_file_logging(self, gyomu_logger: None, tmp_path: Path) -> None:
-        log_file = tmp_path / "gyomu.log"
-
-        logger = LoggerImpl(
-            LoggerConfig(
-                console_enabled=False,
-                log_directory=tmp_path,
-                log_filename="gyomu.log",
-                timestamped_filename=False,
-            )
-        )
-
-        logger.info("Hello")
-
-        content = log_file.read_text(encoding="utf-8")
-
-        assert "[INFO] Hello" in content
 
     def test_file_logging_with_timestamp(
         self,
@@ -220,6 +113,128 @@ class TestLoggerImpl:
 
         assert "[INFO] Hello" in content
 
+
+class TestLoggerImpl_Warning:
+    def test_log_level(
+        self,
+        capsys,
+        gyomu_logger: None,
+    ) -> None:
+        logger = LoggerImpl(
+            LoggerConfig(
+                level=LogLevel.WARNING,
+            )
+        )
+
+        logger.debug("debug")
+        logger.info("info")
+        logger.warning("warning")
+        logger.error("error")
+        logger.critical("critical")
+
+        captured = capsys.readouterr()
+
+        assert "[DEBUG] debug" not in captured.err
+        assert "[INFO] info" not in captured.err
+        assert "[WARNING] warning" in captured.err
+        assert "[ERROR] error" in captured.err
+        assert "[CRITICAL] critical" in captured.err
+
+
+class TestLoggerImpl_DebugObject:
+    def test_debug_object(
+        self,
+        capsys,
+        gyomu_logger: None,
+    ) -> None:
+        logger = LoggerImpl(
+            LoggerConfig(
+                level=LogLevel.DEBUG,
+            )
+        )
+
+        logger.debug_object({"message": "debug object"})
+
+        captured = capsys.readouterr()
+
+        assert "[DEBUG] {'message': 'debug object'}" in captured.err
+
+
+class TestLoggerImpl_ErrorObject:
+    def test_error_object(
+        self,
+        capsys,
+        gyomu_logger: None,
+    ) -> None:
+        logger = LoggerImpl(
+            LoggerConfig(
+                level=LogLevel.ERROR,
+            )
+        )
+
+        logger.error_object({"message": "error object"})
+
+        captured = capsys.readouterr()
+
+        assert "[ERROR] {'message': 'error object'}" in captured.err
+
+
+class TestLoggerImpl_Debug:
+    def test_string_formatting(self, gyomu_logger: None, capsys) -> None:
+        logger = LoggerImpl(
+            LoggerConfig(level=LogLevel.DEBUG),
+        )
+
+        logger.debug("Processing file: %s", "test.txt")
+
+        captured = capsys.readouterr()
+
+        assert "[DEBUG] Processing file: test.txt" in captured.err
+
+
+class TestLoggerImpl_Error:
+    def test_extra(self, gyomu_logger: None, capsys) -> None:
+        logger = LoggerImpl(
+            LoggerConfig(level=LogLevel.ERROR),
+        )
+
+        logger.error(
+            "Processing completed",
+            extra={
+                "file": "test.txt",
+                "count": 10,
+            },
+        )
+
+        captured = capsys.readouterr()
+
+        assert "[ERROR] Processing completed" in captured.err
+        assert '"file": "test.txt"' in captured.err
+        assert '"count": 10' in captured.err
+
+
+class TestLoggerImpl_Critical:
+    def test_file_logging(self, gyomu_logger: None, tmp_path: Path) -> None:
+        log_file = tmp_path / "gyomu.log"
+
+        logger = LoggerImpl(
+            LoggerConfig(
+                level=LogLevel.CRITICAL,
+                console_enabled=False,
+                log_directory=tmp_path,
+                log_filename="gyomu.log",
+                timestamped_filename=False,
+            )
+        )
+
+        logger.critical("Hello")
+
+        content = log_file.read_text(encoding="utf-8")
+
+        assert "[CRITICAL] Hello" in content
+
+
+class TestLoggerImpl_Exception:
     def test_exception(self, gyomu_logger: None, capsys) -> None:
         logger = LoggerImpl(
             LoggerConfig(),

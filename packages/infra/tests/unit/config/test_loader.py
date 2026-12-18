@@ -12,6 +12,7 @@ from gyomu_schema.config.config_loader_option import (
     YamlLoaderOption,
 )
 from gyomu_schema.error.config import ConfigError
+from gyomu_schema.logger.config import LoggerConfig, LogLevel
 from pydantic import BaseModel
 from returns.result import Failure, Success
 
@@ -50,8 +51,6 @@ class TestConfigLoader_Load:
             )
         )
 
-
-class TestConfigLoader_Load_Environment:
     def test_load_from_dot_env(
         self,
         tmp_path: Path,
@@ -133,7 +132,7 @@ class TestConfigLoader_Load_Environment:
             )
         )
 
-    def test_load_returns_config_error_on_validation_failure(
+    def test_load_env_returns_config_error_on_validation_failure(
         self,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
@@ -157,8 +156,6 @@ class TestConfigLoader_Load_Environment:
         assert error.phase == "validate"
         assert error.schema is DummyConfig
 
-
-class TestConfigLoader_Load_Json:
     def test_load_from_json(
         self,
         tmp_path: Path,
@@ -188,7 +185,7 @@ class TestConfigLoader_Load_Json:
             )
         )
 
-    def test_load_returns_config_error_on_invalid_json(
+    def test_load_json_returns_config_error_on_invalid_json(
         self,
         tmp_path: Path,
     ) -> None:
@@ -211,7 +208,7 @@ class TestConfigLoader_Load_Json:
         assert error.phase == "parse"
         assert isinstance(error.__cause__, json.JSONDecodeError)
 
-    def test_load_returns_config_error_when_file_does_not_exist(
+    def test_load_json_returns_config_error_when_file_does_not_exist(
         self,
         tmp_path: Path,
     ) -> None:
@@ -230,7 +227,7 @@ class TestConfigLoader_Load_Json:
         assert error.phase == "load"
         assert isinstance(error.__cause__, OSError)
 
-    def test_load_returns_config_error_on_validation_failure(
+    def test_load_json_returns_config_error_on_validation_failure(
         self,
         tmp_path: Path,
     ) -> None:
@@ -258,8 +255,6 @@ class TestConfigLoader_Load_Json:
         assert error.phase == "validate"
         assert error.schema is DummyConfig
 
-
-class TestConfigLoader_Load_Yaml:
     def test_load_from_yaml(
         self,
         tmp_path: Path,
@@ -287,7 +282,7 @@ class TestConfigLoader_Load_Yaml:
             )
         )
 
-    def test_load_returns_config_error_on_invalid_json(
+    def test_load_yaml_returns_config_error_on_invalid_json(
         self,
         tmp_path: Path,
     ) -> None:
@@ -310,7 +305,7 @@ class TestConfigLoader_Load_Yaml:
         assert error.phase == "parse"
         assert isinstance(error.__cause__, yaml.YAMLError)
 
-    def test_load_returns_config_error_when_file_does_not_exist(
+    def test_load_yaml_returns_config_error_when_file_does_not_exist(
         self,
         tmp_path: Path,
     ) -> None:
@@ -329,8 +324,6 @@ class TestConfigLoader_Load_Yaml:
         assert error.phase == "load"
         assert isinstance(error.__cause__, OSError)
 
-
-class TestConfigLoader_Load_Toml:
     def test_load_from_toml(
         self,
         tmp_path: Path,
@@ -381,7 +374,7 @@ class TestConfigLoader_Load_Toml:
         assert error.phase == "parse"
         assert isinstance(error.__cause__, tomllib.TOMLDecodeError)
 
-    def test_load_returns_config_error_when_file_does_not_exist(
+    def test_load_toml_returns_config_error_when_file_does_not_exist(
         self,
         tmp_path: Path,
     ) -> None:
@@ -399,3 +392,62 @@ class TestConfigLoader_Load_Toml:
         assert error.source == "toml"
         assert error.phase == "load"
         assert isinstance(error.__cause__, OSError)
+
+    def test_load_logger_from_environment(
+        self,
+        monkeypatch,
+    ) -> None:
+        monkeypatch.setenv("GYOMU_LOG_LEVEL", "DEBUG")
+        monkeypatch.setenv("GYOMU_LOG_CONSOLE_ENABLED", "false")
+        monkeypatch.setenv(
+            "GYOMU_LOG_DIRECTORY",
+            "/var/log/gyomu",
+        )
+        monkeypatch.setenv("GYOMU_LOG_FILENAME", "gyomu.log")
+        monkeypatch.setenv(
+            "GYOMU_LOG_TIMESTAMPED_FILENAME",
+            "true",
+        )
+
+        result = ConfigLoader.load(
+            LoggerConfig,
+            EnvironmentLoaderOption(
+                variables={
+                    "GYOMU_LOG_LEVEL": "level",
+                    "GYOMU_LOG_CONSOLE_ENABLED": "console_enabled",
+                    "GYOMU_LOG_DIRECTORY": "log_directory",
+                    "GYOMU_LOG_FILENAME": "log_filename",
+                    "GYOMU_LOG_TIMESTAMPED_FILENAME": "timestamped_filename",
+                },
+            ),
+        )
+        assert isinstance(result, Success)
+        config = result.unwrap()
+
+        assert config.level == LogLevel.DEBUG
+        assert config.console_enabled is False
+        assert config.log_directory == Path("/var/log/gyomu")
+        assert config.log_filename == "gyomu.log"
+        assert config.timestamped_filename is True
+
+    def test_invalid_level_returns_config_error(
+        self,
+        monkeypatch,
+    ) -> None:
+        monkeypatch.setenv("GYOMU_LOG_LEVEL", "INVALID")
+
+        result = ConfigLoader.load(
+            LoggerConfig,
+            EnvironmentLoaderOption(
+                variables={
+                    "GYOMU_LOG_LEVEL": "level",
+                },
+            ),
+        )
+
+        assert isinstance(result, Failure)
+
+        error = result.failure()
+
+        assert error.source == "env"
+        assert error.phase == "validate"

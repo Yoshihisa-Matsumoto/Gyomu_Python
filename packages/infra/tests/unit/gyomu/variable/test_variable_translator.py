@@ -18,7 +18,7 @@ def parameter_master() -> MagicMock:
     return MagicMock()
 
 
-class TestVariableTranslator_ParseDate:
+class TestVariableTranslatorImpl_ParseDate:
     def test_returns_today(
         self, market_holiday: MagicMock, parameter_master: MagicMock
     ) -> None:
@@ -220,7 +220,7 @@ class TestVariableTranslator_ParseDate:
         )
 
 
-class TestVariableTranslator_Parse:
+class TestVariableTranslatorImpl_Parse:
     def test_returns_input_when_no_variable_exists(
         self, market_holiday: MagicMock, parameter_master: MagicMock
     ) -> None:

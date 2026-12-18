@@ -11,4 +11,4 @@ def to_database_error(error: SQLAlchemyError) -> DatabaseError:
     Returns:
         DatabaseError: The converted database error.
     """
-    return DatabaseError(str(error))
+    return DatabaseError(str(error)).chain(error)
