@@ -195,9 +195,11 @@ def test(
             workspace_project_context.config.name
         )
         assert project_context
+        logger.debug("Project Validation Start")
         validation_result = validate_and_fix_python_package_structure(
             project_context=project_context
         )
+        logger.debug("Project Validation End")
         if isinstance(validation_result, Failure):
             logger.error(f"{package} Project Validation Fail")
             logger.error_object(validation_result.failure(), depth=8)

@@ -67,6 +67,7 @@ def reconcile(
     expected: tuple[SourceInventory, ...],
     project_root_path: FullPath,
     independent_test_files: IndependentTestFiles | None,
+    excluded_unit_test_targets: tuple[DeclarationIdentity, ...] | None,
 ) -> TestInventoryReconcileResult:
 
     existing_items_by_target: dict[DeclarationIdentity, list[SourceInventoryItem]] = {}
@@ -111,6 +112,13 @@ def reconcile(
                 )
 
                 if not has_matching_item:
+                    if (
+                        excluded_unit_test_targets is not None
+                        and expected_item.target_symbol.identity
+                        in excluded_unit_test_targets
+                    ):
+                        continue
+
                     if _is_optional_test_target(expected_item):
                         continue
 

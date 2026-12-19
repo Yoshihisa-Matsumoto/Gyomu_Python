@@ -20,8 +20,10 @@ from gyomu_schema.schemas.python.types import (
 from gyomu_schema.schemas.types import FullPath
 from gyomu_test.error.test import GyomuTestError
 from gyomu_test.inventory.config import (
+    ExcludedUnitTestTargetsError,
     FileMappingValidationError,
     IndependentTestFileValidationError,
+    _validate_excluded_unit_test_targets,
     _validate_file_mapping_config,
     _validate_independent_test_config,
     _validate_test_configuration,
@@ -32,7 +34,9 @@ from returns.result import Failure, Success
 
 from packages.python_analysis.test_support.helpers import (
     build_project_context,
+    build_workspace_context,
     create_package_root,
+    create_resolve_error,
 )
 from packages.schema.test_support.config_helpers import (
     create_source_file_mapping,
@@ -40,6 +44,11 @@ from packages.schema.test_support.config_helpers import (
     create_test_file_configuration,
 )
 from packages.schema.test_support.helpers import create_config_error
+from packages.schema.test_support.python_helpers import (
+    create_class_analysis,
+    create_file_analysis_context,
+    simple_create_declaration_identity,
+)
 
 
 class TestLoadProjectTestFilConfig:
@@ -52,6 +61,7 @@ class TestLoadProjectTestFilConfig:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        workspace_context = build_workspace_context()
         config = create_test_file_configuration()
         retrieve_simple_config = mocker.patch(
             "gyomu_test.inventory.config.retrieve_simple_config",
@@ -59,7 +69,7 @@ class TestLoadProjectTestFilConfig:
         )
 
         result = load_project_test_file_config(
-            project_context=project_context,
+            project_context=project_context, workspace_context=workspace_context
         )
 
         assert result == Success(config)
@@ -79,6 +89,7 @@ class TestLoadProjectTestFilConfig:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        workspace_context = build_workspace_context()
         error = create_config_error("failed to retrieve config")
         retrieve_simple_config = mocker.patch(
             "gyomu_test.inventory.config.retrieve_simple_config",
@@ -86,7 +97,7 @@ class TestLoadProjectTestFilConfig:
         )
 
         result = load_project_test_file_config(
-            project_context=project_context,
+            project_context=project_context, workspace_context=workspace_context
         )
 
         assert isinstance(result, Failure)
@@ -105,7 +116,9 @@ class TestValidateTestConfiguration:
         self,
         error: GyomuTestError,
     ) -> tuple[
-        list[FileMappingValidationError], list[IndependentTestFileValidationError]
+        list[FileMappingValidationError],
+        list[IndependentTestFileValidationError],
+        list[ExcludedUnitTestTargetsError],
     ]:
         assert isinstance(error.__cause__, ValidationError)
         valiidation_error = error.__cause__
@@ -114,12 +127,19 @@ class TestValidateTestConfiguration:
         assert isinstance(file_errors, list)
         independent_errors = valiidation_error.details["independent_test_errors"]
         assert isinstance(independent_errors, list)
-        return file_errors, independent_errors
+        excluded_unit_test_errors = valiidation_error.details[
+            "excluded_unit_test_errors"
+        ]
+        assert isinstance(excluded_unit_test_errors, list)
+        return file_errors, independent_errors, excluded_unit_test_errors
 
     def test_test_file_config_when_none(self) -> None:
         project_context = build_project_context()
+        workspace_context = build_workspace_context()
         result = _validate_test_configuration(
-            test_file_config=None, project_context=project_context
+            test_file_config=None,
+            project_context=project_context,
+            workspace_context=workspace_context,
         )
 
         assert result == Success(None)
@@ -128,6 +148,7 @@ class TestValidateTestConfiguration:
         self,
     ) -> None:
         project_context = build_project_context()
+        workspace_context = build_workspace_context()
         first_test_file_path = ProjectRelativePath(Path("tests/unit/test_result.py"))
 
         test_file_config = TestFileConfiguration(
@@ -147,6 +168,7 @@ class TestValidateTestConfiguration:
         result = _validate_test_configuration(
             test_file_config=test_file_config,
             project_context=project_context,
+            workspace_context=workspace_context,
         )
 
         assert isinstance(result, Failure)
@@ -155,6 +177,7 @@ class TestValidateTestConfiguration:
         self,
     ) -> None:
         project_context = build_project_context()
+        workspace_context = build_workspace_context()
         source_file_path = SourceRelativePath(Path("unknown_package/module.py"))
         test_file_config = TestFileConfiguration(
             source_file_mappings=SourceFileMappings(
@@ -171,6 +194,27 @@ class TestValidateTestConfiguration:
         result = _validate_test_configuration(
             test_file_config=test_file_config,
             project_context=project_context,
+            workspace_context=workspace_context,
+        )
+
+        assert isinstance(result, Failure)
+
+    def test_test_file_config_when_exclude_test_errors_exist(
+        self,
+    ) -> None:
+        project_context = build_project_context()
+        workspace_context = build_workspace_context()
+        test_file_config = TestFileConfiguration(
+            excluded_unit_test_targets=(
+                simple_create_declaration_identity(),
+                simple_create_declaration_identity(),
+            )
+        )
+
+        result = _validate_test_configuration(
+            test_file_config=test_file_config,
+            project_context=project_context,
+            workspace_context=workspace_context,
         )
 
         assert isinstance(result, Failure)
@@ -179,12 +223,9 @@ class TestValidateTestConfiguration:
         self,
     ) -> None:
         project_context = build_project_context()
-
+        workspace_context = build_workspace_context()
         source_file_path = SourceRelativePath(Path("unknown_package/module.py"))
         first_test_file_path = ProjectRelativePath(Path("tests/unit/test_result.py"))
-        second_test_file_path = ProjectRelativePath(
-            Path("tests/unit/test_result_helpers.py")
-        )
 
         test_file_config = TestFileConfiguration(
             source_file_mappings=SourceFileMappings(
@@ -201,22 +242,29 @@ class TestValidateTestConfiguration:
                         test_file_path=first_test_file_path,
                     ),
                     IndependentTestFile(
-                        test_file_path=second_test_file_path,
+                        test_file_path=first_test_file_path,
                     ),
                 )
+            ),
+            excluded_unit_test_targets=(
+                simple_create_declaration_identity(),
+                simple_create_declaration_identity(),
             ),
         )
 
         result = _validate_test_configuration(
             test_file_config=test_file_config,
             project_context=project_context,
+            workspace_context=workspace_context,
         )
 
         assert isinstance(result, Failure)
 
         validation_error = result.failure()
         assert isinstance(validation_error, GyomuTestError)
-        file_errors, independent_errors = self._get_detail_errors(validation_error)
+        file_errors, independent_errors, exclude_test_errors = self._get_detail_errors(
+            validation_error
+        )
         assert file_errors == [
             {
                 "code": "invalid_source_file_path",
@@ -226,11 +274,28 @@ class TestValidateTestConfiguration:
                 "values": {"source_file_path": source_file_path},
             }
         ]
+        assert independent_errors == [
+            {
+                "code": "duplicate_independent_test_file_path",
+                "test_file_path": first_test_file_path,
+            },
+        ]
+        assert exclude_test_errors == [
+            {
+                "code": "invalid_identity",
+                "target": simple_create_declaration_identity("test::Test"),
+            },
+            {
+                "code": "duplicate_identity",
+                "target": simple_create_declaration_identity("test::Test"),
+            },
+        ]
 
     def test_test_file_config_when_no_validation_errors(
         self,
     ) -> None:
         project_context = build_project_context()
+        workspace_context = build_workspace_context()
         test_file_config = TestFileConfiguration(
             source_file_mappings=SourceFileMappings(mappings=()),
             independent_test_files=IndependentTestFiles(files=()),
@@ -239,6 +304,7 @@ class TestValidateTestConfiguration:
         result = _validate_test_configuration(
             test_file_config=test_file_config,
             project_context=project_context,
+            workspace_context=workspace_context,
         )
 
         assert result == Success(test_file_config)
@@ -870,4 +936,111 @@ class TestValidateIndependentTestConfig:
         )
 
         assert isinstance(result, Success)
+        assert errors == []
+
+
+class TestValidateExcludedUnitTestTargets:
+    def test_success(self, mocker: MockerFixture) -> None:
+        identity = simple_create_declaration_identity("my_package.user::User")
+        workspace_context = build_workspace_context()
+        mocker.patch(
+            "gyomu_test.inventory.config.resolve_workspace_symbol_or_method",
+            return_value=Success(
+                (
+                    create_file_analysis_context(),
+                    create_class_analysis(
+                        name="User",
+                        identity=identity,
+                    ),
+                )
+            ),
+        )
+        errors: list[ExcludedUnitTestTargetsError] = []
+
+        result = _validate_excluded_unit_test_targets(
+            excluded_unit_test_targets=(identity,),
+            workspace_context=workspace_context,
+            errors=errors,
+        )
+
+        assert isinstance(result, Success)
+        assert result.unwrap() is None
+        assert errors == []
+
+    def test_duplicate_identity(self, mocker: MockerFixture) -> None:
+        identity = simple_create_declaration_identity("my_package.user::User")
+        workspace_context = build_workspace_context()
+        mocker.patch(
+            "gyomu_test.inventory.config.resolve_workspace_symbol_or_method",
+            return_value=Success(
+                (
+                    create_file_analysis_context(),
+                    create_class_analysis(
+                        name="User",
+                        identity=identity,
+                    ),
+                )
+            ),
+        )
+        errors: list[ExcludedUnitTestTargetsError] = []
+
+        result = _validate_excluded_unit_test_targets(
+            excluded_unit_test_targets=(identity, identity),
+            workspace_context=workspace_context,
+            errors=errors,
+        )
+
+        assert isinstance(result, Success)
+        assert result.unwrap() is None
+        assert errors == [
+            ExcludedUnitTestTargetsError(
+                code="duplicate_identity",
+                target=identity,
+            )
+        ]
+
+    def test_invalid_identity(self, mocker: MockerFixture) -> None:
+        identity = simple_create_declaration_identity("my_package.user::Unknown")
+        workspace_context = build_workspace_context()
+        mocker.patch(
+            "gyomu_test.inventory.config.resolve_workspace_symbol_or_method",
+            return_value=Success(None),
+        )
+        errors: list[ExcludedUnitTestTargetsError] = []
+
+        result = _validate_excluded_unit_test_targets(
+            excluded_unit_test_targets=(identity,),
+            workspace_context=workspace_context,
+            errors=errors,
+        )
+
+        assert isinstance(result, Success)
+        assert result.unwrap() is None
+        assert errors == [
+            ExcludedUnitTestTargetsError(
+                code="invalid_identity",
+                target=identity,
+            )
+        ]
+
+    def test_resolve_failure(self, mocker: MockerFixture) -> None:
+        identity = simple_create_declaration_identity("my_package.user::User")
+        workspace_context = build_workspace_context()
+        error = create_resolve_error("failed to resolve symbol")
+        mocker.patch(
+            "gyomu_test.inventory.config.resolve_workspace_symbol_or_method",
+            return_value=Failure(error),
+        )
+        errors: list[ExcludedUnitTestTargetsError] = []
+
+        result = _validate_excluded_unit_test_targets(
+            excluded_unit_test_targets=(identity,),
+            workspace_context=workspace_context,
+            errors=errors,
+        )
+
+        assert isinstance(result, Failure)
+        gyomu_test_error = result.failure()
+        assert gyomu_test_error.message == "fail to search excluded unit test target"
+        assert gyomu_test_error.__cause__ is error
         assert errors == []

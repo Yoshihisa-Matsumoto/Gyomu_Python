@@ -9,6 +9,7 @@ from gyomu_schema.schemas.python.type.expression import (
     ArgumentsAnalysis,
     AssertStatementAnalysis,
     AssignStatementAnalysis,
+    AstAlias,
     AttributeExpressionAnalysis,
     AugAssignStatementAnalysis,
     AwaitExpressionAnalysis,
@@ -40,6 +41,8 @@ from gyomu_schema.schemas.python.type.expression import (
     GlobalStatementAnalysis,
     IfExpressionAnalysis,
     IfStatementAnalysis,
+    ImportFromStatementAnalysis,
+    ImportStatementAnalysis,
     JoinedStrExpressionAnalysis,
     KeywordAnalysis,
     LambdaExpressionAnalysis,
@@ -149,7 +152,10 @@ def analyze_statement(
         return _analyze_nonlocal(statement)
     if isinstance(statement, ast.Delete):
         return _analyze_delete(statement, context, option, need_registration_dependency)
-
+    if isinstance(statement, ast.Import):
+        return _analyze_import(statement)
+    if isinstance(statement, ast.ImportFrom):
+        return _analyze_import_from(statement)
     logger.debug(f"unsupported statement: {repr(statement)}")
     return UnknownStatementAnalysis()
 
@@ -1158,6 +1164,31 @@ def _analyze_raise(
         cause=analyze_expression(
             statement.cause, context, option, need_registration_dependency
         ),
+    )
+
+
+def _analyze_alias(alias: ast.alias) -> AstAlias:
+    return AstAlias(
+        name=alias.name,
+        asname=alias.asname,
+        lineno=alias.lineno,
+        col_offset=alias.col_offset,
+        end_lineno=alias.end_lineno,
+        end_col_offset=alias.end_col_offset,
+    )
+
+
+def _analyze_import(statement: ast.Import) -> ImportStatementAnalysis:
+    return ImportStatementAnalysis(
+        names=tuple([_analyze_alias(child) for child in statement.names]),
+    )
+
+
+def _analyze_import_from(statement: ast.ImportFrom) -> ImportFromStatementAnalysis:
+    return ImportFromStatementAnalysis(
+        names=tuple([_analyze_alias(child) for child in statement.names]),
+        module=statement.module,
+        level=statement.level,
     )
 
 

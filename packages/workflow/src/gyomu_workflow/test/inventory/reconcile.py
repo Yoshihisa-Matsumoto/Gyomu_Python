@@ -1,3 +1,4 @@
+from gyomu_infra.logger import logger
 from gyomu_python_analysis.analysis.initialize import (
     initialize_project_from_workspace,
 )
@@ -22,7 +23,10 @@ def reconcile_package(
         workspace_path=workspace_context.workspace_root.path,
         project=workspace_project_context,
     )
-    load_result = load_project_test_file_config(project_context=project_context)
+    logger.debug("Project Test Config Load")
+    load_result = load_project_test_file_config(
+        project_context=project_context, workspace_context=workspace_context
+    )
     if isinstance(load_result, Failure):
         return load_result.alt(
             lambda error: wrap_gyomu_error(
@@ -30,6 +34,7 @@ def reconcile_package(
             )
         )
     test_config = load_result.unwrap()
+    logger.debug("Source Collect")
     source_result = collect_source_inventory(
         project_context,
         workspace_context,
@@ -46,6 +51,7 @@ def reconcile_package(
         )
     source_inventories = source_result.unwrap()
 
+    logger.debug("Test Collect")
     existing_result = collect_existing_test_inventory(
         workspace_context=workspace_context,
         project_context=project_context,
@@ -71,6 +77,9 @@ def reconcile_package(
                 independent_test_files=test_config.independent_test_files
                 if test_config is not None
                 else None,
+                excluded_unit_test_targets=test_config.excluded_unit_test_targets
+                if test_config is not None
+                else (),
             ),
             project_context,
         )

@@ -50,7 +50,9 @@ class TestReconcilePackage:
         )
 
         assert result == Success((reconcile_result, project_context))
-        load_config.assert_called_once_with(project_context=project_context)
+        load_config.assert_called_once_with(
+            project_context=project_context, workspace_context=workspace_context
+        )
         collect_source.assert_called_once_with(
             project_context,
             workspace_context,
@@ -66,6 +68,7 @@ class TestReconcilePackage:
             expected=(),
             project_root_path=project_context.project_root,
             independent_test_files=None,
+            excluded_unit_test_targets=(),
         )
 
     def test_when_loading_test_config_fails(
@@ -246,4 +249,5 @@ class TestReconcilePackage:
             expected=(),
             project_root_path=project_context.project_root,
             independent_test_files=test_config.independent_test_files,
+            excluded_unit_test_targets=test_config.excluded_unit_test_targets,
         )

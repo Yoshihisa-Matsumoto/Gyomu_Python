@@ -336,8 +336,10 @@ def create_test_file_configuration(
     source_file_mappings: SourceFileMappings | None = create_source_file_mappings(),
     independent_test_files: IndependentTestFiles
     | None = create_independent_test_files(),
+    excluded_unit_test_targets: tuple[DeclarationIdentity, ...] | None = None,
 ) -> TestFileConfiguration:
     return TestFileConfiguration(
         source_file_mappings=source_file_mappings,
         independent_test_files=independent_test_files,
+        excluded_unit_test_targets=excluded_unit_test_targets,
     )

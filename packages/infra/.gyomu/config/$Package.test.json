@@ -6,5 +6,11 @@
         "test_file_path": "tests/unit/archive/test_zipfile_compatibility.py"
       }
     ]
-  }
+  },
+  "excluded_unit_test_targets": [
+    {
+      "symbol_id": "gyomu_infra.db.repository.sqlalchemy_parameter_master::SqlAlchemyParameterMasterRepository",
+      "declaration_id": ".::transaction"
+    }
+  ]
 }

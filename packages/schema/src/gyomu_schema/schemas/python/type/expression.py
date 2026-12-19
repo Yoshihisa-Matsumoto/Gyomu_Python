@@ -1318,6 +1318,31 @@ class StatementKind(StrEnum):
     """The NONLOCAL member."""
     DELETE = "delete"
     """The DELETE member."""
+    IMPORT = "import"
+
+    IMPORT_FROM = "import_from"
+
+
+class AstAlias(BaseModel):
+    name: str
+    asname: str | None
+    lineno: int
+    col_offset: int
+    end_lineno: int | None
+    end_col_offset: int | None
+
+
+class ImportStatementAnalysis(BaseModel):
+    kind: StatementKind = StatementKind.IMPORT
+
+    names: tuple[AstAlias, ...]
+
+
+class ImportFromStatementAnalysis(BaseModel):
+    kind: StatementKind = StatementKind.IMPORT_FROM
+    module: str | None
+    names: tuple[AstAlias, ...]
+    level: int
 
 
 class GlobalStatementAnalysis(BaseModel):
@@ -1610,6 +1635,8 @@ type StatementAnalysis = (
     | GlobalStatementAnalysis
     | NonLocalStatementAnalysis
     | DeleteStatementAnalysis
+    | ImportStatementAnalysis
+    | ImportFromStatementAnalysis
 )
 """Union type representing any supported statement analysis model.
 

@@ -20,7 +20,9 @@ class TestReconcile:
 
         project_context = get_project_context(workspace_context, "gyomu-schema")
 
-        load_result = load_project_test_file_config(project_context=project_context)
+        load_result = load_project_test_file_config(
+            project_context=project_context, workspace_context=workspace_context
+        )
         assert isinstance(load_result, Success)
         test_config = load_result.unwrap()
 
@@ -49,6 +51,9 @@ class TestReconcile:
             expected=source_inventories,
             project_root_path=project_context.project_root,
             independent_test_files=test_config.independent_test_files
+            if test_config is not None
+            else None,
+            excluded_unit_test_targets=test_config.excluded_unit_test_targets
             if test_config is not None
             else None,
         )

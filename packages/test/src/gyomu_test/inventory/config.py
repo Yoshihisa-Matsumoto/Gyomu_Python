@@ -3,6 +3,10 @@ from typing import Literal, TypedDict
 
 from gyomu_config.file.retrieve import retrieve_simple_config
 from gyomu_python_analysis.project.context import ProjectContext
+from gyomu_python_analysis.project.workspace import WorkspaceContext
+from gyomu_python_analysis.resolve.symbol import (
+    resolve_workspace_symbol_or_method,
+)
 from gyomu_schema.error.validation import ValidationError
 from gyomu_schema.schemas.config.test.file_mappings import (
     IndependentTestFiles,
@@ -13,6 +17,7 @@ from gyomu_schema.schemas.config.test.file_mappings import (
 )
 from gyomu_schema.schemas.python.types import (
     DeclarationId,
+    DeclarationIdentity,
     ProjectRelativePath,
     SourceRelativePath,
     SymbolId,
@@ -46,6 +51,13 @@ FileMappingValidationErrorCode = Literal[
 ]
 
 IndependentTestValidationErrorCode = Literal["duplicate_independent_test_file_path",]
+
+ExcludedUnitTestTargetsErrorCode = Literal["invalid_identity", "duplicate_identity"]
+
+
+class ExcludedUnitTestTargetsError(TypedDict):
+    code: ExcludedUnitTestTargetsErrorCode
+    target: DeclarationIdentity
 
 
 class IndependentTestFileValidationError(TypedDict):
@@ -238,8 +250,41 @@ def _validate_independent_test_config(
     return Success(None)
 
 
+def _validate_excluded_unit_test_targets(
+    excluded_unit_test_targets: tuple[DeclarationIdentity, ...],
+    workspace_context: WorkspaceContext,
+    errors: list[ExcludedUnitTestTargetsError],
+) -> Result[None, GyomuTestError]:
+    identities: set[DeclarationIdentity] = set()
+    for identity in excluded_unit_test_targets:
+        if identity in identities:
+            errors.append(
+                ExcludedUnitTestTargetsError(code="duplicate_identity", target=identity)
+            )
+            continue
+        identities.add(identity)
+
+        search_result = resolve_workspace_symbol_or_method(
+            declaration_identity=identity, workspace_context=workspace_context
+        )
+        if isinstance(search_result, Failure):
+            return search_result.alt(
+                lambda error: GyomuTestError(
+                    "fail to search excluded unit test target"
+                ).chain(error)
+            )
+        search_target = search_result.unwrap()
+        if search_target is None:
+            errors.append(
+                ExcludedUnitTestTargetsError(code="invalid_identity", target=identity)
+            )
+    return Success(None)
+
+
 def _validate_test_configuration(
-    test_file_config: TestFileConfiguration | None, project_context: ProjectContext
+    test_file_config: TestFileConfiguration | None,
+    project_context: ProjectContext,
+    workspace_context: WorkspaceContext,
 ) -> Result[TestFileConfiguration | None, GyomuTestError]:
     if test_file_config is None:
         return Success(None)
@@ -264,7 +309,17 @@ def _validate_test_configuration(
         if isinstance(independent_result, Failure):
             return independent_result
 
-    if file_mapping_errors or independent_test_errors:
+    excluded_unit_test_errors: list[ExcludedUnitTestTargetsError] = []
+    if test_file_config.excluded_unit_test_targets:
+        excluded_result = _validate_excluded_unit_test_targets(
+            excluded_unit_test_targets=test_file_config.excluded_unit_test_targets,
+            errors=excluded_unit_test_errors,
+            workspace_context=workspace_context,
+        )
+        if isinstance(excluded_result, Failure):
+            return excluded_result
+
+    if file_mapping_errors or independent_test_errors or excluded_unit_test_errors:
         return Failure(
             GyomuTestError("fail to validate project test file config").chain(
                 ValidationError(
@@ -272,6 +327,7 @@ def _validate_test_configuration(
                     details={
                         "file_mapping_errors": file_mapping_errors,
                         "independent_test_errors": independent_test_errors,
+                        "excluded_unit_test_errors": excluded_unit_test_errors,
                     },
                 )
             )
@@ -280,7 +336,7 @@ def _validate_test_configuration(
 
 
 def load_project_test_file_config(
-    project_context: ProjectContext,
+    project_context: ProjectContext, workspace_context: WorkspaceContext
 ) -> Result[TestFileConfiguration | None, GyomuTestError]:
     result = retrieve_simple_config(
         config_type=TestFileConfiguration,
@@ -293,5 +349,7 @@ def load_project_test_file_config(
     if isinstance(result, Failure):
         return result
     return _validate_test_configuration(
-        test_file_config=result.unwrap(), project_context=project_context
+        test_file_config=result.unwrap(),
+        project_context=project_context,
+        workspace_context=workspace_context,
     )
