@@ -86,6 +86,21 @@
       "type": "shell",
       "command": "uv run python scripts/release.py",
       "problemMatcher": []
+    },
+    {
+      "label": "pytest-watcher: Current File",
+      "type": "process",
+      "command": "uv",
+      "args": ["run", "ptw", "${workspaceFolder}", "${file}", "--now"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      }
     }
   ]
 }

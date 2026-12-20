@@ -11,6 +11,10 @@
     {
       "symbol_id": "gyomu_infra.db.repository.sqlalchemy_parameter_master::SqlAlchemyParameterMasterRepository",
       "declaration_id": ".::transaction"
+    },
+    {
+      "symbol_id": "gyomu_infra.gyomu.variable.variable_translator::VARIABLE_DATE_PARAMETERS",
+      "declaration_id": "."
     }
   ]
 }

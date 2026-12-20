@@ -23,6 +23,7 @@ from gyomu_schema.schemas.config.test.file_mappings import (
 from gyomu_schema.schemas.python.class_analysis import ClassAnalysis
 from gyomu_schema.schemas.python.function_analysis import FunctionAnalysis
 from gyomu_schema.schemas.python.symbol import MemberAnalysis, SymbolAnalysis
+from gyomu_schema.schemas.python.symbol_base import DeclarationKind
 from gyomu_schema.schemas.python.types import (
     DeclarationIdentity,
     ProjectRelativePath,
@@ -30,6 +31,8 @@ from gyomu_schema.schemas.python.types import (
     SourceRelativePath,
     SymbolId,
 )
+from gyomu_schema.schemas.python.variable import VariableAnalysis
+from gyomu_schema.schemas.python.visibility import Visibility
 from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
     SourceInventoryItem,
@@ -41,23 +44,40 @@ from gyomu_test.error.inventory import ProjectInventoryError
 from gyomu_test.error.test import GyomuTestError
 
 
-def _build_test_class_name(identity: DeclarationIdentity) -> str:
+def _build_test_class_name(
+    identity: DeclarationIdentity, symbol_kind: DeclarationKind
+) -> str:
     """Build a test class name from a declaration identity."""
 
     symbol_name = identity.get_symbol_name()
     declaration_name = identity.get_declaration_name()
 
     if declaration_name is None:
+        if symbol_kind == DeclarationKind.CLASS:
+            return f"Test{_to_pascal_case_for_class(symbol_name)}"
         return f"Test{_to_pascal_case(symbol_name)}"
 
-    return f"Test{_to_pascal_case(symbol_name)}_{_to_pascal_case(declaration_name)}"
+    return (
+        f"Test{_to_pascal_case_for_class(symbol_name)}_"
+        f"{_to_pascal_case_for_class(declaration_name)}"
+    )
+
+
+def _to_pascal_case_for_class(name: str) -> str:
+    """Convert a snake_case name to PascalCase."""
+
+    return "".join(
+        part[0].upper() + part[1:] for part in name.strip("_").split("_") if part
+    )
 
 
 def _to_pascal_case(name: str) -> str:
     """Convert a snake_case name to PascalCase."""
 
     return "".join(
-        part[0].upper() + part[1:] for part in name.strip("_").split("_") if part
+        part[0].upper() + part[1:].lower()
+        for part in name.strip("_").split("_")
+        if part
     )
 
 
@@ -192,6 +212,7 @@ def _build_test_class_identity(
     source_identity: DeclarationIdentity,
     project_context: ProjectContext,
     workspace_context: WorkspaceContext,
+    symbol_kind: DeclarationKind,
 ) -> DeclarationIdentity:
     """Build the declaration identity for a test class."""
     test_module_path = _build_test_module_path(
@@ -199,7 +220,7 @@ def _build_test_class_identity(
         project_context=project_context,
         workspace_context=workspace_context,
     )
-    test_class_name = _build_test_class_name(source_identity)
+    test_class_name = _build_test_class_name(source_identity, symbol_kind)
     test_symbol_id = SymbolId(f"{test_module_path}::{test_class_name}")
 
     return DeclarationIdentity.create_from_symbol_id(test_symbol_id)
@@ -211,6 +232,7 @@ def _build_test_item(
     project_context: ProjectContext,
     workspace_context: WorkspaceContext,
     test_kind: Literal["unit", "integration"],
+    symbol_kind: DeclarationKind,
 ) -> TestItem:
     """Build a unit test item for a source declaration."""
     test_class_identity = _build_test_class_identity(
@@ -218,6 +240,7 @@ def _build_test_item(
         source_identity=source_identity,
         project_context=project_context,
         workspace_context=workspace_context,
+        symbol_kind=symbol_kind,
     )
 
     return TestItem(
@@ -276,7 +299,9 @@ def collect_source_inventory(
         ] = {}
 
         for symbol in file_analysis.analysis.symbols:
-            if not isinstance(symbol, FunctionAnalysis | ClassAnalysis):
+            if not isinstance(
+                symbol, FunctionAnalysis | ClassAnalysis | VariableAnalysis
+            ):
                 continue
 
             test_file_paths_result = _build_test_file_paths(
@@ -294,11 +319,27 @@ def collect_source_inventory(
                         project_context=project_context,
                         workspace_context=workspace_context,
                         test_kind=test_kind,
+                        symbol_kind=symbol.kind,
                     )
                     if symbol.identity not in items_by_identity:
                         items_by_identity[symbol.identity] = (symbol, [])
                     items_by_identity[symbol.identity][1].append(test_item)
 
+                continue
+            if isinstance(symbol, VariableAnalysis):
+                if symbol.visibility == Visibility.PUBLIC and symbol.type is not None:
+                    for test_file_path, test_kind in test_file_paths_result:
+                        test_item = _build_test_item(
+                            source_identity=symbol.identity,
+                            test_file_path=test_file_path,
+                            project_context=project_context,
+                            workspace_context=workspace_context,
+                            test_kind=test_kind,
+                            symbol_kind=symbol.kind,
+                        )
+                        if symbol.identity not in items_by_identity:
+                            items_by_identity[symbol.identity] = (symbol, [])
+                        items_by_identity[symbol.identity][1].append(test_item)
                 continue
 
             protocol_check_result = inherits_from_protocol(
@@ -334,6 +375,7 @@ def collect_source_inventory(
                         project_context=project_context,
                         workspace_context=workspace_context,
                         test_kind=test_kind,
+                        symbol_kind=symbol.kind,
                     )
                     if symbol.identity not in items_by_identity:
                         items_by_identity[symbol.identity] = (symbol, [])
@@ -350,6 +392,7 @@ def collect_source_inventory(
                         project_context=project_context,
                         workspace_context=workspace_context,
                         test_kind=test_kind,
+                        symbol_kind=method.kind,
                     )
                     if method.identity not in items_by_identity:
                         items_by_identity[method.identity] = (method, [])

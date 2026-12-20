@@ -3,7 +3,7 @@ from pathlib import Path
 from gyomu_schema.error.gyomu import GyomuError
 from gyomu_schema.schemas.python.types import ProjectRelativePath
 from gyomu_test.inventory.reconcile import TestInventoryReconcileResult
-from gyomu_workflow.test.inventory.reconcile import reconcile_package
+from gyomu_workflow.test.inventory._internal.reconcile import reconcile_package
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
@@ -32,27 +32,27 @@ class TestReconcilePackage:
         reconcile_result = TestInventoryReconcileResult(mismatches=())
 
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_from_workspace",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_from_workspace",
             return_value=project_context,
         )
         initialize_project_context_mock = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_context",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_context",
             return_value=Success(project_root_context),
         )
         load_config = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.load_project_test_file_config",
+            "gyomu_workflow.test.inventory._internal.reconcile.load_project_test_file_config",
             return_value=Success(None),
         )
         collect_source = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_source_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_source_inventory",
             return_value=Success(()),
         )
         collect_existing = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_existing_test_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_existing_test_inventory",
             return_value=Success(()),
         )
         reconcile_mock = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.reconcile",
+            "gyomu_workflow.test.inventory._internal.reconcile.reconcile",
             return_value=reconcile_result,
         )
 
@@ -101,25 +101,25 @@ class TestReconcilePackage:
         error = create_gyomu_test_error()
 
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_context",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_context",
             return_value=Success(project_root_context),
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_from_workspace",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_from_workspace",
             return_value=project_context,
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.load_project_test_file_config",
+            "gyomu_workflow.test.inventory._internal.reconcile.load_project_test_file_config",
             return_value=Failure(error),
         )
         collect_source = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_source_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_source_inventory",
         )
         collect_existing = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_existing_test_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_existing_test_inventory",
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.wrap_gyomu_error",
+            "gyomu_workflow.test.inventory._internal.reconcile.wrap_gyomu_error",
             side_effect=lambda error, message: error,
         )
 
@@ -146,26 +146,26 @@ class TestReconcilePackage:
             source_root=ProjectRelativePath(Path(""))
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_context",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_context",
             return_value=Success(project_root_context),
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_from_workspace",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_from_workspace",
             return_value=project_context,
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.load_project_test_file_config",
+            "gyomu_workflow.test.inventory._internal.reconcile.load_project_test_file_config",
             return_value=Success(None),
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_source_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_source_inventory",
             return_value=Failure(error),
         )
         collect_existing = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_existing_test_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_existing_test_inventory",
         )
         wrap_error = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.wrap_gyomu_error",
+            "gyomu_workflow.test.inventory._internal.reconcile.wrap_gyomu_error",
             side_effect=lambda error, message: error,
         )
 
@@ -194,31 +194,31 @@ class TestReconcilePackage:
             source_root=ProjectRelativePath(Path(""))
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_context",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_context",
             return_value=Success(project_root_context),
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_from_workspace",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_from_workspace",
             return_value=project_context,
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.load_project_test_file_config",
+            "gyomu_workflow.test.inventory._internal.reconcile.load_project_test_file_config",
             return_value=Success(None),
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_source_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_source_inventory",
             return_value=Success(()),
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_existing_test_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_existing_test_inventory",
             return_value=Failure(error),
         )
         wrap_error = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.wrap_gyomu_error",
+            "gyomu_workflow.test.inventory._internal.reconcile.wrap_gyomu_error",
             side_effect=lambda error, message: error,
         )
         reconcile_mock = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.reconcile",
+            "gyomu_workflow.test.inventory._internal.reconcile.reconcile",
         )
 
         result = reconcile_package(
@@ -247,27 +247,27 @@ class TestReconcilePackage:
             source_root=ProjectRelativePath(Path(""))
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_context",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_context",
             return_value=Success(project_root_context),
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_from_workspace",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_from_workspace",
             return_value=project_context,
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.load_project_test_file_config",
+            "gyomu_workflow.test.inventory._internal.reconcile.load_project_test_file_config",
             return_value=Success(test_config),
         )
         collect_source = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_source_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_source_inventory",
             return_value=Success(()),
         )
         collect_existing = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_existing_test_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_existing_test_inventory",
             return_value=Success(()),
         )
         reconcile_mock = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.reconcile",
+            "gyomu_workflow.test.inventory._internal.reconcile.reconcile",
             return_value=reconcile_result,
         )
 
@@ -306,23 +306,23 @@ class TestReconcilePackage:
 
         error = create_analysis_error()
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_context",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_context",
             return_value=Failure(error),
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.initialize_project_from_workspace",
+            "gyomu_workflow.test.inventory._internal.reconcile.initialize_project_from_workspace",
             return_value=project_context,
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.load_project_test_file_config",
+            "gyomu_workflow.test.inventory._internal.reconcile.load_project_test_file_config",
             return_value=Success(None),
         )
         mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_source_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_source_inventory",
             return_value=Failure(error),
         )
         collect_existing = mocker.patch(
-            "gyomu_workflow.test.inventory.reconcile.collect_existing_test_inventory",
+            "gyomu_workflow.test.inventory._internal.reconcile.collect_existing_test_inventory",
         )
 
         result = reconcile_package(

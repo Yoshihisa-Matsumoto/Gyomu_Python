@@ -4,12 +4,14 @@ from gyomu_python_analysis.error.analysis import AnalysisError
 from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_schema.option.analysis import AnalysisOption
 from gyomu_schema.schemas.python.file_analysis import FileAnalysisContext
+from gyomu_schema.schemas.python.symbol_base import DeclarationKind
 from gyomu_schema.schemas.python.types import (
     DeclarationId,
     DeclarationIdentity,
     ProjectRelativePath,
     SymbolId,
 )
+from gyomu_schema.schemas.python.visibility import Visibility
 from gyomu_schema.schemas.types import FullPath
 from gyomu_test.error.test import GyomuTestError
 from gyomu_test.inventory.expected import (
@@ -49,6 +51,7 @@ from packages.schema.test_support.python_helpers import (
     create_variable_analysis,
     simple_create_declaration_identity,
 )
+from packages.schema.test_support.python_type_helpers import create_type_analysis
 from packages.schema.test_support.testing_helpers import create_test_item
 
 
@@ -61,17 +64,23 @@ class TestBuildTestClassName:
     def test_for_function(self) -> None:
         identity = simple_create_declaration_identity("my_package.user::create_user")
 
-        assert _build_test_class_name(identity) == "TestCreateUser"
+        assert (
+            _build_test_class_name(identity, DeclarationKind.FUNCTION)
+            == "TestCreateUser"
+        )
 
     def test_for_private_function(self) -> None:
         identity = simple_create_declaration_identity("my_package.user::_create_user")
 
-        assert _build_test_class_name(identity) == "TestCreateUser"
+        assert (
+            _build_test_class_name(identity, DeclarationKind.FUNCTION)
+            == "TestCreateUser"
+        )
 
     def test_for_class(self) -> None:
         identity = simple_create_declaration_identity("my_package.user::User")
 
-        assert _build_test_class_name(identity) == "TestUser"
+        assert _build_test_class_name(identity, DeclarationKind.CLASS) == "TestUser"
 
     def test_for_method(self) -> None:
         identity = create_declaration_identity(
@@ -79,7 +88,10 @@ class TestBuildTestClassName:
             declaration_id=DeclarationId(".::validate_user"),
         )
 
-        assert _build_test_class_name(identity) == "TestUser_ValidateUser"
+        assert (
+            _build_test_class_name(identity, DeclarationKind.METHOD)
+            == "TestUser_ValidateUser"
+        )
 
     def test_for_method_with_snake_case_class_name(self) -> None:
         identity = create_declaration_identity(
@@ -87,7 +99,10 @@ class TestBuildTestClassName:
             declaration_id=DeclarationId(".::validate_user"),
         )
 
-        assert _build_test_class_name(identity) == "TestAdminUser_ValidateUser"
+        assert (
+            _build_test_class_name(identity, DeclarationKind.METHOD)
+            == "TestAdminUser_ValidateUser"
+        )
 
     def test_for_private_method(self) -> None:
         identity = create_declaration_identity(
@@ -95,7 +110,10 @@ class TestBuildTestClassName:
             declaration_id=DeclarationId(".::_validate_user"),
         )
 
-        assert _build_test_class_name(identity) == "TestUser_ValidateUser"
+        assert (
+            _build_test_class_name(identity, DeclarationKind.METHOD)
+            == "TestUser_ValidateUser"
+        )
 
     def test_for_method_with_multiple_words(self) -> None:
         identity = DeclarationIdentity(
@@ -103,7 +121,10 @@ class TestBuildTestClassName:
             declaration_id=DeclarationId(".::to_dict"),
         )
 
-        assert _build_test_class_name(identity) == "TestUser_ToDict"
+        assert (
+            _build_test_class_name(identity, DeclarationKind.METHOD)
+            == "TestUser_ToDict"
+        )
 
     def test_for_class_with_multiple_words(self) -> None:
         identity = DeclarationIdentity(
@@ -111,7 +132,21 @@ class TestBuildTestClassName:
             declaration_id=DeclarationId(".::to_dict"),
         )
 
-        assert _build_test_class_name(identity) == "TestAdvancedUser_ToDict"
+        assert (
+            _build_test_class_name(identity, DeclarationKind.CLASS)
+            == "TestAdvancedUser_ToDict"
+        )
+
+    def test_for_variable(self) -> None:
+        identity = DeclarationIdentity(
+            symbol_id=SymbolId("my_package.user::LLM_CONTEXT_SECTION_PROMPT_MAP"),
+            declaration_id=DeclarationId("."),
+        )
+
+        assert (
+            _build_test_class_name(identity, DeclarationKind.VARIABLE)
+            == "TestLlmContextSectionPromptMap"
+        )
 
 
 class TestGetTargetTestFileMappings:
@@ -672,6 +707,7 @@ class TestExpectedBuildTestClassIdentity:
             source_identity=simple_create_declaration_identity("my_package.user::User"),
             project_context=project_context,
             workspace_context=workspace_context,
+            symbol_kind=DeclarationKind.CLASS,
         )
         assert identity.symbol_id == SymbolId(
             "packages.project.tests.unit.my_package.test_user::TestUser"
@@ -696,6 +732,7 @@ class TestExpectedBuildTestItem:
             project_context=project_context,
             workspace_context=workspace_context,
             test_kind="unit",
+            symbol_kind=DeclarationKind.FUNCTION,
         )
         assert item == create_test_item(
             test_file_path=ProjectRelativePath(
@@ -725,6 +762,7 @@ class TestExpectedBuildTestItem:
             project_context=project_context,
             workspace_context=workspace_context,
             test_kind="integration",
+            symbol_kind=DeclarationKind.FUNCTION,
         )
         assert item == create_test_item(
             test_file_path=ProjectRelativePath(
@@ -1970,3 +2008,114 @@ class TestCollectSourceInventory:
         failure = result.failure()
         assert isinstance(failure, GyomuTestError)
         assert failure.__cause__ is error
+
+    def test_success_variable_with_type(self, mocker: MockerFixture) -> None:
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            included_files=frozenset(
+                (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
+        )
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        variable = create_variable_analysis(
+            name="LLM_CONTEXT_SECTION_PROMPT_MAP", type=create_type_analysis()
+        )
+        file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(variable,))
+        )
+        mocker.patch(
+            "gyomu_test.inventory.expected.load_file_analysis_context",
+            return_value=Success(file_analysis),
+        )
+
+        result = collect_source_inventory(
+            project_context, workspace_context, source_file_mappings=None
+        )
+
+        assert isinstance(result, Success)
+        inventories = result.unwrap()
+        assert len(inventories) == 1
+
+        inventory = inventories[0]
+        assert len(inventory.items) == 1
+        assert inventory.items[0].target_symbol == variable
+
+    def test_success_empty_with_typed_private_variable(
+        self, mocker: MockerFixture
+    ) -> None:
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            included_files=frozenset(
+                (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
+        )
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        variable = create_variable_analysis(
+            name="_LLM_CONTEXT_SECTION_PROMPT_MAP",
+            type=create_type_analysis(),
+            visibility=Visibility.PRIVATE,
+        )
+        file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(variable,))
+        )
+        mocker.patch(
+            "gyomu_test.inventory.expected.load_file_analysis_context",
+            return_value=Success(file_analysis),
+        )
+
+        result = collect_source_inventory(
+            project_context, workspace_context, source_file_mappings=None
+        )
+
+        assert isinstance(result, Success)
+        inventories = result.unwrap()
+        assert len(inventories) == 0
+
+    def test_success_empty_with_untyped_variable(self, mocker: MockerFixture) -> None:
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            included_files=frozenset(
+                (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
+        )
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        variable = create_variable_analysis(name="LLM_CONTEXT_SECTION_PROMPT_MAP")
+        file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(variable,))
+        )
+        mocker.patch(
+            "gyomu_test.inventory.expected.load_file_analysis_context",
+            return_value=Success(file_analysis),
+        )
+
+        result = collect_source_inventory(
+            project_context, workspace_context, source_file_mappings=None
+        )
+
+        assert isinstance(result, Success)
+        inventories = result.unwrap()
+        assert len(inventories) == 0

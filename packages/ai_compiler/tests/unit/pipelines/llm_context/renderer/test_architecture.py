@@ -1,14 +1,21 @@
 from pathlib import Path
 
 from gyomu_ai_compiler.pipelines.llm_context.renderer.architecture import (
+    LlmContextArchitectureDirectorySummary,
+    LlmContextArchitectureUserData,
     build_architecture_messages,
 )
 from gyomu_facts.package.analysis import TopScoreDirectorySelection
 from gyomu_schema.error.io import GyomuIoError, IOLayer, IOOperation
 from gyomu_schema.schemas.python.types import ProjectRelativePath
+from gyomu_schema.utility.serialization import _assert_json_round_trip
 from pytest_mock import MockerFixture
 from returns.result import Failure, Success
 
+from packages.ai_compiler.test_support.helpers import (
+    create_llm_context_architecture_directory_summary,
+    create_llm_context_architecture_user_data,
+)
 from packages.schema.test_support.concept_helpers import (
     build_llm_context_build_context,
 )
@@ -96,3 +103,18 @@ class TestBuildArchitectureMessages:
         result = build_architecture_messages(build_llm_context_build_context())
 
         assert result == Failure(error)
+
+
+class TestLlmContextArchitectureDirectorySummary:
+    def test(self) -> None:
+        _assert_json_round_trip(
+            LlmContextArchitectureDirectorySummary,
+            create_llm_context_architecture_directory_summary(),
+        )
+
+
+class TestLlmContextArchitectureUserData:
+    def test(self) -> None:
+        _assert_json_round_trip(
+            LlmContextArchitectureUserData, create_llm_context_architecture_user_data()
+        )

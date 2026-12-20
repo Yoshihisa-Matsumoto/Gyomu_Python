@@ -4,7 +4,7 @@ from gyomu_schema.utility.fromatting import format_object
 from gyomu_test.inventory.reconcile import TestInventoryReconcileResult
 from returns.result import Failure
 
-from gyomu_workflow.test.inventory.reconcile import reconcile_package
+from gyomu_workflow.test.inventory._internal.reconcile import reconcile_package
 
 
 def reconcile_test_inventories(

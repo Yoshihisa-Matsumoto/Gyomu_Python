@@ -11,6 +11,8 @@ dev = [
     "pytest-xdist>=3.8.0",
     "ruff>=0.16.3",
     "twine>=7.0.0",
+    "pytest-watcher>=0.6.3",
+    "watchdog<7"
 ]
 [tool.uv]
 constraint-dependencies = [

@@ -189,3 +189,212 @@ class TestBuildTranslationPrompt:
         assert error.phase == "prompt"
         assert error.content_type == context.kind
         assert error.section_id == "description"
+
+
+class TestFormatValidationIssues:
+    def test_when_validation_result_is_none(self) -> None:
+        result = format_validation_issues(None)
+
+        assert result == ""
+
+    def test_when_validation_result_is_valid(self) -> None:
+        validation_result = create_validation_result(is_valid=True)
+
+        result = format_validation_issues(validation_result)
+
+        assert result == ""
+
+    def test_when_one_issue_without_optional_fields(self) -> None:
+        issue = create_validation_issue(
+            code="missing_translation",
+            message="Translation is missing.",
+            repair_instruction="Provide the missing translation.",
+        )
+        validation_result = create_validation_result(
+            is_valid=False,
+            issues=(issue,),
+        )
+
+        result = format_validation_issues(validation_result)
+
+        assert result == (
+            "### Issue 1\n"
+            "- Code: `missing_translation`\n"
+            "- Message: Translation is missing.\n"
+            "- Repair instruction:\n"
+            "  - Provide the missing translation."
+        )
+
+    def test_when_issue_has_translation_id(self) -> None:
+        issue = create_validation_issue(
+            code="invalid_translation",
+            message="Translation is invalid.",
+            translation_id=1,
+            repair_instruction="Correct the translation.",
+        )
+        validation_result = create_validation_result(
+            is_valid=False,
+            issues=(issue,),
+        )
+
+        result = format_validation_issues(validation_result)
+
+        assert result == (
+            "### Issue 1\n"
+            "- Code: `invalid_translation`\n"
+            "- Message: Translation is invalid.\n"
+            "- Translation ID: `1`\n"
+            "- Repair instruction:\n"
+            "  - Correct the translation."
+        )
+
+    def test_when_issue_has_details(self) -> None:
+        issue = create_validation_issue(
+            code="invalid_translation",
+            message="Translation is invalid.",
+            details={
+                "expected": "Japanese",
+                "actual": "English",
+            },
+            repair_instruction="Correct the translation.",
+        )
+        validation_result = create_validation_result(
+            is_valid=False,
+            issues=(issue,),
+        )
+
+        result = format_validation_issues(validation_result)
+
+        assert result == (
+            "### Issue 1\n"
+            "- Code: `invalid_translation`\n"
+            "- Message: Translation is invalid.\n"
+            "- Details:\n"
+            "  - expected: Japanese\n"
+            "  - actual: English\n"
+            "- Repair instruction:\n"
+            "  - Correct the translation."
+        )
+
+    def test_when_multiple_issues(self) -> None:
+        first_issue = create_validation_issue(
+            code="missing_translation",
+            message="Translation is missing.",
+            repair_instruction="Provide the missing translation.",
+        )
+        second_issue = create_validation_issue(
+            code="invalid_translation",
+            message="Translation is invalid.",
+            repair_instruction="Correct the translation.",
+        )
+        validation_result = create_validation_result(
+            is_valid=False,
+            issues=(first_issue, second_issue),
+        )
+
+        result = format_validation_issues(validation_result)
+
+        assert result == (
+            "### Issue 1\n"
+            "- Code: `missing_translation`\n"
+            "- Message: Translation is missing.\n"
+            "- Repair instruction:\n"
+            "  - Provide the missing translation.\n"
+            "\n"
+            "### Issue 2\n"
+            "- Code: `invalid_translation`\n"
+            "- Message: Translation is invalid.\n"
+            "- Repair instruction:\n"
+            "  - Correct the translation."
+        )
+
+    def test_when_issue_has_empty_details(self) -> None:
+        validation_result = create_validation_result(
+            is_valid=False,
+            issues=(
+                create_validation_issue(
+                    code="missing_translation",
+                    message="Translation is missing.",
+                    repair_instruction="Provide the missing translation.",
+                    details={},
+                ),
+            ),
+        )
+
+        result = format_validation_issues(validation_result)
+
+        assert result == (
+            "### Issue 1\n"
+            "- Code: `missing_translation`\n"
+            "- Message: Translation is missing.\n"
+            "- Repair instruction:\n"
+            "  - Provide the missing translation."
+        )
+
+    def test_when_invalid_validation_result_has_no_issues(self) -> None:
+        validation_result = create_validation_result(
+            is_valid=False,
+            issues=(),
+        )
+
+        result = format_validation_issues(validation_result)
+
+        assert result == ""
+
+    def test_when_issue_has_multiple_details(self) -> None:
+        issue = create_validation_issue(
+            code="invalid_translation",
+            message="Translation is invalid.",
+            repair_instruction="Correct the translation.",
+            details={
+                "expected": "Japanese",
+                "actual": "English",
+                "source": "Original text",
+            },
+        )
+        validation_result = create_validation_result(
+            is_valid=False,
+            issues=(issue,),
+        )
+
+        result = format_validation_issues(validation_result)
+
+        assert result == (
+            "### Issue 1\n"
+            "- Code: `invalid_translation`\n"
+            "- Message: Translation is invalid.\n"
+            "- Details:\n"
+            "  - expected: Japanese\n"
+            "  - actual: English\n"
+            "  - source: Original text\n"
+            "- Repair instruction:\n"
+            "  - Correct the translation."
+        )
+
+    def test_when_details_contain_non_string_values(self) -> None:
+        issue = create_validation_issue(
+            code="invalid_translation",
+            message="Translation is invalid.",
+            repair_instruction="Correct the translation.",
+            details={
+                "attempt": "2",
+                "retryable": "False",
+            },
+        )
+        validation_result = create_validation_result(
+            is_valid=False,
+            issues=(issue,),
+        )
+
+        result = format_validation_issues(validation_result)
+
+        assert result == (
+            "### Issue 1\n"
+            "- Code: `invalid_translation`\n"
+            "- Message: Translation is invalid.\n"
+            "- Details:\n"
+            "  - attempt: 2\n"
+            "  - retryable: False\n"
+            "- Repair instruction:\n"
+            "  - Correct the translation."
+        )

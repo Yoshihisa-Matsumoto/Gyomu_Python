@@ -30,14 +30,11 @@ def resolve_source_root(project_root: FullPath) -> ProjectRelativePath:
     return ProjectRelativePath(Path("."))
 
 
-def initialize_project_from_workspace(
-    workspace_path: FullPath, project: WorkspaceProject
+def _internal_initialize_project(
+    config: PyProjectConfig, project_root: FullPath, source_root: ProjectRelativePath
 ) -> ProjectContext:
     """Initialize a project context from workspace and project configurations."""
 
-    project_root, source_root = _initialize_project_root_source_root(
-        workspace_path=workspace_path, project=project
-    )
     files = find_included_python_files(
         project_root=project_root, source_root=source_root
     )
@@ -48,9 +45,44 @@ def initialize_project_from_workspace(
     return ProjectContext(
         project_root=project_root,
         source_root=source_root,
-        config=project.config,
+        config=config,
         included_files=files,
         package_roots=package_roots,
+    )
+
+
+def initialize_project_from_workspace(
+    workspace_path: FullPath, project: WorkspaceProject
+) -> ProjectContext:
+    """Initialize a project context from workspace and project configurations."""
+
+    project_root, source_root = _initialize_project_root_source_root(
+        workspace_path=workspace_path, project=project
+    )
+    return _internal_initialize_project(
+        config=project.config, project_root=project_root, source_root=source_root
+    )
+
+
+def initialize_project_root_context_from_workspace(
+    workspace_path: FullPath, project: WorkspaceProject
+) -> ProjectContext:
+    """Initialize a project context from workspace and project configurations."""
+
+    project_root, _ = _initialize_project_root_source_root(
+        workspace_path=workspace_path, project=project
+    )
+    source_root = ProjectRelativePath(Path(""))
+    return _internal_initialize_project(
+        config=project.config, project_root=project_root, source_root=source_root
+    )
+
+
+def get_project_root_context(project_context: ProjectContext) -> ProjectContext:
+    return _internal_initialize_project(
+        config=project_context.config,
+        project_root=project_context.project_root,
+        source_root=ProjectRelativePath(Path("")),
     )
 
 
@@ -77,22 +109,11 @@ def initialize_project_context(
     if isinstance(config_result, Failure):
         return config_result
 
-    files = find_included_python_files(
-        project_root=project_root, source_root=source_root
-    )
-
-    package_roots = find_package_roots(
-        project_root=project_root,
-        source_root=source_root,
-    )
-
     return Success(
-        ProjectContext(
+        _internal_initialize_project(
+            config=config_result.unwrap(),
             project_root=project_root,
             source_root=source_root,
-            config=config_result.unwrap(),
-            included_files=files,
-            package_roots=package_roots,
         )
     )
 

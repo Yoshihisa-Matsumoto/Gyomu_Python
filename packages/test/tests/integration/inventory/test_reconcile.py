@@ -1,3 +1,4 @@
+from gyomu_python_analysis.analysis.initialize import get_project_root_context
 from gyomu_schema.schemas.types import FullPath
 from gyomu_schema.utility.fromatting import format_object
 from gyomu_test.inventory.config import load_project_test_file_config
@@ -19,7 +20,7 @@ class TestReconcile:
         workspace_context = get_workspace_context(target_path)
 
         project_context = get_project_context(workspace_context, "gyomu-schema")
-
+        project_root_context = get_project_root_context(project_context=project_context)
         load_result = load_project_test_file_config(
             project_context=project_context, workspace_context=workspace_context
         )
@@ -29,6 +30,7 @@ class TestReconcile:
         existing_result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=test_config.source_file_mappings
             if test_config is not None
             else None,
