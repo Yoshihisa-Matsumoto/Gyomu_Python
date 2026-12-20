@@ -1,9 +1,11 @@
 import re
 from collections.abc import Callable, Iterable
 from pathlib import Path
+from time import perf_counter
 from typing import Literal
 
 from gyomu_infra.filesystem.file_io import enumerate_files
+from gyomu_infra.logger import logger
 from gyomu_python_analysis.analysis.load_file_context import load_file_analysis_context
 from gyomu_python_analysis.project.context import ProjectContext
 from gyomu_python_analysis.project.workspace import WorkspaceContext
@@ -332,16 +334,34 @@ def _find_source_target(
     )
 
 
+total_started_at = perf_counter()
+started_at = perf_counter()
+
+timings: dict[str, float] = {}
+counts: dict[str, int] = {}
+
+
+def record_timing(name: str, elapsed: float) -> None:
+    timings[name] = timings.get(name, 0.0) + elapsed
+    counts[name] = counts.get(name, 0) + 1
+
+
 def collect_existing_test_inventory(
     workspace_context: WorkspaceContext,
     project_context: ProjectContext,
+    project_root_context: ProjectContext,
     source_file_mappings: SourceFileMappings | None,
 ) -> Result[
     tuple[SourceInventory, ...],
     GyomuTestError | ProjectInventoryError,
 ]:
     tests_path = project_context.project_root / "tests"
+
+    started_at = perf_counter()
     files = enumerate_files(tests_path, _is_test_file)
+    record_timing("enumerate_files", perf_counter() - started_at)
+    logger.info("existing test inventory: test_file_count=%d", len(files))
+
     error_files: list[FileInventoryError] = []
 
     inventory_parts: dict[
@@ -357,12 +377,17 @@ def collect_existing_test_inventory(
     ] = {}
 
     for file in files:
+        started_at = perf_counter()
         test_file_analysis_result = load_file_analysis_context(
-            context=workspace_context.root_project_context,
+            context=project_root_context,
             file_path=ProjectRelativePath(
-                file.relative_to(workspace_context.workspace_root.path)
+                file.relative_to(project_root_context.project_root)
             ),
         )
+        elapsed = perf_counter() - started_at
+
+        record_timing("load_file_analysis_context", elapsed)
+
         if isinstance(test_file_analysis_result, Failure):
             return test_file_analysis_result.alt(
                 lambda error: GyomuTestError("fail to analyze test file").chain(error)
@@ -372,11 +397,13 @@ def collect_existing_test_inventory(
         test_file_path = ProjectRelativePath(
             file.relative_to(project_context.project_root)
         )
+        started_at = perf_counter()
         expected_source_file_result = _get_expected_source_file(
             project_context=project_context,
             test_file_path=test_file_path,
             source_file_mapping_config=source_file_mappings,
         )
+        record_timing("_get_expected_source_file", perf_counter() - started_at)
         if isinstance(expected_source_file_result, Failure):
             failure = expected_source_file_result.failure()
             if isinstance(failure, GyomuTestError):
@@ -425,10 +452,13 @@ def collect_existing_test_inventory(
                     inventory_unknown_items.append(test_item)
                     continue
 
+                started_at = perf_counter()
                 source_symbol = _find_source_target(
                     test_class=symbol,
                     source_file_analysis=source_file_exists,
                 )
+                record_timing("_find_source_target", perf_counter() - started_at)
+
                 if source_symbol is None:
                     inventory_unknown_items.append(test_item)
                     continue
@@ -461,7 +491,22 @@ def collect_existing_test_inventory(
                 duplicates=(),
             )
         )
-
+    logger.info(
+        "existing test inventory timing: total=%.3fs, "
+        "enumerate_files=%.3fs (%d calls), "
+        "load_file_analysis_context=%.3fs (%d calls), "
+        "_get_expected_source_file=%.3fs (%d calls), "
+        "_find_source_target=%.3fs (%d calls)",
+        perf_counter() - total_started_at,
+        timings.get("enumerate_files", 0.0),
+        counts.get("enumerate_files", 0),
+        timings.get("load_file_analysis_context", 0.0),
+        counts.get("load_file_analysis_context", 0),
+        timings.get("_get_expected_source_file", 0.0),
+        counts.get("_get_expected_source_file", 0),
+        timings.get("_find_source_target", 0.0),
+        counts.get("_find_source_target", 0),
+    )
     return Success(
         tuple(
             SourceInventory(

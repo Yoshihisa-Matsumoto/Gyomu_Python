@@ -1197,6 +1197,11 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
 
         mocker.patch(
             "gyomu_test.inventory.existing.enumerate_files",
@@ -1212,6 +1217,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=create_source_file_mappings(),
         )
 
@@ -1231,6 +1237,12 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
+
         test_file = (
             workspace_context.workspace_root.path
             / "packages/project/tests/unit/test_user.py"
@@ -1256,6 +1268,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=create_source_file_mappings(),
         )
 
@@ -1287,6 +1300,12 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
+
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class, test_function))
         )
@@ -1307,6 +1326,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -1357,6 +1377,12 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
+
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class, test_function))
         )
@@ -1369,7 +1395,7 @@ class TestCollectExistingTestInventory:
             "gyomu_test.inventory.existing.enumerate_files",
             return_value=(test_file,),
         )
-        mocker.patch(
+        load_file_analysis_context_mock = mocker.patch(
             "gyomu_test.inventory.existing.load_file_analysis_context",
             return_value=Success(test_file_analysis),
         )
@@ -1383,6 +1409,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -1416,6 +1443,12 @@ class TestCollectExistingTestInventory:
                 ),
             )
         )
+        load_file_analysis_context_mock.assert_called_once_with(
+            context=project_root_context,
+            file_path=ProjectRelativePath(
+                test_file.relative_to(project_root_context.project_root)
+            ),
+        )
 
     def test_success_when_source_target_does_not_exist(
         self,
@@ -1438,6 +1471,12 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
+
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class, test_function))
         )
@@ -1463,6 +1502,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -1516,6 +1556,12 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
+
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class,))
         )
@@ -1543,6 +1589,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -1597,6 +1644,12 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
+
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class,))
         )
@@ -1623,6 +1676,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -1671,6 +1725,12 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
+
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class,))
         )
@@ -1698,6 +1758,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -1757,6 +1818,12 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
+
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class,))
         )
@@ -1784,6 +1851,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -1858,6 +1926,12 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
+
         test_file_analysis_1 = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class_1,))
         )
@@ -1893,6 +1967,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -1958,6 +2033,11 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
 
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis()
@@ -1995,6 +2075,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -2028,6 +2109,11 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
 
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis()
@@ -2057,6 +2143,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -2090,6 +2177,11 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
 
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis()
@@ -2121,6 +2213,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -2153,6 +2246,11 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
 
         test_file_analysis = create_file_analysis_context(
             analysis=create_module_analysis()
@@ -2175,6 +2273,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -2218,6 +2317,11 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
 
         test_file_analysis_1 = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class_1,))
@@ -2256,6 +2360,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -2333,6 +2438,11 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
 
         test_file_analysis_1 = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class_1,))
@@ -2380,6 +2490,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -2468,6 +2579,11 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
 
         test_file_analysis_1 = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class_1,))
@@ -2506,6 +2622,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -2579,6 +2696,11 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
 
         test_file_analysis_1 = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(test_class,))
@@ -2617,6 +2739,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=None,
         )
 
@@ -2667,6 +2790,12 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
+
         test_file_path = ProjectRelativePath(Path("tests/unit/module/test_user.py"))
         file_mapping_config = create_source_file_mappings(
             mappings=(
@@ -2709,6 +2838,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=file_mapping_config,
         )
 
@@ -2731,6 +2861,12 @@ class TestCollectExistingTestInventory:
             source_root=ProjectRelativePath(Path("src")),
             included_files=frozenset(),
         )
+        project_root_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            source_root=ProjectRelativePath(Path("")),
+            included_files=frozenset(),
+        )
+
         test_file_path = ProjectRelativePath(Path("tests/unit/module/test_user.py"))
         error = GyomuTestError("failed to get expected source file")
 
@@ -2753,6 +2889,7 @@ class TestCollectExistingTestInventory:
         result = collect_existing_test_inventory(
             workspace_context=workspace_context,
             project_context=project_context,
+            project_root_context=project_root_context,
             source_file_mappings=create_source_file_mappings(),
         )
 
