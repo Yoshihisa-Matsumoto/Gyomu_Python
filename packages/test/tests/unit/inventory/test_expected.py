@@ -48,6 +48,7 @@ from packages.schema.test_support.python_helpers import (
     create_inner_class_analysis,
     create_method_analysis,
     create_module_analysis,
+    create_type_alias_analysis,
     create_variable_analysis,
     simple_create_declaration_identity,
 )
@@ -2106,6 +2107,119 @@ class TestCollectSourceInventory:
         variable = create_variable_analysis(name="LLM_CONTEXT_SECTION_PROMPT_MAP")
         file_analysis = create_file_analysis_context(
             analysis=create_module_analysis(symbols=(variable,))
+        )
+        mocker.patch(
+            "gyomu_test.inventory.expected.load_file_analysis_context",
+            return_value=Success(file_analysis),
+        )
+
+        result = collect_source_inventory(
+            project_context, workspace_context, source_file_mappings=None
+        )
+
+        assert isinstance(result, Success)
+        inventories = result.unwrap()
+        assert len(inventories) == 0
+
+    def test_success_typealias_with_type(self, mocker: MockerFixture) -> None:
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            included_files=frozenset(
+                (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
+        )
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        typealias = create_type_alias_analysis(
+            name="SymbolAnalysis", alias_type=create_type_analysis()
+        )
+        file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(typealias,))
+        )
+        mocker.patch(
+            "gyomu_test.inventory.expected.load_file_analysis_context",
+            return_value=Success(file_analysis),
+        )
+
+        result = collect_source_inventory(
+            project_context, workspace_context, source_file_mappings=None
+        )
+
+        assert isinstance(result, Success)
+        inventories = result.unwrap()
+        assert len(inventories) == 1
+
+        inventory = inventories[0]
+        assert len(inventory.items) == 1
+        assert inventory.items[0].target_symbol == typealias
+
+    def test_success_empty_with_typed_private_typealias(
+        self, mocker: MockerFixture
+    ) -> None:
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            included_files=frozenset(
+                (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
+        )
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+        typealias = create_type_alias_analysis(
+            name="_SymbolAnalysis",
+            alias_type=create_type_analysis(),
+            visibility=Visibility.PRIVATE,
+        )
+
+        file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(typealias,))
+        )
+        mocker.patch(
+            "gyomu_test.inventory.expected.load_file_analysis_context",
+            return_value=Success(file_analysis),
+        )
+
+        result = collect_source_inventory(
+            project_context, workspace_context, source_file_mappings=None
+        )
+
+        assert isinstance(result, Success)
+        inventories = result.unwrap()
+        assert len(inventories) == 0
+
+    def test_success_empty_with_untyped_typealias(self, mocker: MockerFixture) -> None:
+        project_context = build_project_context(
+            project_root=FullPath(Path("/tmp/packages/project")),
+            included_files=frozenset(
+                (ProjectRelativePath(Path("src/my_package/user.py")),)
+            ),
+            package_roots=(
+                create_package_root(
+                    module_name="my_package",
+                    path=ProjectRelativePath(Path("src/my_package")),
+                ),
+            ),
+        )
+        workspace_context = build_workspace_context(
+            workspace_root=create_workspace_root(path=FullPath(Path("/tmp")))
+        )
+
+        typealias = create_type_alias_analysis(name="SymbolAnalysis")
+        file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(typealias,))
         )
         mocker.patch(
             "gyomu_test.inventory.expected.load_file_analysis_context",

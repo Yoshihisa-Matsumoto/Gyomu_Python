@@ -15,10 +15,11 @@ from gyomu_ai_compiler.pipelines.readme.renderer.section import (
 )
 
 
-def test_readme_llm_section_prompt_map() -> None:
-    assert {
-        "overview": build_overview_messages,
-        "architecture": build_architecture_messages,
-        "dependencies": build_dependencies_messages,
-        "development": build_development_messages,
-    } == README_SECTION_PROMPT_MAP
+class ReadmeSectionPromptMap:
+    def test_readme_llm_section_prompt_map(self) -> None:
+        assert {
+            "overview": build_overview_messages,
+            "architecture": build_architecture_messages,
+            "dependencies": build_dependencies_messages,
+            "development": build_development_messages,
+        } == README_SECTION_PROMPT_MAP

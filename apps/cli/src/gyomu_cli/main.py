@@ -32,6 +32,7 @@ from gyomu_workflow.snapshot.models import (
 )
 from gyomu_workflow.snapshot.project import find_project_by_name
 from gyomu_workflow.test.helpers.update import update_helper_inventories
+from gyomu_workflow.test.inventory.update import update_test_inventories
 from gyomu_workflow.test.migrate_default import migrate_default_from_existing_helpers
 from gyomu_workflow.test.reconcile_inventories import reconcile_test_inventories
 from returns.result import Failure
@@ -154,6 +155,7 @@ def test(
     migrate_model_defaults: bool = False,
     reconcile_tests: bool = False,
     update_helpers: bool = False,
+    update_tests: bool = False,
 ) -> None:
     """Executes tests and helper updates for the specified package.
 
@@ -235,6 +237,33 @@ def test(
         )
         if isinstance(result, Failure):
             logger.error(f"{package} Helper Update Fail")
+            logger.error_object(result.failure(), depth=8)
+            return
+    if update_tests:
+        project_context = workspace_context.get_project_context(
+            workspace_project_context.config.name
+        )
+        assert project_context
+        validation_result = validate_and_fix_python_package_structure(
+            project_context=project_context
+        )
+        if isinstance(validation_result, Failure):
+            logger.error(f"{package} Project Validation Fail")
+            logger.error_object(validation_result.failure(), depth=8)
+            return
+
+        validation_symbol_result = validate_symbols(project_context=project_context)
+        if isinstance(validation_symbol_result, Failure):
+            logger.error(f"{package} Project Symbol Validation Fail")
+            logger.error_object(validation_symbol_result.failure(), depth=8)
+            return
+        result = update_test_inventories(
+            workspace_context=workspace_context,
+            workspace_project_context=workspace_project_context,
+            interaction=interaction,
+        )
+        if isinstance(result, Failure):
+            logger.error(f"{package} Test Inventory Update Fail")
             logger.error_object(result.failure(), depth=8)
             return
 

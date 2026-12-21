@@ -42,6 +42,8 @@ from packages.schema.test_support.python_helpers import (
     create_function_analysis,
     create_method_analysis,
     create_module_analysis,
+    create_type_alias_analysis,
+    create_variable_analysis,
     simple_create_declaration_identity,
 )
 from packages.test.test_support.helpers import create_file_inventory_error
@@ -934,6 +936,154 @@ class TestFindSourceTarget:
 
         # Assert
         assert result is public_class
+
+    def test_type_alias(self) -> None:
+        source_type_alias = create_type_alias_analysis(
+            name="User",
+            identity=simple_create_declaration_identity("my_package.user::User"),
+        )
+        source_file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(source_type_alias,))
+        )
+        test_class = create_class_analysis(
+            name="TestUser",
+            identity=simple_create_declaration_identity(
+                "tests.unit.package.module.test_user::TestUser"
+            ),
+        )
+
+        result = _find_source_target(
+            test_class=test_class,
+            source_file_analysis=source_file_analysis,
+        )
+
+        assert result is source_type_alias
+
+    def test_prefer_function_rather_than_type_alias(self) -> None:
+        source_type_alias = create_type_alias_analysis(
+            name="User",
+            identity=simple_create_declaration_identity("my_package.user::User"),
+        )
+        source_function = create_function_analysis(
+            name="user",
+            identity=simple_create_declaration_identity("my_package.user::user"),
+        )
+        source_file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(
+                symbols=(source_type_alias, source_function)
+            )
+        )
+        test_class = create_class_analysis(
+            name="TestUser",
+            identity=simple_create_declaration_identity(
+                "tests.unit.package.module.test_user::TestUser"
+            ),
+        )
+
+        result = _find_source_target(
+            test_class=test_class,
+            source_file_analysis=source_file_analysis,
+        )
+
+        assert result is source_function
+
+    def test_variable(self) -> None:
+        source_variable = create_variable_analysis(
+            name="USER",
+            identity=simple_create_declaration_identity("my_package.user::USER"),
+        )
+        source_file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(source_variable,))
+        )
+        test_class = create_class_analysis(
+            name="TestUser",
+            identity=simple_create_declaration_identity(
+                "tests.unit.package.module.test_user::TestUser"
+            ),
+        )
+
+        result = _find_source_target(
+            test_class=test_class,
+            source_file_analysis=source_file_analysis,
+        )
+
+        assert result is source_variable
+
+    def test_variable_with_underscore(self) -> None:
+        source_variable = create_variable_analysis(
+            name="SUPER_USER",
+            identity=simple_create_declaration_identity("my_package.user::SUPER_USER"),
+        )
+        source_file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(source_variable,))
+        )
+        test_class = create_class_analysis(
+            name="TestSuperUser",
+            identity=simple_create_declaration_identity(
+                "tests.unit.package.module.test_user::TestSuperUser"
+            ),
+        )
+
+        result = _find_source_target(
+            test_class=test_class,
+            source_file_analysis=source_file_analysis,
+        )
+
+        assert result is source_variable
+
+    def test_prefer_function_rather_than_variable(self) -> None:
+        source_variable = create_variable_analysis(
+            name="USER",
+            identity=simple_create_declaration_identity("my_package.user::USER"),
+        )
+        source_function = create_function_analysis(
+            name="user",
+            identity=simple_create_declaration_identity("my_package.user::user"),
+        )
+        source_file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(symbols=(source_variable, source_function))
+        )
+        test_class = create_class_analysis(
+            name="TestUser",
+            identity=simple_create_declaration_identity(
+                "tests.unit.package.module.test_user::TestUser"
+            ),
+        )
+
+        result = _find_source_target(
+            test_class=test_class,
+            source_file_analysis=source_file_analysis,
+        )
+
+        assert result is source_function
+
+    def test_prefer_typealias_rather_than_variable(self) -> None:
+        source_variable = create_variable_analysis(
+            name="USER",
+            identity=simple_create_declaration_identity("my_package.user::USER"),
+        )
+        source_type_alias = create_type_alias_analysis(
+            name="User",
+            identity=simple_create_declaration_identity("my_package.user::User"),
+        )
+        source_file_analysis = create_file_analysis_context(
+            analysis=create_module_analysis(
+                symbols=(source_variable, source_type_alias)
+            )
+        )
+        test_class = create_class_analysis(
+            name="TestUser",
+            identity=simple_create_declaration_identity(
+                "tests.unit.package.module.test_user::TestUser"
+            ),
+        )
+
+        result = _find_source_target(
+            test_class=test_class,
+            source_file_analysis=source_file_analysis,
+        )
+
+        assert result is source_type_alias
 
 
 class TestGetExpectedSourceFile:

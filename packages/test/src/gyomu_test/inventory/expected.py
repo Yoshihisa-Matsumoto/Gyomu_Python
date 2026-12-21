@@ -24,6 +24,7 @@ from gyomu_schema.schemas.python.class_analysis import ClassAnalysis
 from gyomu_schema.schemas.python.function_analysis import FunctionAnalysis
 from gyomu_schema.schemas.python.symbol import MemberAnalysis, SymbolAnalysis
 from gyomu_schema.schemas.python.symbol_base import DeclarationKind
+from gyomu_schema.schemas.python.type_alias import TypeAliasAnalysis
 from gyomu_schema.schemas.python.types import (
     DeclarationIdentity,
     ProjectRelativePath,
@@ -300,7 +301,8 @@ def collect_source_inventory(
 
         for symbol in file_analysis.analysis.symbols:
             if not isinstance(
-                symbol, FunctionAnalysis | ClassAnalysis | VariableAnalysis
+                symbol,
+                FunctionAnalysis | ClassAnalysis | VariableAnalysis | TypeAliasAnalysis,
             ):
                 continue
 
@@ -341,7 +343,24 @@ def collect_source_inventory(
                             items_by_identity[symbol.identity] = (symbol, [])
                         items_by_identity[symbol.identity][1].append(test_item)
                 continue
-
+            if isinstance(symbol, TypeAliasAnalysis):
+                if (
+                    symbol.visibility == Visibility.PUBLIC
+                    and symbol.alias_type is not None
+                ):
+                    for test_file_path, test_kind in test_file_paths_result:
+                        test_item = _build_test_item(
+                            source_identity=symbol.identity,
+                            test_file_path=test_file_path,
+                            project_context=project_context,
+                            workspace_context=workspace_context,
+                            test_kind=test_kind,
+                            symbol_kind=symbol.kind,
+                        )
+                        if symbol.identity not in items_by_identity:
+                            items_by_identity[symbol.identity] = (symbol, [])
+                        items_by_identity[symbol.identity][1].append(test_item)
+                continue
             protocol_check_result = inherits_from_protocol(
                 symbol,
                 file_analysis.analysis,

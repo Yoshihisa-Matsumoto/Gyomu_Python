@@ -18,11 +18,12 @@ from gyomu_ai_compiler.pipelines.llm_context.renderer.section import (
 )
 
 
-def test_llm_context_llm_section_prompt_map() -> None:
-    assert {
-        "overview": build_overview_messages,
-        "architecture": build_architecture_messages,
-        "design-principles": build_design_principles_messages,
-        "important-constraints": build_important_constraints_messages,
-        "editing-rules": build_editing_rule_messages,
-    } == LLM_CONTEXT_SECTION_PROMPT_MAP
+class TestLlmContextSectionPromptMap:
+    def test_llm_context_llm_section_prompt_map(self) -> None:
+        assert {
+            "overview": build_overview_messages,
+            "architecture": build_architecture_messages,
+            "design-principles": build_design_principles_messages,
+            "important-constraints": build_important_constraints_messages,
+            "editing-rules": build_editing_rule_messages,
+        } == LLM_CONTEXT_SECTION_PROMPT_MAP

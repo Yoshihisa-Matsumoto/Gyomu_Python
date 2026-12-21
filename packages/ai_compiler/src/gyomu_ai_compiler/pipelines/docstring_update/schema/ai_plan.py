@@ -45,7 +45,7 @@ class UpdateDeleteAction(BaseModel):
     )
 
 
-UpdateAction = Annotated[
+type UpdateAction = Annotated[
     UpdateReplaceAction | UpdatePreserveAction | UpdateDeleteAction,
     Field(
         discriminator="type",

@@ -19,11 +19,13 @@ from gyomu_schema.schemas.python.function_analysis import FunctionAnalysis
 from gyomu_schema.schemas.python.method_analysis import MethodAnalysis
 from gyomu_schema.schemas.python.symbol import MemberAnalysis, SymbolAnalysis
 from gyomu_schema.schemas.python.symbol_base import DeclarationKind
+from gyomu_schema.schemas.python.type_alias import TypeAliasAnalysis
 from gyomu_schema.schemas.python.types import (
     DeclarationIdentity,
     ProjectRelativePath,
     SourceRelativePath,
 )
+from gyomu_schema.schemas.python.variable import VariableAnalysis
 from gyomu_schema.schemas.testing.inventory import (
     SourceInventory,
     SourceInventoryItem,
@@ -289,7 +291,14 @@ def _find_preferred_name[T](
 
 def _find_source_target(
     test_class: ClassAnalysis, source_file_analysis: FileAnalysisContext
-) -> ClassAnalysis | FunctionAnalysis | MethodAnalysis | None:
+) -> (
+    ClassAnalysis
+    | FunctionAnalysis
+    | MethodAnalysis
+    | VariableAnalysis
+    | TypeAliasAnalysis
+    | None
+):
     if not test_class.name.startswith("Test"):
         return None
 
@@ -309,14 +318,14 @@ def _find_source_target(
             lambda symbol: symbol.name,
             target_class_name,
         )
-        if target_class is None:
-            return None
+        if target_class is not None:
+            return _find_preferred_name(
+                target_class.methods,
+                lambda method: method.name,
+                target_method_name,
+            )
 
-        return _find_preferred_name(
-            target_class.methods,
-            lambda method: method.name,
-            target_method_name,
-        )
+        return None
 
     target_class = _find_preferred_name(
         (symbol for symbol in symbols if symbol.kind == DeclarationKind.CLASS),
@@ -327,10 +336,27 @@ def _find_source_target(
         return target_class
 
     target_function_name = _to_snake_case(target_name)
-    return _find_preferred_name(
+    target_function = _find_preferred_name(
         (symbol for symbol in symbols if symbol.kind == DeclarationKind.FUNCTION),
         lambda symbol: symbol.name,
         target_function_name,
+    )
+    if target_function is not None:
+        return target_function
+
+    target_type_alias = _find_preferred_name(
+        (symbol for symbol in symbols if symbol.kind == DeclarationKind.TYPEALIAS),
+        lambda symbol: symbol.name,
+        target_name,
+    )
+    if target_type_alias is not None:
+        return target_type_alias
+
+    target_variable_name = _to_snake_case(target_name).upper()
+    return _find_preferred_name(
+        (symbol for symbol in symbols if symbol.kind == DeclarationKind.VARIABLE),
+        lambda symbol: symbol.name,
+        target_variable_name,
     )
 
 
