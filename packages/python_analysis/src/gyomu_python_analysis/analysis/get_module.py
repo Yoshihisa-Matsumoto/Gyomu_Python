@@ -38,7 +38,6 @@ def _check_cache_validity(source_path: FullPath, cache_path: FullPath) -> bool:
 def get_module_analysis(
     context: ProjectContext,
     file_path: ProjectRelativePath,
-    file_hash: str | None = None,
     option: AnalysisOption | None = None,
 ) -> Result[tuple[ModuleAnalysis, tuple[str, ...]], AnalysisError]:
     """Get module analysis for a given file path.
@@ -48,7 +47,6 @@ def get_module_analysis(
     Args:
         context (ProjectContext): The project context.
         file_path (ProjectRelativePath): The relative path of the file to analyze.
-        file_hash (str | None): Optional file hash for cache validation.
         option (AnalysisOption | None): Optional analysis options.
 
     Returns:

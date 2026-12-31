@@ -98,6 +98,9 @@ class DeclarationIdentity(BaseModel, Hashable):
         parts = str(self.symbol_id).rsplit("::", maxsplit=1)
         return PythonPath(parts[0] if len(parts) > 1 else "")
 
+    def is_top_level(self) -> bool:
+        return self.declaration_id == DeclarationId(".")
+
     def get_declaration_name(self) -> str | None:
         """Gets the declaration name from the declaration identity.
 
@@ -113,6 +116,19 @@ class DeclarationIdentity(BaseModel, Hashable):
             return None
 
         return parts[-1]
+
+    def get_parent(self) -> Self | None:
+        if self.declaration_id == DeclarationId("."):
+            return None
+
+        parent_declaration_id = self.declaration_id.rsplit("::", maxsplit=1)[0]
+
+        if parent_declaration_id.endswith("::$**"):
+            parent_declaration_id = parent_declaration_id.rsplit("::", maxsplit=1)[0]
+
+        return self.model_copy(
+            update={"declaration_id": DeclarationId(parent_declaration_id)}
+        )
 
     @classmethod
     def create_from_symbol_id(cls, symbol_id: SymbolId) -> Self:

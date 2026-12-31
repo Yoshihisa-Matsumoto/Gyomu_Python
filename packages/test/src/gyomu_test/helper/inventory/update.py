@@ -2,9 +2,9 @@ from gyomu_infra.filesystem.file_io import write_text
 from gyomu_python_analysis.analysis.load_file_context import load_file_analysis_context
 from gyomu_python_analysis.project.workspace import WorkspaceContext
 from gyomu_python_analysis.resolve.models import ReferencedType
-from gyomu_python_analysis.source_code import (
+from gyomu_python_code.function_order import find_referenced_function_start_line
+from gyomu_python_code.insertion import (
     get_import_insertion_line,
-    get_referenced_source_line,
 )
 from gyomu_schema.schemas.config.test.model_defaults import (
     ModelDefault,
@@ -92,7 +92,7 @@ def update_helper_file(
             return Failure(GyomuTestError(message="existing helper function not found"))
 
         if existing_function_location is None:
-            referenced_location = get_referenced_source_line(
+            referenced_location = find_referenced_function_start_line(
                 file_analysis=helper_file_analysis, identity=function_identity
             )
 

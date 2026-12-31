@@ -5,6 +5,8 @@ from gyomu_schema.schemas.python.types import (
     SymbolId,
 )
 
+from packages.schema.test_support.python_helpers import create_declaration_identity
+
 
 def test_declaration_identity_is_hashable() -> None:
     identity = DeclarationIdentity(
@@ -53,3 +55,62 @@ class TestDeclarationIdentity_GetDeclarationName:
         )
 
         assert identity.get_declaration_name() is None
+
+
+class TestDeclarationIdentity_GetParent:
+    def test_returns_none_for_top_level(self) -> None:
+        identity = create_declaration_identity(
+            declaration_id=DeclarationId("."),
+        )
+
+        assert identity.get_parent() is None
+
+    def test_returns_parent_for_nested_declaration(self) -> None:
+        identity = create_declaration_identity(
+            declaration_id=DeclarationId(".::User::get_name"),
+        )
+
+        assert identity.get_parent() == create_declaration_identity(
+            declaration_id=DeclarationId(".::User"),
+        )
+
+    def test_skips_special_double_asterisk_segment(self) -> None:
+        identity = create_declaration_identity(
+            declaration_id=DeclarationId(".::User::get_name::$**"),
+        )
+
+        assert identity.get_parent() == create_declaration_identity(
+            declaration_id=DeclarationId(".::User::get_name"),
+        )
+
+    def test_skips_special_double_asterisk_segment_in_parent(self) -> None:
+        identity = create_declaration_identity(
+            declaration_id=DeclarationId(".::User::get_name::$**::user_id"),
+        )
+
+        assert identity.get_parent() == create_declaration_identity(
+            declaration_id=DeclarationId(".::User::get_name"),
+        )
+
+    def test_returns_special_parameter_parent(self) -> None:
+        identity = create_declaration_identity(
+            declaration_id=DeclarationId(".::get_name::$parameter::user_id"),
+        )
+
+        assert identity.get_parent() == create_declaration_identity(
+            declaration_id=DeclarationId(".::get_name::$parameter"),
+        )
+
+
+class TestDeclarationIdentity_IsTopLevel:
+    def test_non_top(self) -> None:
+        identity = create_declaration_identity(
+            declaration_id=DeclarationId(".::get_name::$parameter::user_id"),
+        )
+        assert identity.is_top_level() is False
+
+    def test_top(self) -> None:
+        identity = create_declaration_identity(
+            declaration_id=DeclarationId("."),
+        )
+        assert identity.is_top_level() is True

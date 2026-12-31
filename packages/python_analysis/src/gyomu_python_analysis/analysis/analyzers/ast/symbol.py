@@ -62,11 +62,8 @@ def get_ast_index(
     one.
 
     Args:
-        index (dict[
-            AstClassFunctionKey,
-            AstTargetSymbolType,
-            ]
-            | None): The pre-computed AST index, if available.
+        index (dict[AstClassFunctionKey, AstTargetSymbolType] | None): The pre-computed
+            AST index, if available.
         source (str): The Python source code content.
         source_path (PythonPath): The file path of the source code.
 

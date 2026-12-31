@@ -129,6 +129,7 @@ def reconcile(
                         TestInventoryMismatch(
                             kind="missing-test-class",
                             source_item=expected_item,
+                            test_item=expected_test_item,
                         )
                     )
 

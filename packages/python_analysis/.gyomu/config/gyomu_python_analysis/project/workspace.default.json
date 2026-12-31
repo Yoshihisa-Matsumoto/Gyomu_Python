@@ -24,6 +24,83 @@
           }
         }
       ]
+    },
+    {
+      "symbol_name": "FileSymbolIndex",
+      "parameters": [
+        {
+          "name": "file_path",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "gyomu_schema.schemas.python.types::ProjectRelativePath",
+              "declaration_id": "."
+            },
+            "args": [
+              {
+                "kind": "call",
+                "callable_identity": {
+                  "symbol_id": "pathlib::Path",
+                  "declaration_id": "."
+                },
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "src/package/user.py"
+                  }
+                ],
+                "kwargs": []
+              }
+            ],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "file_size",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "modified_time_ns",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "symbol_names",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ProjectSymbolCache",
+      "parameters": [
+        {
+          "name": "project_context",
+          "value": {
+            "kind": "call",
+            "callable_identity": {
+              "symbol_id": "packages.python_analysis.test_support.helpers::build_project_context",
+              "declaration_id": "."
+            },
+            "args": [],
+            "kwargs": []
+          }
+        },
+        {
+          "name": "_cache",
+          "value": {
+            "kind": "dict",
+            "entries": []
+          }
+        }
+      ]
     }
   ]
 }

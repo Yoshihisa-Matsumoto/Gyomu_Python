@@ -35,6 +35,7 @@ members = [
     "packages/test",
     "packages/config",
     "packages/interaction_cli",
+    "packages/python_code",
     "apps/cli",
 ]
 

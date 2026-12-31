@@ -196,7 +196,7 @@ async def test_update_with_real_llm(
     assert updated_source != original_source
 
     file_result = load_file_analysis_context(
-        context=project_context, file_path=file_path, file_hash="DFDF"
+        context=project_context, file_path=file_path
     )
     assert isinstance(file_result, Success)
 

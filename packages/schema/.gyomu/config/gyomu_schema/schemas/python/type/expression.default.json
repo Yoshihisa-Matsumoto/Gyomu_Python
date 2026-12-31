@@ -2713,6 +2713,111 @@
           }
         }
       ]
+    },
+    {
+      "symbol_name": "AstAlias",
+      "parameters": [
+        {
+          "name": "name",
+          "value": {
+            "kind": "literal",
+            "value": "test"
+          }
+        },
+        {
+          "name": "asname",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "lineno",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "col_offset",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "end_lineno",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "end_col_offset",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ImportStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "names",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    },
+    {
+      "symbol_name": "ImportFromStatementAnalysis",
+      "parameters": [
+        {
+          "name": "kind",
+          "value": {
+            "kind": "attr",
+            "value": {
+              "kind": "name",
+              "name": "StatementKind",
+              "symbol_id": "gyomu_schema.schemas.python.type.expression::StatementKind"
+            },
+            "attribute": "ASSIGN"
+          }
+        },
+        {
+          "name": "module",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "names",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        },
+        {
+          "name": "level",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
     }
   ]
 }

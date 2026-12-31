@@ -24,6 +24,7 @@ from packages.schema.test_support.python_helpers import (
     build_declaration_identity_for_class,
     build_declaration_identity_for_function,
     create_function_analysis,
+    create_type_alias_analysis,
     simple_create_declaration_identity,
 )
 from packages.schema.test_support.testing_helpers import (
@@ -82,6 +83,7 @@ class TestReconcile:
                 TestInventoryMismatch(
                     kind="missing-test-class",
                     source_item=source_item,
+                    test_item=source_item.test_items[0],
                 ),
             )
         )
@@ -462,6 +464,7 @@ class TestReconcile:
                 TestInventoryMismatch(
                     kind="missing-test-class",
                     source_item=expected_item,
+                    test_item=expected_item.test_items[0],
                 ),
             )
         )
@@ -608,6 +611,7 @@ class TestReconcile:
                 TestInventoryMismatch(
                     kind="missing-test-class",
                     source_item=create_user_item,
+                    test_item=create_user_item.test_items[0],
                 ),
             )
         )
@@ -776,6 +780,7 @@ class TestReconcile:
                 TestInventoryMismatch(
                     kind="missing-test-class",
                     source_item=expected_item,
+                    test_item=integration_test_item,
                 ),
             )
         )
@@ -944,6 +949,7 @@ class TestReconcile:
             TestInventoryMismatch(
                 kind="missing-test-class",
                 source_item=expected_item,
+                test_item=expected_item.test_items[1],
             ),
             TestInventoryMismatch(
                 kind="duplicate-test-class",
@@ -1714,5 +1720,52 @@ class TestReconcile:
             TestInventoryMismatch(
                 kind="missing-test-class",
                 source_item=expected_item,
+                test_item=expected_item.test_items[0],
             ),
         )
+
+    def test_no_mismatch_when_only_expected_has_type_alias(
+        self,
+        mocker: MockerFixture,
+    ) -> None:
+        identity = build_declaration_identity_for_function(
+            module_path=PythonPath("package.user"), function_name="validate_user"
+        )
+        source_file_path = ProjectRelativePath(Path("src/package/user.py"))
+        test_file_path = ProjectRelativePath(Path("tests/unit/package/test_user.py"))
+        target_symbol = create_type_alias_analysis(
+            name="SymbolAnalysis",
+            identity=identity,
+        )
+        test_item = create_test_item(
+            test_file_path=test_file_path,
+            test_kind="unit",
+            test_class_identity=build_declaration_identity_for_class(
+                module_path=PythonPath("tests.unit.package.test_user"),
+                class_name="TestSymbolAnalysis",
+            ),
+        )
+        expected_item = SourceInventoryItem(
+            target_symbol=target_symbol,
+            test_items=(test_item,),
+        )
+        expected_inventory = SourceInventory(
+            source_file_path=source_file_path,
+            items=(expected_item,),
+            unknown_items=(),
+            unknown_cases=(),
+        )
+        mocker.patch(
+            "gyomu_test.inventory.reconcile._file_exists",
+            return_value=True,
+        )
+
+        result = reconcile(
+            existing=(),
+            expected=(expected_inventory,),
+            project_root_path=FullPath(Path("/project")),
+            independent_test_files=None,
+            excluded_unit_test_targets=(),
+        )
+
+        assert result == TestInventoryReconcileResult(mismatches=())

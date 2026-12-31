@@ -234,6 +234,12 @@
             "args": [],
             "kwargs": []
           }
+        },
+        {
+          "name": "excluded_unit_test_targets",
+          "value": {
+            "kind": "none"
+          }
         }
       ]
     }

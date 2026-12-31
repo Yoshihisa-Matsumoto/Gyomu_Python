@@ -9,6 +9,7 @@ dependencies = [
     "gyomu-infra",
     "returns",
     "gyomu-python-analysis",
+    "gyomu-python-code",
     "gyomu-docstring",
     "gyomu-concept",
     "gyomu-test"
@@ -36,6 +37,7 @@ build-backend = "hatchling.build"
 gyomu-schema = { workspace = true }
 gyomu-infra = { workspace = true }
 gyomu-python-analysis = { workspace = true }
+gyomu-python-code = { workspace = true }
 gyomu-docstring = { workspace = true }
 gyomu-concept = { workspace = true }
 gyomu-test = { workspace = true }

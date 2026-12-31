@@ -55,6 +55,7 @@ from gyomu_schema.schemas.python.symbol_base import (
     MemberAnalysisBase,
     SymbolAnalysisBase,
 )
+from gyomu_schema.schemas.python.symbol_index import FileSymbolIndex
 from gyomu_schema.schemas.python.type.expression import ExpressionAnalysis
 from gyomu_schema.schemas.python.type.type_analysis import TypeAnalysis, TypeExpression
 from gyomu_schema.schemas.python.type_alias import TypeAliasAnalysis
@@ -917,4 +918,16 @@ def create_py_project_toml(
     return PyProjectToml(
         name=name,
         version=version,
+    )
+
+
+def create_file_symbol_index(
+    file_size: int = 1,
+    modified_time_ns: int = 1,
+    symbol_names: tuple[str, ...] = (),
+) -> FileSymbolIndex:
+    return FileSymbolIndex(
+        file_size=file_size,
+        modified_time_ns=modified_time_ns,
+        symbol_names=symbol_names,
     )

@@ -13,6 +13,7 @@
     "packages/test/src",
     "packages/config/src",
     "packages/interaction_cli/src",
+    "packages/python_code/src",
     "apps/cli/src"
   ]
 }

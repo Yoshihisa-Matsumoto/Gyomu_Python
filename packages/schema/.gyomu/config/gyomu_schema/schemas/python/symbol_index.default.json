@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "symbol_name": "FileSymbolIndex",
+      "parameters": [
+        {
+          "name": "file_size",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "modified_time_ns",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "name": "symbol_names",
+          "value": {
+            "kind": "tuple",
+            "elements": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -45,6 +45,8 @@ from gyomu_python_analysis.project.context import (
     WorkspaceProject,
 )
 from gyomu_python_analysis.project.workspace import (
+    FileSymbolIndex,
+    ProjectSymbolCache,
     WorkspaceContext,
     WorkspaceRoot,
     WorkspaceRootKind,
@@ -897,4 +899,28 @@ def create_ast_import_key(
 ) -> AstImportKey:
     return AstImportKey(
         line_no=line_no,
+    )
+
+
+def create_file_symbol_index(
+    file_path: ProjectRelativePath = ProjectRelativePath(Path("src/package/user.py")),
+    file_size: int = 1,
+    modified_time_ns: int = 1,
+    symbol_names: tuple[str, ...] = (),
+) -> FileSymbolIndex:
+    return FileSymbolIndex(
+        file_path=file_path,
+        file_size=file_size,
+        modified_time_ns=modified_time_ns,
+        symbol_names=symbol_names,
+    )
+
+
+def create_project_symbol_cache(
+    project_context: ProjectContext = build_project_context(),
+    _cache: dict[ProjectRelativePath, tuple[str, ...]] = {},
+) -> ProjectSymbolCache:
+    return ProjectSymbolCache(
+        project_context=project_context,
+        _cache=_cache,
     )

@@ -7,6 +7,7 @@ from gyomu_schema.schemas.python.type.expression import (
     ArgumentsAnalysis,
     AssertStatementAnalysis,
     AssignStatementAnalysis,
+    AstAlias,
     AttributeExpressionAnalysis,
     AugAssignStatementAnalysis,
     AwaitExpressionAnalysis,
@@ -39,6 +40,8 @@ from gyomu_schema.schemas.python.type.expression import (
     GlobalStatementAnalysis,
     IfExpressionAnalysis,
     IfStatementAnalysis,
+    ImportFromStatementAnalysis,
+    ImportStatementAnalysis,
     JoinedStrExpressionAnalysis,
     KeywordAnalysis,
     LambdaExpressionAnalysis,
@@ -1137,4 +1140,46 @@ def create_class_statement_analysis(
         body=body,
         decorator_list=decorator_list,
         type_params=type_params,
+    )
+
+
+def create_ast_alias(
+    name: str = "test",
+    asname: str | None = None,
+    lineno: int = 1,
+    col_offset: int = 1,
+    end_lineno: int | None = None,
+    end_col_offset: int | None = None,
+) -> AstAlias:
+    return AstAlias(
+        name=name,
+        asname=asname,
+        lineno=lineno,
+        col_offset=col_offset,
+        end_lineno=end_lineno,
+        end_col_offset=end_col_offset,
+    )
+
+
+def create_import_statement_analysis(
+    kind: StatementKind = StatementKind.ASSIGN,
+    names: tuple[AstAlias, ...] = (),
+) -> ImportStatementAnalysis:
+    return ImportStatementAnalysis(
+        kind=kind,
+        names=names,
+    )
+
+
+def create_import_from_statement_analysis(
+    kind: StatementKind = StatementKind.ASSIGN,
+    module: str | None = None,
+    names: tuple[AstAlias, ...] = (),
+    level: int = 1,
+) -> ImportFromStatementAnalysis:
+    return ImportFromStatementAnalysis(
+        kind=kind,
+        module=module,
+        names=names,
+        level=level,
     )

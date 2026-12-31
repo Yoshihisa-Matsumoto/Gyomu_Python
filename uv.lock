@@ -20,6 +20,7 @@ members = [
     "gyomu-infra",
     "gyomu-interaction-cli",
     "gyomu-python-analysis",
+    "gyomu-python-code",
     "gyomu-schema",
     "gyomu-test",
     "gyomu-workflow",
@@ -1036,6 +1037,24 @@ requires-dist = [
 ]
 
 [[package]]
+name = "gyomu-python-code"
+source = { editable = "packages/python_code" }
+dependencies = [
+    { name = "gyomu-infra" },
+    { name = "gyomu-python-analysis" },
+    { name = "gyomu-schema" },
+    { name = "returns" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "gyomu-infra", editable = "packages/infra" },
+    { name = "gyomu-python-analysis", editable = "packages/python_analysis" },
+    { name = "gyomu-schema", editable = "packages/schema" },
+    { name = "returns" },
+]
+
+[[package]]
 name = "gyomu-schema"
 source = { editable = "packages/schema" }
 dependencies = [
@@ -1057,6 +1076,7 @@ dependencies = [
     { name = "gyomu-config" },
     { name = "gyomu-infra" },
     { name = "gyomu-python-analysis" },
+    { name = "gyomu-python-code" },
     { name = "gyomu-schema" },
     { name = "returns" },
 ]
@@ -1067,6 +1087,7 @@ requires-dist = [
     { name = "gyomu-config", editable = "packages/config" },
     { name = "gyomu-infra", editable = "packages/infra" },
     { name = "gyomu-python-analysis", editable = "packages/python_analysis" },
+    { name = "gyomu-python-code", editable = "packages/python_code" },
     { name = "gyomu-schema", editable = "packages/schema" },
     { name = "returns" },
 ]
@@ -1079,6 +1100,7 @@ dependencies = [
     { name = "gyomu-docstring" },
     { name = "gyomu-infra" },
     { name = "gyomu-python-analysis" },
+    { name = "gyomu-python-code" },
     { name = "gyomu-schema" },
     { name = "gyomu-test" },
     { name = "returns" },
@@ -1090,6 +1112,7 @@ requires-dist = [
     { name = "gyomu-docstring", editable = "packages/docstring" },
     { name = "gyomu-infra", editable = "packages/infra" },
     { name = "gyomu-python-analysis", editable = "packages/python_analysis" },
+    { name = "gyomu-python-code", editable = "packages/python_code" },
     { name = "gyomu-schema", editable = "packages/schema" },
     { name = "gyomu-test", editable = "packages/test" },
     { name = "returns" },
